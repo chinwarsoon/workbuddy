@@ -1,5 +1,6 @@
 // common/test/welcome.test.mjs
-// Revision 1.4.1 | 2026-11-28 | CodeBuddy (AI) | The inlined CSS header check uses the welcome module version, not the common manifest version.
+// Revision 1.4.3 | 2026-12-01 | CodeBuddy (AI) | C-11 — assert that report(i) paints a phase and holds it for the full phaseMinMs before load continues.
+// Revision 1.4.2 | 2026-12-01 | CodeBuddy (AI) | C-10 — assert verified theme text/fill pairs for welcome text, chips, primary buttons, and overlay.
 // Revision 1.3.1 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.113 — doneDwellMs accepts 3000 / 10000 and rejects 10001.
 // Revision 1.3.0 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.112 — successHoldMs accepts 10000 and rejects 10001.
 // Revision 1.2.1 | 2026-11-27 | AWS Quick (AI) | Choose test allows the btn-primary class (the 1.2.0 source adds it while a file is not ready).
@@ -110,10 +111,59 @@ ok('columns split 1 : 1.618', /\.cw-cols\{[^}]*grid-template-columns:minmax\(0,1
 ok('columns stack below 900 px', /@media \(max-width:900px\)\{[^}]*\}\.cw-cols\{grid-template-columns:minmax\(0,1fr\)\}/.test(css));
 ok('file list scrolls inside its row only', /\.cw-slots\{[^}]*overflow:auto/.test(css));
 ok('4–6 files use two columns', /\.cw-slots\.is-cols\{[^}]*grid-template-columns:1fr 1fr/.test(css));
-ok('layout tokens defined', ['card-w', 'card-h', 'card-radius', 'logo-h', 'drop-h', 'gap', 'slot-h', 'left-bg', 'left-fg'].every(k => css.includes(`--welcome-${k}:`)));
+ok('layout tokens defined', ['card-w', 'card-h', 'card-radius', 'logo-h', 'drop-h', 'gap', 'slot-h', 'left-line'].every(k => css.includes(`--welcome-${k}:`)));
 ok('action row uses the small gap', /\.cw-actions\{[^}]*margin-top:var\(--welcome-gap\)/.test(css));
-ok('Choose button is styled by the module (visible on every project)', /\.cw-choose\{[^}]*border:1px solid var\(--blue\)/.test(css) && /\.cw-choose\.btn-primary\{[^}]*background:var\(--blue\)/.test(css));
+ok('Choose button is styled by the module (visible on every project)', /\.cw-choose\{[^}]*border:1px solid var\(--blue\)/.test(css) && /\.cw-choose\.btn-primary\{[^}]*background:var\(--btn-bg\);color:var\(--on-fill\)/.test(css));
+ok('guide colors come from shared theme tokens', !css.includes('--welcome-left-bg:') && !css.includes('--welcome-left-fg:') && /\.cw-left\{[^}]*background:var\(--welcome-left-bg\);color:var\(--welcome-left-fg\)/.test(css));
+ok('welcome text and chips use theme text tokens', /\.cw-brand-t b\{[^}]*color:var\(--text\)/.test(css) && /\.cw-count\{[^}]*background:var\(--soft\);color:var\(--text\)/.test(css) && /\.cw-sum\{[^}]*background:var\(--soft\);color:var\(--text\)/.test(css) && /\.cw-checks li::before\{[^}]*color:var\(--welcome-left-fg\)/.test(css));
+ok('welcome primary buttons use --btn-bg', /\.cw-choose\.btn-primary\{[^}]*background:var\(--btn-bg\);color:var\(--on-fill\)/.test(css) && /\.cw-load\.btn-primary\{[^}]*background:var\(--btn-bg\);border-color:var\(--btn-bg\);color:var\(--on-fill\)/.test(css));
+ok('welcome overlay uses the verified guide pair', /\.cw-overlay\{[^}]*background:var\(--welcome-left-bg\)/.test(css) && /\.cw-overlay-box\{[^}]*color:var\(--welcome-left-fg\)/.test(css));
 ok('short-viewport exception releases the card height', /@media \(max-height:699px\)\{\.cw-card\{grid-template-rows:auto auto\}\}/.test(css));
+
+// --- phaseMinMs: each reported phase gets its own visible hold (C-11)
+const phaseNames = ['Reading the workbook', 'Checking the data', 'Building the dashboard'];
+const phaseAt = new Map();
+let readyAt = 0;
+const noteBody = html => {
+  for (let i = 0; i < phaseNames.length; i++) {
+    if (!phaseAt.has(i) && html.includes('cw-phase is-running') && html.includes(`${phaseNames[i]}…`)) phaseAt.set(i, Date.now());
+  }
+  if (!readyAt && html.includes('cw-ready')) readyAt = Date.now();
+};
+function fakeEl(onHTML) {
+  let html = '';
+  const e = {
+    textContent: '', hidden: false, value: '', files: [], style: {}, dataset: {},
+    addEventListener() {}, removeEventListener() {}, setAttribute() {}, focus() {}, click() {},
+    querySelector() { return fakeEl(); }, querySelectorAll() { return []; }
+  };
+  Object.defineProperty(e, 'innerHTML', { get: () => html, set: v => { html = String(v); onHTML?.(html); } });
+  e.classList = { add() {}, remove() {}, contains() { return false; } };
+  return e;
+}
+const nodes = new Map();
+const $fake = sel => { if (!nodes.has(sel)) nodes.set(sel, fakeEl(sel === '.cw-body' ? noteBody : null)); return nodes.get(sel); };
+const root = fakeEl();
+root.ownerDocument = { addEventListener() {}, removeEventListener() {} };
+root.querySelector = $fake;
+root.querySelectorAll = () => [];
+root.addEventListener = () => {};
+root.removeEventListener = () => {};
+const timingCfg = {
+  title: 'Timing test', instruction: 'Add one workbook', help: 'Help',
+  files: [{ key: 'mdl', name: 'Master Document List', dashboardTitle: 'Master Document List' }],
+  mode: 'auto', phases: phaseNames, phaseMinMs: 300, successHoldMs: 0, doneDwellMs: 0
+};
+const phaseTimingApi = CommonWelcome.render(root, timingCfg, {
+  inspect: async () => ({ ok: true, dashboardTitle: 'Master Document List', projectTitle: 'P1' }),
+  load: async (_files, report) => { await report(0); await report(1); await report(2); return () => {}; }
+});
+await phaseTimingApi.accept([{ name: 'a.xlsx' }]);
+const holds = phaseAt.size === 3 && readyAt
+  ? [phaseAt.get(1) - phaseAt.get(0), phaseAt.get(2) - phaseAt.get(1), readyAt - phaseAt.get(2)]
+  : [];
+ok('phaseMinMs holds all three phases for ~300 ms', holds.length === 3 && holds.every(ms => ms >= 280 && ms <= 600));
+phaseTimingApi.destroy();
 
 // --- inline helper (spec §3.9 rev 1.108)
 const man = readManifest();

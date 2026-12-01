@@ -1670,3 +1670,73 @@ and check 51 pass, with only the two Tier 1 shell-zone baseline failures.
 render/shell/pipeline/grid at their baselines; harness Tier 8 (assertion 54) passes for all six themes with
 no new FAIL beyond the existing Tier 1 shell-zone baseline.
 
+### 11.38 — Typography role-based rewrite and two colour-pairing defects (I-169, I-170)
+
+**Status: DONE.** Owner review 2026-11-30: "study font design in ui spec and mdl dashboard again ... summarize
+for review", followed by "do not follow spec only. propose how fonts should be designed for different cases",
+then "check how themes will affect font colors". Spec §6 rewritten twice this phase (rev 1.117: size/weight
+table → 13-role contract with case, alignment, text-colour and background-pairing per role, plus a new
+optional `fontScale` Settings control; rev 1.118: corrected `--navy` → `--accent` for 5 roles after checking
+every pairing against all six live themes; rev 1.119: closed a crosshair text-colour gap in §7.2.16, no code
+change needed there). Rev 1.120 made the shared font token a build-time common source, made MDL font scale
+mandatory, and required strict removal of literal `common/` text. Two real `render.mjs` defects were
+logged as I-169 / I-170 — see those entries for full detail. All tasks below are complete; see TL046.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.38.1 | I-169 | DONE | TL046 | `--font-ui` defined in `common/tokens/tokens.css` 1.4.0 and inlined; all HTML/SVG font references resolve it. |
+| T11.38.2 | I-169 | DONE | TL046 | Duplicate count-badge rule removed; one chip-role rule with weight 700 remains. |
+| T11.38.3 | I-169 | DONE | TL046 | Base `select.inter-sel` has weight 600. |
+| T11.38.4 | I-169 | DONE | TL046 | `.pchip b` uses the chip-count role size. |
+| T11.38.5 | I-170 | DONE | TL046 | All affected surface text uses `var(--accent)`. |
+| T11.38.6 | I-169, I-170 | DONE | TL046 | 13 role-size tokens, fixed ticks, unchanged line heights, and the mandatory MDL font-scale control added. |
+| T11.38.7 | I-169, I-170 | DONE | TL046 | Rebuilt and ran the full suite; only the pre-existing baseline failures remain. |
+| T11.38.8 | I-169, I-170 | DONE | TL046 | Close-out: MDL issue/update/test logs, `knowledge.json`, this section, common C-09 and harness U030. |
+
+**Target met.** `render.mjs` has no undefined custom property or font literal, no same-specificity
+weight/size cascade conflict, every text-colour token reads >= 4.5:1 against its role's own background in
+all six themes, and font scale applies to every role except `tick` without changing line heights (spec §6
+rev 1.120). No regression beyond the existing baseline.
+
+### 11.39 — Remaining text contrast closure (I-171, common C-10)
+
+**Status: DONE.** Owner review 2026-12-01: "check font color in spec and mdl again, some are still close to
+background so it is very hard to read visually". Spec §6 rewritten in rev 1.121 to move `title` and
+`title-sub` to `--chrome-fg`, require matched semantic fill pairs, and require theme tokens for SVG text.
+Harness assertion 56 checks computed contrast on real selectors in all six themes.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.39.1 | I-171 | DONE | TL047 | Chrome title, subtitle, status text, and status error use theme text tokens. |
+| T11.39.2 | I-171 | DONE | TL047 | Warning and error banners and toasts use matched `-fg`/`-bg` pairs. |
+| T11.39.3 | I-171 | DONE | TL047 | Filled controls use `--btn-bg` with `--on-fill`; surface controls use `--accent`. |
+| T11.39.4 | I-171 | DONE | TL047 | SVG and chart labels resolve theme text tokens; fixed text fills removed. |
+| T11.39.5 | common C-10 | DONE | TL047 | Welcome brand, chips, check marks, primary buttons, and overlay use verified pairs. |
+| T11.39.6 | I-171 | DONE | TL047 | Harness 1.53 and MDL config 1.7 add computed assertion 56 in all six themes. |
+| T11.39.7 | I-171 | DONE | TL047 | Rebuilt `MDL-Dashboard.html` and ran the full suite; only known baseline failures remain. |
+| T11.39.8 | I-171 | DONE | TL047 | Close-out: MDL and common logs, harness log, `knowledge.json`, and both spec copies. |
+
+**Target met.** Every listed text element reads at or above 4.5 : 1 against its effective background in
+all six themes. Token-pair checks alone no longer hide wrong CSS usage (spec rev 1.121).
+
+### 11.40 — PNG/PDF export colours bypass the theme system (I-172)
+
+**Status: PLANNED.** Found while independently verifying the I-169/I-170/I-171 fixes against the live code —
+not caught by that earlier work, because it only touched the live interactive dashboard, never the export/
+print code paths. `curveExportMarkup()` (S-curve PNG/CSV export) and `matrixReportHTML()` (matrix export)
+still hard-code the old frozen navy/white pairing instead of resolving `--thead-bg`/`--thead-fg` through the
+`tvar()` helper both functions already use for their other colours.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.40.1 | I-172 | OPEN | — | `curveExportMarkup()`: replace `headFill='#0F2D52'`/`headFg='#fff'` with `tvar('--thead-bg', ...)` / `tvar('--thead-fg', ...)`. |
+| T11.40.2 | I-172 | OPEN | — | `curveExportMarkup()`: replace the literal `fill="#6b7785"` tick text and the two `fill="#fff"` background rects with their `tvar()`-resolved equivalents. |
+| T11.40.3 | I-172 | OPEN | — | `matrixReportHTML()`: add `cTheadFg = tvar('--thead-fg', ...)` and use it in place of the hard-coded `color:#fff` on `.ds-table thead th` and `.matrix thead tr.group th`, mirroring the existing `cNavy`/`cMuted`/`cZebra` pattern. |
+| T11.40.4 | I-172 | OPEN | — | Export a sample PNG/matrix report in each of the six themes; visually confirm the header text reads correctly in every one (automated contrast checking of a rendered export image is out of scope for the harness — this step is a manual visual check). |
+| T11.40.5 | I-172 | OPEN | — | Close-out: MDL issue/update/test logs; this section. |
+
+**Target.** An exported chart or matrix image's header text reads correctly against its own background in
+whichever theme was active when the export ran, matching the live dashboard's own fix (I-168/I-170/I-171).
+
+
+

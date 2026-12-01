@@ -1,6 +1,13 @@
 // common/welcome/welcome.mjs
+// Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
+// phaseMinMs before it resolves, so each load phase gets its own visible hold instead of sharing the
+// time elapsed since the previous phase began.
 // Revision 1.3.1 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.113 — doneDwellMs holds the painted done step before the opener; label `Step 3 complete — opening…`.
 // Revision 1.4.0 | 2026-11-28 | AWS Quick (AI) | C-08 / AGENTS.md §18.4 rev 2026-11-28 — optional themePicker config: a top-bar theme button (colour dot + label) beside Help, for the pre-load theme switch. The module renders the menu and calls h.onThemeChange(key); it does NOT touch localStorage or document.documentElement itself (no project data / no global side effect — the project's own handler, the same one Settings already uses, applies the theme and persists <project>-theme).
+// Revision 1.4.3 | 2026-12-01 | AWS Quick (AI) | §3.7.7 rev 1.122 — report() now returns a Promise enforcing a
+// phaseMinMs floor (default 300ms) between phase changes, so a project whose load resolves within one
+// tick no longer flashes Reading/Checking/Building invisibly; a project MUST now `await report(i)`
+// instead of calling it fire-and-forget. New phaseMinMs config key (0-2000ms), validated.
 // Revision 1.4.1 | 2026-11-28 | AWS Quick (AI) | Test fixes from a user-run test report: precomputed themePickerHtml so the Help button
 // stays within the Tier-7-style proximity check of the topbar; renamed menu item class is-active -> cw-is-active
 // (the .cw- prefix test); the theme dot's border now reads var(--border) instead of a literal rgba().
@@ -14,7 +21,7 @@
 // The module does not read files. The project's inspect() handler reads the Code sheet (§3.7.5).
 
 export const CommonWelcome = (() => {
-  const MAX_FILES = 6, HOLD_DEFAULT = 1500, HOLD_MAX = 10000, DWELL_DEFAULT = 0, DWELL_MAX = 10000;
+  const MAX_FILES = 6, HOLD_DEFAULT = 1500, HOLD_MAX = 10000, DWELL_DEFAULT = 0, DWELL_MAX = 10000, PHASE_MIN_DEFAULT = 300, PHASE_MIN_MAX = 2000;
   const DEFAULT_LABELS = {
     still: 'Still needed', checking: 'Checking the Code sheet…', remove: 'Remove',
     chooseOne: 'Choose file', chooseMany: 'Choose files',
@@ -70,6 +77,7 @@ export const CommonWelcome = (() => {
     }
     if (cfg.successHoldMs !== undefined && !(Number.isInteger(cfg.successHoldMs) && cfg.successHoldMs >= 0 && cfg.successHoldMs <= HOLD_MAX)) e.push(`successHoldMs must be an integer 0–${HOLD_MAX}`);
     if (cfg.doneDwellMs !== undefined && !(Number.isInteger(cfg.doneDwellMs) && cfg.doneDwellMs >= 0 && cfg.doneDwellMs <= DWELL_MAX)) e.push(`doneDwellMs must be an integer 0–${DWELL_MAX}`);
+    if (cfg.phaseMinMs !== undefined && !(Number.isInteger(cfg.phaseMinMs) && cfg.phaseMinMs >= 0 && cfg.phaseMinMs <= PHASE_MIN_MAX)) e.push(`phaseMinMs must be an integer 0–${PHASE_MIN_MAX}`);
     if (cfg.logo?.src && !/^data:/.test(cfg.logo.src)) e.push('logo.src must be a data: URI (spec §3.9)');
     if (cfg.checks !== undefined && !(Array.isArray(cfg.checks) && cfg.checks.length <= 5 && cfg.checks.every(x => typeof x === 'string' && x))) e.push('checks[] must hold 0–5 non-empty strings (spec §3.7.3 rev 1.111)');
     if (cfg.description !== undefined && typeof cfg.description !== 'string') e.push('description must be a string');
@@ -165,6 +173,7 @@ export const CommonWelcome = (() => {
     const phases = cfg.phases?.length ? cfg.phases : ['Reading the workbook', 'Checking the data', 'Building the dashboard'];
     const hold = cfg.successHoldMs ?? HOLD_DEFAULT;
     const dwell = cfg.doneDwellMs ?? DWELL_DEFAULT;
+    const phaseMin = cfg.phaseMinMs ?? PHASE_MIN_DEFAULT;
     const cols = N >= 4 ? ' is-cols' : '';
     const files = {};
     let s = { slots: Object.fromEntries(cfg.files.map(f => [f.key, { state: 'needed' }])), alert: '', ignored: [], picked: 0, used: 0, view: 'slots', phase: -1, failed: null, retry: false };
@@ -322,8 +331,16 @@ export const CommonWelcome = (() => {
       popOpen = false;
       set({ type: 'phase', index: 0 });
       let out;
+      // phaseMinMs (§3.7.7 rev 1.122) — every reported phase MUST stay ON SCREEN for its own
+      // phaseMinMs. report() paints the phase, then waits that full duration before it resolves.
+      // The project MUST await the returned Promise, so fast work cannot replace "Reading",
+      // "Checking" or "Building" before the hold ends. Defaults to 300ms; 0 opts out for tests.
+      const report = i => {
+        set({ type: 'phase', index: i });
+        return phaseMin > 0 ? new Promise(r => setTimeout(r, phaseMin)) : Promise.resolve();
+      };
       try {
-        out = await h.load({ ...files }, i => set({ type: 'phase', index: i }));
+        out = await h.load({ ...files }, report);
       } catch (e) {
         const i = Number.isInteger(e?.phase) ? e.phase : Math.max(0, s.phase);
         set({ type: 'fail', index: i, reason: e?.message || String(e) });
@@ -417,5 +434,5 @@ export const CommonWelcome = (() => {
     };
   }
 
-  return Object.freeze({ version: '1.4.0', MAX_FILES, DEFAULT_LABELS, validateConfig, reduce, plan, render });
+  return Object.freeze({ version: '1.4.3', MAX_FILES, DEFAULT_LABELS, validateConfig, reduce, plan, render });
 })();

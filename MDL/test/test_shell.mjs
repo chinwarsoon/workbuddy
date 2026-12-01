@@ -1,3 +1,4 @@
+// Revision 1.4 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
 // Revision 1.2 | 2026-11-28 | CodeBuddy (AI) | Spec rev 1.116 — crosshair assertions follow the three-tier token set, arrow keys, and pinned-cell tint.
 // Revision 1.1 | 2026-11-28 | CodeBuddy (AI) | I-166 — theme assertions use six themes and the shared --thead-* header tokens.
 // Revision 1.0 | 2026-11-27 | CodeBuddy (AI) | Dashboard version 1.9 — status bar expectation follows the MDL workplan.
@@ -127,6 +128,15 @@ settings.value='three'; settings.dispatchEvent(new window.Event('change'));
 ok('layout persists to body',D.body.dataset.layout==='three'&&window.localStorage.getItem('mdl_layout')==='three');
 const theme=D.getElementById('themeSel'); theme.value='dark'; theme.dispatchEvent(new window.Event('change'));
 ok('theme persists to body',D.body.dataset.theme==='dark'&&window.localStorage.getItem('mdl_theme')==='dark');
+const fontScale=D.querySelector('[data-setting="fontScale"]');
+ok('Settings has font-scale select small/normal/large',!!fontScale&&[...fontScale.options].map(o=>o.value).join(',')==='small,normal,large');
+fontScale.value='small'; fontScale.dispatchEvent(new window.Event('change'));
+ok('font scale persists to body',D.body.dataset.fontScale==='small'&&window.localStorage.getItem('mdl_fontScale')==='small');
+ok('I-171 chrome text uses theme tokens',!html.includes('rgba(255,255,255,.8)')&&!html.includes('rgba(232,237,243,.82)')&&html.includes('.ttl-stack .sub{font-size:calc(var(--fs-title-sub) * var(--font-scale));font-weight:500;color:var(--chrome-fg);opacity:.85')&&html.includes('.status-bar .sb-right{color:var(--chrome-fg);opacity:.82}'));
+ok('I-171 status error uses --error-fg',html.includes('.status-bar .sb-err{color:var(--error-fg)}'));
+ok('I-171 banners and toasts use matched pairs',html.includes('.sys-banner-item.warn{background:var(--warn-bg);color:var(--warn-fg)}')&&html.includes('.sys-banner-item.fatal{background:var(--error-bg);color:var(--error-fg)}')&&html.includes('.toast-success{background:var(--ok-bg);color:var(--ok-fg)}')&&html.includes('.toast-info{background:var(--soft);color:var(--text2)}')&&html.includes('.toast-warning{background:var(--warn-bg);color:var(--warn-fg)}')&&html.includes('.toast-error{background:var(--error-bg);color:var(--error-fg)}'));
+ok('I-171 filled controls use --btn-bg',!html.includes('background:var(--blue);color:var(--on-fill)')&&!html.includes('background:var(--navy);color:var(--on-fill)')&&html.includes('.btn-primary{background:var(--btn-bg);color:var(--on-fill)')&&html.includes('.seg button.on{background:var(--btn-bg);color:var(--on-fill)'));
+ok('I-171 SVG text uses theme tokens',!/fill="#2b3440"|fill="#68727d"|fill="#C62828"/.test(html)&&html.includes("accent:'accent'")&&html.includes("text2:'text2'")&&html.includes("error:'error-fg'"));
 const sidebarToggle=D.querySelector('[data-shell-toggle="left-sidebar"]'); sidebarToggle.click();
 ok('sidebar collapse toggles',D.body.classList.contains('sidebar-collapsed'));
 const blob=ctx.__bw([{name:'Test',headers:['A','B'],rows:[['1','2']]}]);
@@ -140,8 +150,8 @@ ok('I-138 Y ticks render in the gutter',html.includes('curve-c1-ytick')&&html.in
 ok('I-141 preset default is All',html.includes("getItem('mdl-ip-preset')||'All'"));
 ok('I-141 time-bar handles carry the spec attributes',html.includes('data-c1period="from"')&&html.includes('data-c1period="to"'));
 ok('I-141 tick id, wide nowrap and print text',html.includes('data-c1month="${i}"')&&html.includes('min-width:1280px')&&html.includes('.curve-card .sc-win{display:flex!important}'));
-ok('I-144 segmented tokens are shared in :root',html.includes('--seg-active-bg:var(--navy)')&&html.includes('--seg-pressed-bg:var(--surface3)'));
-ok('I-144 chip uses the navy active fill and full B2.1 state set',html.includes('.curve-card .seg-btn.active{background:var(--seg-active-bg)')&&html.includes('.seg-btn:not(.active):not(:disabled):hover')&&html.includes('.seg-btn:not(:disabled):active:not(.active)'));
+ok('I-144 segmented tokens are shared in :root',html.includes('--seg-active-bg:var(--btn-bg)')&&html.includes('--seg-pressed-bg:var(--surface3)'));
+ok('I-144 chip uses the verified active fill and full B2.1 state set',html.includes('.curve-card .seg-btn.active{background:var(--seg-active-bg)')&&html.includes('.seg-btn:not(.active):not(:disabled):hover')&&html.includes('.seg-btn:not(:disabled):active:not(.active)'));
 ok('I-144 track and fill use the pinned reference geometry',html.includes('--c1-thumb:14px')&&html.includes('top:12px;height:4px;border-radius:2px;background:var(--border)')&&html.includes('--c1-fill-left,calc(var(--c1-thumb)/2)'));
 ok('I-145 fill is a zone sibling, aligned with the thumbs',html.includes('<div class="c1-track"></div><div class="c1-fill"></div><div class="c1-ticks"></div>')&&!html.includes('<div class="c1-track"><div class="c1-fill">'));
 ok('I-144 thumbs are solid blue with a ring and grab cursor',html.includes('box-shadow:0 0 0 1px var(--blue);cursor:grab')&&html.includes('transform:scale(1.15);cursor:grabbing'));
@@ -161,13 +171,13 @@ ok('I-146 help text matches the rendered reference lines',html.includes('grey da
 ok('I-147 plot-table gap token and row-gap',html.includes('--c1-plot-table-gap:10px')&&html.includes('row-gap:var(--c1-plot-table-gap)')&&html.includes('tableY=g.H+tableGap'));
 ok('I-147 board fits without a horizontal scrollbar',html.includes('.curve-card .curve-host{width:100%;overflow-x:visible}')&&html.includes('align-items:stretch;min-width:0;width:100%')&&!html.includes('min-width:calc(var(--c1-gutter)'));
 ok('I-147 wide tables rotate month headers vertically',html.includes('.curve-c1-table.c1-many thead th.g-axis span{writing-mode:vertical-rl')&&html.includes("table.classList.toggle('c1-many',cols>13)")&&html.includes('<span>${monthLabel(p.months[i])}</span>'));
-ok('I-149 attached-table header uses the themed header tokens',html.includes('.curve-card .curve-c1-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}')&&html.includes('thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:11px;font-weight:600;color:var(--thead-fg,var(--on-fill))')&&html.includes("headFill=cs.getPropertyValue('--thead-bg').trim()||cs.getPropertyValue('--navy').trim()||headFill")&&html.includes("headFg=cs.getPropertyValue('--thead-fg').trim()||headFg")&&html.includes("fill=\"${header?headFg:'#2B3440'}\""));
+ok('I-149 attached-table header uses the themed header tokens',html.includes('.curve-card .curve-c1-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}')&&html.includes('thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:var(--fs-tick);font-weight:600;color:var(--thead-fg,var(--on-fill))')&&html.includes("headFill=cs.getPropertyValue('--thead-bg').trim()||cs.getPropertyValue('--navy').trim()||headFill")&&html.includes("headFg=cs.getPropertyValue('--thead-fg').trim()||headFg")&&html.includes("fill=\"${header?headFg:'#2B3440'}\""));
 ok('I-150 chart viewBox uses the real plot width',html.includes('function curveFallbackWidth(cols)')&&html.includes('function curvePlotWidth(st, cols)')&&html.includes('const W=Math.max(1, Number(plotW)||curveFallbackWidth(m))')&&html.includes('const W=curvePlotWidth(st, cols);')&&html.includes('const W=curvePlotWidth(st, cols.length);')&&!html.includes('Math.max(440,cols*64+CURVE_RIGHT_W,Math.round(st.plot.clientWidth)'));
 ok('I-147 export keeps the gap and themed header fill',html.includes("tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))")&&html.includes('fill="${header?headFill:'));
 ok('I-148 attached table offers CSV before PNG',html.includes("csv.className='csv btn btn-secondary'; csv.textContent='⤓ CSV'")&&html.indexOf('cluster.appendChild(csv);')<html.indexOf('cluster.appendChild(dl);')&&html.includes('csv.onclick=()=>curveTableCSV(st)'));
 ok('I-148 CSV exports the full window with BOM and compliant name',html.includes("downloadCSV(xp('Issue_Progress_Table')+'.csv',lines.join('\\n'))")&&html.includes("[ 'Reporting Month',...idx.map(i=>monthLabel(p.months[i])) ]")&&html.includes("\\uFEFF'+text"));
-ok('I-148 Y-axis caption centred, rotated and bold',html.includes('top:50%;transform:translateY(-50%) rotate(180deg)')&&html.includes('font-size:11px;font-weight:700;line-height:1;color:var(--text2)'));
-ok('I-148 Y tick labels bold in the theme token',html.includes('font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2)'));
+ok('I-148 Y-axis caption centred, rotated and bold',html.includes('top:50%;transform:translateY(-50%) rotate(180deg)')&&html.includes('font-size:var(--fs-tick);font-weight:600;line-height:1;color:var(--text2)'));
+ok('I-148 Y tick labels use the fixed tick role',html.includes('font-size:var(--fs-tick);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2)'));
 ok('I-142 attached table uses the shared binder',html.includes("table.className='ds-table curve-c1-table'")&&html.includes("table.classList.contains('curve-c1-table')"));
 ok('I-142 plot zone has a token background and I-147 rounded gap corners',html.includes('cursor:crosshair;border:1px solid var(--border);border-radius:0 10px 10px 0;background:var(--surface)'));
 ok('I-143 chart tap-to-show and ARIA link',html.includes("curveTipAt(st,curveNearest(st,e.clientX,e.clientY)")&&html.includes("aria-describedby','curveChartTip'"));

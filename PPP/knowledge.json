@@ -7,12 +7,12 @@
   "project_metadata": {
     "name": "TWRP C3B2 — Procurement Package Plan Interactive Dashboard",
     "abbreviation": "PPP",
-    "version": "1.58",
+    "version": "1.59",
     "date": "2026-11-01",
     "description": "Single-file, offline procurement dashboard driven entirely by the Code sheet contract inside the source workbook.",
     "purpose": "Show package scope, procurement stage coverage, PO issuance trend, look-ahead work, overdue packages, and data-quality findings from one Procurement Package Plan workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-11-01"
+    "last_updated": "2026-12-01"
   },
   "architecture_overview": {
     "status": "Modular pipeline (P1-P4, 2026-10-30): src/xlsx-reader.mjs (S0/S1), src/pipeline.mjs (contract, S2, S3, stage helpers, isExcelError/isAbsent) and src/render.mjs (S4 deriveView, paint-only S5, CSV row builders, boot). deriveView(model, STATE) is the only aggregation step. Blank and formula-error cells are absent at S2; S3 emits a fatal W-FORMULA per affected column. build.mjs inlines the modules into the single offline Procurement-Dashboard.html. Five test layers (units, imports, edges, build, panels) and a harness Tier 3 adapter verify it: 236 assertions; harness Tiers 1-4 pass (one advisory). P8.6 is complete (workplan 8.15): the search panel carries an attached column picker and the query is scoped to the chosen column. P8.5 is complete (workplan 8.14): the category filter and search controls follow spec 7.1 B1/A5. P8.4 is complete (workplan 8.13): the layout reflows on any width change (panels shrink, the PO chart follows its host, split tables re-sync) and navigation stays reachable below 820 px. P8.3 is complete (workplan 8.12): stacked panels are separated by a 14 px content-column gap (spec 4, assertion 19). P8.2 is complete (workplan 8.11): the notice area is pinned below the menu bar and outside the scrolling body (spec 3.5, assertion 18). P8.1 is complete (workplan 8.10): per-month bands fix the stale PO hover window and a dashed snap line follows the hovered month. P8 is complete (workplan 8.9): chart and KPI hover detail with keyboard and touch, four-page routing, full validation list with fixed-size severity icons, component polish and contrast enforced hard. 263 assertions; Tiers 1-4 pass with no advisories. Documentation (Rev 1.49): the workplan was restructured (Document ID, scope summary, file reference, decision register), all issues moved to the canonical log, and general UI rules left to the spec. Pipeline status: CONFORMING to spec §3.8 (P5 close-out). P6.1 (2026-10-30): shared spec shell in place (title bar, menu bar, nav sidebar, content zones, status bar); search is an S4 filter. P6.2 (2026-11-01): panels 1-7 conform to spec 4-4.5 - title row with Help/Collapse and a DOM-order number, .c-card chart surfaces, split headers with row counts and CSV, drill accordion with a real button, validation count strip / Rules table / Columns toggle. P6.3 (2026-11-01): KPI cards conform to spec 5 (72 px, two lines, status-class strip), component colour literals are tokens, and the CSV actions use the canonical .btn-secondary with data-act. P6.4 (2026-11-01): five themes (light, dark, sky, ocean, presentation) are token-only remaps with a Settings picker and persistence; workplan 8.9 holds the conformance record with 17 spec 8.2 assertions. P7 (2026-11-01) implemented the spec 7.2.15 split-header contract (one .splitcard container, .vheadwrap header port, --ds-sbw gutter, body-derived column widths, ResizeObserver lock-step) through one syncSplitTable() helper, and closed deviations D15-D18; Tier 4 now passes 85/0.",
@@ -478,11 +478,44 @@
       "severity": "Medium",
       "status": "ALIGNED",
       "details": "Fixed in P8.6: one row with an attached B5 picker (All columns plus five columns), flexible input and A5 submit; the query is scoped to the chosen column, persisted and named in the chip. Spec revision 1.55, assertion 20."
+    },
+    {
+      "id": "I-104",
+      "title": "PPP theme/token system was a separate, hand-rolled set never aligned with common/tokens",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "PPP kept its own ~54-variable token set, independent of common/tokens/tokens.css, with only 5 themes (missing contrast) and 27 variables never overridden in the dark-family themes, silently inheriting light-mode values. A single on-navy/on-navy-soft token pair conflated three distinct roles (chrome fill, on-accent-button text, table-header fill), and two status banners paired a fill with the wrong text token (AA as low as 1.00:1). Fixed: all 6 theme blocks rewritten to common/tokens' AA-verified values; chrome/btn/thead/nav roles separated; on-navy retired; 20 component-rule sites and 2 banner pairings corrected. Verification: units, pipeline, edges and panels pass; the harness loads the workbook, but stale test_build selectors and hidden-toast contrast checks remain as follow-up."
+    },
+    {
+      "id": "I-105",
+      "title": "Stray async token made render.mjs fail at import",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "The I-103 edit left async before the load-flow comment above pending, raising ReferenceError: async is not defined at import. Removed the stray token; pipeline, edges and panels pass and the harness loads the workbook."
+    },
+    {
+      "id": "I-106",
+      "title": "PPP shipped literal common paths and repeated builds grew",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "build.mjs 1.3 rewrites common/ to shared/ in the delivered HTML, fails if common/ remains, strips either the legacy or rewritten welcome-CSS marker, and trims blank lines before the meta and CSS. Assertion 51 passes; two consecutive builds are byte-identical."
     }
   ],
-  "total_issues_resolved": 19,
+  "total_issues_resolved": 21,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.33.0",
+      "date": "2026-12-01",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-105 and I-106 resolved: remove the stray async token from render.mjs and make build.mjs strict-standalone with shared/ rewriting and byte-idempotent blank-line cleanup. Harness loads PPP and reaches all tiers; assertion 51 passes. units/pipeline/edges/panels total 229 / 0."
+    },
+    {
+      "version": "1.32.0",
+      "date": "2026-12-01",
+      "author": "AWS Quick (AI)",
+      "summary": "I-104 resolved. PPP's separate, hand-rolled CSS token system replaced with common/tokens-aligned, AA-verified values across all 6 themes (contrast theme added); chrome-bg/-fg, btn-bg/on-fill, thead-bg/-fg and the full nav-* set adopted as independent token pairs; on-navy/on-navy-soft retired; 20 component-rule sites and 2 broken status-banner pairings fixed. Project version raised to 1.59 (header was stale at 1.31 before this fix)."
+    },
     {
       "version": "1.31.0",
       "date": "2026-11-01",

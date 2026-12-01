@@ -1,3 +1,4 @@
+// Revision 1.8 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
 // Revision 1.6 | 2026-11-28 | CodeBuddy (AI) | Table-header assertion follows the themed --thead-bg / --thead-fg contract instead of the retired navy literal.
 // Revision 1.5 | 2026-11-27 | AWS Quick (AI) | I-165 — top-bar Help test reads the header element; the logo data URI made the fixed 900-character window too short.
 // Revision 1.4 | 2026-11-27 | AWS Quick (AI) | I-165 — welcome 1.2.0 two-column markup: Choose may carry btn-primary; footer inside the task panel; Help in the top bar; guide panel with three steps.
@@ -90,6 +91,11 @@ const settingsBtn = D.getElementById('settingsBtn');
 if(settingsBtn) settingsBtn.click();
 const layoutSel = D.querySelector('[data-setting="layout"]');
 ok('Settings layout select has one/two/three', !!layoutSel && [...layoutSel.options].map(o=>o.value).join(',') === 'one,two,three');
+const fontScaleSel = D.querySelector('[data-setting="fontScale"]');
+ok('Settings font scale select has small/normal/large', !!fontScaleSel && [...fontScaleSel.options].map(o=>o.value).join(',') === 'small,normal,large');
+if(fontScaleSel){ fontScaleSel.value='large'; fontScaleSel.dispatchEvent(new window.Event('change')); }
+ok('font scale persists and applies to body', D.body.dataset.fontScale==='large' && window.localStorage.getItem('mdl_fontScale')==='large');
+if(window.localStorage.getItem('mdl_fontScale')) window.localStorage.removeItem('mdl_fontScale');
 if(D.querySelector('.help-modal .close')) D.querySelector('.help-modal .close').click();
 ok('download name uses PROJECT_purpose_date', /^[A-Za-z0-9]+_[a-z0-9-]+_\d{4}-\d{2}-\d{2}$/.test(ctx.__xp('all-tables')));
 const xlsxBlob = ctx.__bw([{name:'Test',headers:['A','B'],rows:[['1','2']]}]);
@@ -133,8 +139,31 @@ ok('guide panel shows three steps, one current', (welcomeHtml.match(/<li class="
 ok('guide panel shows the check list', /class="cw-checks"[\s\S]{0,200}<li>/.test(welcomeHtml));
 ok('Choose is primary before any file is ready', /class="btn cw-choose btn-primary"/.test(welcomeHtml));
 ok('footer has the current year', welcomeHtml.includes(String(new Date().getFullYear())));
-ok('common welcome CSS inlined before MDL code', html.indexOf('common/welcome/welcome.css') < html.indexOf('/* ===== render.mjs ===== */'));
+ok('shared welcome CSS inlined before MDL code', html.indexOf('shared/welcome/welcome.css') < html.indexOf('/* ===== render.mjs ===== */'));
+ok('delivered HTML has no literal common/ path', !html.includes('common/'));
 ok('old local .welcome CSS removed', !/\.welcome-screen\{min-height:100vh/.test(html));
+
+// --- Rev 1.120 typography contract ---
+const FONT_UI = "'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif";
+ok('shared --font-ui stack inlined from common', html.includes('--font-ui:'+FONT_UI));
+const fsRoles = ['display','title','title-sub','help-heading','section-heading','card-title','body','control','caption','chip','chip-count','tick','meta'];
+ok('all 13 role-size tokens are defined', fsRoles.every(r=>html.includes('--fs-'+r+':')));
+ok('all scaled role sizes use the font-scale token', html.includes('font-size:calc(var(--fs-body) * var(--font-scale))') && html.includes('font-size:calc(var(--fs-control) * var(--font-scale))') && html.includes('font-size:calc(var(--fs-chip) * var(--font-scale))'));
+ok('tick sizes stay fixed', html.includes('font-size:var(--fs-tick)') && !/--fs-tick[^;}]*font-scale/.test(html));
+ok('line heights are not scaled', !/line-height:[^;}]*font-scale/.test(html));
+ok('no local --font token remains', !/--font\s*:/.test(html));
+ok('SVG text resolves the shared font token', html.includes('const F = \'style="font-family:var(--font-ui)"\'') && html.includes('const CURVE_FF=\'style="font-family:var(--font-ui)"\''));
+ok('I-169 count badge has one 700-weight rule', /\.tf-btn \.tf-cnt\{[^}]*font-size:calc\(var\(--fs-chip\) \* var\(--font-scale\)\)[^}]*font-weight:700\}/.test(html) && !/\.tf-btn \.tf-cnt\{[^}]*font-weight:600/.test(html));
+ok('I-169 select base has weight 600', /select\.inter-sel\{[^}]*font-weight:600/.test(html));
+ok('I-169 chip count uses the chip-count role', /\.pchip b\{font-size:calc\(var\(--fs-chip-count\) \* var\(--font-scale\)\);font-weight:700\}/.test(html));
+ok('I-170 surface text uses --accent', ['.panel h2{','.kpi .v{','.panel-head h3{','.help-modal .box header h3{','.btn-secondary{','.tf-btn{'].every(sel=>{ const i=html.indexOf(sel); return i>=0 && html.slice(i,i+220).includes('color:var(--accent)'); }));
+
+// --- Spec rev 1.121 / I-171 contrast closure ---
+ok('I-171 chrome text uses theme tokens', !html.includes('rgba(255,255,255,.8)') && !html.includes('rgba(232,237,243,.82)') && /\.ttl-stack \.sub\{[^}]*color:var\(--chrome-fg\);opacity:\.85/.test(html) && /\.status-bar \.sb-right\{color:var\(--chrome-fg\);opacity:\.82\}/.test(html));
+ok('I-171 status error uses --error-fg', html.includes('.status-bar .sb-err{color:var(--error-fg)}'));
+ok('I-171 banners and toasts use matched semantic pairs', /\.sys-banner-item\.warn\{background:var\(--warn-bg\);color:var\(--warn-fg\)\}/.test(html) && /\.sys-banner-item\.fatal\{background:var\(--error-bg\);color:var\(--error-fg\)\}/.test(html) && /\.toast-success\{background:var\(--ok-bg\);color:var\(--ok-fg\)\}/.test(html) && /\.toast-info\{background:var\(--soft\);color:var\(--text2\)\}/.test(html) && /\.toast-warning\{background:var\(--warn-bg\);color:var\(--warn-fg\)\}/.test(html) && /\.toast-error\{background:var\(--error-bg\);color:var\(--error-fg\)\}/.test(html));
+ok('I-171 filled controls use --btn-bg with --on-fill', !/background:var\(--blue\);color:var\(--on-fill\)/.test(html) && !/background:var\(--navy\);color:var\(--on-fill\)/.test(html) && /\.btn-primary\{background:var\(--btn-bg\);color:var\(--on-fill\)/.test(html) && /\.seg button\.on\{background:var\(--btn-bg\);color:var\(--on-fill\)/.test(html));
+ok('I-171 SVG text uses theme tokens', !/fill="#2b3440"|fill="#68727d"|fill="#C62828"/.test(html) && html.includes("accent:'accent'") && html.includes("text2:'text2'") && html.includes("error:'error-fg'"));
 
 // --- I-58: top-bar filters = two individual dropdowns (Discipline, Stage) ---
 const pDisc = D.getElementById('tfPanel_disciplines'), pStg = D.getElementById('tfPanel_stages');
@@ -372,7 +401,7 @@ ok('Start marker red dashed 5,3', /#C62828/.test(cvHtml) && /stroke-dasharray="5
 const todayDrawn = /Today<\/text>/.test(cvHtml);
 ok('Today marker grey dashed when in range, never navy', !todayDrawn || (/#B8C2CC/.test(cvHtml) && !/#0F2D52/.test(cvHtml)), `todayDrawn=${todayDrawn}`);
 ok('5 y gridlines', (cvHtml.match(/stroke="#EAEFF5"/g) || []).length === 5, `n=${(cvHtml.match(/stroke="#EAEFF5"/g) || []).length}`);
-ok('axis / label text at 13 px', /font-size="13"/.test(cvHtml));
+ok('axis / label text uses the 11 px tick role', html.includes('--fs-tick:11px') && /\.curve-c1-ytick\{[^}]*font-size:var\(--fs-tick\)/.test(html));
 ok('no HTML legend; in-SVG legend names the Cum. series', !!cvBody && cvBody.querySelectorAll('.legend').length === 0 && /Cum\. Plan/.test(cvHtml) && /Cum\. Forecast/.test(cvHtml) && /Cum\. Actual/.test(cvHtml));
 
 // --- I-86(i) + I-87: Bars toggle + scale-mode guardrail ---

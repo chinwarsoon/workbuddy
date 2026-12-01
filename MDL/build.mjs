@@ -1,4 +1,6 @@
 // Revision 1.1 | 2026-11-26 | CodeBuddy (AI) | I-164 W3 — inline CommonWelcome, the welcome config, the shared CSS and the common-version meta.
+// Revision 1.3 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 — keep common CSS inlined but remove every literal
+// `common/` path from the delivered HTML. Source files still read common/ at build time only.
 // Revision 1.2 | 2026-11-28 | AWS Quick (AI) | I-166 / common C-08 — inline the new 'tokens' module too, so the six-theme
 // chrome-token CSS (common/tokens/tokens.css) ships ahead of MDL's own CSS in the <style> order.
 // build.mjs — packages the three ES modules into a single offline MDL-Dashboard.html.
@@ -84,6 +86,13 @@ const out = path.join(dir, 'MDL-Dashboard.html');
 if (fs.existsSync(logoPath)) {
   const b64 = fs.readFileSync(logoPath).toString('base64');
   html = html.replaceAll("'__LOGO_DATA__'", `'data:image/jpeg;base64,${b64}'`);
+}
+// Spec rev 1.120 / assertion 51 — the build reads common/, but the delivered file must not
+// print that path in banner comments or source comments. Replace only the literal text.
+html = html.replaceAll('common/', 'shared/');
+if (html.includes('common/')) {
+  console.error('BUILD FAILED — delivered HTML still contains a literal common/ path.');
+  process.exit(1);
 }
 fs.writeFileSync(out, html, 'utf8');
 console.log('Wrote', out, '(', html.length, 'bytes )');

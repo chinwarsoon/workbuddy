@@ -1,4 +1,5 @@
 // common/test/tokens.test.mjs
+// Revision 1.0.2 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 / common C-09 — assert the exact shared --font-ui stack in all themes.
 // Revision 1.0.1 | 2026-11-28 | CodeBuddy (AI) | Spec rev 1.116 — resolve color-mix(..., transparent) crosshair tints over surface and zebra before measuring AA.
 // Revision 1.0.0 | 2026-11-28 | AWS Quick (AI) | C-07 — Node tests for the common/tokens module: completeness
 // against the token contract (tokens.schema.json) and WCAG AA contrast per theme (spec §8.2 assertion 54).
@@ -45,6 +46,11 @@ for (const t of themes) {
   const missing = requiredTokens.filter(k => !(k in parsed[t]));
   ok(`theme "${t}" defines all ${requiredTokens.length} required tokens`, missing.length === 0, missing.join(', '));
 }
+
+// --- shared font stack (spec §6 rev 1.120) ---
+const FONT_UI = "'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif";
+ok('all themes use the exact shared --font-ui stack',
+   themes.every(t => (resolve(parsed[t], '--font-ui') || '').replace(/\s+/g, ' ').trim() === FONT_UI.replace(/\s+/g, ' ').trim()));
 
 // --- WCAG AA contrast (spec §8.2 assertion 54) ---
 const hex = v => { const m = (v || '').trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null; let h = m[1]; if (h.length === 3) h = [...h].map(c => c + c).join(''); return h.toLowerCase(); };

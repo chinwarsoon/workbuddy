@@ -2,8 +2,8 @@
 
 > **Project**: Procurement Package Plan (PPP) Interactive Dashboard
 > **Document ID**: PPP-WP-001
-> **Version**: 1.61
-> **Date**: 2026-11-26
+> **Version**: 1.62
+> **Date**: 2026-12-01
 > **Owner**: PPP developer (dashboard) / Procurement (data)
 > **Status**: Maintenance. P8-P8.6 complete: chart and KPI detail, four-page routing, full validation list, snap line, notice area below the menu bar, 14 px panel separation, responsive reflow, spec-compliant filter and search controls with a column picker, hard contrast. 292 assertions; harness Tiers 1-4 pass.
 > **Supersedes**: `archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md` (verbatim copy of Rev 1.48).
@@ -121,6 +121,7 @@ The PPP Dashboard is a **standalone, offline-first, browser-based interactive da
 | **1.36** | **2026-10-30** | docs | **Owner decisions D8–D11 recorded — no code change.** D8: the page is standalone (no HTTP server, no external reference); `build.mjs` is a dev-time packager only. D9: the test must be complete — four layers in T8.8.12–T8.8.15 (unit, integration, built artifact from `file://`, harness Tiers 1–3). D10: the duplicate aggregation engine is removed; every count is computed once in S4, and the old per-panel paths are deleted. D11: an error token is never text — it is absent data, excluded from every count, and reported by `W-FORMULA` in `#errBanner` without blocking the load. A **UI design constraint** note is added: the refactor changes no visual element, and shell adoption (D1–D7) stays separate. **I-76 moves to APPROVED** with tasks T8.8.1–T8.8.16. **No PPP dashboard code changed.** |
 | **1.35** | **2026-10-30** | docs | **Pipeline decision rationale added — no code change.** §8.8 gained a "Reasoning" subsection for D8–D11: the exact clause conflict and the consequence of each option. D8 explains §3.8.0 versus §3.9 (module imports versus one inlined file) and why a stdlib-only `build.mjs` is not the bundler the clause forbids; D9 explains why the regex/VM test must be replaced instead of kept; D10 explains why a thin adapter still fails the single-aggregation rule; D11 explains why an error token is a fatal banner, not a validation warning, and that it must not hide the dashboard. **No PPP dashboard code changed.** |
 | **1.61** | **2026-11-26** | AWS Quick (AI) | **P9 is now the full PPP welcome plan; the shared plan moved to `common/workplan/Welcome-Page-Workplan.md`** (I-103, OPEN). Tasks P9-07–P9-10 added. Docs only. |
+| **1.62** | **2026-12-01** | AWS Quick (AI) | **Token migration — PPP adopts `common/tokens`** (I-104, RESOLVED). New §8.17: all 6 theme blocks rewritten to common-aligned AA-verified values (contrast theme added); chrome/btn/thead/nav token roles separated; `--on-navy`/`--on-navy-soft` retired; 20 component-rule sites and 2 status-banner pairings fixed. `Procurement-Dashboard.html` revision 1.31→1.59. Harness/Node suite verification still pending (T8.17-07/08). |
 | **1.60** | **2026-11-26** | AWS Quick (AI) | **P9 planned — welcome page to UI spec rev 1.107 §3.7 (I-103, OPEN).** New §8.16 and decision D27. Main plan WP-WELCOME-001 phase W4, after MDL. Docs only. |
 
 ---
@@ -1306,6 +1307,34 @@ Load button (owner decision D8).
 | P9-10 | Close-out: PPP issue and update logs, test report, this section, status row in the shared plan | PLANNED |
 
 **Success.** Tier 7 assertions 43–50 and check 51 pass for PPP; no new test failures. Baseline at W2 (2026-11-26): two FAIL lines not related to the welcome — Tier 3 "status bar shows selected file and version" and Tier 4c "I-161 … --ds-zebra"; to be confirmed as pre-existing in P9-01.
+
+---
+
+### 8.17 Token migration — PPP adopts common/tokens (I-104, RESOLVED)
+
+**Why.** An audit ahead of resuming P9 found PPP's theme/token system was a separate, hand-rolled set
+(~54 variables), never aligned with `common/tokens/tokens.css`: only 5 themes (missing `contrast`); 27
+variables (including `accent`/`blue` and the `warn-bg`/`error-bg`/`ok-bg` status-chip pairs) never
+overridden in the dark-family themes, silently inheriting light-mode values — the same contrast-bug
+class previously found and fixed in MDL (I-168/I-170). A single `--on-navy`/`--on-navy-soft` token pair
+also conflated three distinct roles (chrome fill, on-accent-button text, table-header fill). Logged as
+I-104. Owner decision (2026-12-01): adopt `common/tokens`' exact per-theme values for full visual
+consistency with MDL, including the chrome-token model for the sidebar/title-bar split.
+
+| Task | Detail | Status |
+|---|---|---|
+| T8.17-01 | Audit PPP's token names/values against `common/tokens`; classify each as adopt-common, rename, PPP-local-derive, or dead | DONE |
+| T8.17-02 | Rewrite all 6 `[data-theme]` blocks (`light/dark/sky/ocean/presentation` + new `contrast`) with common-aligned, AA-verified values | DONE |
+| T8.17-03 | Separate `--chrome-bg/-fg/-border`, `--btn-bg`/`--on-fill`, `--thead-bg/-fg`, full `--nav-*` into independent token pairs; retire `--on-navy`/`--on-navy-soft` | DONE |
+| T8.17-04 | Fix 20 component-rule sites (title bar, status bar, accent buttons, table header, sidebar, 2 status banners) to the correctly-scoped token pair | DONE |
+| T8.17-05 | Drop 5 dead tokens (`accent-dark`, `accent-grad-end`, `bar-h`, `chart-grey`, `grid`) | DONE |
+| T8.17-06 | Self-verify AA contrast (78 critical text/background pairs × 6 themes) and file integrity (brace balance, 0 stray `on-navy` refs, byte-match re-read) | DONE |
+| T8.17-07 | Run PPP's Node test suite and the harness against the rebuilt file; visual-check all 6 themes | PLANNED |
+| T8.17-08 | Close-out: confirm no regression, update this section's status if harness/visual-check surfaces anything | PLANNED |
+
+**Success.** All 78 self-computed AA checks pass (0 failures) across all 6 themes. Harness and PPP's
+own Node test suite have not yet been run against the rebuilt file — T8.17-07/08 remain open pending
+that verification.
 
 ---
 

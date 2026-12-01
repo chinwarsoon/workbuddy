@@ -1,4 +1,5 @@
 /* common/welcome/welcome.css
+ * Revision 1.3.2 | 2026-12-01 | CodeBuddy (AI) | C-10 — use verified theme text/fill pairs for welcome text, chips, primary buttons, and overlay.
  * Revision 1.3.1 | 2026-11-28 | AWS Quick (AI) | Test fixes: dropped the literal rgba() border on .cw-theme-dot for
  * var(--border); renamed .is-active -> .cw-is-active to satisfy the .cw- class-prefix test.
  * Revision 1.3.0 | 2026-11-28 | AWS Quick (AI) | C-08 — theme-picker styles for welcome.mjs 1.4.0: .cw-topbar-actions,
@@ -20,8 +21,6 @@
   --welcome-drop-h:228px;
   --welcome-gap:12px;
   --welcome-slot-h:36px;
-  --welcome-left-bg:var(--navy);
-  --welcome-left-fg:var(--surface);
   --welcome-left-line:var(--slate,var(--muted));
   --cw-ok-bg:var(--success-bg,var(--ok-bg,var(--soft)));
   --cw-ok-fg:var(--success,var(--ok-fg,var(--green)));
@@ -37,7 +36,7 @@
 .cw-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px;border-bottom:1px solid var(--border)}
 .cw-brand{display:flex;align-items:center;gap:10px;min-width:0}
 .cw-logo{height:var(--welcome-logo-h);width:auto;flex:none;border-radius:6px}
-.cw-brand-t b{display:block;font-size:17px;line-height:1.1;color:var(--navy)}
+.cw-brand-t b{display:block;font-size:17px;line-height:1.1;color:var(--text)}
 .cw-brand-t small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3,var(--muted))}
 .cw-help{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .cw-help:hover{text-decoration:underline}
@@ -59,7 +58,7 @@
 .cw-checks{margin-top:auto;padding-top:16px;border-top:1px solid var(--welcome-left-line)}
 .cw-checks-h{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.78}
 .cw-checks ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.cw-checks li{display:flex;gap:10px}.cw-checks li::before{content:'✓';font-weight:700;color:var(--cw-ok-bg)}
+.cw-checks li{display:flex;gap:10px}.cw-checks li::before{content:'✓';font-weight:700;color:var(--welcome-left-fg)}
 /* right: task panel */
 .cw-right{display:grid;grid-template-rows:auto var(--welcome-drop-h) auto minmax(0,1fr) auto auto;overflow:hidden;min-width:0;padding:30px 36px 18px}
 .cw-h{margin:0;font-size:18px;font-weight:600;color:var(--text)}
@@ -68,13 +67,13 @@
 .cw-box{position:relative;overflow:hidden;border-radius:12px;background:var(--surface)}
 .cw-drop{display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--border);cursor:pointer;transition:border-color .15s,background .15s}
 .cw-drop:hover{border-color:var(--blue);background:var(--soft)}
-.cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--navy);font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:12px}
+.cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--text);font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:12px}
 .cw-top{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;min-width:0;text-align:center}
 .cw-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;margin-bottom:10px;background:var(--soft);color:var(--blue);font-size:22px}
 .cw-drop-t{font-size:15px;font-weight:600;color:var(--text)}
 .cw-or{font-size:12px;color:var(--text3,var(--muted));margin:4px 0 8px}
 .cw-choose{padding-left:22px;padding-right:22px;background:var(--surface);border:1px solid var(--blue);color:var(--blue)}
-.cw-choose.btn-primary{background:var(--blue);color:var(--surface)}
+.cw-choose.btn-primary{background:var(--btn-bg);color:var(--on-fill)}
 .cw-choose:focus-visible,.cw-load:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cw-prog{width:60%;height:4px;margin-top:12px;border-radius:2px;background:var(--border);overflow:hidden}
 .cw-prog>i{display:block;height:100%;background:var(--blue);transition:width .4s}
@@ -86,7 +85,7 @@
 /* file list below the box */
 .cw-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3,var(--muted))}
 .cw-lh-n{font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:12px;letter-spacing:0;text-transform:none}
-.cw-sum{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--navy);font-size:11.5px;letter-spacing:0;text-transform:none}
+.cw-sum{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--text);font-size:11.5px;letter-spacing:0;text-transform:none}
 .cw-sum-d{border:0;background:none;padding:0;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .cw-slots{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0;overflow:auto}
 .cw-slots.is-cols{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:6px}
@@ -126,15 +125,15 @@
 .cw-actions{display:flex;align-items:center;gap:14px;margin-top:var(--welcome-gap)}
 .cw-act:empty{display:none}
 .cw-load{padding-left:20px;padding-right:20px;background:var(--surface);border:1px solid var(--border);color:var(--text3,var(--muted))}
-.cw-load.btn-primary{background:var(--blue);border-color:var(--blue);color:var(--surface)}
+.cw-load.btn-primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--on-fill)}
 .cw-act-t{margin:0;font-size:12.5px;color:var(--text3,var(--muted))}
 .cw-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:11.5px;color:var(--text3,var(--muted))}
 /* narrow viewport: the columns stack, the card height follows the content, the screen scrolls (§3.7.1 rev 1.111) */
 @media (max-width:900px){.cw-card{grid-template-rows:auto auto}.cw-cols{grid-template-columns:minmax(0,1fr)}.cw-left{padding:24px}.cw-checks{margin-top:20px}}
 @media (max-height:699px){.cw-card{grid-template-rows:auto auto}}
-.cw-overlay{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:var(--navy)}
+.cw-overlay{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:var(--welcome-left-bg)}
 .cw-overlay.is-on{display:flex}
-.cw-overlay-box{border:2px dashed var(--surface);border-radius:16px;padding:40px 60px;color:var(--surface);font-size:20px;font-weight:600;text-align:center}
+.cw-overlay-box{border:2px dashed var(--welcome-left-fg);border-radius:16px;padding:40px 60px;color:var(--welcome-left-fg);font-size:20px;font-weight:600;text-align:center}
 .cw-overlay-box small{display:block;font-size:13px;font-weight:400;margin-top:6px}
 .cw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 

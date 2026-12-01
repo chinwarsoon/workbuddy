@@ -1,4 +1,6 @@
 ﻿/* PPP render - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.7 - 2026-12-01 - CodeBuddy (AI): I-105 — remove the stray `async` token left above the
+     I-103 load-flow state; the module now imports in Node and the browser.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged.
    Revision 1.6 - 2026-11-01 - opencode (AI): P7. The split header follows spec 7.2.15:
      one .splitcard container, a .vheadwrap header port, a --ds-sbw gutter column, body-derived
@@ -1300,26 +1302,46 @@ async function copyChart(svgId,name){
   catch(e2){ toast('Copy failed: '+e2.message); }
 }
 /* ============== load flow ============== */
-async function handleFile(f){
-  if(!f) return;
+// I-103 — CommonWelcome adoption. `pending` caches the parsed workbook between inspect() and
+// load() exactly like MDL's render.mjs, so a file is never parsed twice.
+let pending = null;
+async function inspectFile(file){
   try{
-    const buf=await f.arrayBuffer();
-    let result;
-    /* I-56: a CSV export carries only the Package Plan, never the Code sheet
-       (column mappings / lookups), so feeding it to buildDashboard throws a
-       cryptic "No Code sheet found". Reject it up front with an actionable
-       message instead of letting the load fail partway. */
-    if(f.name.toLowerCase().endsWith('.csv')){
-      throw new Error('CSV export cannot be re-imported — it contains only the Package Plan, not the Code sheet (column mappings). Please load the original .xlsx workbook.');
+    if(file.name.toLowerCase().endsWith('.csv')){
+      /* I-56: a CSV export carries only the Package Plan, never the Code sheet (column mappings /
+         lookups) — reject it up front with an actionable message instead of a cryptic failure later. */
+      return { ok:false, reason:'CSV export cannot be re-imported — it contains only the Package Plan, not the Code sheet (column mappings). Please load the original .xlsx workbook.' };
     }
-    result=await parseXlsx(buf);
-    if(!result || Object.keys(result).length===0) throw new Error('No sheets parsed.');
-    buildDashboard(result, f.name);
-  }catch(err){ showError(err.message); console.error(err); }
+    const buf = await file.arrayBuffer();
+    const result = await parseXlsx(buf);
+    if(!result || Object.keys(result).length===0) return { ok:false, reason:'No sheets parsed.' };
+    const { vctx } = buildModel(result, file.name);
+    const dashboardTitle = vctx.codeMeta && vctx.codeMeta['Dashboard Title'] ? String(vctx.codeMeta['Dashboard Title']).trim() : '';
+    const want = WELCOME_CONFIG.files[0].dashboardTitle;
+    if(dashboardTitle !== want){
+      return { ok:false, dashboardTitle, reason:'The Dashboard Title is "'+(dashboardTitle||'blank')+'". Expected "'+want+'".' };
+    }
+    pending = result;
+    return { ok:true, dashboardTitle };
+  }catch(err){
+    return { ok:false, reason:'"'+file.name+'" could not be read as an Excel workbook. '+(err && err.message ? err.message : '') };
+  }
+}
+async function loadFile(filesByKey, report){
+  // common welcome 1.4.3 / spec §3.7.7 rev 1.122 — report(i) returns a Promise enforcing the
+  // phaseMinMs floor; MUST await it so a fast parse does not flash each phase invisibly.
+  await report(0);
+  const file = filesByKey[WELCOME_CONFIG.files[0].key];
+  const result = pending || await parseXlsx(await file.arrayBuffer());
+  await report(1);
+  await report(2);
+  pending = null;
+  // Mirrors MDL I-165 — return the opener; CommonWelcome calls it after the success hold.
+  return () => buildDashboard(result, file.name);
 }
 /* Phase B: dark-theme toggle (persisted in localStorage) */
 function getTheme(){ try{ return localStorage.getItem('ppp-chart-theme'); }catch(e){ return null; } }
-const THEMES=['light','dark','sky','ocean','presentation'];
+const THEMES=['light','dark','sky','ocean','presentation','contrast'];
 function applyTheme(t){ const d=document.documentElement; const v=THEMES.indexOf(t)>=0?t:'light'; if(v==='light'){ d.removeAttribute('data-theme'); } else { d.setAttribute('data-theme',v); } const b=document.getElementById('themeBtn'); if(b) b.textContent = (v==='light') ? '🌙' : '☀'; }
 function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-chart-theme', next); }catch(e){} applyTheme(next); }
 /* Help modal (MDL pattern): one shared popup opened per-panel via the HELP map */
@@ -1775,12 +1797,7 @@ if(vCols) vCols.addEventListener('click', ()=>{
   vCols.textContent=compact?'Columns':'Columns';
   if(STATE.view) safeCall(()=>renderValidation(STATE.view, STATE.model), 'vcard');
 });
-const fileInput=document.getElementById('fileInput');
-document.getElementById('openBtn').onclick=()=>fileInput.click();
-const loadBtn=document.getElementById('loadBtn'); if(loadBtn) loadBtn.onclick=()=>fileInput.click();
-fileInput.onchange=e=>{ const f=e.target.files[0]; if(f) handleFile(f); e.target.value=''; };
 const _cpy=document.getElementById('cpyYear'); if(_cpy) _cpy.textContent=new Date().getFullYear();
-applyTheme(getTheme());
 wireShell();
 (function(){
   const win=document.getElementById('poWin'); if(!win) return;
@@ -1788,10 +1805,24 @@ wireShell();
   if(wf) wf.addEventListener('input',()=>{ if(!STATE.view||!STATE.view.panels.po)return; STATE.poWin.from=+wf.value; drawPPSCurve(); });
   if(wt) wt.addEventListener('input',()=>{ if(!STATE.view||!STATE.view.panels.po)return; STATE.poWin.to=+wt.value; drawPPSCurve(); });
 })();
-const drop=document.getElementById('drop');
-drop.onclick=e=>{ if(e.target.id!=='openBtn') fileInput.click(); };
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hover');}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hover');}));
-drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) handleFile(f); });
+// I-103 — CommonWelcome adoption. applyTheme/getTheme (PPP's own theme persistence) run first so the
+// welcome page itself paints in the saved theme, matching MDL's applyShellPrefs()-before-render fix (T1).
+applyTheme(getTheme());
+if (WELCOME_CONFIG.themePicker) WELCOME_CONFIG.themePicker.current = document.documentElement.getAttribute('data-theme') || 'light';
+const welcomeRoot = document.getElementById('welcome');
+if (welcomeRoot) {
+  const welcome = CommonWelcome.render(welcomeRoot, WELCOME_CONFIG, {
+    inspect: inspectFile,
+    load: loadFile,
+    onHelp: () => openHelp('welcome'),
+    onThemeChange: key => { try{ localStorage.setItem('ppp-chart-theme', key); }catch(e){} applyTheme(key); },
+    onStatus: (level, message) => {
+      if (level === 'error') console.error(message);
+      else if (level === 'warning') console.warn(message);
+    },
+  });
+  // Expose for harness-layout Tier 3 and Tier 7 injection (§3.8.5) — never called in normal browser use.
+  if (typeof window !== 'undefined') window._loadFile = f => welcome.accept([f]);
+}
 }
 

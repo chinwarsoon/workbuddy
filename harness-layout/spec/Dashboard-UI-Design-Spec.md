@@ -2,6 +2,12 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.122 | 2026-12-01 | AWS Quick (AI) | **§3.7.7 — minimum phase visibility (owner review 2026-12-01: 'when file is loaded, the page does show automatic check and loading page immediately').** `report(i)`'s zero-delay implementation let a fast parse resolve all three load phases within one tick, so the phase list flashed by invisibly before the 10-second success hold — the phase list existed structurally but was never actually seen. New `phaseMinMs` config key (default 300 ms, max 2000 ms) is enforced inside the module's own `report()`, which now returns a Promise the project's `load` handler MUST `await`. `common/welcome` 1.4.3 implements the floor; `render.mjs` 1.13 updates MDL's `load` handler to await each `report(i)` call instead of a fire-and-forget call plus its own separate zero-delay wait. Both byte-identical spec copies updated. |
+| 1.121 | 2026-12-01 | CodeBuddy (AI) | **§6 / §8.2 / Appendix A.2 — close remaining text contrast defects (owner review 2026-12-01: 'some are still close to background').** `title` and `title-sub` move from `--on-fill` to `--chrome-fg`, because the chrome surface is light in `light`, `sky` and `contrast`; `--on-fill` stays limited to approved fills such as `--btn-bg` and `--badge-bg`. Warning and error banners and toasts MUST use matched `-fg`/`-bg` families. SVG and chart text MUST use theme text tokens, not fixed gray fills. Assertion 56 checks computed text contrast on real selectors in all six themes. MDL I-171 and common C-10 close the delivered defects. Both byte-identical spec copies updated. |
+| 1.120 | 2026-11-30 | CodeBuddy (AI) | **§3.1 / §3.9 / §6 / §8.2 / Appendix A.2 — shared build-time font token and mandatory MDL font scale.** Shared design tokens live in `common/tokens/tokens.css` and are inlined into each delivered HTML. The delivered HTML has no literal `common/` text. `--font-ui` is the one font stack for HTML and SVG text. MDL MUST offer the `fontScale` control with `small` / `normal` / `large`, saved in `localStorage` and applied to `document.body.dataset.fontScale` on load and repaint. The `tick` role stays fixed and line heights are not rescaled. Assertion 51 checks strict standalone text; assertion 55 checks the type roles and the MDL control. Both byte-identical spec copies updated. |
+| 1.119 | 2026-11-30 | AWS Quick (AI) | **§7.2.16 — crosshair text-colour gap closed for headers (owner review 2026-11-30: 'can you show color of fonts in sample also. check if spec has defined them correctly').** Requirement 2's header/sticky-axis rule and requirement 3's intersection rule stated the background tint, outline width, bold weight and edge indicator for a highlighted header, but never stated its TEXT colour — the same class of silent gap that let the §6 rev 1.117/1.118 colour-pairing bug ship. Verified `--thead-fg` (the header's own text-colour token per §6) stays >= 4.5:1 against the tinted `--crosshair-medium`/`-strong` background in every theme (7.78-16.65:1), because `--thead-fg` was tuned against `--thead-bg`, the base the tint layers on top of — not against the lighter/darker `--surface` the row/column body-cell rule checks against. Both rules now explicitly state the header keeps `--thead-fg`, and prohibit switching to `--on-fill` or `--text`. Requirement 3's closing sentence is rewritten to cover ALL crosshair states (row, column, intersection, header) in one place instead of only body cells. No CSS change required — `render.mjs` already never set `color` on `.col-hover`/`.cell-hover`/`.rowhead-hover`, so the implementation was already correct; only the spec's silence is fixed. Both byte-identical spec copies updated. |
+| 1.118 | 2026-11-30 | AWS Quick (AI) | **§6 — role table corrected after checking every text-colour/background pairing against all six live themes (owner review 2026-11-30: 'check how themes will affect font colors').** `display`, `help-heading`, `section-heading`, `card-title` and `control`'s surface-text option were specified as `--navy` on `--surface` — this reads fine in `light`/`sky`/`contrast`, where `--navy` is a genuinely dark, distinct colour, but in `dark`/`ocean`/`presentation` `--navy` means the near-black chrome/header fill, so the pairing collapsed to 1.00-1.14:1 (unreadable) against those themes' own `--surface`. This mirrors a real, already-shipping bug confirmed in `render.mjs` (`h2`, `h3`, `.help-modal h3`, `.kpi .v`, `.tf-btn`, `.btn-secondary` all set `color:var(--navy)` on a `--surface`/transparent background). Fixed by specifying `--accent` for these 5 roles — a token already tuned per theme to read against that theme's own `--surface` (4.89-10.42:1 verified in all six themes) — instead of `--navy`, whose meaning changes by theme. Also corrected a drafting error from rev 1.117: `meta` named `--on-fill` at 85% on `--chrome-bg`, which fails in EVERY theme (1.00-1.21:1); the actual, already-correct code pairs `.meta`'s text with `--chrome-fg` (inherited from `.app-top`), which is the token genuinely designed to pair with `--chrome-bg` — the role table now names that token instead. Not yet implemented for the `render.mjs` side of the --navy bug; logged separately once the spec and the updated sample are both reviewed. Both byte-identical spec copies updated. |
+| 1.117 | 2026-11-30 | AWS Quick (AI) | **§6 / §8.2 / Appendix A.2 — typography rewritten as a role-based contract (owner review 2026-11-30: 'make sure all fonts are adequately defined ... style, layout, highlighting, color, direction, alignment, background').** The old table named only size+weight for 18 raw elements; it is replaced by 13 named ROLES, each normative across size, weight, case/letter-spacing, default alignment, text-colour token AND the backgrounds that colour is allowed to sit on. New §10a (numeric alignment) and §10b (tick-label size stays constant with data density; rotate or thin, never shrink) are promoted from the existing `tabular-nums` recommendation and the already-implemented `.c1-many` rotation behaviour. A new background-pairing rule names the exact failure mode found in `MDL` I-168 (`--on-fill` reused as chrome/header text, failing AA in two themes and collapsing a crosshair edge to invisible in a third) as a normative prohibition, not just a fixed instance. A new font-scale Settings control (`small`/`normal`/`large`, `tick` role exempt) follows the existing Theme/Layout control contract (§3.3) exactly. §8.2 gains assertion 55. Appendix A.2 item 19 updated. Both byte-identical spec copies updated. |
 | 1.116 | 2026-11-28 | CodeBuddy (AI) | **§7.2.16 / §8.2 — arrow-key navigation added to the crosshair input contract.** Requirement 2 now requires `ArrowLeft`, `ArrowRight`, `ArrowUp` and `ArrowDown` to move the active data cell and apply the same row, column and intersection state. Assertion 22 checks the handler. Both byte-identical spec copies updated. |
 | 1.115 | 2026-11-28 | AWS Quick (AI) | **§6 / §7.2.16 / §8.2 — crosshair corrected to a genuinely translucent, 3-tier, light/dark-differentiated design (owner's 20-point contract, 2026-11-28; common `C-08` reopened).** The rev 1.97 design named 5 tokens but an implementation regression (not a spec error) aliased three of them to an opaque fill, hiding zebra/status colour and reading as an undampened colour. §6 replaces `--crosshair-track` / `-intersection` / `--header-crosshair-overlay` with `--crosshair-faint` / `-medium` / `-strong` — a true `color-mix(..., transparent)` 3-tier ladder, percentages differentiated by theme family. §7.2.16 requirements 1, 2, 3 and 6 now PROHIBIT an opaque `color-mix` or `linear-gradient` fill, require `background-color`, widen the intersection outline 1px to 2px, add bold text + a 2px edge to BOTH the column header AND a new sticky row-header rule (`.rowhead-hover`, right edge — previously undefined), and state the 80ms response ceiling and the AA text-contrast floor explicitly. §8.2 assertion 22 rewritten to match. Both byte-identical spec copies updated. |
 | 1.114 | 2026-11-28 | AWS Quick (AI) | **§6 / §8.2 — chrome-family theme tokens; six themes; welcome theme switcher (owner decision 2026-11-28; common `C-08`).** §6 gains `--chrome-bg/fg/border`, `--thead-bg/fg`, `--nav-fg-active` (new; `--nav-bg-active` already existed), `--btn-bg` / `--on-fill`, `--link`, `--chart-1`…`--chart-6`, and the four `--welcome-*` guide-panel tokens, each a per-theme value instead of a hard-coded dark fill shared by every chrome surface. `AGENTS.md` §18.4 rev 1.25 adds `contrast` as a sixth theme, requires each theme to use its own distinct accent / chart family, and requires a welcome-page theme picker. §8.2 gains assertion 54 (AA contrast per theme; welcome top-bar picker present). Both byte-identical spec copies updated. |
@@ -301,6 +307,11 @@ defined by this spec.
   applied to `document.body.dataset.layout` on load and on every repaint. The menu bar MUST NOT hold
   a layout toggle, and the content area MUST NOT hold a layout control (§3.3). This rule supersedes
   rev 1.24, which placed an icon toggle at the right end of the menu bar.
+- **Font scale in Settings (normative for MDL, rev 1.120).** MDL's Settings panel MUST hold a labelled
+  `<select data-setting="fontScale">` beside Theme and Layout. It MUST offer `small` (90%),
+  `normal` (100%, default) and `large` (115%). The chosen value MUST be saved in `localStorage` and
+  applied to `document.body.dataset.fontScale` on load and on every repaint. Section 6 sets the
+  size contract. The `tick` role stays fixed and line heights are not rescaled.
 - **Panel layout does not control KPI density (normative).** The `one` / `two` / `three` value from
   Settings changes the panel grid only. It MUST NOT change the KPI panel or the KPI card grid. The KPI
   panel is always the first panel and stays full width at every layout value (§5 rev 1.87). A KPI
@@ -561,6 +572,16 @@ load mode in markup.
 
 - During the load, the welcome card MUST show the load phases from `phases[]` in place of the drop
   area. Each phase shows a state: waiting, running, done (✓) or failed.
+- **Minimum phase visibility (rev 1.122).** A phase MUST be on screen for at least `phaseMinMs`
+  (default 300 ms, maximum 2000 ms; a project MAY lower it to 0 to opt out, e.g. for an automated
+  test) before the next phase replaces it, even when the underlying work (reading, checking or
+  building) finishes sooner. The module's `report(i)` callback enforces this itself and returns a
+  Promise that resolves only once the floor has elapsed since the previous phase started; the
+  project's `load` handler MUST `await report(i)` rather than call it fire-and-forget, otherwise the
+  floor has no effect. Without this floor, a workbook that parses in under a frame makes "Reading" /
+  "Checking" / "Building" flash past invisibly, so the welcome appears to jump straight from the
+  drop/check step to the success hold with no visible load progress at all — defeating the purpose
+  of showing a phase list.
 - The phase list MUST be an `aria-live="polite"` region with `aria-busy="true"` while the load runs.
 - All welcome buttons MUST be disabled while the load runs.
 - A running indicator MUST stop moving under `prefers-reduced-motion: reduce`.
@@ -741,10 +762,10 @@ network access at runtime.
 - **Sources stay modular.** Inlining applies to the delivered file only. The engine SHOULD remain
   importable modules for the Node test harness (§3.8.5), and a build script SHOULD regenerate the
   delivered HTML from those sources so the two cannot drift.
-- **Shared sources (rev 1.108).** Shared design code from the repository `common/` folder
+- **Shared sources (rev 1.120).** Shared design code from the repository `common/` folder
   (`AGENTS.md` §3) MUST be inlined at build time. The delivered HTML records the common version in
-  `<meta name="common-version" content="x.y.z">` and holds no `href`, `src`, `import` or `fetch` to
-  `common/`.
+  `<meta name="common-version" content="x.y.z">`. It contains no literal `common/` text and holds no
+  `href`, `src`, `import` or `fetch` to `common/`.
 - **Reference implementation.** MDL is the model: one HTML file, one inline script, no imports and
   no `fetch`.
 - **Spec copies stay in sync (governance).** The root spec (`Dashboard-UI-Design-Spec.md`) and the
@@ -1936,12 +1957,14 @@ between visible panels on each page (spec §8.2 assertion 19).
 
 ---
 
-## 6. Project-local design tokens
+## 6. Shared build-time design tokens
 
-Each dashboard defines the design tokens in its project-local UI stylesheet. Do not load dashboard
-styles from `/common/`. Use the semantic names in the examples below and keep their meaning and values
-consistent across dashboards. Define token values for all five themes in `AGENTS.md` §18.4. Use system
-font stacks from `AGENTS.md` §18.1; do not require a CDN font.
+Shared design tokens are defined once in `common/tokens/tokens.css`. Each project build inlines the
+modules it uses into the delivered HTML. The delivered HTML MUST define the token values locally and
+MUST NOT contain a literal `common/` path or load a file from `common/`. A project CSS file MUST NOT
+redeclare a shared token that a common module defines. Use the semantic names in the examples below
+and keep their meaning and values consistent across dashboards. Define token values for all six
+themes in `AGENTS.md` §18.4. Use the shared `--font-ui` stack; do not require a CDN font.
 
 The shell layout, typography, spacing, and semantic color tokens are part of this shared dashboard
 spec. A project may add tokens for its domain, but it MUST NOT change the shared token meanings or
@@ -1955,38 +1978,94 @@ harness tier and dashboard test suite.
 - Panel: **10 px** · Card / KPI: **8 px** · Button: **6 px** · Input/select: **8 px**.
 
 ### Typography (normative)
-- **One shared font stack.** Every dashboard MUST define `--font-ui` with this same stack, so text
-  renders identically across dashboards:
-  `'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif`.
-  These are system fonts; no CDN font is loaded (`AGENTS.md` §18.1).
-- **One shared type scale.** The sizes below are normative for the elements named. A dashboard MUST
-  NOT substitute its own size for them, and MUST NOT introduce a per-dashboard variation.
 
-  | Element | Size | Weight |
-  |---|---|---|
-  | Body copy | 13 px / 1.45 | 400 |
-  | Panel title `h2` | 13 px, uppercase | 600 |
-  | Chart-card title `h3` | 13 px | 700 |
-  | KPI value (compact strip) | 22 px | 700 |
-  | KPI label | 10 px, uppercase | 400 |
-  | Icon button (A4) | 13 px | 600 |
-  | Menu-bar control (§3.1) | 12 px | 600 |
-  | Filter trigger (B1) | 12 px | 600 |
-  | Filter menu row (B3) | 12 px | 400 |
-  | Filter count badge | 10 px | 700 |
-  | Native single-select (B5) | 12 px | 600 |
-  | Title-bar project title | 17 px | 600 |
-  | Title-bar dashboard title | 12 px | 500 |
-  | Title-bar meta line | 11 px | 400 |
-  | Status / system banner | 12 px | 400 |
-  | Severity chip `.vchip` | 11 px | 700 |
-  | Panel count chip label (`.pchip`) | 11 px | 700 |
-  | Panel count chip count (`.pchip b`) | 13 px | 700 |
+- **One shared font stack.** The source of `--font-ui` is `common/tokens/tokens.css`. Every dashboard
+  build MUST inline that definition, so text renders identically across dashboards. The delivered
+  HTML MUST define `--font-ui` with this same stack:
+  `'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif`.
+  These are system fonts; no CDN font is loaded (`AGENTS.md` §18.1). Every rule that sets `font-family`
+  or the `font` shorthand MUST reference `var(--font-ui)` directly — not a differently-named token, not
+  a literal font list, and not an undefined custom property (an undefined property makes the
+  declaration invalid and the browser falls back to its own default font, which is a worse outcome
+  than inheriting `--font-ui` from `body` would have been). An SVG presentation attribute that names a
+  font MUST also resolve to `var(--font-ui)` through an inline `style` or CSS class.
+
+- **Role-based type scale (rev 1.117).** Each row below is a named ROLE, not a raw element selector.
+  A role groups every element that shares the same reading purpose, so a dashboard with elements the
+  table does not literally name still has an unambiguous role to match against. Each role is
+  normative across EIGHT properties — a dashboard MUST NOT substitute size, weight, case, letter
+  spacing, alignment, text-colour token, OR background-pairing for the properties stated, and MUST
+  NOT introduce a per-dashboard variant of a role that already exists here.
+
+  | Role | Size / line-height | Weight | Case / spacing | Default align | Text colour token | MAY sit on background | Elements (reference) |
+  |---|---|---|---|---|---|---|---|
+  | `display` | 22 px / 1.1 | 700 | none | left | `--accent` | `--surface` | KPI value |
+  | `title` | 17 px / 1.2 | 600 | none | left | `--chrome-fg` | `--chrome-bg` | Title-bar project title |
+  | `title-sub` | 12 px / 1.2 | 500 | none | left | `--chrome-fg` at 85% opacity | `--chrome-bg` | Title-bar dashboard title |
+  | `help-heading` | 15 px / 1.3 | 600 | none | left | `--accent` | `--surface`/`--chrome-bg` | Help / Settings modal `h3` |
+  | `section-heading` | 13 px / 1.2 | 600 | **uppercase**, `0.04em` | left | `--accent` | `--surface` | Panel title `h2` |
+  | `card-title` | 13 px / 1.2 | 700 | none | left | `--accent` | `--surface` | Chart-card title `h3` |
+  | `body` | 13 px / 1.45 | 400 | none | left (right for a numeric column, §10a) | `--text` | `--surface`/`--ds-zebra` | Table / panel body copy |
+  | `control` | 12 px / 1.2 | 600 | none | centre (buttons) / left (selects) | `--accent` (on `--surface`) or `--on-fill` (on the control's own filled state, §7.1) | `--surface` or the control's own fill | Icon button, menu-bar control, filter trigger, native select, table header |
+  | `caption` | 10 px / 1.3 | 400 | **uppercase**, `0.03em` | left | `--muted` | `--surface` | KPI label |
+  | `chip` | 11 px / 1.4 | 700 | none (capitalize for `.vchip` only) | left | the chip's own `-fg` token (§6 token inventory) | the chip's own `-bg` token — a chip's `-fg`/`-bg` pair MUST come from the SAME status family | Severity chip, panel count chip label, status/count badges |
+  | `chip-count` | 13 px / 1.4 | 700 | none | left | inherits the parent chip's colour token | inherits the parent chip's background | Panel count chip count (`.pchip b`) |
+  | `tick` | 11 px / 1 | 600 | none | per axis (see §10b) | `--text2` | the chart's own plot background | Chart axis / tick labels, column headers inside an attached table |
+  | `meta` | 11 px / 1.4 | 400 | none | left | `--chrome-fg` at 85% opacity (on chrome) or `--muted` (on surface) | matches its own element's background | Title-bar meta line, status/system banner, tooltip body |
+
+- **(10a) Numeric alignment (normative).** Any `body`-role cell holding a number MUST right-align
+  and MUST set `font-variant-numeric: tabular-nums`, so digits stack in a vertical column across
+  rows. This applies to every table containing numeric values, consistent with the SSOT principle
+  (§10) for a parameter that outlives a single function. A non-numeric `body` cell stays left-aligned.
+
+- **(10b) Tick-label alignment and density (normative).** A horizontal-axis tick label is
+  centre-aligned under its tick; a vertical-axis tick label is right-aligned against the plot edge.
+  **Tick-label SIZE MUST NOT change with the amount of data shown** (e.g. a wider date range, more
+  rows). Where rendered space is too narrow for every tick at its normative size, a dashboard MUST
+  either (a) rotate the label via `writing-mode: vertical-rl` (already used by the attached-table
+  month header above 13 columns) or (b) thin the number of ticks actually drawn (e.g. every 2nd or
+  3rd label) — NEVER shrink the font below its stated role size. Shrinking a label exactly when
+  there is more data to read makes the chart harder to use at the moment it is most needed; rotation
+  and thinning preserve legibility at a constant size instead.
+
+- **Background-pairing rule (normative, rev 1.117).** A text-colour token MAY be painted on a
+  background ONLY if that pairing is listed in the role table above or in the `--X-fg`/`--X-bg`
+  chip-family rule. In particular, `--on-fill` is designed to sit on a BRIGHT, SATURATED fill (the
+  main action-button fill, `--btn-bg`) and MUST NOT be reused as a chrome-surface text colour merely
+  because it happens to be light-coloured — `--chrome-fg`/`--thead-fg` exist precisely so a chrome
+  or header surface has its own correctly-paired, per-theme-verified text colour, independent of
+  whatever colour the surface's OWN fill happens to be in a given theme. (A `--navy`-filled header
+  painted with `--on-fill` text failed AA in two themes and made a crosshair edge invisible in a
+  third — see `MDL/log/issue_log.md` I-168 — because the two tokens were never designed as a pair.)
+
+- **Semantic fill pairs (normative, rev 1.121).** A warning banner or warning toast MUST paint
+  `--warn-fg` on `--warn-bg`. A fatal banner or error toast MUST paint `--error-fg` on `--error-bg`.
+  A success toast MUST paint `--ok-fg` on `--ok-bg`. A neutral toast MUST paint `--text` on
+  `--surface`. A control fill that uses `--on-fill` MUST use `--btn-bg` or `--badge-bg`, not a raw
+  accent or status fill.
+
+- **SVG and chart text (normative, rev 1.121).** SVG text and chart labels MUST resolve to theme
+  text tokens. Fixed gray fills such as `#2b3440`, `#68727d`, `#64748B` and `#C62828` MUST NOT
+  be used as text color on a themed chart surface.
+
+- **Font-scale user setting (normative, rev 1.120).** MDL MUST offer a font-size preference in its
+  Settings panel. Another dashboard MAY offer it. The control follows the SAME contract as the Theme
+  and Layout controls (§3.1): a labelled
+  `<select data-setting="fontScale">` beside them, offering `small` (90%), `normal` (100%, default)
+  and `large` (115%), saved to `localStorage` and applied as `document.body.dataset.fontScale` on
+  load and on every repaint. Every role's size in the table above is expressed as
+  `calc(var(--fs-<role>) * var(--font-scale))`, where `--font-scale` resolves from
+  `document.body.dataset.fontScale` (0.9 / 1 / 1.15). The `tick` role is EXEMPT from this scaling —
+  per the §10b density rule, a chart tick label's legibility floor is independent of a reading-comfort
+  preference, and letting both vary at once makes the chart's own data-density response (rotation vs.
+  thinning) unpredictable. `line-height` is NOT rescaled, only `font-size`, so vertical rhythm stays
+  intact at every setting.
 
 - **Reference.** MDL is the reference implementation of this scale. A dashboard that drifts from it
-  renders the same content at a different size, which is the drift this clause prevents.
+  renders the same content at a different size, weight, case, alignment or colour pairing, which is
+  the drift this clause prevents.
 
-- **Recommendation.** When rendering tabular numerical data within `.ds-table` cells, use `font-variant-numeric: tabular-nums` to ensure digits align in vertical columns. This applies to all tables containing numeric values and is consistent with the spec's SSOT principle (§10) for global parameters that outlive a single function.
+- **Recommendation.** When rendering tabular numerical data within `.ds-table` cells, use `font-variant-numeric: tabular-nums` to ensure digits align in vertical columns (restated as a MUST for the `body` role at 10a above; kept here for continuity with existing cross-references).
 
 ### Shadow
 - Subtle only: `var(--shadow)`. No large/decorative shadows.
@@ -2573,24 +2652,33 @@ chart ↔ table sync; the generic crosshair MAY add `.row-hover` and `.cell-hove
    intersection state. `ArrowLeft`, `ArrowRight`, `ArrowUp` and `ArrowDown` MUST move the active
    cell to the next focusable data cell in that direction and apply the same crosshair state.
 
-   **Header and sticky-axis highlighting (rev 1.98).** An active `<th>` column header AND the
-   sticky row header (the leading `th[scope="row"]` of the active row) MUST both receive the
-   `--crosshair-medium` tint via `background-color` (never `background-image`), bold text
-   (`font-weight: 700`), and a 2px inset edge indicator in `--header-crosshair-accent` — on the
-   BOTTOM edge for the column header, on the RIGHT edge for the row header. Both header classes
-   (`.col-hover` and the new `.rowhead-hover`) MUST keep their existing `background-color` base
-   underneath the tint, not replace it. The tint, bold weight and edge indicator together MUST
-   NOT rely on colour alone — this satisfies low-vision, colour-blind and high-contrast-mode
-   legibility. Active body `<td>` cells stay border-free under requirement 5.
+   **Header and sticky-axis highlighting (rev 1.98; text colour rev 1.119).** An active `<th>`
+   column header AND the sticky row header (the leading `th[scope="row"]` of the active row) MUST
+   both receive the `--crosshair-medium` tint via `background-color` (never `background-image`),
+   bold text (`font-weight: 700`), and a 2px inset edge indicator in `--header-crosshair-accent` —
+   on the BOTTOM edge for the column header, on the RIGHT edge for the row header. Both header
+   classes (`.col-hover` and the new `.rowhead-hover`) MUST keep their existing `background-color`
+   base underneath the tint, not replace it, AND MUST keep the header's own `--thead-fg` text
+   colour unchanged — only the background tint and the bold weight change; a highlighted header
+   MUST NOT switch to `--on-fill`, `--text` or any other text-colour token. This is the same
+   `control`/`tick` role text colour named in §6; `--thead-fg` already stays >= 4.5:1 against the
+   `--crosshair-medium`/`--crosshair-strong` tint in every theme (verified 7.78-16.65:1) because it
+   was tuned against `--thead-bg`, which the tint is layered ON TOP OF, not against. The tint, bold
+   weight and edge indicator together MUST NOT rely on colour alone — this satisfies low-vision,
+   colour-blind and high-contrast-mode legibility. Active body `<td>` cells stay border-free under
+   requirement 5.
 3. **Intersection highlighting.** The hovered cell MUST also carry `.cell-hover`. It MUST use
    `--crosshair-strong` as a genuinely translucent background (rev 1.98; the strongest of exactly
    three tiers — faint, medium, strong; no fourth, independently-chosen opacity MAY be introduced)
    and a 2px inset ring in `var(--crosshair-ring)` (rev 1.98: width corrected from 1px). The
    intersection MUST remain distinct from either track alone without an opaque fill. The row,
-   column and intersection states MUST be consistent with one another. Text colour in the row,
-   column and intersection MUST NOT change — only the background tint changes, and it MUST stay
-   faint enough to keep body text at WCAG AA (>= 4.5:1) against both the plain surface and a
-   zebra row in every theme.
+   column and intersection states MUST be consistent with one another. Text colour MUST NOT change
+   in ANY crosshair state — row, column, intersection, OR a highlighted header (rev 1.119, closing
+   the gap this sentence previously left for `<th>` elements) — only the background tint and, for a
+   header, the font-weight change. A `body`-role cell keeps `--text`; a `control`/`tick`-role header
+   keeps `--thead-fg` (§6). Each stays >= 4.5:1 against its OWN role's tinted background in every
+   theme: a body cell's tint is checked against the plain surface and a zebra row; a header's tint
+   is checked against `--thead-bg`, the base the tint is layered on top of, not against `--surface`.
 4. **Split-header support.** Header and body cells MUST be paired by **rendered column position**
    or by an explicit shared column identifier such as `data-col` / `data-c1col` / `data-col-id`.
    Raw DOM index, `cellIndex` alone and `nth-child` selectors MUST NOT be used as the pairing
@@ -2742,10 +2830,12 @@ hard-coded into the generic check.
 | 48 | A failed file marks only the slot of its own type and never an accepted slot; unrequired, untyped or extra files change no slot and are listed in one ignored-file summary; a set error renders once in a `role="alert"` element in the upper zone and leaves the previous selection intact; the slot list is `aria-live` (§3.7 rev 1.111) | §3.7.4, §3.7.5 |
 | 49 | During load, the phase list renders on the welcome card with `aria-busy="true"`, every welcome button is disabled, and the running indicator respects `prefers-reduced-motion`; the success hold shows a `role="status"` ready message and an enabled, focused `Open now` button (§3.7 rev 1.111) | §3.7.7 |
 | 50 | Every load path, including test hooks, classifies workbooks by `Dashboard Title`, not by file name; welcome rules use tokens only, with no literal colour and no `min-height` override (§3.7 rev 1.111) | §3.7.5, §3.7.9 |
-| 51 | The delivered HTML carries `<meta name="common-version">` equal to the repository `common/manifest.json` version, unless the dashboard workplan records a pin; it holds no reference to `common/` (§3.9 rev 1.108) | §3.9 |
+| 51 | The delivered HTML carries `<meta name="common-version">` equal to the repository `common/manifest.json` version, unless the dashboard workplan records a pin. It contains no literal `common/` text and holds no `href`, `src`, `import` or `fetch` to `common/` (§3.9 rev 1.120) | §3.9 |
 | 52 | The welcome card height is the same (±1 px) in every welcome state of one dashboard at a desktop viewport (≥ 900 × 700 px), including loading and the success hold; a pick does not add or remove slot rows (§3.7.1, §3.7.4 rev 1.111) | §3.7.1, §3.7.4 |
 | 53 | `files[]` holds 1–6 entries with unique `Dashboard Title` values; 4–6 files render in two columns; `successHoldMs` and `doneDwellMs` are 0–10000; `checks[]` holds 0–5 entries (§3.7.2 rev 1.113) | §3.7.2 |
 | 54 | Every theme passes WCAG AA (4.5 : 1 text, 3 : 1 large text / UI) for: body text, secondary text, link, chrome text, nav text (default and active), table-header text, OK / warning / error chip text, welcome guide text; the welcome top bar exposes a theme picker that writes the same `<project>-theme` key as Settings (§18.4 rev 2026-11-28) | §18.4, §6 |
+| 55 | Every text role in the §6 type scale (`display`, `title`, `title-sub`, `help-heading`, `section-heading`, `card-title`, `body`, `control`, `caption`, `chip`, `chip-count`, `tick`, `meta`) resolves a defined size, weight, case/letter-spacing and text-colour token with no cascade conflict (a later same-specificity rule MUST NOT silently override an earlier one's weight, size or colour for the same role); every `font-family`/`font` declaration resolves `var(--font-ui)` to a defined value, never an undefined custom property; a numeric `body` cell is right-aligned with `font-variant-numeric: tabular-nums`; a `tick` label's font-size is constant regardless of the data range shown, and a narrow plot either rotates the label (`writing-mode: vertical-rl`) or thins the tick count, never shrinks the font; a text-colour token is painted only on a background listed in its role's background-pairing column, verified to stay >= 4.5:1 (>= 3:1 for `display`/large text) in every theme; and MDL offers a mandatory labelled `<select data-setting="fontScale">` beside Theme and Layout, offering `small`/`normal`/`large`, saved to `localStorage` and applied as `document.body.dataset.fontScale`, with every role size scaled except `tick` and line height unchanged | §6, §10a, §10b, §3.1 |
+| 56 | A dashboard that enables computed contrast checks MUST keep every listed text element at >= 4.5 : 1 against its effective background in all six themes. The check MUST cover title subtitle, status text, banners, toasts, control text, SVG and chart text, and welcome text. Token-pair checks alone do not satisfy this assertion (§6, §8.2 rev 1.121) | §6, §18.4 |
 
 ### 8.3 Pipeline testability
 
@@ -2829,8 +2919,8 @@ different implementations, the spec above states ONE standard.
 | 16 | Button height | One `--btn-h:32px` text-button token; `26px` square icon-only |
 | 17 | Table crosshair | Generic `.row-hover`+`.col-hover`+`.cell-hover`+new `.rowhead-hover`; `.col-active` reserved for chart sync; exactly 3 genuinely translucent tiers (`--crosshair-faint`/`-medium`/`-strong`, `color-mix(..., transparent)`, light/dark-differentiated %), 2px inset `--crosshair-ring`, bold header text, and a 2px edge accent (column bottom / row right) |
 | 18 | Panel spacing | `--panel-gap:14px`; `16px` chart cards; `12px` validation cards |
-| 19 | Typography | `--font-ui` stack; 13px body/h2/h3, 22px KPI, 12px controls, 11px tooltips/meta, `tabular-nums` |
-| 20 | Colour system | Centralised semantic tokens, zero hard-coded hex, 5 themes; the five crosshair tokens have a value in every theme |
+| 19 | Typography | `--font-ui` stack from `common/tokens/tokens.css`; 13-role type scale (display/title/title-sub/help-heading/section-heading/card-title/body/control/caption/chip/chip-count/tick/meta), each with a defined size, weight, case, alignment and colour-background pairing; `tabular-nums` on numeric body cells; mandatory MDL `fontScale` Settings control (90/100/115%, `tick` exempt) |
+| 20 | Colour system | Centralised semantic tokens, zero hard-coded text hex, six themes; the three crosshair tiers have a value in every theme |
 | 21 | Spacing system | 8 pt scale `4·8·12·16·24·32·48`; gutters `--c1-gutter`/`--c3-gutter:104px`, `--sidebar-w:160px` |
 | 22 | Border and radius | Radii `10/8/6px`; single-border rule (`.c-card:has(.ds-split){border:0}`) |
 | 23 | Hover / focus | `:focus-visible` 2px `var(--blue)`, `outline-offset:-2px`; WCAG AA |
@@ -2847,7 +2937,7 @@ different implementations, the spec above states ONE standard.
 | # | Standard | Recommended implementation |
 |---|---|---|
 | 31 | Component naming | Normative class names (`.panel`,`.c-card`,`.ds-table`,`.btn-secondary`,`.seg`,`.inter-sel`,`.chart-tip`,`.chart-snap`,`.col-active`) |
-| 32 | Design tokens | All tokens in `:root` across 5 themes, project-local CSS (no `/common/`) |
+| 32 | Design tokens | Shared tokens in `common/tokens/tokens.css`, inlined at build time; delivered HTML has no literal `common/` text; six themes |
 | 33 | Component ownership | Shell / Panel / Card own their chrome; C3 `Breakdown` = 3 independent `data-c3panel` panels |
 | 34 | State management | Single `STATE`, `S0`–`S6`, write-only S5 render, persisted collapse & preset names |
 | 35 | Loading | MDL welcome overlay (golden ratio), controls in drop zone, Code-sheet validation |

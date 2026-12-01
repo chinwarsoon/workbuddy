@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.0.12 | 2026-11-30 | CodeBuddy (AI) | Module table aligned with `manifest.json` 1.5.0: `tokens` 1.4.0 adds the shared `--font-ui` stack (spec rev 1.120, common C-09). |
 | 1.0.11 | 2026-11-28 | CodeBuddy (AI) | Module table aligned with `manifest.json` 1.4.4: `tokens` 1.3.1, `welcome` 1.4.1. Spec rev 1.116 adds arrow-key crosshair navigation. |
 | 1.0.9 | 2026-11-27 | CodeBuddy (AI) | Welcome module 1.3.1 (spec rev 1.113): `doneDwellMs` holds the painted done step before the opener. MDL sets 3000 ms; dashboard version stays 1.9. |
 | 1.0.10 | 2026-11-28 | AWS Quick (AI) | Module table: added `tokens` 1.0.0 (new); `welcome` -> 1.4.0 (optional top-bar `themePicker`). Removed `tokens` from the future-candidates note, since it now exists. |
@@ -31,7 +32,7 @@ be copied and run alone from `file://` (spec §3.9).
 
 | Module | Version | Namespace | Spec | Used by |
 |---|---|---|---|---|
-| `tokens` | 1.3.1 | — (CSS-only) | §6 / AGENTS.md §18.4 rev 2026-11-28 | MDL adopted through `build.mjs`; PPP (W4) and Sub (W5) — not yet adopted |
+| `tokens` | 1.4.0 | — (CSS-only) | §6 / AGENTS.md §18.4 rev 2026-11-30 | MDL adopted through `build.mjs`; PPP (W4) and Sub (W5) — not yet adopted |
 | `welcome` | 1.4.1 | `CommonWelcome` | §3.7 rev 1.116 | MDL — adopted 1.4.1 (theme picker, common `C-08`); PPP (W4) and Sub (W5) — not yet adopted |
 
 Other modules (shell, xlsx, controls, table, chart) are future candidates. Each needs an

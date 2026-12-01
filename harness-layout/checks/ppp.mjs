@@ -5,6 +5,8 @@
 // Revision 1.1 - 2026-10-30 - opencode (AI): I-76 P4. src paths set, Tier 3 adapter added.
 // Revision 1.2 - 2026-11-01 - opencode (AI): P7. Split-header gates, inline classic declaration
 // and minGridTables: 0 (no resizable grid table) are set.
+// Revision 1.3 - 2026-12-01 - AWS Quick (AI): I-103 - welcome/themes/contrastUsage blocks added
+// to un-SKIP Tier 7/8 for PPP (spec rev 1.122, I-104 token migration fix set).
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -92,4 +94,27 @@ export default {
   // P7: the delivered page is one standalone classic IIFE (§3.9 / D8); declare it so Tier 1 checks
   // for project-local shipped code instead of module syntax.
   inlineClassicScript: true,
+
+  // I-103 — spec §3.7 rev 1.122: PPP adopts the shared welcome module.
+  welcome: {
+    mode: 'auto',
+    files: 1,
+    doneDwellMs: 0,
+    forbiddenText: ['TWRP C3B2'],
+    loadCheck: true,
+  },
+
+  // Tier 8 — spec §18.4 / §8.2 assertion 54 (I-104): six-theme AA contrast sweep. PPP has no
+  // theme-specific overrides to declare here, so the block only needs to exist to un-SKIP Tier 8.
+  themes: {},
+
+  // Tier 8 — spec §6 / §8.2 assertion 56: computed text contrast on real selectors (I-104 fix set).
+  contrastUsage: {
+    minRatio: 4.5,
+    selectors: [
+      '#toast', '.sys-banner-item.warn', '.sys-banner-item.fatal',
+      '.seg button.on', '.cc-btn[aria-pressed="true"]', '.btn',
+      'h2', 'h3', '.kpi .v',
+    ],
+  },
 };

@@ -1,3 +1,5 @@
+// Revision 1.7 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 — enable harness assertion 56 for computed text contrast on real selectors in all six themes.
+// Revision 1.6 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 — enable harness assertion 55 for the shared font token, role sizes, fixed ticks, and MDL font-scale control.
 // Revision 1.5 | 2026-11-28 | CodeBuddy (AI) | I-166 close — the S-curve header probe reads --thead-bg / --thead-fg instead of the old navy / white pair.
 // Revision 1.4 | 2026-11-28 | AWS Quick (AI) | I-166 / common C-08 — add the `themes` block so harness Tier 8 (lintThemes, rev 1.47) runs for MDL instead of SKIPping.
 // Revision 1.3 | 2026-11-27 | CodeBuddy (AI) | Spec §3.7 rev 1.113 — declare MDL doneDwellMs 3000 for assertion 53.
@@ -132,4 +134,20 @@ export default {
   // Uses the harness default theme list and AA pairs (common/tokens/tokens.schema.json); MDL has
   // no theme-specific overrides to declare here, so the block only needs to exist to un-SKIP Tier 8.
   themes: {},
+
+  // Tier 1 — spec §6 / §8.2 assertion 55 (rev 1.120): shared font token, role sizes and MDL font scale.
+  typography: {},
+
+  // Tier 8 — spec §6 / §8.2 assertion 56 (rev 1.121): computed text contrast on real selectors.
+  // Hidden elements are skipped by the harness; their CSS pairs are checked in the MDL tests.
+  contrastUsage: {
+    minRatio: 4.5,
+    selectors: [
+      '.ttl-stack .sub', '.status-bar .sb-right', '.status-bar .sb-err',
+      '.sys-banner-item.warn', '.sys-banner-item.fatal', '.toast-success', '.toast-info',
+      '.toast-warning', '.toast-error', '.btn-primary', '.btn[aria-pressed="true"]',
+      '.seg button.on', '.curve-card .seg-btn.active', '.chart h3', '.kpi .v',
+      '.cw-brand-t b', '.cw-count', '.cw-sum', '.cw-overlay-box',
+    ],
+  },
 };

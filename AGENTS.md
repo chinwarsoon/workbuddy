@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.28 | 2026-12-01 | CodeBuddy (AI) | **§18.2 / §18.4 — text contrast closure.** Spec rev 1.121 moves title text to `--chrome-fg`, requires matched semantic fill pairs, requires theme tokens for SVG text, and adds assertion 56 for computed contrast checks. MDL I-171 and common C-10 close the delivered defects. |
+| 1.27 | 2026-11-30 | CodeBuddy (AI) | **§18.1 / §18.3 — shared font source and mandatory MDL font scale.** §18.1 uses the exact shared `--font-ui` stack. §18.3 names the active source `common/tokens/tokens.css` instead of the retired `common/universal_ui_design.css`. Spec rev 1.120 requires MDL to offer `fontScale`. |
 | 1.1 | 2026-10-17 | Codex | Clarified cross-project issue record fields, status codes, lifecycle transitions, ID scope, and legacy-log preservation. |
 | 1.2 | 2026-10-20 | CodeBuddy (AI) | Added §5 Rule 18 — machine-enforceable ask-first approval gate for any change not explicitly discussed (rules 1–2 made operational). |
 | 1.3 | 2026-10-22 | CodeBuddy (AI) | Added §5 Rule 19 — every English reply must follow ASD-STE100 Simplified Technical English, Issue 9 (Jan 2025). Verified against the official copy: 53 rules in 9 sections, dictionary of 875 approved and 1,274 non-approved words. Paired with the always-applied rule file `.codebuddy/rules/asd-ste100-reply-style.md`. |
@@ -441,7 +443,7 @@ All HTML files must follow these rules:
 - Interactive standalone webpage — no build step, no bundler.
 - Shared design code lives in `common/` (§3) and is inlined by each project build. The delivered HTML MUST NOT link or import `common/` files (spec §3.9). Project CSS adds only overrides and extensions; it MUST NOT redeclare a token or duplicate a rule that a common module defines.
 - Schema-driven: all labels, help text, stage definitions, output file names, and default values are stored in `ui_help.json` and loaded at runtime via `fetch()`.
-- Zero npm runtime dependencies in the HTML layer. **No external CDN fonts** — use `font-family: system-ui, -apple-system, 'Segoe UI', sans-serif` as the primary font stack so pages render correctly on corporate networks that block `fonts.googleapis.com`. CDN fonts may be used only as an `@import` with a `font-display: swap` fallback that degrades gracefully when blocked.
+- Zero npm runtime dependencies in the HTML layer. **No external CDN fonts** — use the shared `--font-ui` stack from `common/tokens/tokens.css`: `'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif`. The build inlines the token so pages render correctly on corporate networks that block `fonts.googleapis.com`. A delivered HTML has no runtime reference to `common/`.
 - Always set `Cache-Control: no-cache` meta tags so reloads always reflect the latest server output.
 - All asset paths (CSS, JS, JSON) must be root-relative (e.g. `/common/universal_ui_design.css`, `/ui/eks.css`) or relative to the HTML file's own directory — never hardcoded absolute paths. This ensures files load correctly regardless of the working directory from which `serve.py` is started.
 
@@ -472,14 +474,14 @@ The shell fills the viewport exactly with no page scroll:
 - **No right sidebar.** Settings, Help, and Detail move to menu-bar buttons and modal dialogs.
 - **Content area** — flex: 1; owns a toolbar strip (page title, spacer, action buttons) and a scrollable body. The shared global filter area, when present, lives in the menu-bar filter group (not a separate content strip); the warning area stays inside the content body per the dashboard UI spec §3.5.
 - **Status bar** — fixed strip at the bottom, navy, ~30 px; left side shows current state / selected file; right side shows the version string.
-- **Welcome (pre-load)** — follows `Dashboard-UI-Design-Spec.md` §3.7 (rev 1.116): one configuration-driven welcome for every dashboard — a two-column card (guide panel and task panel) with one card height in every welcome state. A full-screen centred overlay hides this chrome (header, menu bar, sidebars, status bar) until the first successful load. It fills the viewport with no page scroll and scrolls inside itself (`overflow:auto`) on a short viewport. The two columns split 1 : 1.618 (golden ratio). The load controls MUST live inside the file drop area; load progress MUST render on the welcome; and the welcome MUST NOT hardcode a project title (the project/dashboard title renders from the loaded model after load).
+- **Welcome (pre-load)** — follows `Dashboard-UI-Design-Spec.md` §3.7 (rev 1.121): one configuration-driven welcome for every dashboard — a two-column card (guide panel and task panel) with one card height in every welcome state. A full-screen centred overlay hides this chrome (header, menu bar, sidebars, status bar) until the first successful load. It fills the viewport with no page scroll and scrolls inside itself (`overflow:auto`) on a short viewport. The two columns split 1 : 1.618 (golden ratio). The load controls MUST live inside the file drop area; load progress MUST render on the welcome; and the welcome MUST NOT hardcode a project title (the project/dashboard title renders from the loaded model after load).
 - **Standalone delivery** — follows `Dashboard-UI-Design-Spec.md` §3.9: the dashboard is delivered as one self-contained HTML that MUST run from `file://` with no web server. It MUST NOT use `fetch` for local files or a cross-file ES-module `import` (the `file:` origin blocks both); the stylesheet, config, engine and images MUST be inlined, and the delivered HTML MUST contain no `href` / `src` pointing at a local file. Engine sources stay as importable modules for the Node tests.
 - `html, body` must be `height: 100%; overflow: hidden` so the shell fills the viewport exactly without page scroll.
 - Custom scrollbar: 6 px width, transparent track, border-colored thumb.
 
 ### 18.3 CSS Design System
 
-All design tokens are defined once in `common/universal_ui_design.css` under `:root` / `[data-theme="dark"]` (and all 5 theme variants). Required token groups:
+All shared design tokens are defined once in `common/tokens/tokens.css` under `:root` / `[data-theme="dark"]` (and all six theme variants). Each build inlines that module; the delivered HTML does not reference `common/`. Required token groups:
 
 | Group | Variables |
 |---|---|
@@ -492,9 +494,9 @@ All design tokens are defined once in `common/universal_ui_design.css` under `:r
 | Table | `--row-stripe`, `--row-hover`, `--th-bg`, `--th-hover` |
 | Dimensions | `--sidebar-w`, `--titlebar-h`, `--menubar-h`, `--statusbar-h` |
 | Radii | `--radius`, `--radius-sm`, `--radius-lg` |
-| Fonts | `--font-ui` (system-ui), `--font-mono` (JetBrains Mono) |
+| Fonts | `--font-ui` (`'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif`); `--font-mono` is a project token and is not required by the shared module |
 
-**SSOT rule**: `common/universal_ui_design.css` is the single source of truth for all design tokens and shell layout classes. Project-specific CSS files (e.g. `eks.css`, `dcc-design-system.css`) must never redefine these tokens — they import the universal file and only add project-specific overrides or additional component rules. All component colors must reference `var(--token)` — never hardcoded hex in component rules. A project-wide grep for hardcoded hex values used as colors (not neutral border grays) is required before each phase completion.
+**SSOT rule**: `common/tokens/tokens.css` is the single source of truth for shared design tokens. Project-specific CSS files (e.g. `eks.css`, `dcc-design-system.css`) must never redefine these tokens. A project build inlines the common module and adds only project-specific overrides or component rules. All component colors must reference `var(--token)` — never hardcoded hex in component rules. A project-wide grep for hardcoded hex values used as colors (not neutral border grays) is required before each phase completion.
 
 ### 18.4 Theme System
 
@@ -508,6 +510,10 @@ All design tokens are defined once in `common/universal_ui_design.css` under `:r
   rail each read their own `--chrome-*` / `--thead-*` / `--nav-*` tokens (spec §6 token inventory). In the
   `light` theme these MUST be light-neutral, not the navy ink colour — "light" MUST look light. A project
   MUST NOT point more than one chrome surface at a single hard-coded dark fill.
+- **Chrome text and matched fills (rev 2026-12-01).** Chrome text MUST use `--chrome-fg`; `--on-fill`
+  is limited to approved fills such as `--btn-bg` and `--badge-bg`. Warning and error banners and
+  toasts MUST use matched `-fg`/`-bg` pairs. SVG and chart text MUST use theme text tokens. Spec §8.2
+  assertion 56 checks computed contrast on real selectors in all six themes.
 - Theme picker: a button in the menu bar opens a dropdown menu; each option shows a color dot + label.
   Active option is marked with `.active` class.
 - **Welcome-page theme switcher (rev 2026-11-28).** Before the first load there is no Settings dialog, so

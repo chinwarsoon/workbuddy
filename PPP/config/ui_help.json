@@ -1,0 +1,62 @@
+{
+  "welcome": {
+    "title": "Procurement Package Plan Dashboard",
+    "instruction": "Add the workbook; the dashboard opens once it passes the check.",
+    "files": [
+      {
+        "key": "ppp",
+        "name": "Procurement Package Plan",
+        "dashboardTitle": "Procurement Package Plan"
+      }
+    ],
+    "mode": "auto",
+    "phases": [
+      "Reading the workbook",
+      "Checking the data",
+      "Building the dashboard"
+    ],
+    "help": "What file do I need?",
+    "footer": {
+      "privacy": "Works fully offline — your data never leaves this browser",
+      "version": "Rev 1.58",
+      "owner": "UESH"
+    },
+    "successHoldMs": 1500,
+    "doneDwellMs": 0,
+    "themePicker": {
+      "current": "light",
+      "themes": [
+        {
+          "key": "light",
+          "label": "Light",
+          "dot": "#1B6FD6"
+        },
+        {
+          "key": "dark",
+          "label": "Dark",
+          "dot": "#5AA9F5"
+        },
+        {
+          "key": "sky",
+          "label": "Sky",
+          "dot": "#0B6CC4"
+        },
+        {
+          "key": "ocean",
+          "label": "Ocean",
+          "dot": "#2FD7B6"
+        },
+        {
+          "key": "presentation",
+          "label": "Presentation",
+          "dot": "#FFB454"
+        },
+        {
+          "key": "contrast",
+          "label": "Contrast",
+          "dot": "#005FCC"
+        }
+      ]
+    }
+  }
+}

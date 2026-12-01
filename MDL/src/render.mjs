@@ -1,3 +1,10 @@
+// Revision 1.13 | 2026-12-01 | AWS Quick (AI) | I-173 - the welcome load() phases (Reading/Checking/Building) could
+// resolve within one tick for a small/already-parsed workbook, so the phase list flashed by invisibly before
+// the 10s success hold. common welcome 1.4.3 adds a phaseMinMs floor enforced inside report(); this handler
+// now awaits report(i) (was fire-and-forget plus its own separate zero-delay wait) so each phase is
+// guaranteed on screen for at least phaseMinMs (default 300ms, not overridden here).
+// Revision 1.12 | 2026-12-01 | CodeBuddy (AI) | I-171 — close remaining contrast defects in chrome text, banners, toasts, controls, SVG text, and chart labels.
+// Revision 1.11 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 / I-169 / I-170 / font scale — use the shared --font-ui token from common/tokens, add 13 role-size tokens and the MDL fontScale setting, align role sizes and colours, and point SVG text at the shared font stack.
 // Revision 1.10 | 2026-11-28 | AWS Quick (AI) | Header text/fill root-cause fix: several table-header rules used
 // var(--navy)/var(--on-fill) directly — in ocean and presentation themes these two tokens are BOTH dark
 // (on-fill is tuned for text on a bright accent button, not navy), so the untinted header text contrast
@@ -37,14 +44,15 @@
 import { readXlsx } from './xlsx-reader.mjs';
 import { buildModel, parseCodeSheet, EXCLUDE_STAGES, approvalCategory } from './pipeline.mjs';
 
-const COLORS = { blue:'#1E88E5', green:'#2E7D32', amber:'#F9A825', red:'#C62828', slate:'#64748B', navy:'#0F2D52', grey:'#B8C2CC', blueGrey:'#78909C', purple:'#8E24AA' };
+const COLORS = { blue:'#1E88E5', green:'#2E7D32', amber:'#F9A825', red:'#C62828', slate:'#64748B', navy:'#0F2D52', grey:'#B8C2CC', blueGrey:'#78909C', purple:'#8E24AA', accent:'#1B6FD6', text:'#1E2733', text2:'#48525F', error:'#A91E1E' };
 const PALETTE = ['#1E88E5','#2E7D32','#F9A825','#C62828','#64748B','#7E57C2','#26A69A','#EC407A','#8D6E63','#42A5F5','#9CCC65','#FF7043'];
 // I-166 / common C-08 (T5) — COLORS/PALETTE below are now fallback tables only. CHART() resolves the
 // live theme's --chart-1..6 / semantic tokens at paint time via getComputedStyle, same pattern already
 // used by curveExportMarkup() for var(--blue) resolution. Charts built while off-DOM or before first
 // paint (rare) fall back to the literal tables so nothing renders unstyled.
 const CHART_KEY_TO_VAR = { blue:'blue', green:'green', amber:'amber', red:'red', navy:'navy', slate:'slate',
-  grey:'status-neutral-fg', blueGrey:'status-neutral2-fg', purple:'status-purple-fg' };
+  grey:'status-neutral-fg', blueGrey:'status-neutral2-fg', purple:'status-purple-fg',
+  accent:'accent', text:'text', text2:'text2', error:'error-fg' };
 function CHART(key){
   try{
     const v = getComputedStyle(document.body).getPropertyValue('--'+(CHART_KEY_TO_VAR[key]||key)).trim();
@@ -57,7 +65,7 @@ function CHART_SERIES(i){
     return v || PALETTE[i%PALETTE.length];
   }catch(e){ return PALETTE[i%PALETTE.length]; }
 }
-const F = 'font-family="\'Segoe UI\', system-ui, -apple-system, \'Inter\', \'Source Sans Pro\', Roboto, Helvetica, Arial, sans-serif"';
+const F = 'style="font-family:var(--font-ui)"';
 const esc = s => (s == null ? '' : String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const LOGO_DATA = '__LOGO_DATA__'; // replaced with an embedded base64 data-URI at build time
 const APP_VERSION = '1.9';
@@ -100,7 +108,9 @@ const CSS = `
  * segmented-control sizing, crosshair accents, and two still-unused legacy tokens --warn/--bad
  * kept for compatibility). --crosshair-* and --header-crosshair-accent now reference var(--accent)/
  * var(--soft) instead of a frozen light-blue literal, so the crosshair correctly follows theme. */
-:root{--slate:#64748B;--card:#FFFFFF;--accent2:#2E7D32;--warn:#F9A825;--bad:#C62828;--radius:10px;--font:'Segoe UI',system-ui,-apple-system,'Inter','Source Sans Pro',Roboto,Helvetica,Arial,sans-serif;--warn-border:#F0D38A;--warn-fg-strong:#9a6b00;--accent-soft-border:#BFD8F2;--accent-ink:#1E88E5;--grid:#EDF1F5;--sidebar-w:160px;--nav-bg-hover:rgba(255,255,255,.10);--panel-gap:14px;--btn-h:32px;--seg-h:32px;--crosshair-ring:var(--accent);--header-crosshair-accent:var(--accent);--tool-pad:12px;--tool-gap:10px;--c1-plot-table-gap:10px;--seg-pad-y:6px;--seg-pad-x:10px;--seg-fs:12px;--seg-fw:600;--seg-lh:1.2;--seg-active-bg:var(--navy);--seg-active-fg:var(--on-fill);--seg-hover-bg:var(--surface2);--seg-hover-fg:var(--blue);--seg-pressed-bg:var(--surface3);--seg-focus:var(--blue);--seg-focus-on-active:var(--on-fill);--seg-disabled-opacity:.5}
+:root{--slate:#64748B;--card:#FFFFFF;--accent2:#2E7D32;--warn:#F9A825;--bad:#C62828;--radius:10px;--font-scale:1;--fs-display:22px;--fs-title:17px;--fs-title-sub:12px;--fs-help-heading:15px;--fs-section-heading:13px;--fs-card-title:13px;--fs-body:13px;--fs-control:12px;--fs-caption:10px;--fs-chip:11px;--fs-chip-count:13px;--fs-tick:11px;--fs-meta:11px;--warn-border:#F0D38A;--warn-fg-strong:#9a6b00;--accent-soft-border:#BFD8F2;--accent-ink:#1E88E5;--grid:#EDF1F5;--sidebar-w:160px;--nav-bg-hover:rgba(255,255,255,.10);--panel-gap:14px;--btn-h:32px;--seg-h:32px;--crosshair-ring:var(--accent);--header-crosshair-accent:var(--accent);--tool-pad:12px;--tool-gap:10px;--c1-plot-table-gap:10px;--seg-pad-y:6px;--seg-pad-x:10px;--seg-fw:600;--seg-lh:1.2;--seg-active-bg:var(--btn-bg);--seg-active-fg:var(--on-fill);--seg-hover-bg:var(--surface2);--seg-hover-fg:var(--accent);--seg-pressed-bg:var(--surface3);--seg-focus:var(--blue);--seg-focus-on-active:var(--on-fill);--seg-disabled-opacity:.5}
+body[data-font-scale="small"]{--font-scale:.9}
+body[data-font-scale="large"]{--font-scale:1.15}
 *{box-sizing:border-box}
 .shell-main{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);flex:1 1 auto;min-height:0;transition:grid-template-columns .12s ease}
 body.sidebar-collapsed .shell-main{grid-template-columns:minmax(0,1fr)}
@@ -128,7 +138,7 @@ body[data-layout="three"]{--panel-cols:3}
 .wrap[data-shell="content"]{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;max-width:none;margin:0;padding:14px 20px 52px}
 html{height:100%;overflow:hidden}
 #app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-body{height:100%;margin:0;font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{height:100%;margin:0;font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
 header.app{display:flex;flex-direction:column;position:sticky;top:0;z-index:31;padding:0}
 header.app .app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--chrome-bg);color:var(--chrome-fg);padding:10px 20px}
 header.app .app-menu{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--surface);color:var(--text);padding:8px 20px}
@@ -139,16 +149,16 @@ header.app .app-menu .btn{border:0;background:transparent}
 header.app .app-menu .btn:hover{background:var(--soft)}
 /* Primary CTA must keep its solid fill despite the borderless rule above (spec §3.1 / §7.1).
    Without this, background:transparent out-specifies .btn-primary, leaving white text on white. */
-header.app .app-menu .btn-primary{background:var(--blue);color:var(--on-fill)}
-header.app .app-menu .btn-primary:hover{background:color-mix(in srgb, var(--blue) 85%, black)}
+header.app .app-menu .btn-primary{background:var(--btn-bg);color:var(--on-fill)}
+header.app .app-menu .btn-primary:hover{background:color-mix(in srgb, var(--btn-bg) 85%, black)}
 /* Pressed/toggle state (e.g. the Warnings button when the bar is collapsed) must keep its fill.
    Without this, the .app-menu .btn background:transparent rule overrides .btn[aria-pressed=true], leaving
    white text on the white menu bar — the same white-on-white regression as the primary CTA (I-105/I-106). */
-header.app .app-menu .btn[aria-pressed="true"]{background:var(--navy);color:var(--on-fill);border-color:var(--navy)}
-header.app .app-menu .tf-btn{border:0;background:transparent;color:var(--navy)}
+header.app .app-menu .btn[aria-pressed="true"]{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
+header.app .app-menu .tf-btn{border:0;background:transparent;color:var(--accent)}
 header.app .app-menu .tf-btn:hover{background:var(--soft)}
 header.app .app-menu .tf-btn[aria-expanded="true"]{border:0;background:var(--soft)}
-header.app .app-menu .tf-btn .tf-cnt{border:0;background:transparent;padding:0 0 0 4px;color:var(--accent-ink);font-weight:700}
+header.app .app-menu .tf-btn .tf-cnt{border:0;background:transparent;padding:0 0 0 4px;color:var(--accent-ink)}
 header.app .app-menu .tf-btn.is-filtered .tf-cnt{background:transparent;border:0}
 /* the Search panel reuses .tf-panel but is shown via .open, not the [hidden] attribute */
 header.app .app-menu .tf-panel.search-panel{display:none;width:min(92vw,640px);max-width:min(92vw,640px)}
@@ -158,43 +168,43 @@ header.app .app-menu .search-panel .search-row{display:flex;align-items:center;g
 header.app .brand{display:flex;align-items:center;gap:12px;min-width:0}
 header.app .logo{height:36px;width:auto;border-radius:6px;background:var(--surface);padding:3px;box-shadow:0 1px 3px rgba(0,0,0,.2);flex-shrink:0}
 header.app .ttl-stack{display:flex;flex-direction:column;gap:2px;min-width:0}
-header.app h1.ttl{font-size:17px;margin:0;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.app .ttl-stack .sub{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.app .meta{font-size:11px;opacity:.85}
+header.app h1.ttl{font-size:calc(var(--fs-title) * var(--font-scale));margin:0;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.app .ttl-stack .sub{font-size:calc(var(--fs-title-sub) * var(--font-scale));font-weight:500;color:var(--chrome-fg);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.app .meta{font-size:calc(var(--fs-meta) * var(--font-scale));opacity:.85}
 header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.sys-banner-item{padding:9px 20px;border-bottom:1px solid rgba(0,0,0,.10);font-size:12px;line-height:1.4}
+.sys-banner-item{padding:9px 20px;border-bottom:1px solid rgba(0,0,0,.10);font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
 .sys-banner-item:last-child{border-bottom:none}
-.sys-banner-item.warn{background:var(--amber);color:var(--warn-fg)}
-.sys-banner-item.fatal{background:var(--red);color:var(--on-fill)}
+.sys-banner-item.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.sys-banner-item.fatal{background:var(--error-bg);color:var(--error-fg)}
 .sys-banner-item.info{background:var(--soft);color:var(--text2)}
 .sys-banner-item b{font-weight:700;margin-right:4px}
 /* in-flow warning bar (spec §3.5) — unified with load failures */
-#errBanner{display:block;flex:0 0 auto;font-size:12px;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.18)}#errBanner[hidden]{display:none}
+#errBanner{display:block;flex:0 0 auto;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.18)}#errBanner[hidden]{display:none}
 .wrap{max-width:1320px;margin:0 auto;padding:16px;padding-bottom:52px}
-.status-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:var(--chrome-bg);color:var(--chrome-fg);font-size:12px;user-select:none;overflow:hidden;border-top:1px solid rgba(255,255,255,.14)}
+.status-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;background:var(--chrome-bg);color:var(--chrome-fg);font-size:calc(var(--fs-meta) * var(--font-scale));user-select:none;overflow:hidden;border-top:1px solid rgba(255,255,255,.14)}
 .status-bar .sb-left,.status-bar .sb-right{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.status-bar .sb-right{color:rgba(232,237,243,.82)}
+.status-bar .sb-right{color:var(--chrome-fg);opacity:.82}
 .status-bar b{font-weight:700;opacity:.92}
 .status-bar .sb-dot{width:8px;height:8px;border-radius:50%;background:var(--ok-fg);flex:none}
 .status-bar .sb-file{max-width:320px;overflow:hidden;text-overflow:ellipsis}
-.status-bar .sb-err{color:var(--error-bg)}
+.status-bar .sb-err{color:var(--error-fg)}
 @media print{.status-bar{display:none}}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 14px 26px;margin:14px 0;box-shadow:0 1px 2px rgba(15,45,82,.04);position:relative}
 .panel[data-panel]::after{content:"Panel " attr(data-panel);position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.04em;color:var(--muted);pointer-events:none}
 .panel.panel-flat{border:0;background:transparent;box-shadow:none}
-.panel h2{font-size:13px;margin:0 0 10px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
+.panel h2{font-size:calc(var(--fs-section-heading) * var(--font-scale));margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
 
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:8px;padding:10px}
-.kpi .v{font-size:22px;font-weight:700;color:var(--navy)} .kpi .l{font-size:10px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.kpi .v{font-size:calc(var(--fs-display) * var(--font-scale));font-weight:700;color:var(--accent)} .kpi .l{font-size:calc(var(--fs-caption) * var(--font-scale));color:var(--muted);text-transform:uppercase;margin-top:2px}
 .kpi.warn{border-top-color:var(--red)} .kpi.ok{border-top-color:var(--green)} .kpi.amb{border-top-color:var(--amber)}
 .kpi.muted{border-top-color:var(--slate)} .kpi.err{border-top-color:var(--accent-purple)}
 .subkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .subkpi{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
-.subkpi .v{font-size:16px;font-weight:700;color:var(--navy)} .subkpi .l{font-size:10px;color:var(--muted)}
+.subkpi .v{font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;color:var(--accent)} .subkpi .l{font-size:calc(var(--fs-caption) * var(--font-scale));color:var(--muted)}
 .kpi-card{cursor:help}
 .kpi-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.chart-tip{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:8px 10px;font-size:11px;font-variant-numeric:tabular-nums;line-height:1.45;color:var(--text);max-width:230px;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 100ms ease}
+.chart-tip{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:8px 10px;font-size:calc(var(--fs-meta) * var(--font-scale));font-variant-numeric:tabular-nums;line-height:1.45;color:var(--text);max-width:230px;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 100ms ease}
 .chart-tip.show{opacity:1;visibility:visible}
 .chart-tip[aria-hidden="true"]{visibility:hidden}
 .chart-tip b{font-weight:700}
@@ -215,64 +225,64 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .overdue-card.c-card{border:0;padding:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .panel-head h2{margin:0}
-.panel-head h3{margin:0;font-size:13px;font-weight:700;color:var(--navy)}
+.panel-head h3{margin:0;font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;color:var(--accent)}
 .panel-head .toolbar{margin-bottom:0}
 .curve-note{font-size:12px;color:var(--muted);margin:2px 0 8px}
 .head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .chart-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:6px}
-.head-actions .lbl{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;font-size:12px;color:var(--navy)}
+.head-actions .lbl{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;font-size:calc(var(--fs-control) * var(--font-scale));color:var(--accent)}
 .panel-body{display:block}
 .panel.collapsed .panel-body{display:none}
 .help-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px}
 .help-modal[hidden]{display:none}
 .help-modal .box{background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:680px;width:100%;max-height:84vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .help-modal .box header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
-.help-modal .box header h3{margin:0;font-size:15px;color:var(--navy)}
+.help-modal .box header h3{margin:0;font-size:calc(var(--fs-help-heading) * var(--font-scale));font-weight:600;color:var(--accent)}
 /* A4: the modal close is a plain .icon-btn — 26 px square, no size/padding override (spec §7.1). */
-.help-modal .box .body{overflow:auto;padding:16px 18px;font-size:13px;line-height:1.55;color:var(--text)}
-.help-modal .body h4{margin:16px 0 6px;font-size:13px;color:var(--navy)}
+.help-modal .box .body{overflow:auto;padding:16px 18px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.55;color:var(--text)}
+.help-modal .body h4{margin:16px 0 6px;font-size:calc(var(--fs-section-heading) * var(--font-scale));color:var(--accent)}
 .help-modal .body h4:first-child{margin-top:0}
 .help-modal .body p{margin:6px 0}
 .help-modal .body ul{margin:6px 0;padding-left:20px}
 .help-modal .body li{margin:3px 0}
-.help-modal .body code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12px}
+.help-modal .body code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:calc(var(--fs-body) * var(--font-scale))}
 .help-modal .body .def{background:var(--bg);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
 .help{font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:7px 14px;font-size:12px;font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{filter:brightness(.97)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn-primary{background:var(--blue);color:var(--on-fill);border-color:var(--blue)}
-.btn-primary:hover{background:color-mix(in srgb, var(--blue) 85%, black);border-color:color-mix(in srgb, var(--blue) 85%, black)}
-.btn-secondary{background:var(--surface);color:var(--navy);border-color:var(--border)}
-.btn-secondary:hover{background:var(--blue);color:var(--on-fill);border-color:var(--blue)}
-.btn-active{background:var(--navy);color:var(--on-fill);border-color:var(--navy)}
+.btn-primary{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
+.btn-primary:hover{background:color-mix(in srgb, var(--btn-bg) 85%, black);border-color:color-mix(in srgb, var(--btn-bg) 85%, black)}
+.btn-secondary{background:var(--surface);color:var(--accent);border-color:var(--border)}
+.btn-secondary:hover{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
+.btn-active{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
 .btn-active:hover{background:color-mix(in srgb, var(--chrome-bg) 85%, black);border-color:color-mix(in srgb, var(--chrome-bg) 85%, black)}
-.btn .badge{background:var(--badge-bg);color:var(--on-fill);border-radius:999px;padding:0 6px;font-size:11px;font-weight:700;min-width:16px;text-align:center;line-height:1.5}
-.btn[aria-pressed="true"]{background:var(--navy);color:var(--on-fill);border-color:var(--navy)}
+.btn .badge{background:var(--badge-bg);color:var(--on-fill);border-radius:999px;padding:0 6px;font-size:calc(var(--fs-chip) * var(--font-scale));font-weight:700;min-width:16px;text-align:center;line-height:1.5}
+.btn[aria-pressed="true"]{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
 .app-menu .warn-toggle{margin-left:6px}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:var(--surface);color:var(--navy);padding:7px 14px;min-height:32px;font-size:12px;font-weight:600;cursor:pointer;border-right:1px solid var(--border);text-transform:none;letter-spacing:0}
+.seg button{border:0;background:var(--surface);color:var(--accent);padding:7px 14px;min-height:32px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;border-right:1px solid var(--border);text-transform:none;letter-spacing:0}
 .seg button:last-child{border-right:0}
-.seg button.on{background:var(--navy);color:var(--on-fill)}
-.seg button:hover:not(.on){background:var(--blue);color:var(--on-fill)}
+.seg button.on{background:var(--btn-bg);color:var(--on-fill)}
+.seg button:hover:not(.on){background:var(--btn-bg);color:var(--on-fill)}
 .tf-wrap{position:relative;flex-shrink:0}
-.tf-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--navy);padding:7px 12px;min-height:32px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tf-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--accent);padding:7px 12px;min-height:32px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;white-space:nowrap}
 .tf-btn:hover{background:var(--soft)}
 .tf-btn[aria-expanded="true"]{border-color:var(--accent);background:var(--soft)}
 .tf-btn.is-filtered{border-color:var(--accent);color:var(--accent);background:var(--surface)}
-.tf-btn .tf-cnt{font-size:10px;background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:1px 6px;border-radius:10px;font-weight:600}
+.tf-btn .tf-cnt{font-size:calc(var(--fs-chip) * var(--font-scale));background:var(--bg);border:1px solid var(--border);color:var(--muted);padding:1px 6px;border-radius:10px;font-weight:700}
 .tf-btn.is-filtered .tf-cnt{background:var(--soft);border-color:var(--accent-soft-border);color:var(--accent-ink)}
 .tf-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);min-width:220px;max-width:min(340px,90vw);max-height:320px;overflow:auto;padding:10px;color:var(--text)}
 .tf-panel[hidden]{display:none}
 .search{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:6px;min-height:28px;padding:0;flex:0 0 auto;width:320px;max-width:42vw}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
-select.inter-sel.is-attached{border:0;border-right:1px solid var(--border);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;font-size:12px;border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer}
-.search-input{border:0;background:transparent;color:var(--text);font:inherit;font-size:12px;flex:1 1 220px;min-width:0;height:26px;outline:none}
+select.inter-sel.is-attached{border:0;border-right:1px solid var(--border);background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-weight:600;font-size:calc(var(--fs-control) * var(--font-scale));border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer}
+.search-input{border:0;background:transparent;color:var(--text);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));flex:1 1 220px;min-width:0;height:26px;outline:none}
 .search-input::placeholder{color:var(--muted)}
-.search-btn{background:var(--accent);color:var(--on-fill);border:0;border-radius:0 6px 6px 0;min-height:28px;padding:0 12px;cursor:pointer;font-size:13px;line-height:1}
+.search-btn{background:var(--accent);color:var(--on-fill);border:0;border-radius:0 6px 6px 0;min-height:28px;padding:0 12px;cursor:pointer;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1}
 .search-btn:hover{filter:brightness(.97)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
-.tf-panel .tf-all{display:flex;align-items:center;gap:8px;padding:2px;font-size:12px;cursor:pointer}
+.tf-panel .tf-all{display:flex;align-items:center;gap:8px;padding:2px;font-size:calc(var(--fs-control) * var(--font-scale));cursor:pointer}
 .tf-panel .tf-all input{accent-color:var(--accent);width:14px;height:14px;flex-shrink:0}
 .tf-panel .tf-all b{font-weight:700}
 .tf-panel .tf-divider{height:1px;background:var(--border);margin:2px 0 6px}
@@ -280,7 +290,7 @@ select.inter-sel.is-attached{border:0;border-right:1px solid var(--border);backg
    scrollers, so a trailing note was unreachable until the item list was scrolled to the end;
    grouping it with the master keeps the control's rule next to the control it describes. */
 .tf-panel .tf-hint{margin:2px 2px 6px;font-size:10px;color:var(--muted);line-height:1.35}
-.tf-panel .tf-item{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:12px;cursor:pointer;border-radius:4px}
+.tf-panel .tf-item{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:calc(var(--fs-control) * var(--font-scale));cursor:pointer;border-radius:4px}
 .tf-panel .tf-item:hover{background:var(--soft)}
 .tf-panel .tf-item input{accent-color:var(--accent);width:14px;height:14px;flex-shrink:0}
 .tf-panel .tf-item .nc{margin-left:auto;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -289,40 +299,40 @@ select.inter-sel.is-attached{border:0;border-right:1px solid var(--border);backg
 .ds-table thead th.cf-on{background:var(--soft);color:var(--accent-ink)}
 .ds-table thead th.cf-on .sort-lbl{color:var(--accent-ink)}
 .sb-loading{opacity:.85;font-weight:600}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-height:26px;padding:0;font:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.icon-btn:hover{background:var(--soft);color:var(--navy);border-color:var(--line)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-height:26px;padding:0;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.icon-btn:hover{background:var(--soft);color:var(--accent);border-color:var(--line)}
 .sc-win .msg{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
 /* Toast (spec §7.10) — fixed, centred, above the status bar (z-index 45) */
 #toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:45;pointer-events:none;max-width:min(92vw,440px)}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:8px;min-width:180px;max-width:440px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.3;color:var(--on-fill);background:var(--navy);box-shadow:0 6px 20px rgba(15,45,82,.28);opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease;cursor:pointer}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:8px;min-width:180px;max-width:440px;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.3;color:var(--text);background:var(--surface);box-shadow:0 6px 20px rgba(15,45,82,.28);opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease;cursor:pointer}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast .ti{flex:none;font-size:14px;line-height:1;font-weight:700}
 .toast .tt{overflow:hidden;text-overflow:ellipsis}
-.toast-success{background:var(--green)}
-.toast-info{background:var(--blue)}
-.toast-warning{background:var(--amber);color:var(--warn-fg)}
-.toast-error{background:var(--red)}
+.toast-success{background:var(--ok-bg);color:var(--ok-fg)}
+.toast-info{background:var(--soft);color:var(--text2)}
+.toast-warning{background:var(--warn-bg);color:var(--warn-fg)}
+.toast-error{background:var(--error-bg);color:var(--error-fg)}
 @media (prefers-reduced-motion: reduce){ .toast{transition:opacity .2s ease;transform:none} .toast.show{transform:none} }
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 .curve-body{display:flex;flex-direction:column;gap:12px}
 .curve-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .curve-host{width:100%;overflow-x:auto}
-.legend{display:flex;gap:14px;font-size:12px;margin-top:8px;flex-wrap:wrap;color:var(--navy)}
+.legend{display:flex;gap:14px;font-size:calc(var(--fs-body) * var(--font-scale));margin-top:8px;flex-wrap:wrap;color:var(--text)}
 .legend .sw{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
-.sc-win .lbl{margin-right:6px;font-size:12px;font-weight:600;color:var(--muted)}
-.sc-win .rng{font-size:11px;font-weight:400;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
-select.inter-sel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--ink);cursor:pointer;max-width:260px}
+.sc-win .lbl{margin-right:6px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;color:var(--muted)}
+.sc-win .rng{font-size:calc(var(--fs-meta) * var(--font-scale));font-weight:400;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+select.inter-sel{font-family:var(--font-ui);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;color:var(--ink);cursor:pointer;max-width:260px}
 select.inter-sel:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.subkpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}.subkpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.curve-grid{grid-template-columns:1fr}}
 .chart{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column}
-.chart h3{font-size:13px;font-weight:700;margin:0 0 8px;color:var(--navy)}
+.chart h3{font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;margin:0 0 8px;color:var(--accent)}
 .chart .chart-host{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:300px}
 .chart .chart-host svg{max-width:100%}
 .chart svg{display:block;height:auto;max-width:100%}
 .filters{display:block}
 .filters .grp{border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface)}
-.filters .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
+.filters .lbl{font-size:calc(var(--fs-caption) * var(--font-scale));color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
 
 .chips{display:flex;flex-wrap:wrap;gap:4px;max-width:420px;max-height:130px;overflow:auto;padding-right:4px}
 .chips label{font-size:11px;display:inline-flex;align-items:center;gap:3px;background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:12px;cursor:pointer}
@@ -347,7 +357,7 @@ th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill));f
 tbody tr:nth-child(even){background:var(--ds-zebra)}
 tbody tr:hover{background:var(--soft)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.pill{padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600}
+.pill{padding:1px 7px;border-radius:999px;font-size:calc(var(--fs-chip) * var(--font-scale));font-weight:700}
 .p-app{background:var(--ok-bg);color:var(--ok-fg)} .p-awc{background:var(--warn-bg);color:var(--warn-fg)}
 .p-rej{background:var(--error-bg);color:var(--error-fg)} .p-nap{background:var(--grid);color:var(--slate)}
 .p-sur{background:var(--soft);color:var(--accent-ink)} .p-rtr{background:var(--status-amber2-bg);color:var(--status-amber2-fg)}
@@ -365,15 +375,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* Panel subtitle count chips (spec §4 rev 1.93 / §4.5) */
 .pchip-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0 0 10px}
 .pchip-row.v-chip-row{margin-bottom:12px}
-.pchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:2px 8px;border:1px solid;border-radius:6px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
-.pchip b{font-weight:700}
+.pchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:2px 8px;border:1px solid;border-radius:6px;font-size:calc(var(--fs-chip) * var(--font-scale));font-weight:700;line-height:1.4;white-space:nowrap}
+.pchip b{font-size:calc(var(--fs-chip-count) * var(--font-scale));font-weight:700}
 .pchip.blue{background:var(--pchip-blue-bg);border-color:var(--pchip-blue-border);color:var(--pchip-blue-ink)}
 .pchip.violet{background:var(--pchip-violet-bg);border-color:var(--pchip-violet-border);color:var(--pchip-violet-ink)}
 .pchip.green{background:var(--pchip-green-bg);border-color:var(--pchip-green-border);color:var(--pchip-green-ink)}
 .pchip.neutral{background:var(--pchip-neutral-bg);border-color:var(--pchip-neutral-border);color:var(--pchip-neutral-ink)}
 /* Validation severity chips — one row with the count chips; no emoji in the table cells */
 .vchips{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
-.vchip{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;text-transform:capitalize;line-height:1.4;white-space:nowrap}
+.vchip{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 8px;font-size:calc(var(--fs-chip) * var(--font-scale));font-weight:700;text-transform:capitalize;line-height:1.4;white-space:nowrap}
 .vchip.e{background:var(--error-bg);color:var(--error-fg)}
 .vchip.w{background:var(--warn-bg);color:var(--warn-fg)}
 .vchip.i{background:var(--soft);color:var(--accent-ink)}
@@ -428,9 +438,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tableScroll{overflow:auto;max-height:340px;margin-top:8px;border:1px solid var(--border);border-radius:10px}
 .tableScroll table th{cursor:default}
 /* === .ds-table base (spec §7.2) === */
-.ds-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--surface);table-layout:fixed}
+.ds-table{width:100%;border-collapse:collapse;font-size:calc(var(--fs-body) * var(--font-scale));background:var(--surface);table-layout:fixed}
 .ds-table th,.ds-table td{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}
-.ds-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill));font-size:12px;font-weight:600}
+.ds-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill));font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600}
 .ds-table th[scope="row"]{font-weight:400}
 .ds-table .num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table .enum{text-align:center}
@@ -445,7 +455,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table th,.ds-table td{
   height:var(--ds-row-h);line-height:var(--ds-cell-lh);font-size:var(--ds-cell-fs);
   vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-table code{font:inherit}
+.ds-table code{font-family:var(--font-ui);font-size:inherit}
 /* §7.2.2 — column edges: a 1 px rule on the right edge of every header cell. Constant
    width; colour only on hover. Suppressed on grouped-header cells (colspan) and on the
    last data column / gutter so no rule hangs past the table's edge (§7.2.2 (b)). */
@@ -462,7 +472,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .matrix thead th:last-child:not(.ds-gut)::after{display:block}
 /* §7.2.6 — L2 sortable header. The button inherits the navy/white header; the label
    truncates but the indicator (flex:0 0 auto) stays visible at the cell's right edge. */
-.ds-table thead th .sort-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;
+.ds-table thead th .sort-btn{font-family:var(--font-ui);font-size:inherit;color:inherit;background:none;border:0;padding:0;margin:0;
   cursor:pointer;display:flex;align-items:center;gap:4px;width:100%;text-align:left}
 .ds-table thead th .sort-btn:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:2px}
 .ds-table thead th .sort-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -483,8 +493,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .panel-error{background:var(--error-bg);border:1px solid var(--error-fg);color:var(--error-fg);padding:12px 14px;border-radius:8px;font-size:12px;margin:8px 0;line-height:1.5}
 .pe-detail{display:block;margin-top:6px;font-size:11px;opacity:.85}
 .sb-err{border-color:var(--error-fg)}
-.expand{cursor:pointer;color:var(--blue);font-size:10px;white-space:nowrap;user-select:none;border:0;background:transparent;padding:0;font-family:inherit}
-.expand.open{color:var(--navy);font-weight:600}
+.expand{cursor:pointer;color:var(--blue);font-size:calc(var(--fs-meta) * var(--font-scale));white-space:nowrap;user-select:none;border:0;background:transparent;padding:0;font-family:var(--font-ui)}
+.expand.open{color:var(--accent);font-weight:600}
 
 .matrix{width:100%;border-collapse:collapse;font-size:12px;background:var(--surface)}
 .matrix th,.matrix td{border-bottom:1px solid var(--border);padding:4px 8px;text-align:center;white-space:nowrap}
@@ -562,7 +572,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
    never be mistaken for a row filter. It deliberately carries no count badge and no [aria-expanded]
    active-filter emphasis — the two cues that say "this narrows your rows". */
 .cc-wrap{position:relative;flex-shrink:0}
-.cc-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--navy);padding:7px 12px;min-height:32px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cc-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--accent);padding:7px 12px;min-height:32px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .cc-btn:hover{background:var(--soft)}
 .cc-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);min-width:260px;max-width:min(420px,92vw);max-height:380px;overflow:auto;padding:10px}
 .cc-panel[hidden]{display:none}
@@ -581,7 +591,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .cc-panel .cc-divider{height:1px;background:var(--border);margin:0 0 6px}
 .cc-panel .cf-foot{display:flex;align-items:center;gap:8px;padding:8px 2px 2px;margin-top:6px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
 .cc-panel .cf-foot .cf-cnt{margin-left:auto}
-.cc-panel .cf-foot button{font:inherit;font-size:11px;color:var(--accent);background:transparent;border:0;padding:0;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.cc-panel .cf-foot button{font-family:var(--font-ui);font-size:calc(var(--fs-meta) * var(--font-scale));color:var(--accent);background:transparent;border:0;padding:0;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 .cc-panel .cf-foot button:hover{text-decoration:underline}
 .cnt{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
 
@@ -612,7 +622,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .curve-card .c1-timebar input.wf{z-index:3}
 .curve-card .c1-timebar input.wt{z-index:4}
 .curve-card .seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
-.curve-card .seg-btn{min-height:var(--seg-h);padding:var(--seg-pad-y) var(--seg-pad-x);font:var(--seg-fw) var(--seg-fs)/var(--seg-lh) var(--font-ui);border:0;border-right:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
+.curve-card .seg-btn{min-height:var(--seg-h);padding:var(--seg-pad-y) var(--seg-pad-x);font:var(--seg-fw) calc(var(--fs-control) * var(--font-scale))/var(--seg-lh) var(--font-ui);border:0;border-right:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer}
 .curve-card .seg-btn:last-child{border-right:0}
 .curve-card .seg-btn.active{background:var(--seg-active-bg);color:var(--seg-active-fg)}
 .curve-card .seg-btn.active:hover{background:var(--seg-active-bg);color:var(--seg-active-fg)}
@@ -624,20 +634,20 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .curve-card .curve-c1-grid{--c1-gutter:104px;--c1-right-w:52px;display:grid;grid-template-columns:var(--c1-gutter) repeat(var(--c1-cols),minmax(0,1fr));column-gap:0;row-gap:var(--c1-plot-table-gap);align-items:stretch;min-width:0;width:100%}
 .curve-card .curve-c1-gutter{grid-column:1;grid-row:1;position:relative;border:1px solid var(--border);border-right:0;border-radius:10px 0 0 10px;background:var(--surface)}
 .curve-card .curve-c1-yticks{position:absolute;inset:0;pointer-events:none}
-.curve-card .curve-c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-family:var(--font-ui);font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap}
-.curve-card .curve-c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-ui);font-size:11px;font-weight:700;line-height:1;color:var(--text2);white-space:nowrap}
+.curve-card .curve-c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap}
+.curve-card .curve-c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:600;line-height:1;color:var(--text2);white-space:nowrap}
 .curve-card .curve-c1-plot{grid-column:2/-1;grid-row:1;position:relative;min-width:0;cursor:crosshair;border:1px solid var(--border);border-radius:0 10px 10px 0;background:var(--surface);overflow:visible}
 .curve-card .curve-c1-plot:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .curve-card .curve-c1-plot svg{display:block;width:100%;height:auto;overflow:visible}
 .curve-card .curve-c1-table{grid-column:1/-1;grid-row:2;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:10px;margin:0}
 .curve-card .curve-c1-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.curve-card .curve-c1-table th,.curve-card .curve-c1-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--text);background:var(--surface)}
+.curve-card .curve-c1-table th,.curve-card .curve-c1-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;font-size:var(--fs-tick);font-variant-numeric:tabular-nums;color:var(--text);background:var(--surface)}
 .curve-card .curve-c1-table tbody tr:nth-child(even) td{background:var(--ds-zebra)}
 .curve-card .curve-c1-table tr>*:last-child{border-right:0}
 .curve-card .curve-c1-table tbody tr:last-child>*{border-bottom:0}
 .curve-card .curve-c1-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}
-.curve-card .curve-c1-table thead th.corner{text-align:left;color:var(--thead-fg,var(--on-fill));font-size:10px;font-weight:700}
-.curve-card .curve-c1-table thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:11px;font-weight:600;color:var(--thead-fg,var(--on-fill));white-space:nowrap}
+.curve-card .curve-c1-table thead th.corner{text-align:left;color:var(--thead-fg,var(--on-fill));font-size:var(--fs-tick);font-weight:700}
+.curve-card .curve-c1-table thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:var(--fs-tick);font-weight:600;color:var(--thead-fg,var(--on-fill));white-space:nowrap}
 .curve-card .curve-c1-table tbody th.g-label{text-align:left;background:var(--surface2);color:var(--text2);font-size:11px;font-weight:600}
 .curve-card .curve-c1-table thead th.g-axis span{display:inline-block;writing-mode:horizontal-tb;white-space:nowrap}
 .curve-card .curve-c1-table.c1-many thead th.g-axis{height:88px;padding:2px}
@@ -652,7 +662,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .curve-card .sc-hover-band{fill:var(--blue);fill-opacity:.08;pointer-events:none;display:none}
 .curve-card .chart-snap{stroke:var(--text3);stroke-width:1;stroke-dasharray:3 3;pointer-events:none;display:none}
 .curve-card .curve-c1-plot.col-on .sc-hover-band,.curve-card .curve-c1-plot.col-on .chart-snap{display:inline}
-.curve-card .curve-mode-dual{color:var(--amber)}
+.curve-card .curve-mode-dual{color:var(--accent)}
 /* §7.2.11 — a bounded scroller capped at 340 px would print every long table as a clipping */
 @media print{body{background:#fff}.tableScroll{max-height:none!important;overflow:visible!important}.panel{break-inside:avoid;box-shadow:none}.filters,.toolbar{display:none}header.app{position:static}header.app .app-menu{display:none!important}#errBanner{display:none!important}.panel.collapsed .panel-body{display:block}.ds-table .row-hover,.ds-table .col-hover,.ds-table .cell-hover,.ds-table .rowhead-hover{background:none!important;background-image:none!important;box-shadow:none!important;color:inherit!important;font-weight:inherit!important}.curve-card .chart-tip{display:none!important}.curve-card .sc-hover-band,.curve-card .chart-snap,.curve-card .curve-c1-plot.col-on .sc-hover-band,.curve-card .curve-c1-plot.col-on .chart-snap{display:none!important}.curve-card .col-active,.curve-card .row-hover td,.curve-card .row-hover th[scope=row],.curve-card .cell-hover{background-image:none!important;background-color:transparent!important;box-shadow:none!important;color:inherit!important}}
 @media (min-width:1280px){.curve-card .sc-win{flex-wrap:nowrap;min-width:0}.curve-card .sc-win .lbl,.curve-card .sc-win .c1-ts-body,.curve-card .sc-win .msg{white-space:nowrap}.curve-card .sc-win .c1-ts-body{flex:0 1 auto;min-width:220px}}
@@ -670,12 +680,12 @@ function barSVG(title, data){
   const top=padTop+Math.max(0,(targetH-padTop-padBot-blockH)/2);        // centre a short block in the 300px area
   const bh=13;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
-  s+=`<text x="0" y="16" ${F} font-size="12" font-weight="bold" fill="${CHART('navy')}">${esc(title)}</text>`;
+  s+=`<text x="0" y="16" ${F} font-size="12" font-weight="bold" fill="${CHART('accent')}">${esc(title)}</text>`;
   data.forEach((d,i)=>{ const y=top+i*rowH, by=y+(rowH-bh)/2, c=d.color||CHART('blue');
-    s+=`<text x="0" y="${(by+10).toFixed(1)}" ${F} font-size="11" fill="${CHART('slate')}">${esc(d.name)}</text>`;
+    s+=`<text x="0" y="${(by+10).toFixed(1)}" ${F} font-size="11" fill="${CHART('text2')}">${esc(d.name)}</text>`;
     s+=`<rect x="${trackX}" y="${by.toFixed(1)}" width="${trackW}" height="${bh}" rx="2" fill="#F6F8FA"/>`;
     s+=`<rect x="${trackX}" y="${by.toFixed(1)}" width="${(d.value/max)*trackW}" height="${bh}" rx="2" fill="${c}"/>`;
-    s+=`<text x="${W-2}" y="${(by+10).toFixed(1)}" text-anchor="end" ${F} font-size="11" font-weight="bold" fill="${CHART('navy')}">${d.value}</text>`;
+    s+=`<text x="${W-2}" y="${(by+10).toFixed(1)}" text-anchor="end" ${F} font-size="11" font-weight="bold" fill="${CHART('accent')}">${d.value}</text>`;
   });
   s+=`</svg>`; return s;
 }
@@ -683,12 +693,12 @@ function pieSVG(title, data){
   const total = Math.max(1, data.reduce((a,b)=>a+b.value,0));
   const cx=150, cy=172, r=112, W=560, H=300;                 // H=300 matches the bar chart's common plot height
   let a0=-Math.PI/2; let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
-  s+=`<text x="0" y="16" ${F} font-size="12" font-weight="bold" fill="${CHART('navy')}">${esc(title)}</text>`;
+  s+=`<text x="0" y="16" ${F} font-size="12" font-weight="bold" fill="${CHART('accent')}">${esc(title)}</text>`;
   data.forEach(d=>{ const a1=a0+(d.value/total)*2*Math.PI, c=d.color||CHART('blue');
     const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),lg=(a1-a0)>Math.PI?1:0;
     s+=`<path d="M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${lg} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${c}"/>`; a0=a1; });
   let ly=60; data.forEach(d=>{ s+=`<rect x="330" y="${ly-9}" width="10" height="10" rx="2" fill="${d.color||CHART('blue')}"/>`;
-    s+=`<text x="346" y="${ly}" ${F} font-size="11" fill="${CHART('slate')}">${esc(d.name)} ${d.value}</text>`; ly+=20; });
+    s+=`<text x="346" y="${ly}" ${F} font-size="11" fill="${CHART('text2')}">${esc(d.name)} ${d.value}</text>`; ly+=20; });
   s+=`</svg>`; return s;
 }
 // I-87: shared single y-scale is the DEFAULT; a separate bar scale engages automatically (and only)
@@ -707,7 +717,8 @@ function curvePlotWidth(st, cols){
   const w=Math.round(st.plot && st.plot.clientWidth ? st.plot.clientWidth : 0);
   return w>0 ? w : curveFallbackWidth(cols);
 }
-const CURVE_FF='font-family="\'Segoe UI\', system-ui, -apple-system, \'Inter\', \'Source Sans Pro\', Roboto, Helvetica, Arial, sans-serif"';
+const CURVE_FF='style="font-family:var(--font-ui)"';
+const FS_TICK='11';
 function curveNiceTicks(M){
   const cap=7;
   let step=1, intervals=cap;
@@ -769,8 +780,8 @@ function curveChart(p, from, to, forExport, plotW){
   entries.forEach((e,i)=>{
     const row=Math.floor(i/perRow), dy=row*CURVE_LEG_ROW_H;
     let lx=padL; for(let j=row*perRow;j<i;j++) lx+=curveLegendAdv(entries[j]);
-    if(e.type==='bar') g+=`<rect x="${lx}" y="${legendBottom-13-dy}" width="10" height="10" rx="2" fill="${e.c}" opacity="0.55"/><text x="${lx+15}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="#2b3440">${e.lab}</text>`;
-    else g+=`<line x1="${lx}" y1="${legendBottom-8-dy}" x2="${lx+18}" y2="${legendBottom-8-dy}" stroke="${e.c}" stroke-width="2.5"${e.dash?` stroke-dasharray="${e.dash}"`:''}/><text x="${lx+24}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="#2b3440">${e.lab}</text>`;
+    if(e.type==='bar') g+=`<rect x="${lx}" y="${legendBottom-13-dy}" width="10" height="10" rx="2" fill="${e.c}" opacity="0.55"/><text x="${lx+15}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">${e.lab}</text>`;
+    else g+=`<line x1="${lx}" y1="${legendBottom-8-dy}" x2="${lx+18}" y2="${legendBottom-8-dy}" stroke="${e.c}" stroke-width="2.5"${e.dash?` stroke-dasharray="${e.dash}"`:''}/><text x="${lx+24}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">${e.lab}</text>`;
   });
   ticks.vals.forEach(v=>{ const y=Y(v);
     g+=`<line x1="0" y1="${y.toFixed(1)}" x2="${pw.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#EAEFF5" stroke-width="1"/>`; });
@@ -791,7 +802,7 @@ function curveChart(p, from, to, forExport, plotW){
       const x=xc-bw*1.5+bi*bw, y=Yb(v), h=T+PH-y;
       g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-1.5).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${c}" opacity="0.55"><title>${lab} ${monthLabel(p.months[i])}: ${v}</title></rect>`;
       const tx=(x+(bw-1.5)/2+4).toFixed(1), ty=(y-3).toFixed(1);
-      g+=`<text x="${tx}" y="${ty}" text-anchor="start" transform="rotate(-90 ${tx} ${ty})" ${CURVE_FF} font-size="12" fill="#2b3440">${v}</text>`;
+      g+=`<text x="${tx}" y="${ty}" text-anchor="start" transform="rotate(-90 ${tx} ${ty})" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">${v}</text>`;
     }); });
   [['pCum',CHART('blue'),'6,3','Cum. Plan'],['fCum',CHART('amber'),'2,2','Cum. Forecast'],['aCum',CHART('green'),'','Cum. Actual']].forEach(([k,c,dash,lab])=>{
     const pts=vis(k); if(!pts.length) return;
@@ -800,9 +811,9 @@ function curveChart(p, from, to, forExport, plotW){
   });
   g+=`<line x1="0" y1="${T+PH}" x2="${pw.toFixed(1)}" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/><line x1="0" y1="${T}" x2="0" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/>`;
   if(typeof p.projStartIdx==='number' && p.projStartIdx>=from && p.projStartIdx<=to){ const x=Xc(p.projStartIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="#C62828">Start</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('error')}">Start</text>`; }
   if(typeof p.asofIdx==='number' && p.asofIdx>=from && p.asofIdx<=to){ const x=Xc(p.asofIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#B8C2CC" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="#68727d">Today</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#B8C2CC" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">Today</text>`; }
   const points=idx.map(i=>({cx:Xc(i),month:monthLabel(p.months[i]),p:p.pNew[i]||0,f:p.fNew[i]||0,a:p.aNew[i]||0,pc:p.pCum[i]||0,fc:p.fCum[i]||0,ac:p.aCum[i]||0}));
   const svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Issue Progress chart, ${mode} scale">${defs}${g}</svg>`;
   return {svg,W,H,pw,PH,T,gw,mode,dual,ticks,points,legendRows,yticks:ticks.vals.map(v=>({v,y:Y(v)})),refBand:CURVE_REF_BAND_H};
@@ -1113,10 +1124,13 @@ function localDateISO(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'
 function applyShellPrefs(){
   const theme=['light','dark','sky','ocean','presentation','contrast'].includes(getPref('theme','light')) ? getPref('theme','light') : 'light';
   const layout=['one','two','three'].includes(getPref('layout','two')) ? getPref('layout','two') : 'two';
+  const fontScale=['small','normal','large'].includes(getPref('fontScale','normal')) ? getPref('fontScale','normal') : 'normal';
   document.body.dataset.theme = theme;
   document.body.dataset.layout = layout;
+  document.body.dataset.fontScale = fontScale;
   const t=document.getElementById('themeSel'); if(t) t.value=theme;
   const l=document.getElementById('layoutSel'); if(l) l.value=layout;
+  const f=document.getElementById('fontScaleSel'); if(f) f.value=fontScale;
 }
 function setPage(page){
   if(!SHELL_PAGES.includes(page)) page='Overview';
@@ -1268,11 +1282,12 @@ let settingsModalEl=null;
 function ensureSettingsModal(){
   if(settingsModalEl) return settingsModalEl;
   const m=document.createElement('div'); m.className='help-modal'; m.hidden=true;
-  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><header><h3 id="settingsTitle">Settings</h3><button class="close icon-btn" title="Close settings" aria-label="Close settings">✕</button></header><div class="body"><p><label for="themeSel"><strong>Theme</strong></label> <select id="themeSel" class="inter-sel" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="sky">Sky</option><option value="ocean">Ocean</option><option value="presentation">Presentation</option><option value="contrast">Contrast</option></select></p><p><label for="layoutSel"><strong>Layout</strong></label> <select id="layoutSel" class="inter-sel" data-setting="layout" aria-label="Panel layout"><option value="one">One</option><option value="two">Two</option><option value="three">Three</option></select></p><div class="note">Layout changes the panel grid. KPI density stays controlled separately.</div></div></div>`;
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><header><h3 id="settingsTitle">Settings</h3><button class="close icon-btn" title="Close settings" aria-label="Close settings">✕</button></header><div class="body"><p><label for="themeSel"><strong>Theme</strong></label> <select id="themeSel" class="inter-sel" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="sky">Sky</option><option value="ocean">Ocean</option><option value="presentation">Presentation</option><option value="contrast">Contrast</option></select></p><p><label for="layoutSel"><strong>Layout</strong></label> <select id="layoutSel" class="inter-sel" data-setting="layout" aria-label="Panel layout"><option value="one">One</option><option value="two">Two</option><option value="three">Three</option></select></p><p><label for="fontScaleSel"><strong>Font size</strong></label> <select id="fontScaleSel" class="inter-sel" data-setting="fontScale" aria-label="Font size"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></p><div class="note">Layout changes the panel grid. KPI density stays controlled separately. Font size scales every text role except chart ticks.</div></div></div>`;
   m.addEventListener('click', e=>{ if(e.target===m) m.hidden=true; });
   m.querySelector('.close').onclick=()=>{ m.hidden=true; };
   m.querySelector('#themeSel').addEventListener('change', e=>{ setPref('theme',e.target.value); applyShellPrefs(); });
   m.querySelector('#layoutSel').addEventListener('change', e=>{ setPref('layout',e.target.value); applyShellPrefs(); });
+  m.querySelector('#fontScaleSel').addEventListener('change', e=>{ setPref('fontScale',e.target.value); applyShellPrefs(); });
   (document.body||document.documentElement).appendChild(m);
   settingsModalEl=m; return m;
 }
@@ -1280,7 +1295,7 @@ function openSettings(){ const m=ensureSettingsModal(); applyShellPrefs(); m.hid
 function openDashboardHelp(){
   const m=ensureHelpModal();
   m.querySelector('#helpTitle').textContent='MDL Dashboard — shell and navigation';
-  m.querySelector('#helpBody').innerHTML='<p>Use the left sidebar to open Overview, Progress, Overdue, Validation and Documents. Settings holds Theme and Layout. The top menu Search and discipline / stage filters apply to every panel.</p><p class="note">Export downloads one XLSX workbook with one worksheet per rendered table. Breakdown is not enabled for MDL.</p>';
+  m.querySelector('#helpBody').innerHTML='<p>Use the left sidebar to open Overview, Progress, Overdue, Validation and Documents. Settings holds Theme, Layout and Font size. The top menu Search and discipline / stage filters apply to every panel.</p><p class="note">Export downloads one XLSX workbook with one worksheet per rendered table. Breakdown is not enabled for MDL.</p>';
   m.hidden=false;
 }
 const CRC32_TABLE = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c>>>0; } return t; })();
@@ -2853,10 +2868,13 @@ function curveExportMarkup(st){
   const W=curvePlotWidth(st, cols.length);
   const g=curveChart(p,scurveWin.from,scurveWin.to,true,W);
   let chart=g.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  let fontUi='sans-serif';
   try{ const cs=getComputedStyle(document.body);
     ['blue','amber','green'].forEach(n=>{ const v=cs.getPropertyValue('--'+n).trim()||COLORS[n]; chart=chart.split(`var(--${n})`).join(v); });
+    fontUi=cs.getPropertyValue('--font-ui').trim()||fontUi;
   }catch(e){ ['blue','amber','green'].forEach(n=>{ chart=chart.split(`var(--${n})`).join(COLORS[n]); }); }
-  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#6b7785">${curveTickText(t.v)}</text>`).join('');
+  chart=chart.split('var(--font-ui)').join(fontUi);
+  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="${fontUi}" font-size="${FS_TICK}" fill="#6b7785">${curveTickText(t.v)}</text>`).join('');
   const rowH=20, headH=24, tableH=headH+6*rowH;
   let tableGap=10, headFill='#0F2D52', headFg='#fff';
   try{ const cs=getComputedStyle(document.body);
@@ -2869,7 +2887,7 @@ function curveExportMarkup(st){
   let t=`<rect x="0" y="${tableY}" width="${W}" height="${tableH}" fill="#fff"/>`;
   const cell=(x,y,w,h,text,align,header)=>{
     t+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" fill="${header?headFill:'#fff'}" stroke="#D8E0EA" stroke-width="1"/>`;
-    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="${header?headFg:'#2B3440'}">${text}</text>`;
+    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="${fontUi}" font-size="${FS_TICK}" fill="${header?headFg:'#2B3440'}">${text}</text>`;
   };
   cell(0,tableY,gutter,headH,'Reporting Month','left',true);
   cols.forEach((i,j)=>cell(gutter+j*cw,tableY,cw,headH,monthLabel(p.months[i]),'right',true));
@@ -3479,15 +3497,14 @@ export function boot(root){
       }
     },
     load: async (filesByKey, report) => {
-      report(0);
-      await new Promise(r => setTimeout(r, 0));
+      // common welcome 1.4.3 / spec section 3.7.7 rev 1.122 - report(i) now returns a Promise enforcing
+      // the phaseMinMs floor; MUST await it so a fast parse does not flash each phase by invisibly.
+      await report(0);
       const file = filesByKey[WELCOME_CONFIG.files[0].key];
       const wb = pending || await readXlsx(await file.arrayBuffer());
-      report(1);
-      await new Promise(r => setTimeout(r, 0));
+      await report(1);
       const model = buildModel(wb, { workbookName: file.name });
-      report(2);
-      await new Promise(r => setTimeout(r, 0));
+      await report(2);
       pending = null;
       // I-165 — return the opener; CommonWelcome calls it after the success hold (spec §3.7.7 rev 1.110).
       return () => renderDashboard(root, model);

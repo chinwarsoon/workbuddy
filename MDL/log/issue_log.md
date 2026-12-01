@@ -2,6 +2,9 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.41 | 2026-12-01 | CodeBuddy (AI) | **I-174 resolved.** Follow-up to I-173. `report(i)` now holds each welcome phase for a full `phaseMinMs` after it paints. Visual check: Reading 301 ms, Checking 365 ms, Building 303 ms. Common C-11. Status summary `RESOLVED` 162 → 163. See `U059` and `TL048`. |
+| 1.40 | 2026-12-01 | CodeBuddy (AI) | **I-171 resolved.** Spec rev 1.121; common C-10; theme text/fill pairs for chrome, banners, toasts, controls, SVG text, and welcome text. Harness 1.53 adds assertion 56. Status summary `RESOLVED` 160 → 161. See `U056` and `TL047`. |
+| 1.39 | 2026-11-30 | CodeBuddy (AI) | **I-169 and I-170 resolved.** Spec rev 1.120; common C-09; shared `--font-ui` in `tokens` 1.4.0; MDL role sizes, fixed ticks, font-scale Settings, and six theme-correct text colours. Status summary `OPEN` 5 → 3 and `RESOLVED` 158 → 160. See `U055` and `TL046`. |
 | 1.38 | 2026-11-28 | CodeBuddy (AI) | **I-167 resolved.** Crosshair contract completed for spec rev 1.116: arrow keys, pinned-cell tint, strong 14% / 22%, token resolver and harness checks. Validated: shell 127 / 0, harness 366 / 2 baseline, no crosshair failure. Status summary `RESOLVED` 156 → 157. See `U052` and `TL045`. |
 | 1.37 | 2026-11-28 | CodeBuddy (AI) | **I-166 resolved.** Six-theme chrome tokens, welcome theme picker, and themed S-curve header and export. Validation: tokens 160 / 0, welcome 73 / 0, grid 45 / 45, shell 125 / 0, render 190 / 13 pre-existing, harness 343 / 2 baseline. Status summary `IN_PROGRESS` 2 → 1, `RESOLVED` 155 → 156. See `U051` and `TL044`. |
 | 1.36 | 2026-11-27 | AWS Quick (AI) | **I-165 resolved.** MDL adopted common welcome 1.2.0 (two-column card, success hold). Status summary `IN_PROGRESS` 2 → 1, `RESOLVED` 154 → 155. See `U042` and `TL038`. |
@@ -57,6 +60,101 @@
 | Change | `boot()` now calls `applyShellPrefs()` before `CommonWelcome.render()` (T1). Theme keys renamed `navy`/`sepia` -> `sky`/`ocean`/`presentation`; the `#themeSel` dropdown options updated to match; an unrecognized saved value still falls back to `light` (existing fallback, not a crash). MDL's local `:root` now holds only the ~37 tokens MDL does not share with other dashboards (layout metrics, segmented-control sizing, two unused legacy tokens kept for compatibility); the shared ~45-token set, the 12 `body[data-theme=...]` override blocks, the `--pchip-*` family and `--ds-zebra` are gone from `render.mjs`, replaced by the inlined `common/tokens/tokens.css` (T2-T4). All 80 in-scope hard-coded hex literals in component rules were repointed to tokens (2 left as-is by design: one inside a code comment, one in an intentional `@media print` rule, out of theme scope). Six new semantic token families with no prior home (`--accent-purple`, `--badge-bg`, `--status-amber2-*`, `--status-neutral-*`, `--status-neutral2-*`, `--status-purple-*`) and the migrated `--pchip-*`/`--ds-zebra` set were added to `common/tokens/tokens.css`, all 36 new fg/bg pairs verified >= 4.5:1 (>= 3:1 for the border-only purple accent) before writing. `COLORS`/`PALETTE` kept as fallback tables only; new `CHART()`/`CHART_SERIES()` helpers resolve colors from the live theme via `getComputedStyle` at paint time (T5), matching the pattern already used by `curveExportMarkup()`. `MDL/build.mjs` now inlines the `tokens` module ahead of `welcome`. |
 | Fix | `render.mjs` rev 1.6, `build.mjs` rev 1.2, `ui_help.json` 1.9.4, `common/tokens` 1.2.0, `common/welcome` 1.4.1 (`themePicker` config key), `common/manifest.json` 1.4.2, harness 1.47 (Tier 8), `AGENTS.md` §18.4 rev 2026-11-28, spec §6/§8.2 rev 1.114. |
 | Test | Final validation in `TL044`: tokens 160 / 0, welcome 73 / 0, grid 45 / 45, shell 125 / 0, render 190 / 13 pre-existing of 203, harness 343 / 2 baseline / 2 advisory / 24 skipped. Pipeline failures are unchanged stale workbook-data failures. |
+
+## I-169 — Typography audit: undefined token, cascade conflict, missing weight/size on 4 elements
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ |
+| Closed | 2026-11-30 |
+| Raised | 2026-11-30 (owner review: "study font design in ui spec and mdl dashboard again ... summarize for review", followed by the spec rewrite to a role-based type scale, rev 1.117) |
+| Issue | I-169 in `MDL/log/issue_log.md` (this entry) |
+| Work item | this entry; no dedicated workplan section yet |
+| Spec clause | shared spec §6 rev 1.117 (role-based type scale: size, weight, case, alignment, text-colour, background-pairing per role) |
+| Depends on | none — spec tokens already exist; this is a `render.mjs`-only fix |
+| Description | Auditing every row of the (then size/weight-only) type-scale table against the live CSS found four silent-failure defects, none caused by this session's edits — all pre-existing: (1) `--font-ui` is referenced 3 times (`.seg-btn`, `.curve-c1-ytick`, `.curve-c1-ycap`) but never defined anywhere in `render.mjs` — only `--font` exists, so these 3 rules get an invalid custom property and the font silently falls back to the browser default instead of the Segoe UI stack; worst for the two chart axis-label classes, which visibly mismatch the rest of the UI's font. (2) Four same-specificity `.tf-cnt{}` rules exist; the FIRST correctly sets `font-weight:700` (spec's required weight for the filter count badge) but a LATER rule (which also fixes the size to the correct 10px) sets `font-weight:600` — CSS cascade/source-order means 600 silently wins, violating the spec everywhere a count badge renders. (3) `select.inter-sel`'s BASE rule has no `font-weight` at all; only the narrower `.is-attached` variant sets the required 600 — most native single-selects in the dashboard render at an inherited default weight, not 600. (4) `.pchip b{font-weight:700}` (the panel count chip's NUMBER) sets weight correctly but no `font-size`, so it inherits the parent `.pchip`'s 11px instead of the spec's required 13px — the count number renders the same size as its own label instead of visually standing out. |
+| Change | Owner decision applied: `--font-ui` is defined once in `common/tokens/tokens.css` 1.4.0 and inlined into the delivered HTML. MDL removed its local `--font`, points HTML and SVG text at `var(--font-ui)`, defines all 13 role-size tokens, and applies the font-scale setting. The duplicate count-badge rule was removed; the remaining chip rule has the chip role size and weight 700. Base `select.inter-sel` has weight 600. `.pchip b` uses the chip-count role size. |
+| Fix | `render.mjs` 1.11, `build.mjs` 1.3, `tokens.css` 1.4.0, `tokens.schema.json` 1.4.0, `manifest.json` 1.5.0, spec rev 1.120, `AGENTS.md` 1.27, harness 1.52, MDL harness config 1.6, and both spec copies. |
+| Test | TL046: tokens 179 / 0; welcome 73 / 0; shell 129 / 0; grid 45 / 45; pipeline 96 / 7 pre-existing; render 205 / 217 with 12 pre-existing failures; harness 374 / 2 pre-existing Tier 1 baseline. New assertions 51 and 55 pass; no literal `common/` text in the delivered HTML. |
+
+## I-174 — Welcome phase hold was reduced by work done before the next phase
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ |
+| Closed | 2026-12-01 |
+| Raised | 2026-12-01 (owner-approved visual check after I-173: Reading 300 ms, Checking 67 ms, Building 243 ms) |
+| Issue | I-174 in `MDL/log/issue_log.md` (this entry); common `C-11` in `common/log/issue_log.md` |
+| Work item | this entry; shared plan `common/workplan/Welcome-Page-Workplan.md` (WP-WELCOME-001) |
+| Spec clause | shared spec §3.7.7 rev 1.122 — each phase stays on screen for `phaseMinMs` |
+| Depends on | common `welcome` 1.4.3a |
+| Description | I-173 added `phaseMinMs`, but `report(i)` measured elapsed time since the previous phase began and waited only the remainder. Work done by the host between phases consumed that remainder. In the first visual check, `Checking the data…` appeared for 67 ms and `Building the dashboard…` for 243 ms. The phase list was visible, but two phases did not get their own 300 ms hold. |
+| Change | `welcome.mjs` 1.4.3a: `report(i)` now paints the phase and waits the full `phaseMinMs` before it resolves. No change to MDL's `load` handler or config. |
+| Fix | `common/welcome/welcome.mjs` 1.4.3a, `common/test/welcome.test.mjs` 1.4.3, MDL rebuild. |
+| Test | TL048. Welcome 78 / 0. Visual check: Reading 301 ms, Checking 365 ms, Building 303 ms before the success hold. |
+
+## I-173 — Welcome load phases could flash by invisibly on a fast parse, no minimum visible duration
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ (fix written and self-verified; not yet rebuilt or tested with Node) |
+| Closed | 2026-12-01 |
+| Raised | 2026-12-01 (owner review: "when file is loaded, the page does show automatic check and loading page immediately") |
+| Issue | I-173 in `MDL/log/issue_log.md` (this entry) |
+| Work item | this entry; shared plan `common/workplan/Welcome-Page-Workplan.md` (WP-WELCOME-001) |
+| Spec clause | shared spec §3.7.7 rev 1.122 (new minimum phase visibility rule: `phaseMinMs`, default 300ms, max 2000ms) |
+| Depends on | common `welcome` 1.4.3 (new `report()` contract) |
+| Description | MDL's `load` handler called `report(i)` fire-and-forget, then did its OWN separate `await new Promise(r => setTimeout(r, 0))` — a zero-millisecond yield, not a real pause. For a workbook small or fast enough to parse within one tick, all three phases ("Reading the workbook" → "Checking the data" → "Building the dashboard") completed faster than a human can perceive each one, so the welcome card appeared to jump straight from the drop/check step to the 10-second success hold with no visible load progress — even though the phase list existed and was structurally correct (ARIA states, markup) per the pre-existing spec text. The spec never required a MINIMUM visible duration per phase, only that the phase list and its states exist — a real design gap, not a code bug, since the implementation matched what was written. |
+| Change | Spec §3.7.7 rev 1.122 adds the `phaseMinMs` rule. `common/welcome/welcome.mjs` 1.4.3: added `PHASE_MIN_DEFAULT = 300`, `PHASE_MIN_MAX = 2000`, a `phaseMinMs` config key with validation, and the module's internal `load()` now wraps the project's `report` callback so it returns a Promise that resolves only once `phaseMinMs` has elapsed since the previous phase started. `render.mjs` 1.13: MDL's `load` handler now `await report(i)` for all three phases (was fire-and-forget + its own separate zero-delay wait) — the module's new Promise is what actually enforces the floor; the project no longer needs its own delay logic at all. |
+| Fix | `common/welcome/welcome.mjs` 1.4.3, `MDL/src/render.mjs` rev 1.13, shared spec §3.7.7 rev 1.122 (both copies). |
+| Test | TL048. The requested build and checks ran. The first visual check exposed I-174 because Checking held 67 ms and Building held 243 ms. After I-174, all three phases held for ~300 ms. |
+
+## I-172 — PNG/PDF export generators bypass the theme system, always render the old frozen navy/white design
+
+| Field | Value |
+|---|---|
+| Status | OPEN 🔴 |
+| Raised | 2026-12-01 (found while independently verifying the I-169/I-170/I-171 fixes against the live code — not found or logged by the prior work on those issues) |
+| Issue | I-172 in `MDL/log/issue_log.md` (this entry) |
+| Work item | this entry; no dedicated workplan section yet |
+| Spec clause | shared spec §6 rev 1.121 (SVG and chart text MUST use theme text tokens, not fixed gray fills) and §8.2 assertion 56 — both written for the LIVE interactive chart; neither explicitly says whether the export/print path is in scope, which is itself a gap worth flagging separately |
+| Depends on | none — the live chart's own `CHART()` helper (I-166/T5) and `tvar()` pattern already exist in this same file and could be reused |
+| Description | `curveExportMarkup()` (the Issue Progress S-curve PNG/CSV export) and `matrixReportHTML()` (the matrix table export) both still hard-code literal colours instead of resolving theme tokens: `curveExportMarkup()` sets `headFill='#0F2D52'` (the frozen pre-rework navy) and `headFg='#fff'` for its table header, plus `fill="#6b7785"` for tick-label text and `fill="#fff"` for two background rects; `matrixReportHTML()` reads the LIVE `--navy` value via its own `tvar('--navy','#0F2D52')` helper into `cNavy`, but then pairs it with a literal `color:#fff` (not `cNavy`'s own correctly-designed `--thead-fg` counterpart) on `.ds-table thead th` and `.matrix thead tr.group th`. This is the exact same root-cause pattern already fixed everywhere else in this file by I-168/I-170/I-171 (a `--navy`/white-text pairing whose contrast depends on which theme is active, hard-coded instead of reading the theme-aware `--thead-bg`/`--thead-fg` pair) — just not yet reached, because the earlier fixes only touched the LIVE interactive dashboard, not its PNG/CSV export or printable-report code paths. In `dark`/`ocean`/`presentation` themes, an exported chart or matrix image will still render with the old, unreadable navy-on-navy/white-on-dark-fill combination regardless of which theme the user has selected on screen — the export always looks like the frozen pre-rework light design. |
+| Change | Not yet applied. Planned: replace `headFill='#0F2D52'`/`headFg='#fff'` in `curveExportMarkup()` with `tvar('--thead-bg', '#...')`/`tvar('--thead-fg', '#...')` (the same live-CSS-var-read helper this function already uses for other colours); replace the literal `fill="#6b7785"` tick-text colour and the two `fill="#fff"` background rects with their `tvar()`-resolved equivalents (`--text2`/`--muted`, `--surface`). In `matrixReportHTML()`, replace the hard-coded `color:#fff` on `.ds-table thead th` and `.matrix thead tr.group th` with a `cTheadFg = tvar('--thead-fg', '#...')` variable, mirroring the existing `cNavy`/`cMuted`/`cZebra` pattern already used in that function. |
+| Fix | Not yet written. |
+| Test | Not yet run. |
+
+## I-171 — Remaining text/fill pairs are too close to their backgrounds
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ |
+| Closed | 2026-12-01 |
+| Raised | 2026-12-01 (owner review: 'some are still close to background so it is very hard to read visually') |
+| Issue | I-171 in `MDL/log/issue_log.md`; common C-10 tracks the shared welcome styles |
+| Work item | this entry; spec rev 1.121 |
+| Spec clause | shared spec §6 rev 1.121 (chrome text, matched semantic fill pairs, SVG text tokens) and §8.2 assertion 56 |
+| Depends on | none — all replacement token pairs already exist in `common/tokens/tokens.css` |
+| Description | Several rules still paired text with a similar background. Near-white literal text sat on light chrome surfaces. Warning banners and toasts used `--warn-fg` on `--amber`, which collapsed to 1.00:1 in three themes. Fatal and error toasts used `--on-fill` on raw status fills. `--error-bg` was used as status-bar text. Primary and pressed controls used `--blue` or `--navy` with `--on-fill`. SVG and chart labels used fixed gray fills. Welcome chips, brand text, check marks, and overlay used `--navy`-based pairs. |
+| Change | `render.mjs` 1.12 moves chrome text to `--chrome-fg`, uses matched `-fg`/`-bg` pairs for banners and toasts, uses `--btn-bg` with `--on-fill` for filled controls, uses `--accent` for surface controls, and resolves SVG text through theme tokens. `welcome.css` 1.3.2 uses shared title pairs and verified control pairs. Harness 1.53 and MDL config 1.7 add assertion 56. |
+| Fix | `render.mjs` 1.12, `welcome.css` 1.3.2, common manifest 1.5.1, spec rev 1.121, `AGENTS.md` 1.28, harness 1.53, `test_render.mjs` 1.8, `test_shell.mjs` 1.4, `welcome.test.mjs` 1.4.2. |
+| Test | TL047. Six-theme token pairs and computed selector checks pass; only the known baseline failures remain. |
+
+## I-170 — Heading/value/control text uses --navy, nearly invisible in dark/ocean/presentation themes
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ |
+| Closed | 2026-11-30 |
+| Raised | 2026-11-30 (found while re-drafting the spec's typography role table and checking every text-colour/background pairing against all six live themes — the same discipline that produced I-168) |
+| Issue | I-170 in `MDL/log/issue_log.md` (this entry); common `C-08` / `I-168` follow-up (same root-cause CLASS as I-168, different element set) |
+| Work item | this entry; shared plan `common/workplan/Theme-Rework-Workplan.md` (WP-THEME-001) |
+| Spec clause | shared spec §6 rev 1.118 (role table: `display`, `help-heading`, `section-heading`, `card-title`, `control`'s surface-text option corrected from `--navy` to `--accent`) |
+| Depends on | none — `--accent` already exists and is already AA-safe per theme; no token change needed |
+| Description | `h2{}` (panel title), `h3{}` (chart-card title), `.help-modal .box header h3{}` (modal heading), `.kpi .v{}` (KPI value), `.tf-btn{}` and `.btn-secondary{}` (control text-on-surface state) all set `color:var(--navy)` with their background inherited as `--surface`. In `light`/`sky`/`contrast` this passes AA (5.3-18.5:1) because `--navy` is a genuinely dark, distinct colour in those themes — but in `dark`/`ocean`/`presentation`, `--navy` is redefined to be near-equal in luminance to `--surface` (it means "the chrome/header fill," not "a dark accent for text" in those themes), so the pairing collapses to 1.00-1.15:1 — panel titles, chart-card titles, modal headings, KPI values, and the toolbar/secondary buttons all go nearly unreadable in 3 of 6 themes. This is the exact root-cause CLASS as I-168 (a token whose MEANING changes by theme, hard-wired into a component rule that only checked one meaning) — same bug, different elements, found by applying the same per-theme verification discipline to the rest of the type scale. |
+| Change | `render.mjs` now uses `color:var(--accent)` for `.panel h2`, `.panel-head h3`, `.chart h3`, `.help-modal .box header h3`, `.help-modal .body h4`, `.kpi .v`, `.subkpi .v`, `.btn-secondary`, `.tf-btn`, `.seg button`, `.head-actions .lbl`, and the menu filter trigger. The shared font token is inlined at build time. |
+| Fix | `render.mjs` 1.11, spec rev 1.120, `AGENTS.md` 1.27, harness 1.52, and both spec copies. |
+| Test | TL046: shell 129 / 0; render 205 / 217 with 12 pre-existing failures; harness 374 / 2 pre-existing Tier 1 baseline; assertion 55 and all six-theme colour contracts pass. |
 
 ## I-168 — Table header text/fill used the wrong tokens, unreadable in ocean/presentation, invisible crosshair edge in sky
 
@@ -804,11 +902,11 @@ assumptions and backlog live here too (§6) — they are **not** duplicated in t
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for MDL |
 | ID scheme | `I-nn` (project-scoped, MDL namespace; PPP uses its own `I-nn` sequence — always name the project in cross-references, e.g. "MDL I-71" / "PPP I-83") |
-| IDs used | I-01 … I-96, I-97 … I-168 plus I-62a |
-| Next free ID | **I-169** |
+| IDs used | I-01 … I-96, I-97 … I-174 plus I-62a |
+| Next free ID | **I-175** |
 | Retired source (read-only history) | `MDL-Dashboard-Workplan-v0.3.md` §12 @ git `ed1b6c9` — do not edit; it does not reset ID allocation |
 | Related sources | `MDL/MDL-Dashboard-Workplan.md` (spec & build) · `Dashboard-UI-Design-Spec.md` (UI standard) · `PPP/PPP-Dashboard-Workplan.md` (PPP issue set) |
-| Row count | 133 register rows plus 41 per-issue sections above |
+| Row count | 134 register rows plus 42 per-issue sections above |
 
 **How to read this log**
 
@@ -871,7 +969,7 @@ All ten codes are listed, zero counts included (§26.3).
 
 | Code | Count | IDs |
 |---|---|---|
-| `OPEN` 🔴 | 3 | I-119, I-120, I-121 |
+| `OPEN` 🔴 | 4 | I-119, I-120, I-121, I-172 |
 | `IN_PROGRESS` 🟣 | 1 | I-116 |
 | `DEFERRED` ⏸️ | 0 | — |
 | `DEFERRED_STUDY` 🔍 | 0 | — |
@@ -879,9 +977,9 @@ All ten codes are listed, zero counts included (§26.3).
 | `WONT_IMPLEMENT` ⛔ | 0 | — |
 | `OPEN_PARTIAL` 🟠 | 0 | — |
 | `APPROVED` 🔵 | 0 | — |
-| `RESOLVED` ✅ | 158 | I-168 (header text/fill root-cause fix, 2026-11-28), I-167 (crosshair contract, 2026-11-28), I-166 (theme rework, 2026-11-28), I-165 (welcome 1.2.0 two-column card, 2026-11-27), I-164 (welcome page adoption, 2026-11-26), I-163, I-162, I-161, I-160, I-159, I-158, I-157, I-156, I-155, I-154, I-153, I-152, I-151, I-150, I-149, I-148, I-147, I-146, I-145, I-144, I-143, I-142, I-141, I-140, I-139, I-138, I-137 (S-curve panel, 2026-11-23), I-136 (Issue Progress panel conformance, 2026-11-22), I-135 (sidebar toggle page layout, 2026-11-21), I-134 (matrix table outer border and corners, 2026-11-21), I-133 (universal tool gaps and single matrix border, 2026-11-21), I-132 (matrix tool row alignment, 2026-11-21), I-131 (fixed tooltip label column, 2026-11-21), I-130 (general hover-window value alignment, 2026-11-21), I-129 (KPI hover windows, 2026-11-21), I-128 (footer metadata moved into the status bar, 2026-11-21), I-127 (bottom status bar aligned with the UI spec, 2026-11-20), I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20), I-125 (shared table crosshair, 2026-11-20), I-124 (matrix fit and rounded container, 2026-11-20), I-123 (matrix full width and no inner scrollbars, 2026-11-20), I-122 (content body vertical scrolling, 2026-11-20), I-35 (left sidebar, owner-approved shell, 2026-11-20), I-117 (V-23 column scope, 2026-10-24), I-118 (V-19 calculated columns, 2026-10-24), I-71 (canonical text-action class — PPP migrated, 2026-10-21), I-94 (scope labelling, 2026-10-20), I-89, I-90, I-95, I-96 (closed 2026-10-17), I-101, I-102, I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19), I-114 (filter vocabulary + panel-local rule filter, 2026-10-20) and all other issues |
+| `RESOLVED` ✅ | 163 | I-174 (welcome phase hold after paint, 2026-12-01), I-173 (welcome load-phase minimum visibility, 2026-12-01), I-171 (remaining text/fill contrast, 2026-12-01), I-170 (surface text colours, 2026-11-30), I-169 (typography contract, 2026-11-30), I-168 (header text/fill root-cause fix, 2026-11-28), I-167 (crosshair contract, 2026-11-28), I-166 (theme rework, 2026-11-28), I-165 (welcome 1.2.0 two-column card, 2026-11-27), I-164 (welcome page adoption, 2026-11-26), I-163, I-162, I-161, I-160, I-159, I-158, I-157, I-156, I-155, I-154, I-153, I-152, I-151, I-150, I-149, I-148, I-147, I-146, I-145, I-144, I-143, I-142, I-141, I-140, I-139, I-138, I-137 (S-curve panel, 2026-11-23), I-136 (Issue Progress panel conformance, 2026-11-22), I-135 (sidebar toggle page layout, 2026-11-21), I-134 (matrix table outer border and corners, 2026-11-21), I-133 (universal tool gaps and single matrix border, 2026-11-21), I-132 (matrix tool row alignment, 2026-11-21), I-131 (fixed tooltip label column, 2026-11-21), I-130 (general hover-window value alignment, 2026-11-21), I-129 (KPI hover windows, 2026-11-21), I-128 (footer metadata moved into the status bar, 2026-11-21), I-127 (bottom status bar aligned with the UI spec, 2026-11-20), I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20), I-125 (shared table crosshair, 2026-11-20), I-124 (matrix fit and rounded container, 2026-11-20), I-123 (matrix full width and no inner scrollbars, 2026-11-20), I-122 (content body vertical scrolling, 2026-11-20), I-35 (left sidebar, owner-approved shell, 2026-11-20), I-117 (V-23 column scope, 2026-10-24), I-118 (V-19 calculated columns, 2026-10-24), I-71 (canonical text-action class — PPP migrated, 2026-10-21), I-94 (scope labelling, 2026-10-20), I-89, I-90, I-95, I-96 (closed 2026-10-17), I-101, I-102, I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19), I-114 (filter vocabulary + panel-local rule filter, 2026-10-20) and all other issues |
 | `ALIGNED` 🔗 | 1 | I-115 |
-| **Total** | **158** | I-01 … I-96, I-97 … I-168 + I-62a |
+| **Total** | **164** | I-01 … I-96, I-97 … I-174 + I-62a |
 
 One issue is `ALIGNED`: **I-115** (shared floating-panel ordering) — now closed and carrying a matching
 workplan entry (`MDL/MDL-Dashboard-Workplan.md` §4.0.1 item 7) plus a normative clause in the shared spec
@@ -930,8 +1028,13 @@ verification 2026-10-18**, and **I-115 and I-94 were closed on verification 2026
 | 29 | **I-162** | 🟠 High | Harness ground truth and L3 table discovery do not match MDL defaults | RESOLVED ✅ — 2026-11-25 | — | Done — see per-issue section. |
 | 30 | **I-163** | 🟠 High | Validation Rules resize alignment and header-label minimum width | RESOLVED ✅ — 2026-11-25 | — | Done — see per-issue section. |
 | 31 | **I-166** | 🟡 Medium | Theme system: chrome surfaces painted one navy fill; Sky/Ocean/Presentation near-identical darks; no welcome theme control | IN_PROGRESS 🟣 — Raised 2026-11-28 | common `C-08`, common `tokens` 1.0.0, welcome 1.4.0 | Run `node common/test/tokens.test.mjs` and the harness; confirm no regression beyond the existing baseline. |
+| 32 | **I-169** | 🟡 Medium | Typography: --font-ui undefined, .tf-cnt weight conflict, select.inter-sel missing weight, .pchip b missing size | RESOLVED ✅ — 2026-11-30 | spec §6 rev 1.120, common C-09 | Done — shared token, role sizes, duplicate rule removed, select weight and chip-count size applied. |
+| 33 | **I-170** | 🟠 High | h2/h3/.kpi .v/.tf-btn/.btn-secondary use --navy text on --surface, nearly invisible in dark/ocean/presentation | RESOLVED ✅ — 2026-11-30 | spec §6 rev 1.120, common `C-08` / I-168 follow-up | Done — surface text uses `--accent` in all affected rules. |
+| 34 | **I-171** | 🟠 High | Remaining text/fill pairs are too close to their backgrounds | RESOLVED ✅ — 2026-12-01 | spec rev 1.121, common C-10 | Done — theme text tokens, matched semantic pairs, verified control fills, and computed harness checks. |
+| 35 | **I-172** | 🟡 Medium | PNG/PDF export generators bypass the theme system, always render the old frozen navy/white design | OPEN 🔴 — Raised 2026-12-01 | spec §6 rev 1.121, §8.2 assertion 56 (written for the live chart only, not export) | Replace the literal `headFill`/`headFg`/tick-text/background hex colours in `curveExportMarkup()` and the hard-coded `color:#fff` in `matrixReportHTML()` with `tvar()`-resolved `--thead-bg`/`--thead-fg` (and `--text2`/`--muted`/`--surface` where relevant), mirroring the pattern those two functions already use for other colours. |
+| 36 | **I-174** | 🟠 High | Welcome phase hold was reduced by work done before the next phase | RESOLVED ✅ — 2026-12-01 | common C-11; follow-up to I-173 | Done — `report(i)` paints the phase and waits the full `phaseMinMs` before it resolves. |
 
-**Open:** I-119, I-120, I-121 · **Deferred:** I-35 · **Resolved:** all other 157, including **I-164 (welcome page adoption, 2026-11-26)**, **I-163 (Validation Rules resize alignment, 2026-11-25)**, **I-162 (harness ground truth and L3 sweep, 2026-11-25)**, **I-161 (one zebra token, 2026-11-25)**, **I-160 (two-panel Validation redesign, 2026-11-25)**, **I-159 … I-151 (Overdue List conformance, 2026-11-25)**, **I-150 (chart column centers align with attached-table headers, 2026-11-25)**, **I-149 (one table-header design for every table type, 2026-11-24)**, **I-148 (attached-table CSV and Y-axis caption typography, 2026-11-24)**, **I-147 (attached-table gap, fit and themed header fill, 2026-11-24)**, **I-146 (general two-row chart head, 2026-11-24)**, **I-145 (time-bar fill aligned with the thumbs, 2026-11-23)**, **I-144 (MDL time bar aligned with the Sub reference, 2026-11-23)**, **I-143 … I-137 (Issue Progress S-curve panel, 2026-11-23)**, **I-136 (Issue Progress panel conformance, 2026-11-22)**, **I-135 (sidebar toggle page layout, 2026-11-21)**, **I-134 (matrix table outer border and corners, 2026-11-21)**, **I-133 (universal tool gaps and single matrix border, 2026-11-21)**, **I-132 (matrix tool row alignment, 2026-11-21)**, **I-131 (fixed tooltip label column, 2026-11-21)**, **I-130 (general hover-window value alignment, 2026-11-21)**, **I-129 (KPI hover windows, 2026-11-21)**, **I-128 (footer metadata moved into the status bar, 2026-11-21)**, **I-127 (bottom status bar aligned with the UI spec, 2026-11-20)**, **I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20)**, **I-125 (shared table crosshair, 2026-11-20)**, **I-124 (matrix fit and rounded container, 2026-11-20)**, **I-123 (matrix full width and no inner scrollbars, 2026-11-20)**, **I-122 (content body vertical scrolling, 2026-11-20)**, **I-117 and I-118 (V-23 and V-19 rule scope, 2026-10-24)**, **I-116 (split-header standardisation, closed 2026-10-21)**, I-89, I-90, I-95 and I-96 (closed 2026-10-17), I-101, I-102 + I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19) and **I-114 (filter vocabulary + panel-local rule filter, 2026-10-20)**.
+**Open:** I-119, I-120, I-121 · **Deferred:** I-35 · **Resolved:** all other 161, including **I-174 (welcome phase hold after paint, 2026-12-01)**, **I-173 (welcome load-phase minimum visibility, 2026-12-01)**, **I-171 (remaining text/fill contrast, 2026-12-01)**, **I-170 (surface text colours, 2026-11-30)**, **I-169 (typography contract, 2026-11-30)**, **I-164 (welcome page adoption, 2026-11-26)**, **I-163 (Validation Rules resize alignment, 2026-11-25)**, **I-162 (harness ground truth and L3 sweep, 2026-11-25)**, **I-161 (one zebra token, 2026-11-25)**, **I-160 (two-panel Validation redesign, 2026-11-25)**, **I-159 … I-151 (Overdue List conformance, 2026-11-25)**, **I-150 (chart column centers align with attached-table headers, 2026-11-25)**, **I-149 (one table-header design for every table type, 2026-11-24)**, **I-148 (attached-table CSV and Y-axis caption typography, 2026-11-24)**, **I-147 (attached-table gap, fit and themed header fill, 2026-11-24)**, **I-146 (general two-row chart head, 2026-11-24)**, **I-145 (time-bar fill aligned with the thumbs, 2026-11-23)**, **I-144 (MDL time bar aligned with the Sub reference, 2026-11-23)**, **I-143 … I-137 (Issue Progress S-curve panel, 2026-11-23)**, **I-136 (Issue Progress panel conformance, 2026-11-22)**, **I-135 (sidebar toggle page layout, 2026-11-21)**, **I-134 (matrix table outer border and corners, 2026-11-21)**, **I-133 (universal tool gaps and single matrix border, 2026-11-21)**, **I-132 (matrix tool row alignment, 2026-11-21)**, **I-131 (fixed tooltip label column, 2026-11-21)**, **I-130 (general hover-window value alignment, 2026-11-21)**, **I-129 (KPI hover windows, 2026-11-21)**, **I-128 (footer metadata moved into the status bar, 2026-11-21)**, **I-127 (bottom status bar aligned with the UI spec, 2026-11-20)**, **I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20)**, **I-125 (shared table crosshair, 2026-11-20)**, **I-124 (matrix fit and rounded container, 2026-11-20)**, **I-123 (matrix full width and no inner scrollbars, 2026-11-20)**, **I-122 (content body vertical scrolling, 2026-11-20)**, **I-117 and I-118 (V-23 and V-19 rule scope, 2026-10-24)**, **I-116 (split-header standardisation, closed 2026-10-21)**, I-89, I-90, I-95 and I-96 (closed 2026-10-17), I-101, I-102 + I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19) and **I-114 (filter vocabulary + panel-local rule filter, 2026-10-20)**.
 
 ### 4.2 Code verification (2026-10-17)
 

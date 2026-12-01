@@ -1,3 +1,5 @@
+// Revision 1.53 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 — assertion 56 adds computed text-contrast checks on real selectors in all six themes (cfg.contrastUsage).
+// Revision 1.52 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 — assertion 51 checks strict standalone text; assertion 55 checks the shared font token, MDL role sizes, fixed ticks, and the font-scale control (cfg.typography).
 // Revision 1.51 | 2026-11-28 | CodeBuddy (AI) | Crosshair probe closure — read CSS color() alpha, accept computed 2px inset order, scope the row-head check to the active row, and verify the pinned strong tier.
 // Revision 1.50 | 2026-11-28 | CodeBuddy (AI) | Spec rev 1.116 — Tier 5 checks ArrowRight cell movement and pinned-cell tint; Tier 8 sets data-theme on <body> as well as <html>.
 // Revision 1.49 | 2026-11-28 | AWS Quick (AI) | Spec rev 1.115 — lintTableCrosshair() (Tier 5) extended for generic .ds-table
@@ -217,9 +219,24 @@ async function runTier1(cfg) {
     const want = cfg.welcome.pin || commonVersion;
     ok('51 common-version meta present', !!meta);
     ok('51 common-version equals manifest (or pin)', !!meta && meta[1] === want, `html ${meta?.[1]} / want ${want}`);
-    ok('51 no reference to common/ in the delivered HTML',
-      !/(?:href|src)=["'][^"']*\bcommon\//i.test(html) && !/\bimport\s[^;]*['"][^'"]*\bcommon\//.test(html) && !/fetch\(\s*['"][^'"]*\bcommon\//.test(html));
+    ok('51 no literal common/ text in the delivered HTML', !html.includes('common/'));
   } else skipped('51 common-version (no welcome config)');
+  // §6 / §8.2 assertion 55 — gated by cfg.typography. Static checks keep Tier 1 offline.
+  if (cfg.typography) {
+    const roles = ['display','title','title-sub','help-heading','section-heading','card-title','body','control','caption','chip','chip-count','tick','meta'];
+    ok('55 shared --font-ui stack is inlined', /--font-ui:\s*'Segoe UI',\s*system-ui,\s*-apple-system,\s*'Inter'/.test(html));
+    ok('55 all 13 role-size tokens exist', roles.every(r => html.includes(`--fs-${r}:`)));
+    ok('55 scaled role sizes reference --font-scale', /font-size:calc\(var\(--fs-body\) \* var\(--font-scale\)\)/.test(html)
+      && /font-size:calc\(var\(--fs-control\) \* var\(--font-scale\)\)/.test(html)
+      && /font-size:calc\(var\(--fs-chip\) \* var\(--font-scale\)\)/.test(html));
+    ok('55 tick sizes stay fixed', /font-size:var\(--fs-tick\)/.test(html) && !/--fs-tick[^;}]*font-scale/.test(html));
+    ok('55 line heights are not rescaled', !/line-height:[^;}]*font-scale/.test(html));
+    ok('55 SVG text resolves --font-ui', /const F\s*=\s*'style="font-family:var\(--font-ui\)"';/.test(html));
+    ok('55 MDL font-scale control exists', /data-setting="fontScale"/.test(html)
+      && /value="small"/.test(html) && /value="normal"/.test(html) && /value="large"/.test(html));
+    ok('55 font scale applies on load and repaint', (html.match(/applyShellPrefs\(\)/g)||[]).length >= 8
+      && /document\.body\.dataset\.fontScale\s*=\s*fontScale/.test(html));
+  } else skipped('55 typography (not configured)');
 }
 
 // ── Tier 2: dashboard shell checks (spec §3.1, no data loaded) ────────────────
@@ -3713,7 +3730,7 @@ async function lintWelcome(page, cfg, workbookPath) {
   } else skipped('49 load phases (loadCheck off or no workbook)');
   // 50 — static rules on the delivered HTML
   const html = readFileSync(cfg.htmlPath, 'utf8');
-  const block = (html.match(/\/\* ===== common\/welcome\/welcome\.css[\s\S]*?(?=\/\* ===== |<\/style>)/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
+  const block = (html.match(/\/\* ===== (?:common|shared)\/welcome\/welcome\.css[\s\S]*?(?=\/\* ===== |<\/style>)/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
   ok('50 inlined welcome CSS found', block.length > 0);
   ok('50 welcome CSS has no literal colour', !/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(/.test(block));
   ok('50 welcome CSS has no min-height override', !/min-height/.test(block));
@@ -3810,6 +3827,21 @@ const THEME_PAIRS_DEFAULT = [
 async function lintThemes(page, cfg) {
   const t = cfg.themes; if (!t) { skipped('Tier 8 theme system (§18.4) — no themes config'); return; }
   console.log('\n── Tier 8: §18.4 theme system — AA contrast per theme ──────────────');
+  const cu = cfg.contrastUsage;
+  if (cu) {
+    const html = readFileSync(cfg.htmlPath, 'utf8');
+    const noChromeLiteral = !html.includes('rgba(255,255,255,.8)') && !html.includes('rgba(232,237,243,.82)');
+    const semanticPairs = /\.sys-banner-item\.warn\{background:var\(--warn-bg\);color:var\(--warn-fg\)\}/.test(html)
+      && /\.sys-banner-item\.fatal\{background:var\(--error-bg\);color:var\(--error-fg\)\}/.test(html)
+      && /\.toast-success\{background:var\(--ok-bg\);color:var\(--ok-fg\)\}/.test(html)
+      && /\.toast-info\{background:var\(--soft\);color:var\(--text2\)\}/.test(html)
+      && /\.toast-warning\{background:var\(--warn-bg\);color:var\(--warn-fg\)\}/.test(html)
+      && /\.toast-error\{background:var\(--error-bg\);color:var\(--error-fg\)\}/.test(html);
+    const noFixedSvgText = !/fill="#2b3440"|fill="#68727d"|fill="#C62828"/.test(html);
+    ok('56 no near-white literal text on chrome', noChromeLiteral);
+    ok('56 semantic banner and toast pairs are matched', semanticPairs);
+    ok('56 no fixed SVG text fills', noFixedSvgText);
+  }
   const themes = t.list || ['light', 'dark', 'sky', 'ocean', 'presentation', 'contrast'];
   const pairs = t.pairs || THEME_PAIRS_DEFAULT;
   for (const theme of themes) {
@@ -3832,6 +3864,40 @@ async function lintThemes(page, cfg) {
       return out;
     }, { theme, pairs });
     for (const r of results) ok(`${theme}: ${r.label} (${r.fg} on ${r.bg}) >= ${r.min}:1`, r.ratio != null && r.ratio >= r.min, r.ratio != null ? `${r.ratio.toFixed(2)}:1` : 'unresolved');
+    if (cu) {
+      const min = typeof cu.minRatio === 'number' ? cu.minRatio : 4.5;
+      const selectors = cu.selectors || ['.ttl-stack .sub', '.status-bar .sb-right', '.status-bar .sb-err', '.sys-banner-item.warn', '.sys-banner-item.fatal', '.btn-primary', '.seg button.on', '.chart h3', '.kpi .v'];
+      const measured = await page.evaluate(({ theme, selectors, min }) => {
+        const prev = document.documentElement.dataset.theme;
+        const prevBody = document.body.dataset.theme;
+        document.documentElement.dataset.theme = theme;
+        document.body.dataset.theme = theme;
+        const parseC = s => { const m = String(s || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; const q = m[1].split(',').map(parseFloat); return { r: q[0], g: q[1], b: q[2], a: q[3] === undefined ? 1 : q[3] }; };
+        const blend = (f, b, a) => ({ r: f.r * a + b.r * (1 - a), g: f.g * a + b.g * (1 - a), b: f.b * a + b.b * (1 - a), a: 1 });
+        const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+        const ratio = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); };
+        const bgOf = el => { const layers = []; let n = el;
+          while (n) { const c = parseC(getComputedStyle(n).backgroundColor); if (c && c.a > 0.001) layers.unshift(c); if (c && c.a >= 0.999) break; n = n.parentElement; }
+          let bg = { r: 255, g: 255, b: 255, a: 1 }; for (const c of layers) bg = blend(c, bg, c.a); return bg; };
+        const out = [];
+        for (const sel of selectors) for (const el of document.querySelectorAll(sel)) {
+          const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          const rect = el.getBoundingClientRect(); if (!rect.width && !rect.height) continue;
+          const fgc = parseC(cs.color); if (!fgc) continue;
+          const bg = bgOf(el); const op = parseFloat(cs.opacity);
+          const alpha = Math.max(0, Math.min(1, (fgc.a === undefined ? 1 : fgc.a) * (Number.isFinite(op) ? op : 1)));
+          const r = ratio(blend(fgc, bg, alpha), bg);
+          const label = ((el.textContent || '').replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '').slice(0, 24);
+          out.push({ selector: sel, label, ratio: +r.toFixed(2), ok: r >= min });
+        }
+        document.documentElement.dataset.theme = prev;
+        document.body.dataset.theme = prevBody;
+        return out;
+      }, { theme, selectors, min });
+      const bad = measured.filter(r => !r.ok);
+      ok(`${theme}: 56 computed text contrast >= ${min}:1`, measured.length > 0 && bad.length === 0,
+        measured.length ? JSON.stringify(bad.slice(0, 8)) : 'no listed element rendered');
+    }
   }
   if (cfg.welcome) {
     const html = readFileSync(cfg.htmlPath, 'utf8');
