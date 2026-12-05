@@ -1,3 +1,5 @@
+// Revision 1.23 | 2026-12-04 | Codex | UI spec §§6, 8.2 / I158 — enable the shared role checks and state explicitly that Sub does not require the MDL-only fontScale Settings control.
+// Revision 1.22 | 2026-12-04 | Codex | Enable Tier 7 welcome checks, Tier 8 six-theme checks and shared typography checks for Sub.
 // Revision 1.21 | 2026-11-14 | CodeBuddy (AI) | I133 / spec rev 1.76 — the C3 Breakdown chart moved from Overview to the new `Breakdown` page (three independent panels). `buttonHeights.pages` and `c1.tableCrosshair.pages` gain `Breakdown` between `Overview` and `Submittals`. The stale `c3.boardSelector` / `.c3-board` selectors stay unchanged as the known separate defect. No existing assertion was weakened.
 // Revision 1.20 | 2026-11-14 | CodeBuddy (AI) | §4.2 rev 1.75 — `c3.columnSync` gains `bandSelector`, `centreLineSelector` and `gridSelector`. Tier 5 `lintC3ColumnSync()` checks ONE hidden band and ONE hidden centre line per Bar card, DOM order behind / above the bars, the shared active grid track, no computed border on the active bar, and hide-on-leave. C1 selectors are unchanged.
 // Revision 1.19 | 2026-11-14 | CodeBuddy (AI) | §4.2 rev 1.74 / I131 — `c3.columnSync` is a new config-gated Tier 5 block for the general chart ↔ attached-table column sync. It drives bar → table, table → bar, one shared `.col-active` id per card, card independence, tooltip gating, no competing `.col-hover` and clear-on-leave. `c3.nativeTable` keeps its selectors, `c1.tableCrosshair` keeps its C1 page sweep, and the stale `.c3-board` selector stays unchanged.
@@ -295,5 +297,19 @@ export default {
       { name: 'C4 Turnaround', selector: '.c4-chart', snap: false, cursor: 'crosshair' },
     ],
     kpi: { name: 'KPI card', selector: '.kpi-card', snap: false, cursor: 'help' },
+  },
+  welcome: {
+    mode: 'confirm',
+    files: 2,
+    doneDwellMs: 0,
+    forbiddenText: ['TWRP C3B2'],
+    loadCheck: true,
+    expect: { logo: true, description: true, checks: 3, footerVersion: 'Sub Dashboard', themePickerFont: true },
+  },
+  themes: {},
+  typography: { fontScale: false },
+  contrastUsage: {
+    minRatio: 4.5,
+    selectors: ['.ttl-stack .sub', '.status-bar', '.btn-primary', '.panel-head h2', '.kpi-card .v', '.sc-axis', '.sc-leg-t', '.sc-barval'],
   },
 };

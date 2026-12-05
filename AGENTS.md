@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.30 | 2026-12-02 | CodeBuddy (AI) | **§18.1 / §18.7 welcome font and button governance.** Common C-14 removes the last welcome `font:inherit` controls; welcome 1.4.4 uses `--font-ui` directly on Help, Details and remove controls. Harness 1.57 checks those declarations, the governing host `.btn` base and computed `Open now` geometry. PPP I-115 and MDL I-175 adopt the shared base. |
+| 1.29 | 2026-12-02 | CodeBuddy (AI) | **§18.8 layout setting closure.** Spec rev 1.123 removes the stale §3.3 sentence that sent the layout toggle to the menu bar. Harness 1.55 implements assertion 27. PPP I-102 is closed by removing the rejected menu-bar KPI-density toggle and adopting the 6 / 3 / 2 KPI grid. |
 | 1.28 | 2026-12-01 | CodeBuddy (AI) | **§18.2 / §18.4 — text contrast closure.** Spec rev 1.121 moves title text to `--chrome-fg`, requires matched semantic fill pairs, requires theme tokens for SVG text, and adds assertion 56 for computed contrast checks. MDL I-171 and common C-10 close the delivered defects. |
 | 1.27 | 2026-11-30 | CodeBuddy (AI) | **§18.1 / §18.3 — shared font source and mandatory MDL font scale.** §18.1 uses the exact shared `--font-ui` stack. §18.3 names the active source `common/tokens/tokens.css` instead of the retired `common/universal_ui_design.css`. Spec rev 1.120 requires MDL to offer `fontScale`. |
 | 1.1 | 2026-10-17 | Codex | Clarified cross-project issue record fields, status codes, lifecycle transitions, ID scope, and legacy-log preservation. |

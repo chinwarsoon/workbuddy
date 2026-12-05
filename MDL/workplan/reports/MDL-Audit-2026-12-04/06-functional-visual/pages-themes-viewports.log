@@ -1,0 +1,305 @@
+{
+  "workbook": "TWRP C3B2 - Master Document List.xlsx",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 880,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "themes": [
+    "light",
+    "dark",
+    "sky",
+    "ocean",
+    "presentation",
+    "contrast"
+  ],
+  "rows": [
+    {
+      "section": "page-viewport",
+      "viewport": "desktop",
+      "page": "Overview",
+      "activeLabel": "Overview",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "screenshot": "page-overview-desktop.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "desktop",
+      "page": "Progress",
+      "activeLabel": "Progress",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "screenshot": "page-progress-desktop.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "desktop",
+      "page": "Overdue",
+      "activeLabel": "Overdue",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "screenshot": "page-overdue-desktop.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "desktop",
+      "page": "Validation",
+      "activeLabel": "Validation",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "screenshot": "page-validation-desktop.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "desktop",
+      "page": "Documents",
+      "activeLabel": "Documents",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 1440,
+      "innerWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "screenshot": "page-documents-desktop.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "tablet",
+      "page": "Overview",
+      "activeLabel": "Overview",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 880,
+      "innerWidth": 880,
+      "bodyScrollWidth": 880,
+      "screenshot": "page-overview-tablet.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "tablet",
+      "page": "Progress",
+      "activeLabel": "Progress",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 880,
+      "innerWidth": 880,
+      "bodyScrollWidth": 880,
+      "screenshot": "page-progress-tablet.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "tablet",
+      "page": "Overdue",
+      "activeLabel": "Overdue",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 880,
+      "innerWidth": 880,
+      "bodyScrollWidth": 880,
+      "screenshot": "page-overdue-tablet.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "tablet",
+      "page": "Validation",
+      "activeLabel": "Validation",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 880,
+      "innerWidth": 880,
+      "bodyScrollWidth": 880,
+      "screenshot": "page-validation-tablet.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "tablet",
+      "page": "Documents",
+      "activeLabel": "Documents",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 880,
+      "innerWidth": 880,
+      "bodyScrollWidth": 880,
+      "screenshot": "page-documents-tablet.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "mobile",
+      "page": "Overview",
+      "activeLabel": "Overview",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "bodyScrollWidth": 390,
+      "screenshot": "page-overview-mobile.png",
+      "errors": []
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "mobile",
+      "page": "Progress",
+      "activeLabel": "Progress",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "bodyScrollWidth": 390,
+      "screenshot": "page-progress-mobile.png",
+      "errors": [
+        "Error: <rect> attribute width: A negative value is not valid. (\"-0.4\")"
+      ]
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "mobile",
+      "page": "Overdue",
+      "activeLabel": "Overdue",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "bodyScrollWidth": 390,
+      "screenshot": "page-overdue-mobile.png",
+      "errors": [
+        "Error: <rect> attribute width: A negative value is not valid. (\"-0.4\")"
+      ]
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "mobile",
+      "page": "Validation",
+      "activeLabel": "Validation",
+      "visiblePanels": 2,
+      "kpiColumns": null,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "bodyScrollWidth": 390,
+      "screenshot": "page-validation-mobile.png",
+      "errors": [
+        "Error: <rect> attribute width: A negative value is not valid. (\"-0.4\")"
+      ]
+    },
+    {
+      "section": "page-viewport",
+      "viewport": "mobile",
+      "page": "Documents",
+      "activeLabel": "Documents",
+      "visiblePanels": 1,
+      "kpiColumns": null,
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "bodyScrollWidth": 390,
+      "screenshot": "page-documents-mobile.png",
+      "errors": [
+        "Error: <rect> attribute width: A negative value is not valid. (\"-0.4\")"
+      ]
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "light",
+      "bodyBg": "rgb(243, 245, 248)",
+      "bodyFg": "rgb(30, 39, 51)",
+      "chromeBg": "rgb(243, 245, 248)",
+      "theadBg": "#EEF2F7",
+      "theadFg": "#33414F",
+      "screenshot": "theme-light.png",
+      "errors": []
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "dark",
+      "bodyBg": "rgb(15, 23, 34)",
+      "bodyFg": "rgb(230, 237, 245)",
+      "chromeBg": "rgb(15, 23, 34)",
+      "theadBg": "#0B2036",
+      "theadFg": "#E8EDF3",
+      "screenshot": "theme-dark.png",
+      "errors": []
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "sky",
+      "bodyBg": "rgb(234, 244, 252)",
+      "bodyFg": "rgb(23, 50, 74)",
+      "chromeBg": "rgb(234, 244, 252)",
+      "theadBg": "#BFE1F8",
+      "theadFg": "#0E2338",
+      "screenshot": "theme-sky.png",
+      "errors": []
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "ocean",
+      "bodyBg": "rgb(7, 33, 31)",
+      "bodyFg": "rgb(227, 247, 241)",
+      "chromeBg": "rgb(7, 33, 31)",
+      "theadBg": "#052320",
+      "theadFg": "#D7F3EC",
+      "screenshot": "theme-ocean.png",
+      "errors": []
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "presentation",
+      "bodyBg": "rgb(10, 10, 10)",
+      "bodyFg": "rgb(251, 243, 233)",
+      "chromeBg": "rgb(10, 10, 10)",
+      "theadBg": "#000000",
+      "theadFg": "#FBF3E9",
+      "screenshot": "theme-presentation.png",
+      "errors": []
+    },
+    {
+      "section": "theme",
+      "viewport": "desktop",
+      "theme": "contrast",
+      "bodyBg": "rgb(255, 255, 255)",
+      "bodyFg": "rgb(0, 0, 0)",
+      "chromeBg": "rgb(255, 255, 255)",
+      "theadBg": "#001526",
+      "theadFg": "#FFFFFF",
+      "screenshot": "theme-contrast.png",
+      "errors": []
+    }
+  ]
+}

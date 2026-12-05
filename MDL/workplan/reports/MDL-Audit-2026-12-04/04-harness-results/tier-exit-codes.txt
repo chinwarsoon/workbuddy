@@ -1,0 +1,8 @@
+﻿tier-1|exit=1
+tier-2|exit=0
+tier-3|exit=0
+tier-4|exit=0
+tier-5|exit=0
+tier-6|exit=0
+tier-7|exit=0
+tier-8|exit=1

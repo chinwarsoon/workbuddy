@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "APP_VERSION": "1.9",
+    "statusBar": null,
+    "welcomeFooter": "3.7.2",
+    "commonMeta": "1.5.5"
+  },
+  "commonManifest": {
+    "version": "1.5.5",
+    "allVersions": [
+      [
+        "version",
+        "1.5.5"
+      ],
+      [
+        "modules.0.version",
+        "1.4.1"
+      ],
+      [
+        "modules.1.version",
+        "1.4.6"
+      ]
+    ]
+  },
+  "knowledge": {
+    "version": "1.0.13",
+    "metadataVersion": "1.9",
+    "metadataDate": "2026-12-04",
+    "totalResolved": 170
+  },
+  "spec": {
+    "root": null,
+    "bundled": null
+  },
+  "harness": {
+    "harness": "1.72",
+    "mdlConfig": "1.9"
+  },
+  "records": {
+    "mainWorkplan": "1.25",
+    "auditWorkplan": "0.8",
+    "issueLog": null,
+    "testLog": null,
+    "updateLog": null
+  }
+}

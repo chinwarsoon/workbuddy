@@ -1,0 +1,33 @@
+{
+  "exports": [
+    {
+      "name": "xlsx",
+      "suggested": "TWRP-C3B2_all-tables_2026-12-05.xlsx",
+      "file": "xlsx__TWRP-C3B2_all-tables_2026-12-05.xlsx",
+      "bytes": 508710,
+      "head": "504b030414000008"
+    },
+    {
+      "name": "overdue-csv",
+      "suggested": "TWRP-C3B2_Overdue_2026-12-05.csv",
+      "file": "overdue-csv__TWRP-C3B2_Overdue_2026-12-05.csv",
+      "bytes": 47150,
+      "head": "efbbbf50726f6c6f"
+    },
+    {
+      "name": "validation-csv",
+      "suggested": "TWRP-C3B2_issue-list_2026-12-05.csv",
+      "file": "validation-csv__TWRP-C3B2_issue-list_2026-12-05.csv",
+      "bytes": 2346621,
+      "head": "efbbbf4572726f72"
+    },
+    {
+      "name": "curve-png",
+      "suggested": "TWRP-C3B2_Issue-Progress_2026-12-05.png",
+      "file": "curve-png__TWRP-C3B2_Issue-Progress_2026-12-05.png",
+      "bytes": 290632,
+      "head": "89504e470d0a1a0a"
+    }
+  ],
+  "errors": []
+}

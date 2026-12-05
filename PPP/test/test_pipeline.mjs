@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseXlsx, parseCSV } from '../src/xlsx-reader.mjs';
 import { parseCodeSheet, findLookupColumns, buildFieldToCol, toDate, buildModel, validate } from '../src/pipeline.mjs';
-import { buildDashboard, deriveView, render, STATE, CHART, svgHBar, svgPie, topN } from '../src/render.mjs';
+import { buildDashboard, deriveView, render, renderCodeMap, STATE, CHART, svgHBar, svgPie, topN } from '../src/render.mjs';
 
 const XLSX = path.resolve('TWRP C3B2 - Procurement Package Plan.xlsx');
 
@@ -381,16 +381,16 @@ try {
   line('non-empty writes: ' + filled.map(w => `${w.id}(${w.len})`).join(' '));
   // real element ids that the renderers are expected to populate
   const chartIds = ['statusChart', 'discipline', 'engineer', 'criticality', 'leadtime',
-    'stage', 'poChart', 'lookahead', 'delays', 'dq', 'kpis', 'vchips', 'vtable', 'vmap', 'vref', 'tfPanel'];
+    'stage', 'poChart', 'lookahead', 'delays', 'dq', 'kpis', 'vchips', 'vtable', 'vrefChips', 'vref', 'tfPanel'];
   const missing = chartIds.filter(id => !filled.some(w => w.id === id));
   line('elements with NO content: ' + (missing.length ? missing.join(', ') : '(none)'));
   const svgs = filled.filter(w => w.id && w.len > 200);
   line(`substantial renders (chart-sized): ${svgs.length}`);
   ok('charts produced output', svgs.length >= 6, `${svgs.length}`);
 
-  const vmap = (getEl('vmap')._html || '');
+  const vmap = renderCodeMap(STATE.model);
   line('');
-  line('--- Code sheet map as rendered by renderCodeMap() ---');
+  line('--- Code sheet map as rendered in the Validation Rules help ---');
   vmap.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
     .split('\n').forEach(l => { if (l.trim()) line('  ' + l.trim()); });
   const codeColHits = (vmap.match(/code col [A-Z]/g) || []).length;

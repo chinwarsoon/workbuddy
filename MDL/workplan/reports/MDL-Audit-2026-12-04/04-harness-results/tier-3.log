@@ -1,0 +1,23 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 3: data + filter verification ──────────────────────────
+  PASS KPI totalPlanned: DOM 5127 = pipeline 5127
+  SKIP C1 planned series (no S-curve series in this dashboard)
+  SKIP C3 All-months Total Plan (no as-of month or no C3 view)
+  PASS KPI submitted: DOM 242 = pipeline 242
+  PASS KPI overdueFirst: DOM 359 = pipeline 359
+  PASS filter "BS": DOM 441 = pipeline 441
+  PASS validation issue count: DOM 13102 = pipeline 13102
+  PASS errBanner visible when W-FORMULA warnings present (§3.5)
+  PASS fatal banner strips = W-FORMULA count (5)
+  PASS status bar shows selected file and version
+
+════════════════════════════════════════════════════════════
+RESULT: 8 passed, 0 failed, 0 advisory warnings, 2 skipped
+════════════════════════════════════════════════════════════

@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.124 | 2026-12-03 | CodeBuddy (AI) | **§4.2 — chart-only S-curve panels adopt the C1 visual standard (owner instruction 2026-12-03).** Every §4.2 combined S-curve, with or without an attached table, MUST draw one tokenised area fill beneath each visible cumulative line, carry a bordered plot zone (`1px solid var(--border)`), print non-zero bar values vertically rotated 90° reading bottom-to-top, and end the month domain exactly one month after the last data month (or at project start when later). Chart-only panels MUST also expose the C1 crosshair column band (tokenised `--blue` fill at 0.08 opacity, `pointer-events:none`, hidden until the column is hovered or focused) alongside the dashed snap line. Transient crosshair state MUST be cleared on pointer leave / blur / repaint / print and stripped from PNG / Copy. This makes the previously attached-table-scoped area-fill and column-sync visuals general for §4.2 S-curves; class names remain implementation-specific. PPP implementation issue I-138. Both byte-identical spec copies updated. |
+| 1.123 | 2026-12-02 | CodeBuddy (AI) | **§3.3 — stale layout sentence removed.** The old sentence sent the layout toggle to the menu bar. Section 3.1 rev 1.86 and assertion 27 still require a panel-layout control in Settings and forbid it in the menu bar and content area. Harness 1.55 implements assertion 27. Both byte-identical spec copies updated. |
 | 1.122 | 2026-12-01 | AWS Quick (AI) | **§3.7.7 — minimum phase visibility (owner review 2026-12-01: 'when file is loaded, the page does show automatic check and loading page immediately').** `report(i)`'s zero-delay implementation let a fast parse resolve all three load phases within one tick, so the phase list flashed by invisibly before the 10-second success hold — the phase list existed structurally but was never actually seen. New `phaseMinMs` config key (default 300 ms, max 2000 ms) is enforced inside the module's own `report()`, which now returns a Promise the project's `load` handler MUST `await`. `common/welcome` 1.4.3 implements the floor; `render.mjs` 1.13 updates MDL's `load` handler to await each `report(i)` call instead of a fire-and-forget call plus its own separate zero-delay wait. Both byte-identical spec copies updated. |
 | 1.121 | 2026-12-01 | CodeBuddy (AI) | **§6 / §8.2 / Appendix A.2 — close remaining text contrast defects (owner review 2026-12-01: 'some are still close to background').** `title` and `title-sub` move from `--on-fill` to `--chrome-fg`, because the chrome surface is light in `light`, `sky` and `contrast`; `--on-fill` stays limited to approved fills such as `--btn-bg` and `--badge-bg`. Warning and error banners and toasts MUST use matched `-fg`/`-bg` families. SVG and chart text MUST use theme text tokens, not fixed gray fills. Assertion 56 checks computed text contrast on real selectors in all six themes. MDL I-171 and common C-10 close the delivered defects. Both byte-identical spec copies updated. |
 | 1.120 | 2026-11-30 | CodeBuddy (AI) | **§3.1 / §3.9 / §6 / §8.2 / Appendix A.2 — shared build-time font token and mandatory MDL font scale.** Shared design tokens live in `common/tokens/tokens.css` and are inlined into each delivered HTML. The delivered HTML has no literal `common/` text. `--font-ui` is the one font stack for HTML and SVG text. MDL MUST offer the `fontScale` control with `small` / `normal` / `large`, saved in `localStorage` and applied to `document.body.dataset.fontScale` on load and repaint. The `tick` role stays fixed and line heights are not rescaled. Assertion 51 checks strict standalone text; assertion 55 checks the type roles and the MDL control. Both byte-identical spec copies updated. |
@@ -366,7 +368,8 @@ reduces the shell's flexible content area.
 - **There is no content toolbar (normative).** A dashboard MUST NOT render a horizontal strip above
   its panels holding a page heading, a subtitle, or a layout control. The content zone begins with
   the optional filter area (the warning surface) and then the body. The page name belongs in the
-  title bar (§3.1) and the layout toggle in the menu bar (§3.1), so nothing is lost by dropping it.
+  title bar (§3.1). A panel-layout control, where offered, belongs in Settings (§3.1 rev 1.86).
+  The menu bar and content area hold no layout control.
 
 ### 3.4 Responsive layout
 The shell rules define sidebar resizing and collapse behavior. Panel and KPI grids MUST fit the
@@ -1349,7 +1352,9 @@ a single shared time axis instead of two stacked charts:
     on EVERY dashboard MUST use the bordered composition: one borderless alignment grid plus bordered
     axis, plot and attached-table zones. Each zone uses `1px solid var(--border)`. Every view of the
     chart MUST carry the bordered plot zone — the Pie / donut view renders no y-axis zone and no
-    attached table, but its plot-zone border (part 6) is REQUIRED. Overlapping borders meet at right
+    attached table, but its plot-zone border (part 6) is REQUIRED. A chart-only combined S-curve
+    carries the plot-zone border inside its chart board even though it has no attached-table zone;
+    the board border and the plot-zone border are both `1px solid var(--border)`. Overlapping borders meet at right
     angles: where two bordered zones share an edge or corner — for example the y-axis zone (part 5)
     and the plot zone (part 6) — the shared corners use `border-radius:0`. Where a named-token gap
     separates two zones — for example the `--c3-plot-table-gap` between the bar plot and the attached
@@ -1482,12 +1487,20 @@ a single shared time axis instead of two stacked charts:
       band and the centre line to the same logical column. Both elements MUST be hidden on
       pointer leave / blur / Escape / repaint / print and MUST be stripped from PNG / Copy.
       `@media print` MUST neutralise them.
-    - **Area fills (rev 1.100, normative).** Every attached-table S-curve MUST draw one tokenised
+    - **Area fills (rev 1.100, normative).** Every §4.2 S-curve, attached-table or chart-only, MUST draw one tokenised
       `<linearGradient>` in `<defs>` and one `<path class="sc-area">` beneath each visible
-      cumulative line. Gradient stops MUST use the on-chart series tokens, never hard-coded hex.
+      cumulative line. In a chart-only panel the gradient and area path live in the same SVG as the
+      bars and curves, are drawn behind the grid, and are serialized by PNG / Copy. Gradient stops MUST use the on-chart series tokens, never hard-coded hex.
       Area paths MUST carry `pointer-events:none`. PNG / Copy MUST serialize the gradients with
       resolved token colours.
 
+  - **Chart-only column crosshair (rev 1.124; general requirement).** Every §4.2 combined chart
+    without an attached native table MUST implement the C1 crosshair visuals: ONE hidden tokenised
+    column band behind all marks (`fill:var(--blue)`, `fill-opacity:.08`, `pointer-events:none`) and
+    ONE dashed centre line (`1px`, `var(--text3)`, dash `3 3`). The band activates for the hovered or
+    keyboard-focused column and the centre line moves to that column centre; both MUST clear on
+    pointer leave / blur / repaint / print. PNG / Copy MUST serialize a clone with both transient
+    elements removed so an export made mid-hover stays clean.
   - **Column center alignment (rev 1.106; general requirement).** For every chart with an
     X-aligned native attached table, the rendered center of each chart column MUST match the
     center of the matching table header cell within 2 px. The chart and the table MUST use the

@@ -1,3 +1,4 @@
+// Revision 1.5 | 2026-12-04 | CodeBuddy (AI) | I-172 — update the S-curve export source assertions to the shared exportTheme() resolver.
 // Revision 1.4 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
 // Revision 1.2 | 2026-11-28 | CodeBuddy (AI) | Spec rev 1.116 — crosshair assertions follow the three-tier token set, arrow keys, and pinned-cell tint.
 // Revision 1.1 | 2026-11-28 | CodeBuddy (AI) | I-166 — theme assertions use six themes and the shared --thead-* header tokens.
@@ -66,6 +67,9 @@ ok('overdue panel head keeps only Help and Collapse',/<div class="panel-head"><h
 ok('overdue pager uses a panel-local attribute',/data-ov-page="prev"/.test(html)&&/data-ov-page="next"/.test(html)&&!/data-page="prev"/.test(html));
 ok('overdue CSV hides on an empty result',/csvBtn\.hidden = n === 0/.test(html));
 ok('overdue tool row uses token padding',/\.toolbar\.overdue-tools\{padding:var\(--tool-pad\)/.test(html));
+ok('Documents tool row precedes its table card',/<div class="toolbar document-tools">[\s\S]{0,1400}<div class="splitbox splitcard">/.test(html));
+ok('Documents pager uses a panel-local attribute',/data-dpage="prev"/.test(html)&&/data-dpage="next"/.test(html)&&!/data-page="prev"/.test(html));
+ok('Documents tool row uses token padding',/\.toolbar\.document-tools\{padding:var\(--tool-pad\)/.test(html));
 ok('overdue help text matches live sort and export',/Delay \(days\)<\/em> descending/.test(html)&&!html.includes('MDL_Overdue.csv'));
 const THEMES=['light','dark','sky','ocean','presentation','contrast'];
 ok('zebra token declared in six themes',THEMES.every(theme=>new RegExp('\\[data-theme="'+theme+'"\\]\\{[^}]*--ds-zebra:').test(html)));
@@ -171,9 +175,9 @@ ok('I-146 help text matches the rendered reference lines',html.includes('grey da
 ok('I-147 plot-table gap token and row-gap',html.includes('--c1-plot-table-gap:10px')&&html.includes('row-gap:var(--c1-plot-table-gap)')&&html.includes('tableY=g.H+tableGap'));
 ok('I-147 board fits without a horizontal scrollbar',html.includes('.curve-card .curve-host{width:100%;overflow-x:visible}')&&html.includes('align-items:stretch;min-width:0;width:100%')&&!html.includes('min-width:calc(var(--c1-gutter)'));
 ok('I-147 wide tables rotate month headers vertically',html.includes('.curve-c1-table.c1-many thead th.g-axis span{writing-mode:vertical-rl')&&html.includes("table.classList.toggle('c1-many',cols>13)")&&html.includes('<span>${monthLabel(p.months[i])}</span>'));
-ok('I-149 attached-table header uses the themed header tokens',html.includes('.curve-card .curve-c1-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}')&&html.includes('thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:var(--fs-tick);font-weight:600;color:var(--thead-fg,var(--on-fill))')&&html.includes("headFill=cs.getPropertyValue('--thead-bg').trim()||cs.getPropertyValue('--navy').trim()||headFill")&&html.includes("headFg=cs.getPropertyValue('--thead-fg').trim()||headFg")&&html.includes("fill=\"${header?headFg:'#2B3440'}\""));
+ok('I-149 attached-table header uses the themed header tokens',html.includes('.curve-card .curve-c1-table thead th{background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}')&&html.includes('thead th.g-axis,.curve-card .curve-c1-table thead th.g-label{font-size:var(--fs-tick);font-weight:600;color:var(--thead-fg,var(--on-fill))')&&html.includes("function exportTheme()")&&html.includes("theadBg: get('--thead-bg', get('--navy', '#0F2D52'))")&&html.includes("theadFg: get('--thead-fg', get('--on-fill', '#fff'))")&&html.includes("fill=\"${header?et.theadFg:et.text}\""));
 ok('I-150 chart viewBox uses the real plot width',html.includes('function curveFallbackWidth(cols)')&&html.includes('function curvePlotWidth(st, cols)')&&html.includes('const W=Math.max(1, Number(plotW)||curveFallbackWidth(m))')&&html.includes('const W=curvePlotWidth(st, cols);')&&html.includes('const W=curvePlotWidth(st, cols.length);')&&!html.includes('Math.max(440,cols*64+CURVE_RIGHT_W,Math.round(st.plot.clientWidth)'));
-ok('I-147 export keeps the gap and themed header fill',html.includes("tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))")&&html.includes('fill="${header?headFill:'));
+ok('I-147 export keeps the gap and themed header fill',html.includes("tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))")&&html.includes('fill="${header?et.theadBg:et.surface}'));
 ok('I-148 attached table offers CSV before PNG',html.includes("csv.className='csv btn btn-secondary'; csv.textContent='⤓ CSV'")&&html.indexOf('cluster.appendChild(csv);')<html.indexOf('cluster.appendChild(dl);')&&html.includes('csv.onclick=()=>curveTableCSV(st)'));
 ok('I-148 CSV exports the full window with BOM and compliant name',html.includes("downloadCSV(xp('Issue_Progress_Table')+'.csv',lines.join('\\n'))")&&html.includes("[ 'Reporting Month',...idx.map(i=>monthLabel(p.months[i])) ]")&&html.includes("\\uFEFF'+text"));
 ok('I-148 Y-axis caption centred, rotated and bold',html.includes('top:50%;transform:translateY(-50%) rotate(180deg)')&&html.includes('font-size:var(--fs-tick);font-weight:600;line-height:1;color:var(--text2)'));

@@ -2,12 +2,12 @@
 
 > **Project**: Procurement Package Plan (PPP) Interactive Dashboard
 > **Document ID**: PPP-WP-001
-> **Version**: 1.62
-> **Date**: 2026-12-01
+> **Version**: 1.84
+> **Date**: 2026-12-04
 > **Owner**: PPP developer (dashboard) / Procurement (data)
-> **Status**: Maintenance. P8-P8.6 complete: chart and KPI detail, four-page routing, full validation list, snap line, notice area below the menu bar, 14 px panel separation, responsive reflow, spec-compliant filter and search controls with a column picker, hard contrast. 292 assertions; harness Tiers 1-4 pass.
+> **Status**: Maintenance. P8-P8.6 complete: chart and KPI detail, five-page routing (Overview, PO Schedule, Overdue, Data Quality, Reference), full validation list split into Rules and Issues panels, snap line, notice area below the menu bar, 14 px panel separation, responsive reflow, spec-compliant filter and search controls with a column picker, hard contrast. 292 assertions; harness Tiers 1-4 pass.
 > **Supersedes**: `archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md` (verbatim copy of Rev 1.48).
-> **General UI rules**: `Dashboard-UI-Design-Spec.md` is the single home for general UI design. This workplan records only PPP-specific design, decisions and evidence.
+> **General UI rules**: The latest revision of `Dashboard-UI-Design-Spec.md` governs every UI update. This workplan records only PPP-specific design, decisions and evidence.
 
 ---
 
@@ -122,6 +122,28 @@ The PPP Dashboard is a **standalone, offline-first, browser-based interactive da
 | **1.35** | **2026-10-30** | docs | **Pipeline decision rationale added — no code change.** §8.8 gained a "Reasoning" subsection for D8–D11: the exact clause conflict and the consequence of each option. D8 explains §3.8.0 versus §3.9 (module imports versus one inlined file) and why a stdlib-only `build.mjs` is not the bundler the clause forbids; D9 explains why the regex/VM test must be replaced instead of kept; D10 explains why a thin adapter still fails the single-aggregation rule; D11 explains why an error token is a fatal banner, not a validation warning, and that it must not hide the dashboard. **No PPP dashboard code changed.** |
 | **1.61** | **2026-11-26** | AWS Quick (AI) | **P9 is now the full PPP welcome plan; the shared plan moved to `common/workplan/Welcome-Page-Workplan.md`** (I-103, OPEN). Tasks P9-07–P9-10 added. Docs only. |
 | **1.62** | **2026-12-01** | AWS Quick (AI) | **Token migration — PPP adopts `common/tokens`** (I-104, RESOLVED). New §8.17: all 6 theme blocks rewritten to common-aligned AA-verified values (contrast theme added); chrome/btn/thead/nav token roles separated; `--on-navy`/`--on-navy-soft` retired; 20 component-rule sites and 2 status-banner pairings fixed. `Procurement-Dashboard.html` revision 1.31→1.59. Harness/Node suite verification still pending (T8.17-07/08). |
+| **1.63** | **2026-12-02** | CodeBuddy (AI) | **Welcome adoption closed** (I-103, I-107 to I-113, RESOLVED). §8.16 P9 is DONE: config-driven logo, description, checks and footer; shared welcome tokens in six themes; shared theme-picker font fix; harness checks 57–59 and welcome token pairs; AA accent values for sky and contrast. Common 1.5.3. Harness 235 / 10 / 56 and PPP suites 229 / 0. See TL024. |
+| **1.64** | **2026-12-02** | CodeBuddy (AI) | **I-102 closed.** The rejected menu-bar KPI-density toggle and its numeric state are removed. `.kpis` uses 6 / 3 / 2 responsive columns. Spec rev 1.123 corrects §3.3. Harness 1.55 adds assertion 27 for the Settings layout control. PPP harness 238 / 10 / 56, MDL 409 / 2 / 2 advisory / 31. See TL025. |
+| **1.84** | **2026-12-04** | CodeBuddy (AI) | **I-150 to I-155 closed.** Dark title bar uses chrome tokens, body carries the theme transition, chart colours resolve shared `--chart-*` / neutral tokens, all font families use `--font-ui`, the theme key is `ppp-theme`, and C1 crosshair/bar-label probes are stable across three harness runs. Shared welcome 1.4.6 / common 1.5.5; PPP 336,242 characters (337,089 file bytes), MDL 451,520 characters (452,590 file bytes). PPP harness **367 / 7 / 71** on all three runs; PPP suites **310 / 0**; common **79 / 0** and **179 / 0**; MDL **431 / 2 / 2 advisory / 43** with two pre-existing shell-zone failures. §8.18 marks P10-01 to P10-09 DONE. See TL043. |
+| **1.83** | **2026-12-04** | CodeBuddy (AI) | **I-147 to I-149 closed.** PPP inlines the full shared token module, keeps PPP-local derived tokens only, uses `--ds-zebra`, and adds semantic toast classes and classified messages. Shared token verification reports 0 differences and 0 missing tokens. Harness assertion 55 and assertion 56 semantic pairs pass. Final build is 335,701 bytes; full harness is **367 / 7 / 71**. §8.18 marks P10-01 to P10-03 DONE. See TL042. |
+| **1.82** | **2026-12-04** | CodeBuddy (AI) | **C1 crosshair defect logged.** Added I-155 and task P10-09 for the intermittent harness failure where the C1 chart crosshair band stays hidden with width 0. §7 and §8.18 updated. Documentation only, no code change. |
+| **1.81** | **2026-12-04** | CodeBuddy (AI) | **Latest UI spec alignment backlog opened.** Logged I-147–I-154 from the welcome, theme and font review against spec rev 1.123 and `AGENTS.md` §18.4. Added §8.18 phase P10 with one task per issue. The General UI rules now name the latest spec revision as the authority. Documentation only, no code change. |
+| **1.80** | **2026-12-04** | CodeBuddy (AI) | **I-145/I-146 closed.** The build inlines the shared `--font-ui` token; Settings gains a three-step font-size preference and Contrast; PPP CSS uses §6 role tokens with fixed ticks and rotated body-role bar values. Shared welcome CSS moves to the role scale in PPP and MDL. §5.12, §5.13a and Common C-15 record the contract. See TL041. |
+| **1.79** | **2026-12-04** | CodeBuddy (AI) | **I-144 closed.** The three panels follow §4/§4.5: chip subtitle rows, tool rows, split-table borders, no card titles, local code filter, 200-row pager, pinned leading columns and spec CSV names. Panel numbers restart at 1 on each page. §5.6 and §5.7 updated. See TL040. |
+| **1.78** | **2026-12-04** | CodeBuddy (AI) | **Reference page and validation split.** The benchmark panel moves to a fifth sidebar page; the Data Quality page splits Validation into separate Rules and Issues panels, with the code map on the Rules panel and the count strip and CSV on the Issues panel. §5.6 and §5.7 record the layout; harness config adds the Reference page to the layout and crosshair tiers. See TL039. |
+| **1.77** | **2026-12-03** | CodeBuddy (AI) | **I-142 closed.** The header-tier crosshair is scoped to real `thead` cells; body row headers stay border-free at the faint tier. §5.3a records the rule. Harness 1.69 adds the border-free row-header check. See TL038. |
+| **1.76** | **2026-12-03** | CodeBuddy (AI) | **I-140/I-141 closed.** Every PPP table now uses one shared §7.2.16 crosshair with stable `data-col-id` pairing, translucent theme tokens, hover/touch/focus/arrow activation and Escape/print/leave/repaint clearing. The PO chart gains keyboard focus, scroll cleanup, Escape clearing and pointer-transparent guides behind the marks. §5.3a records the table contract; harness 1.66/1.67/1.68 reaches the shared Tier 5 tier and adds touch, print and Escape checks. See TL037. |
+| **1.75** | **2026-12-03** | CodeBuddy (AI) | **I-139 closed.** Removed the duplicate `.chartwrap` and SVG `.chart-board` borders; only the `.c-card` chart board and the SVG `.plot-zone` border remain. §5.3 clarified; harness 1.65 enforces no duplicates. See TL036. |
+| **1.74** | **2026-12-03** | CodeBuddy (AI) | **I-138 closed.** Chart-only PO panel standardized to the C1 visual model per UI spec §4.2 rev 1.124: tokenised area fills, bordered board and plot zone, rotated bar labels, one-extra-month domain wording corrected, crosshair column band with export stripping. New per-theme `--chart-1/2/3` tokens; harness 1.64 adds six `c1ChartBody` checks; harness 291 / 8 / 56 and suites 229 / 0. See TL035. |
+| **1.73** | **2026-12-03** | CodeBuddy (AI) | **I-132 to I-137 closed.** Residual S-curve chart-area non-compliance fixed: `.seg` brought to §7.5 B2.1 with the token group in `:root` and a per-theme `--surface3`; panel-scoped print rule keeps the period text; handle `input` updates only the track visuals and `change` performs the one full repaint; the 2px time-bar-to-chart gap restored; help copy names the track handles. §5.3 extended. Harness 1.63 adds 10 checks (computed B2.1 states, print emulation, repaint probe, gap, copy); harness 285 / 8 / 56 and suites 229 / 0. See TL034. |
+| **1.72** | **2026-12-02** | CodeBuddy (AI) | **I-121 to I-131 closed.** The PO Plan vs Actual panel rebuilt to §4.2 rev 1.60/1.64/1.66/1.67/1.100/1.101/1.102/1.104: dual-handle range track with ticks and year labels, preset chips with stored selection, two-row chart head, Month – Month period text, nice-number Y ticks, rotated bold caption, responsive SVG, handle aria. §5.3 rewritten, including the no-attached-table decision. Harness 1.62 adds 8 C1 checks; harness 275 / 8 / 56 and suites 229 / 0. See TL033. |
+| **1.71** | **2026-12-02** | CodeBuddy (AI) | **I-120 closed.** The Load Workbook reload state shows only the welcome: `#dash` (menu bar, warning area, content, status bar) hides until the next `buildDashboard`. Harness 1.61 checks the reload state and the shell return; harness 267 / 8 / 56 and suites 229 / 0. See TL032. |
+| **1.70** | **2026-12-02** | CodeBuddy (AI) | **I-119 closed.** Sidebar toggle parks/restores inline widths and re-syncs split tables; Load Workbook reopens the welcome; Export gains the full `All tables (XLSX)` workbook per §4 assertion 31 (99 worksheets, Project Title file name). Harness 1.60 checks the menu bar contract including a real download; harness 265 / 8 / 56 and suites 229 / 0. See TL031. |
+| **1.69** | **2026-12-02** | CodeBuddy (AI) | **I-118 closed (owner direction).** The AI-generated statement footer is deleted; the status bar shows only version, page update date and copyright; duplicated counts and filter state are removed. The global filter strip always shows a summary. Workplan §5.13 rewritten with the owner decisions and the §3.6 divergence explanation. Harness 1.59 checks the contract; harness 261 / 8 / 56 and suites 229 / 0. See TL030. |
+| **1.68** | **2026-12-02** | CodeBuddy (AI) | **I-117 closed.** Status bar rebuilt to §3.6: chrome tokens, meta role size, `sb-left` / `sb-right` groups with file name, counts, filter, as-of and `PPP Dashboard v1.59`. Bottom statement bound to the meta role. Workplan §5.13 updated. Harness 1.58 adds static chrome checks; harness 259 / 8 / 56 and suites 229 / 0. See TL029. |
+| **1.67** | **2026-12-02** | CodeBuddy (AI) | **I-116 closed.** Repaired legacy code page corruption in `src/render.mjs` (544 glyph runs; V-20 messages displayed corrupted text), rebuilt clean HTML, and added the `build.mjs` 1.5 encoding guard. Workspace scan clean. Harness 256 / 9 / 56 and suites 229 / 0. See TL028. |
+| **1.66** | **2026-12-02** | CodeBuddy (AI) | **I-115 closed; common C-14 adopted.** PPP adds the universal `.btn` base and `--btn-h` token; `Open now` matches MDL geometry. PPP adopts common welcome 1.4.4 with direct `--font-ui` on Help, Details and remove controls. Harness 1.57 checks the base, fonts and computed `Open now`. Harness 256 / 9 / 56 and suites 229 / 0. See TL027. |
+| **1.65** | **2026-12-02** | CodeBuddy (AI) | **I-114 closed.** PPP font roles follow §6: 13 size tokens, direct `--font-ui`, correct role properties, token-based chart text, one documented monospace exception. Harness 1.56 adds static and computed assertion 55 checks for PPP. Harness 253 / 9 / 56 and suites 229 / 0. See TL026. |
 | **1.60** | **2026-11-26** | AWS Quick (AI) | **P9 planned — welcome page to UI spec rev 1.107 §3.7 (I-103, OPEN).** New §8.16 and decision D27. Main plan WP-WELCOME-001 phase W4, after MDL. Docs only. |
 
 ---
@@ -446,17 +468,66 @@ legend showing the top eight values plus "Other".
 One card combines both views: monthly bars for Planned, Forecast and Actual, plus a cumulative curve
 for the same series over the selected period.
 
-- **Period window**: From / To month controls plus Reset and a range message; the default start is the
-  project start and the default end is the last PO date plus three months.
+- **Period window (I-122/I-125)**: ONE dual-handle range track per §4.2 rev 1.66/1.101 — two overlaid
+  `<input type="range" step="1" data-c1period="from|to">` handles on a 26px zone with a 4px `--border`
+  track, a thumb-compensated 4px `--blue` fill, 14px thumbs (to stacked above from), and one tick per
+  reporting month (`data-c1month`); January ticks are `--text2` with a 9px year label; window months
+  carry the active state and the handle months the near state, both `--blue`. The month domain ends
+  **exactly one month after the last PO date** (or at the project start when that is later) — the
+  former "+3 months" wording was stale; the renderer already used one extra month (I-138). The
+  default window is the full domain.
+- **Preset chips (I-123)**: `6M / 12M / 24M / YTD / All` as one joined `.seg` group with `aria-pressed`;
+  month presets anchor to the current `to` index, YTD runs January of the as-of year through the last
+  month at or before the as-of month. The active preset is stored (`ppp-chart-poPreset`) and restored
+  on reload; a manual handle move clears it.
+- **Period text (I-126)**: `Month – Month` formatted labels at the end of the time bar row.
+- **Y axis (I-127/I-128)**: nice-number ticks per §4.2 rev 1.64 (at most `min(7, floor(H/40))`
+  intervals, ≤ 8 labels); the caption is rotated −90°, bold 700, `--text2`.
+- **Responsive (I-130)**: the SVG uses `width:100%` with a fixed viewBox height; the ResizeObserver
+  redraws at every host width. Both handles carry `aria-label` and `aria-valuetext` (I-131).
+- **Drag and repaint (I-134)**: `input` updates only the track visuals — fill, tick states, period
+  text, both `aria-valuetext` values and the chip states; `change` performs the ONE full repaint.
+- **Row gaps (I-135)**: 10px tool row → time bar row, 2px time bar row → chart top (§4.2 rev 1.102).
+- **Segmented states (I-132/I-136)**: the chips follow §7.5 B2.1 from the `:root` token group —
+  active `--navy` + white, inactive hover `--surface2` + `--blue`, no active hover change, focus
+  ring `2px --blue` inside at offset −2px; `--seg-h` derives from `--btn-h`.
+- **Print (I-133)**: the panel-scoped rule keeps the period text visible while the tool row, the
+  track and the chip group hide (§4.2 rev 1.102/1.100).
 - **Markers**: a red dashed line marks the project start (Code sheet `Project Start Date`); a grey line
   marks today (the operational as-of).
 - **Empty state**: when no PO date is a real Excel date, the panel shows guidance instead of a chart.
 - **Series**: the cumulative curve plots running Plan / Forecast / Actual counts across months; the
   monthly bars show Plan against Actual per month. Forecast blanks fall back to the last known value.
 - **Bar labels**: non-zero bar values print above the bar.
+- **Chart-only panel, C1 visuals (I-138/I-139; spec §4.2 rev 1.124)**: the panel has no attached native
+  table, so the SVG month labels remain; the C1 visual model still applies. The SVG carries one
+  tokenised `<linearGradient>` and one `<path class="sc-area">` beneath each visible cumulative line
+  (behind the grid, `pointer-events:none`) and one bordered plot zone. The chart board is the single
+  `.c-card` border around the whole component — there is no second CSS or SVG border around the chart
+  body. Bar values are rotated 90°, and the C1 crosshair uses one tokenised 0.08-opacity column band
+  behind all marks plus the dashed snap line. Hover state is cleared on leave and stripped from PNG / Copy.
+- **No attached table**: §4.2 rev 1.59/1.62 makes the attached `<thead>`-synced table mandatory only
+  where a panel renders a native table; this panel is chart-only, so SVG month labels are the X-axis
+  and the CSV export covers the data (owner-reviewed decision, I-121).
+
+The chart head is the §4.2 rev 1.102 two-row form: a right-aligned tool row (Bars, `⤓ PNG`,
+`⧉ Copy`) above the full-width C1 time bar row (track, chips, period text).
 
 Period values, markers and counts are computed in the single derivation step; the renderer only
 paints them.
+
+### 5.3a Shared table crosshair (I-140)
+
+Every PPP `.ds-table` opts into the §7.2.16 / assertion 22 crosshair. One delegated binder in
+`src/render.mjs` assigns stable `data-col-id` values to header and body cells, pairs split headers by
+that id and applies the faint row/column, medium header and strong 2px-ring intersection tiers from
+the per-theme `--crosshair-*` tokens. Fine-pointer hover, touch tap, focus and arrow keys activate the
+crosshair. Pointer leave, blur, Escape, visibility change, `beforeprint` and each repaint clear it.
+Nested drill-down tables scope the state to themselves. The header tier applies to real `thead`
+cells and to the active row's sticky row header only; a body row header stays border-free at the
+faint column tier (I-142). Harness 1.66–1.69 measures the contract on the
+schedule, overdue, quality and reference pages, including touch, print, Escape and the
+border-free row-header check.
 
 ### 5.4 PO look-ahead (bounded table)
 
@@ -484,14 +555,25 @@ paints them.
 - **Rendering**: split header, 340 px scroller, row count and CSV in the control row. A row whose
   overdue days exceed the lane is highlighted.
 
-### 5.6 Validation panel (chips, rules and issues)
+### 5.6 Validation panels (rules and issues)
 
-- **Summary row**: total issue count, severity chips (error / warning / info, or "No issues"), and the
-  Code sheet map.
-- **Rules card**: one row per fired rule (severity, code, group, description, count), de-duplicated.
-- **Issues card**: title row with the count, a Columns control and CSV; the table shows Severity, Rule,
-  Package, Field, Value and Message (Value and Message can be hidden). Up to 80 rows render today;
-  the spec requires every row (open issue I-85).
+The Data Quality page carries two panels. Panel numbers restart at 1 on each page, so these are
+Panel 1 **Validation Rules** and Panel 2 **Validation Issues**. Each owns its title, Help and
+Collapse state. Each panel carries exactly one `.pchip-row[data-panel-subtitle]` above one
+`.c-card`, and the card carries one `.table-tools` row (owner direction: chip row and tool row are
+both required when the panel has tools).
+
+- **Rules panel**: `Loaded rules` (violet) and `Fired rules` (neutral) chips, then a de-duplicated
+  split-header table of severity, code, group, description and count. The `.ds-split` wrapper owns
+  the single outer border. Its tool row holds `⤓ CSV` and `Columns` on the right; `Columns` hides
+  Group and Description. The Code sheet map lives in this panel's Help, not in the panel body.
+- **Issues panel**: `All issues` (green), `Shown issues` (neutral, `data-validation-count`) and the
+  three severity chips in one row. The tool row keeps pager controls on the left and a rule-code
+  `.inter-sel`, `Columns` and `⤓ CSV` on the right. The table shows Severity, Rule, Package, Field,
+  Value and Message (Value and Message can be hidden); Severity and Rule stay pinned when it
+  scrolls horizontally. The list paginates at **200 rows per page** with Prev / Next and a page
+  picker; only the current page is in the DOM. CSV exports the full filtered set with all six
+  columns. The `Package` column name is retained: it is the PPP-specific document identifier.
 - **Rule wording** comes from the workbook Error table; a rule missing there falls back to the
   dashboard wording, marked visibly.
 - **System notices** (for example a formula-error token) appear in the warning area above the panels,
@@ -515,7 +597,10 @@ paints them.
 | Fire & life-safety | 16–30 weeks | 112–210 |
 
 The rows are held as a dashboard constant and rendered through the same split-header table as every
-other bounded table, so the benchmark can be exported like the other lists.
+other bounded table, so the benchmark can be exported like the other lists. The panel is the only
+panel on the **Reference** page, where it is Panel 1, and carries its own Help and Collapse state.
+Its tool row holds the `⤓ CSV` action in the right group; there is no row-count text because the
+reference list is fixed. The Data Quality page name is unchanged.
 
 ### 5.8 Stage fields (used by the stage views)
 
@@ -556,9 +641,10 @@ content is agreed: label, values, total and percentage).
 
 | Preference | Scope |
 |---|---|
-| Theme (five values) | whole dashboard |
+| Theme (six values, including Contrast) | whole dashboard |
+| Font size (Small / Normal / Large) | whole dashboard; ticks fixed |
 | Panel collapse state | per panel |
-| KPI density (6 / 3 / 2) | whole dashboard |
+| KPI grid (responsive 6 / 3 / 2) | whole dashboard |
 | Breakdown dimension and bar/pie type | per chart card |
 | Look-ahead horizon | panel |
 | Overdue stage | panel |
@@ -566,8 +652,40 @@ content is agreed: label, values, total and percentage).
 
 ### 5.13 Status bar values
 
-Left: total packages, packages shown after filters, started count with percentage. Right: the as-of
-date and the dashboard version.
+Left: the current state — the loaded workbook file name (`File: <name>`). Right: the dashboard
+version, the page update date and the copyright: `PPP Dashboard v1.59 · Updated <as-of date> ·
+© UESH 2026`. The bar is a chrome surface: `--chrome-bg` / `--chrome-fg` / `--chrome-border`, meta
+role size (spec §3.6, §6 rev 1.114).
+
+Owner decisions 2026-12-02 (I-118):
+
+- The AI-generated content statement footer (`本内容由 AI 生成…`) is deleted; the page carries no
+  content footer.
+- The bar does not repeat data shown elsewhere: package counts live in the panel chips, the filter
+  state in the global filter strip (§3.1 `data-shell="filter-area"`, always visible with a
+  `Global filters — …` summary), and the as-of date in the title-bar meta line and the `Updated`
+  value.
+
+Why PPP had diverged: spec §3.6 defers the bar's left and right values to the workplan, and this
+workplan had named raw metrics; PPP therefore followed its own record instead of the MDL model.
+The global filter strip itself was always present and conforming (warnings strip first, filter
+strip second, body third); only its content policy changed (chips only while a filter was active,
+now a permanent summary).
+
+### 5.13a Typography (spec §6 rev 1.120, I-145)
+
+PPP's `--font-ui` is no longer hand-maintained: `build.mjs` extracts the declaration from
+`common/tokens/tokens.css` into a marked `:root` block. Every text size uses one of the 13 `--fs-*`
+roles through `calc(var(--fs-<role>) * var(--font-scale))`. Settings offers **Font size** with
+Small (0.9), Normal (1) and Large (1.15), persisted as `ppp-chart-fontScale` and applied to
+`body.dataset.fontScale` on load and every repaint. Chart ticks stay at `var(--fs-tick)`, and
+line-heights stay literal so vertical rhythm does not change. The `Package` label remains the
+PPP-specific document identifier; it has no effect on typography roles.
+
+The `@media print` path keeps non-zero bar values rotated 90° bottom-to-top; their label uses the
+`body` role and `tabular-nums`. The shared welcome CSS (Common C-15 / welcome 1.4.5) follows the
+same role scale in both PPP and MDL. Harness 1.70 checks the source token, the generated options,
+a real Small/Normal toggle in the browser and the welcome role expressions.
 
 ### 5.14 Retired UI record (verbatim; section references point to the archived workplan)
 
@@ -636,6 +754,7 @@ All PPP issues are recorded in `log/issue_log.md`: canonical nine-field records 
 the migrated history I-01–I-81 appended verbatim. This workplan no longer holds issue records.
 
 - Active queue and counts: `log/issue_log.md` status summary.
+- Latest-spec alignment queue I-147–I-155 is closed. See §8.18 and phase P10.
 - Historical records I-01–I-81: the same file, migrated-history appendix.
 - The horizon-chip contrast finding (I-77) is part of that migrated set and remains open.
 
@@ -1283,7 +1402,7 @@ Tier 3 and Tier 4 pass. Screenshot `p8_6_search_column.png`.
 ---
 
 
-### 8.16 Phase P9 - welcome page to spec §3.7 rev 1.107 (OPEN, not started)
+### 8.16 Phase P9 - welcome page to spec §3.7 rev 1.107 (DONE, 2026-12-02)
 
 > **Target updated 2026-11-27:** common welcome **1.2.0**, spec §3.7 **rev 1.111** (two-column card: top bar with Help, guide panel, task panel; fixed height; file list below the drop box; ignored-file summary; success hold). The PPP load handler returns an opener for the success hold. Full task update at the start of W4.
 
@@ -1295,18 +1414,18 @@ Load button (owner decision D8).
 
 | Task | Detail | Status |
 |---|---|---|
-| P9-01 | Read the PPP welcome code; report the gaps against §3.7 rev 1.107 (read only) | PLANNED |
-| P9-02 | Welcome configuration in `ui_help.json` (`files[1]`, mode `auto`, phases, help) | PLANNED |
-| P9-03 | Layout: heading, instruction, one slot, drop area with `Choose file`, page footer, help link | PLANNED |
-| P9-04 | Code-sheet check first, then automatic load; load phases on the welcome card | PLANNED |
-| P9-05 | Tokens only; `.welcome-screen` fixed with `overflow:auto`; `--btn-h` | PLANNED |
-| P9-06 | Tests; enable the harness welcome check (assertions 43–50) for PPP; rebuild | PLANNED |
-| P9-07 | `build.mjs`: call `inlineCommon({ modules: ['welcome'] })` inside the IIFE bundle; write `<meta name="common-version">`; the welcome calls `CommonWelcome.render()` | PLANNED |
-| P9-08 | Archive, then remove, the old PPP welcome CSS and markup (AGENTS.md §6) | PLANNED |
-| P9-09 | Add the `welcome` block to `harness-layout/checks/ppp.mjs` (`mode: 'auto'`, `files: 1`); record the common version in `knowledge.json` | PLANNED |
-| P9-10 | Close-out: PPP issue and update logs, test report, this section, status row in the shared plan | PLANNED |
+| P9-01 | Read the PPP welcome code; report the gaps against §3.7 rev 1.107 (read only) | DONE |
+| P9-02 | Welcome configuration in `ui_help.json` (`files[1]`, mode `auto`, phases, help, description, checks, logo, footer) | DONE |
+| P9-03 | Layout: heading, instruction, one slot, drop area with `Choose file`, page footer, help link | DONE |
+| P9-04 | Code-sheet check first, then automatic load; load phases on the welcome card | DONE |
+| P9-05 | Tokens only; shared welcome tokens defined in all six themes; `--btn-h` | DONE |
+| P9-06 | Tests; enable the harness welcome check (assertions 43–59) for PPP; rebuild | DONE |
+| P9-07 | `build.mjs`: call `inlineCommon({ modules: ['welcome'] })` inside the IIFE bundle; write `<meta name="common-version">`; the welcome calls `CommonWelcome.render()` | DONE |
+| P9-08 | Archive, then remove, the old PPP welcome CSS and markup (AGENTS.md §6) | DONE |
+| P9-09 | Add the `welcome` block to `harness-layout/checks/ppp.mjs` (`mode: 'auto'`, `files: 1`); record the common version in `knowledge.json` | DONE |
+| P9-10 | Close-out: PPP issue and update logs, test report, this section, status row in the shared plan | DONE |
 
-**Success.** Tier 7 assertions 43–50 and check 51 pass for PPP; no new test failures. Baseline at W2 (2026-11-26): two FAIL lines not related to the welcome — Tier 3 "status bar shows selected file and version" and Tier 4c "I-161 … --ds-zebra"; to be confirmed as pre-existing in P9-01.
+**Success.** Tier 7 assertions 43–59 and check 51 pass for PPP. New welcome content, font and token-pair checks pass. The remaining 10 harness failures are documented in TL024 and are not welcome defects. Baseline at W2 (2026-11-26): two FAIL lines not related to the welcome — Tier 3 "status bar shows selected file and version" and Tier 4c "I-161 … --ds-zebra".
 
 ---
 
@@ -1335,6 +1454,37 @@ consistency with MDL, including the chrome-token model for the sidebar/title-bar
 **Success.** All 78 self-computed AA checks pass (0 failures) across all 6 themes. Harness and PPP's
 own Node test suite have not yet been run against the rebuilt file — T8.17-07/08 remain open pending
 that verification.
+
+---
+
+### 8.18 Phase P10 — latest UI spec alignment backlog (OPEN, 2026-12-04)
+
+**Why.** A review of the delivered PPP welcome, theme and font behaviour against spec rev 1.123
+found eight gaps against the latest UI spec. These gaps are design changes, not optional cleanup.
+`AGENTS.md` §18.4 applies where the spec cross-references it. The issues are recorded in
+`log/issue_log.md` as I-147–I-154. The later harness run also exposed the baseline C1 crosshair
+defect, now recorded as I-155. This section is the PPP implementation plan.
+
+| Task | Issue | Required design change | Spec driver | Status |
+|---|---|---|---|---|
+| P10-01 | I-147 | Align PPP theme tokens with `common/tokens/tokens.css`, or record a formal deviation with clause, reason and end state | §6 shared token SSOT | DONE |
+| P10-02 | I-148 | Define and use `--ds-zebra` for zebra rows and pinned cells. Remove the `--row-stripe` alias after all usages are checked | §6 token inventory | DONE |
+| P10-03 | I-149 | Add semantic toast classes and matched `--ok-fg`/`--ok-bg`, `--warn-fg`/`--warn-bg` and `--error-fg`/`--error-bg` pairs | §6 rev 1.121 | DONE |
+| P10-04 | I-150 | Make the dark title bar read `--chrome-bg` instead of the `--navy` override | §6 chrome tokens, `AGENTS.md` §18.4 | DONE |
+| P10-05 | I-151 | Add `transition: background 0.25s, color 0.25s` to `body` | `AGENTS.md` §18.4 | DONE |
+| P10-06 | I-152 | Replace fixed chart colours with theme chart tokens while keeping PNG and Copy export colours resolved | §6 rev 1.114 | DONE |
+| P10-07 | I-153 | Decide the `--font-mono` exception. Update the spec, or replace the remaining `--font-mono` declarations with `var(--font-ui)` | §6 rev 1.120 | DONE |
+| P10-08 | I-154 | Align the welcome and Settings theme key with `<project>-theme`, or record a formal deviation | `AGENTS.md` §18.4 | DONE |
+| P10-09 | I-155 | Diagnose and repair the C1 chart crosshair band so pointer movement activates the tokenised band with a non-zero width | §4.6 crosshair | DONE |
+
+**Sequence.** P10-01 runs first because token source decisions affect P10-02, P10-03, P10-04 and
+P10-06. P10-05, P10-07 and P10-08 can then be checked as isolated changes. P10-09 is a separate
+crosshair diagnostic and repair task. Each code change needs its own approval under the repository
+approval gate.
+
+**Success.** Each task closes its issue with evidence from the latest UI spec, a harness check where
+one exists, and a rebuild of `Procurement-Dashboard.html`. No task starts before its target files and
+exact change receive approval.
 
 ---
 
@@ -1398,7 +1548,7 @@ that verification.
 | D11 | Error tokens are absent data; a formula notice never blocks the render | §8.7 |
 | D12 | Search filters the package set by title, package number, discipline and status | §8.7 |
 | D13 | Export offers the validation CSV and the look-ahead CSV | §8.7 |
-| D14 | Layout toggle cycles KPI density 6 / 3 / 2 and persists | §8.7 |
+| D14 | SUPERSEDED by spec rev 1.86 / I-102. PPP has no layout toggle; KPI cards use the responsive 6 / 3 / 2 grid | §8.7 |
 | D15 | Keep the split header; the sticky-header harness rule does not apply inside a scroller | §8.7 |
 | D16 | No column sizing or resize grips; declared as not offered | §8.7 |
 | D17 | A declared inline classic script satisfies the standalone delivery rule | §8.7 |

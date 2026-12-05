@@ -1,0 +1,168 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+  Tier 6: loading workbook for hover checks…
+  Tier 6: workbook loaded; start hover sweep.
+
+── Tier 6: §4.6 hover floating window ────────────────────────
+
+  Side-bar page: Overview
+  PASS Overview · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Overview: 17 host(s) gathered
+  PASS Overview · KPI card: host carries aria-describedby
+  PASS Overview · KPI card: tooltip element exists
+  PASS Overview · KPI card: window carries role="tooltip"
+  PASS Overview · KPI card: host is focusable (tabindex)
+  PASS Overview · KPI card: cursor affordance present (got help)
+  PASS Overview · KPI card: hidden window starts aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · KPI card: window reveals on hover/tap
+  PASS Overview · KPI card: window has content
+  PASS Overview · KPI card: window hides on pointer-leave
+  PASS Overview · KPI card: shown window removes aria-hidden (§4.6 rev 1.63)
+  PASS Overview · KPI card: hidden window is aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · hover host: host carries aria-describedby
+  PASS Overview · hover host: tooltip element exists
+  PASS Overview · hover host: window carries role="tooltip"
+  PASS Overview · hover host: host is focusable (tabindex)
+  PASS Overview · hover host: cursor affordance present (got crosshair)
+  PASS Overview · hover host: hidden window starts aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · hover host: window reveals on hover/tap
+  PASS Overview · hover host: window has content
+  PASS Overview · hover host: window hides on pointer-leave
+  PASS Overview · hover host: shown window removes aria-hidden (§4.6 rev 1.63)
+  PASS Overview · hover host: hidden window is aria-hidden and empty (§4.6 rev 1.63)
+  DEBUG Overview: 1 switch(es) collected
+  DEBUG click switch: Overview · 7 Warnings
+  DEBUG switch clicked: Overview · 7 Warnings
+  PASS Overview · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Overview · 7 Warnings
+  DEBUG hosts gathered: Overview · 7 Warnings (17)
+  DEBUG hosts checked: Overview · 7 Warnings
+  DEBUG switch restored: Overview · 7 Warnings
+
+  Side-bar page: Progress
+  PASS Progress · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Progress: 17 host(s) gathered
+  DEBUG Progress: 11 switch(es) collected
+  DEBUG click switch: Progress · 7 Warnings
+  DEBUG switch clicked: Progress · 7 Warnings
+  PASS Progress · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 7 Warnings
+  DEBUG hosts gathered: Progress · 7 Warnings (17)
+  DEBUG hosts checked: Progress · 7 Warnings
+  DEBUG switch restored: Progress · 7 Warnings
+  DEBUG click switch: Progress · Bar
+  DEBUG switch clicked: Progress · Bar
+  PASS Progress · Bar · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bar
+  DEBUG hosts gathered: Progress · Bar (17)
+  DEBUG hosts checked: Progress · Bar
+  DEBUG switch restored: Progress · Bar
+  DEBUG click switch: Progress · Pie
+  DEBUG switch clicked: Progress · Pie
+  PASS Progress · Pie · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Pie
+  DEBUG hosts gathered: Progress · Pie (17)
+  DEBUG hosts checked: Progress · Pie
+  DEBUG switch restored: Progress · Pie
+  DEBUG click switch: Progress · Bar
+  DEBUG switch clicked: Progress · Bar
+  PASS Progress · Bar · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bar
+  DEBUG hosts gathered: Progress · Bar (17)
+  DEBUG hosts checked: Progress · Bar
+  DEBUG switch restored: Progress · Bar
+  DEBUG click switch: Progress · Pie
+  DEBUG switch clicked: Progress · Pie
+  PASS Progress · Pie · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Pie
+  DEBUG hosts gathered: Progress · Pie (17)
+  DEBUG hosts checked: Progress · Pie
+  DEBUG switch restored: Progress · Pie
+  DEBUG click switch: Progress · Bars
+  DEBUG switch clicked: Progress · Bars
+  PASS Progress · Bars · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bars
+  DEBUG hosts gathered: Progress · Bars (17)
+  DEBUG hosts checked: Progress · Bars
+  DEBUG switch restored: Progress · Bars
+  DEBUG click switch: Progress · 6M
+  DEBUG switch clicked: Progress · 6M
+  PASS Progress · 6M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 6M
+  DEBUG hosts gathered: Progress · 6M (17)
+  DEBUG hosts checked: Progress · 6M
+  DEBUG switch restored: Progress · 6M
+  DEBUG click switch: Progress · 12M
+  DEBUG switch clicked: Progress · 12M
+  PASS Progress · 12M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 12M
+  DEBUG hosts gathered: Progress · 12M (17)
+  DEBUG hosts checked: Progress · 12M
+  DEBUG switch restored: Progress · 12M
+  DEBUG click switch: Progress · 24M
+  DEBUG switch clicked: Progress · 24M
+  PASS Progress · 24M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 24M
+  DEBUG hosts gathered: Progress · 24M (17)
+  DEBUG hosts checked: Progress · 24M
+  DEBUG switch restored: Progress · 24M
+  DEBUG click switch: Progress · YTD
+  DEBUG switch clicked: Progress · YTD
+  PASS Progress · YTD · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · YTD
+  DEBUG hosts gathered: Progress · YTD (17)
+  DEBUG hosts checked: Progress · YTD
+  DEBUG switch restored: Progress · YTD
+  DEBUG click switch: Progress · All
+  DEBUG switch clicked: Progress · All
+  PASS Progress · All · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · All
+  DEBUG hosts gathered: Progress · All (17)
+  DEBUG hosts checked: Progress · All
+  DEBUG switch restored: Progress · All
+
+  Side-bar page: Overdue
+  PASS Overdue · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Overdue: 17 host(s) gathered
+  DEBUG Overdue: 1 switch(es) collected
+  DEBUG click switch: Overdue · 7 Warnings
+  DEBUG switch clicked: Overdue · 7 Warnings
+  PASS Overdue · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Overdue · 7 Warnings
+  DEBUG hosts gathered: Overdue · 7 Warnings (17)
+  DEBUG hosts checked: Overdue · 7 Warnings
+  DEBUG switch restored: Overdue · 7 Warnings
+
+  Side-bar page: Validation
+  PASS Validation · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Validation: 17 host(s) gathered
+  DEBUG Validation: 1 switch(es) collected
+  DEBUG click switch: Validation · 7 Warnings
+  DEBUG switch clicked: Validation · 7 Warnings
+  PASS Validation · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Validation · 7 Warnings
+  DEBUG hosts gathered: Validation · 7 Warnings (17)
+  DEBUG hosts checked: Validation · 7 Warnings
+  DEBUG switch restored: Validation · 7 Warnings
+
+  Side-bar page: Documents
+  PASS Documents · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Documents: 17 host(s) gathered
+  DEBUG Documents: 1 switch(es) collected
+  DEBUG click switch: Documents · 7 Warnings
+  DEBUG switch clicked: Documents · 7 Warnings
+  PASS Documents · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Documents · 7 Warnings
+  DEBUG hosts gathered: Documents · 7 Warnings (17)
+  DEBUG hosts checked: Documents · 7 Warnings
+  DEBUG switch restored: Documents · 7 Warnings
+  PASS §4.6 coverage: "KPI card" (.kpi-card) is present on at least one view
+
+════════════════════════════════════════════════════════════
+RESULT: 43 passed, 0 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

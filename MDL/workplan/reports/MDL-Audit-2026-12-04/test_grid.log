@@ -1,0 +1,137 @@
+node : Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+At line:1 char:1
++ node MDL/test/test_grid.mjs
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Not impl...as npm package):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at Object.setWidth (bundle.js:3523:28)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:105:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:473:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:123:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at bundle.js:3547:44
+    at Array.forEach (<anonymous>)
+    at Object.fit (bundle.js:3546:14)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:120:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at bundle.js:3547:44
+    at Array.forEach (<anonymous>)
+    at Object.fit (bundle.js:3546:14)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:120:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at bundle.js:3547:44
+    at Array.forEach (<anonymous>)
+    at Object.fit (bundle.js:3546:14)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:120:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at bundle.js:3547:44
+    at Array.forEach (<anonymous>)
+    at Object.fit (bundle.js:3546:14)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:120:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\nodes\HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext 
+(C:\Users\qinghua.song\DSAI\workbuddy\MDL\node_modules\jsdom\lib\jsdom\living\generated\HTMLCanvasElement.js:131:58)
+    at measureLabelWidth (bundle.js:3454:54)
+    at minOf (bundle.js:3467:59)
+    at bundle.js:3547:44
+    at Array.forEach (<anonymous>)
+    at Object.fit (bundle.js:3546:14)
+    at file:///C:/Users/qinghua.song/DSAI/workbuddy/MDL/test/test_grid.mjs:120:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25) undefined
+PASS - grid: default view is the eight core columns (D37)  [__src,Document No.,__active,UESH Discipline,Stage,Planned 1st Issue Date,Submission Status,Latest Approval Status]
+PASS - grid: the pinned identity columns come FIRST (D38)  [__src,Document No.]
+PASS - grid: 21 of 29 columns are hidden by default (D37)  [hidden=21]
+PASS - grid: colgroup carries one <col> per visible column
+PASS - grid: pinned cells carry .ds-pinned, the last one .ds-pinned-edge  [<td data-col="Document No." class="ds-pinned ds-pinned-edge" style="left:120px">]
+PASS - grid: a non-sortable column still renders a plain header cell (no sort button)  [<tr><th class="ds-pinned" data-col="__src" style="left:0px" scope="col">Source Tab</th><th class="ds-pinned ds]
+PASS - grid: persisted widths win over the defaults  [200px]
+PASS - grid: unknown persisted widths are dropped
+PASS - grid: persisted visibility is restored, pinned columns always kept  [__src,Document No.,__active,Stage]
+PASS - grid: hidden count follows the restored view  [hidden=25]
+PASS - grid: width is clamped to the column minimum (text floor + label width)  [90px]
+PASS - grid: width is clamped to the 640 px maximum  [640px]
+PASS - grid: the default fit pass fills the available area when it can  [135+110+158+512+85]
+PASS - grid: a persisted user width is not re-fitted away  [552px]
+PASS - grid: the issue list shows all eight columns and pins Severity + Rule  [severity,code,docNo,field,value,message,sourceTab,rownum]
+PASS - I-71: MDL uses the canonical .btn-secondary and none of PPP's aliases  [MDL carries no legacy alias name]
+PASS - I-71: PPP migrated to the canonical .btn-secondary — old aliases gone, class governing  [markup renamed and .btn-secondary joined PPP's A3 rule (PPP I-78 closed 2026-10-21)]
+FAIL - I-71: both dashboards declare the same A3 geometry (no silent drift)  [12 px / 600, line-height 1.2, 32 px min-height, 7 px 14 px padding, 6 px radius, 6 px gap]
+PASS - I-71: the spec names .btn-secondary as the canonical A3 class  [spec and code stay in sync]
+PASS - I-94: the global Discipline chip states its scope  [chip title names the dashboard scope]
+PASS - I-94: the global filter panel states its scope in its accessible name  [panel aria-label names the dashboard scope]
+PASS - I-94: the Search control states its scope  [search title names the dashboard scope]
+PASS - I-94: the Overdue Type control states its scope  [Overdue Type names its own table]
+PASS - I-94: the issue Rule control states its scope  [Rule names its own tables]
+PASS - I-94: no control carries the opposite wording  [global vs table-scope wordings stay mutually exclusive]
+PASS - chooser: the panel leads with an "All columns" master  [cc-all]
+PASS - chooser: master -> divider -> item rows -> footer, in DOM order  [cc-all>cc-divider>cc-row>cc-row>cc-row>cc-row>cc-row>cc-row>cc]
+PASS - chooser: master starts checked when every column is shown  [cols=13 checked=true]
+PASS - chooser: master goes indeterminate when only some columns are hidden  [checked=false ind=true]
+PASS - chooser: footer count follows the selection (no stale "N hidden")  [1 hidden]
+PASS - chooser: ticking the master restores every unpinned column  [0 hidden]
+PASS - chooser: the master keeps no filter badge and no active-filter emphasis (§7.10 B7)
+PASS - chooser: no note where nothing is pinned (the overdue grid pins nothing)
+PASS - chooser: the note states the pinned rule only where columns are pinned
+PASS - chooser: master reads checked although two columns are pinned (non-pinned scope)  [ind=false]
+PASS - chooser: pinned boxes stay checked while every unpinned column is hidden  [hidden=6]
+PASS - chooser: Reset to defaults restores the core view and re-syncs the master  [hidden=0]
+PASS - windowing threshold is 500 rows (D39)  [500]
+PASS - windowing stays OFF at or below the threshold
+PASS - windowing engages above the threshold
+PASS - windowing draws the visible window plus overscan only  [0:17]
+PASS - windowing keeps the scroll height with spacer rows  [0px / 23320px]
+PASS - windowing reports the full body as a STRING (regression: full() must return HTML)
+PASS - windowing: redraw after a sort/filter re-paints the window  [92:117]
+PASS - windowing: an unmeasurable scroller falls back to the full body
+
+44/45 checks passed

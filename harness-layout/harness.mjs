@@ -1,3 +1,23 @@
+// Revision 1.72 | 2026-12-04 | CodeBuddy (AI) | PPP I-153/I-155 — the font-family audit rejects --font-mono; C1 chart visuals run on All, bar-value and hover probes run on the 6M preset with real pointer coordinates and up to five retries. Three consecutive PPP runs pass both C1 checks.
+// Revision 1.71 | 2026-12-04 | CodeBuddy (AI) | MDL Document Detail Table — Tier 4 adds config-gated §4.3 pagination checks (200 rows, full count, no windowing) and §4 tool-row placement checks (inside card, below title, filters left / actions right).
+// Revision 1.71 | 2026-12-04 | Codex | UI spec §6 — gate the Settings font-scale assertions on `typography.fontScale`; role tokens, scaled body/control/chip sizes, fixed ticks and SVG stack checks still run when a dashboard does not require a font-scale control.
+// Revision 1.70 | 2026-12-04 | CodeBuddy (AI) | I-146 — PPP typography checks add the build-time font token, three-step font-scale Settings control and fixed tick role; welcome checks assert §6 role tokens and the 12 px control role.
+// Revision 1.69 | 2026-12-03 | CodeBuddy (AI) | PPP I-142 — the shared table-crosshair tier gains an opt-in body-row-header border-free check via tableCrosshair.rowHeaderCellSelector.
+// Revision 1.68 | 2026-12-03 | CodeBuddy (AI) | PPP I-140 — the shared table-crosshair tier gains opt-in touch, print-neutralisation and Escape checks via tableCrosshair.touch/print/escape.
+// Revision 1.67 | 2026-12-03 | CodeBuddy (AI) | PPP I-140/I-141 — Tier 5 accepts cfg.tier5ReadySelector, so a dashboard without cfg.c1/cfg.c3 reaches the shared table-crosshair tier instead of waiting for the MDL-only .panel selector.
+// Revision 1.66 | 2026-12-03 | CodeBuddy (AI) | PPP I-140/I-141 — the shared §7.2.16 Tier 5 lintTableCrosshair is enabled for PPP; c1ChartBody gains checks for hit-band ordering behind marks, pointer-transparent Start/Today guides, keyboard focus activation of the month band/snap, scroll clearing both parts, and Escape clearing transient state.
+// Revision 1.65 | 2026-12-03 | CodeBuddy (AI) | PPP I-139 — the chart-body check now enforces exactly one chart board border (.c-card) and one SVG plot-zone border, with no duplicate .chartwrap CSS border or SVG .chart-board rect; the export capture anchors on .plot-zone.
+// Revision 1.64 | 2026-12-03 | CodeBuddy (AI) | PPP I-138 — cfg.c1ChartBody checks the §4.2 rev 1.124 chart-only C1 visuals: one tokenised gradient/area path per cumulative series, chart-board and plot-zone borders, vertical rotated bar-value labels, an independent one-extra-month domain assertion from the workbook dates, crosshair band/snap activation on hover, and a real PNG export capture proving transient hover state is stripped.
+// Revision 1.63 | 2026-12-03 | CodeBuddy (AI) | PPP I-132…I-137 — cfg.segB21 adds the §7.5 B2.1 segmented-state checks (:root token group, --navy active fill with white text, --surface2/--blue hover, no active hover change, inside focus ring) and cfg.c1Print adds the print check (tool row, track and chips hidden, period text kept). c1Timebar gains the 2px row gap, the input-only-track / change-full-repaint split and the track-handles help copy.
+// Revision 1.62 | 2026-12-02 | CodeBuddy (AI) | PPP I-121 — cfg.c1Timebar adds the §4.2 C1 S-curve checks: data-c1period handle contract, responsive SVG width, Month – Month period text, aria-valuetext on both handles, one tick per reporting month with a January year label and active/near states, ≤ 8 nice-number Y labels, and the 6M preset select/store/clear cycle.
+// Revision 1.61 | 2026-12-02 | CodeBuddy (AI) | PPP I-120 — cfg.fullExport Tier 3 adds the reload state check: Load Workbook leaves #dash hidden with the banner closed and the welcome shown, and after a fresh workbook injection the shell returns with the menu bar.
+// Revision 1.60 | 2026-12-02 | CodeBuddy (AI) | PPP I-119 — cfg.fullExport adds the menu bar contract: the Export menu carries the full-workbook XLSX item, Load Workbook is wired, the sidebar toggle collapses a bar with a parked resizer width, and Tier 3 downloads the exported workbook and checks the Project Title file name and the ZIP signature (spec §4 assertion 31 / I145).
+// Revision 1.59 | 2026-12-02 | CodeBuddy (AI) | PPP I-118 — Tier 3 adds the owner-directed status bar contract for cfg.statusBarChrome dashboards: the right group shows version, page update date and copyright; the bar does not repeat panel counts or filter state; and the global filter strip always shows a summary.
+// Revision 1.58 | 2026-12-02 | CodeBuddy (AI) | PPP I-117 — the Tier 3 status-bar version check is dashboard-neutral (/Dashboard v\d/), and cfg.statusBarChrome adds static checks: the PPP status bar reads --chrome-bg/fg/border, uses the meta role size, splits space-between into sb-left / sb-right and carries the sb-dot state mark.
+// Revision 1.57 | 2026-12-02 | CodeBuddy (AI) | Common C-14 / welcome geometry — Tier 7 measures Open now geometry during the success hold, and Tier 50 checks that Help, Details and remove controls name the shared font directly.
+// Revision 1.56 | 2026-12-02 | CodeBuddy (AI) | Assertion 55 — add a PPP typography config with static role-token checks and computed role checks. Monospace code is one documented domain exception. Chart text colours resolve from theme tokens.
+// Revision 1.55 | 2026-12-02 | CodeBuddy (AI) | Spec rev 1.123 / assertion 27 — add lintLayoutSetting(): a config-gated check that forbids layout controls in the menu bar and content area, and verifies the Settings select, named values, localStorage persistence and body.dataset.layout when a dashboard offers panel layout.
+// Revision 1.54 | 2026-12-02 | CodeBuddy (AI) | I-111 — Tier 7 checks welcome logo, description, checks list, footer version and computed theme-picker font when cfg.welcome.expect is set. Tier 8 checks the welcome text/accent token pairs in all six themes.
 // Revision 1.53 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 — assertion 56 adds computed text-contrast checks on real selectors in all six themes (cfg.contrastUsage).
 // Revision 1.52 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 — assertion 51 checks strict standalone text; assertion 55 checks the shared font token, MDL role sizes, fixed ticks, and the font-scale control (cfg.typography).
 // Revision 1.51 | 2026-11-28 | CodeBuddy (AI) | Crosshair probe closure — read CSS color() alpha, accept computed 2px inset order, scope the row-head check to the active row, and verify the pinned strong tier.
@@ -232,11 +252,57 @@ async function runTier1(cfg) {
     ok('55 tick sizes stay fixed', /font-size:var\(--fs-tick\)/.test(html) && !/--fs-tick[^;}]*font-scale/.test(html));
     ok('55 line heights are not rescaled', !/line-height:[^;}]*font-scale/.test(html));
     ok('55 SVG text resolves --font-ui', /const F\s*=\s*'style="font-family:var\(--font-ui\)"';/.test(html));
-    ok('55 MDL font-scale control exists', /data-setting="fontScale"/.test(html)
-      && /value="small"/.test(html) && /value="normal"/.test(html) && /value="large"/.test(html));
-    ok('55 font scale applies on load and repaint', (html.match(/applyShellPrefs\(\)/g)||[]).length >= 8
-      && /document\.body\.dataset\.fontScale\s*=\s*fontScale/.test(html));
+    if (cfg.typography.fontScale !== false) {
+      ok('55 MDL font-scale control exists', /data-setting="fontScale"/.test(html)
+        && /value="small"/.test(html) && /value="normal"/.test(html) && /value="large"/.test(html));
+      ok('55 font scale applies on load and repaint', (html.match(/applyShellPrefs\(\)/g)||[]).length >= 8
+        && /document\.body\.dataset\.fontScale\s*=\s*fontScale/.test(html));
+    } else {
+      skipped('55 font-scale Settings control (not required for this dashboard)');
+      skipped('55 font-scale persistence (not required for this dashboard)');
+    }
   } else skipped('55 typography (not configured)');
+  if (cfg.typographyPPP) {
+    const roles = ['display','title','title-sub','help-heading','section-heading','card-title','body','control','caption','chip','chip-count','tick','meta'];
+    const marker = html.indexOf('/* ===== shared/welcome/welcome.css');
+    const projectCss = marker >= 0 ? html.slice(0, marker) : html;
+    ok('55 PPP shared --font-ui stack is inlined', /--font-ui:\s*'Segoe UI',\s*system-ui,\s*-apple-system,\s*'Inter'/.test(projectCss));
+    ok('55 PPP all 13 role-size tokens exist', roles.every(r => projectCss.includes(`--fs-${r}:`)));
+    ok('55 PPP role sizes use --font-scale', ['body','control','caption','chip'].every(r =>
+      html.includes(`font-size:calc(var(--fs-${r}) * var(--font-scale))`)));
+    ok('55 PPP tick role stays fixed', /font-size:var\(--fs-tick\)/.test(html)
+      && !/font-size:calc\(var\(--fs-tick\) \* var\(--font-scale\)\)/.test(html));
+    ok('55 PPP font scale has three steps', /body\[data-font-scale="small"\]\{--font-scale:\.9\}/.test(projectCss)
+      && /body\[data-font-scale="large"\]\{--font-scale:1\.15\}/.test(projectCss));
+    ok('55 PPP font-scale Settings control exists', /data-setting="fontScale"/.test(html)
+      && /FONT_SCALES=\['small','normal','large'\]/.test(html) && /fontScaleSel/.test(html));
+    const tokenSource = readFileSync(resolve('common/tokens/tokens.css'), 'utf8');
+    const fontDecl = (tokenSource.match(/--font-ui:\s*[^;]+;/) || [])[0];
+    ok('55 PPP font token is inlined from the shared source', !!fontDecl && html.includes(fontDecl.replace(/\s+/g, ' '))
+      && html.includes('/* ===== shared/tokens/tokens.css (tokens ')
+      && /common\/tokens\/tokens\.css/.test(readFileSync(resolve('PPP/build.mjs'), 'utf8')));
+    ok('55 PPP no font alias or font shorthand', !/--font:var\(--font-ui\)/.test(projectCss) && !/\bfont:inherit;/.test(projectCss));
+    const fams = [...projectCss.matchAll(/font-family:([^;}]+)/g)].map(m => m[1].trim());
+    const badFams = fams.filter(v => !v.startsWith('var(--font-ui)'));
+    ok('55 PPP font-family declarations use shared tokens', badFams.length === 0, `bad: ${JSON.stringify(badFams)}`);
+    if (cfg.typographyPPP.chartText) {
+      ok('55 PPP chart text colours resolve from tokens', !/ink:'#|muted:'#|accent:'#/.test(html)
+        && /CHART\("ink"\)/.test(html) && /CHART\("muted"\)/.test(html));
+      ok('55 PPP SVG text names the shared font', /font-family:var\(--font-ui\)/.test(html));
+    }
+  }
+  if (cfg.statusBarChrome) {
+    // Spec §3.6 / §6 rev 1.114 — the status bar is a chrome surface: it reads --chrome-* tokens,
+    // uses the meta role size and splits into a left state group and a right version group.
+    const sb = html.match(/\.status-bar\{[^}]*\}/);
+    ok('PPP status bar reads chrome tokens and the meta role', !!sb
+      && /background:var\(--chrome-bg\)/.test(sb[0]) && /color:var\(--chrome-fg\)/.test(sb[0])
+      && /border-top:1px solid var\(--chrome-border\)/.test(sb[0])
+      && /font-size:calc\(var\(--fs-meta\) \* var\(--font-scale\)\)/.test(sb[0])
+      && /justify-content:space-between/.test(sb[0]));
+    ok('PPP status bar has left and right groups', /\.status-bar \.sb-left[\s\S]*?\.status-bar \.sb-right\{[^}]*opacity:\.82/.test(html)
+      && /class="sb-left"/.test(html) && /class="sb-right"/.test(html) && /sb-dot/.test(html));
+  }
 }
 
 // ── Tier 2: dashboard shell checks (spec §3.1, no data loaded) ────────────────
@@ -259,6 +325,54 @@ async function revealShell(page, cfg, workbookPath) {
     return { loaded: await box(), reason: `load failed: ${e.message.split('\n')[0]}` };
   }
   return (await box()) ? { loaded: true, reason: 'workbook loaded' } : { loaded: false, reason: 'shell still hidden after load' };
+}
+
+async function lintTypographyPPP(page) {
+  console.log('\n── Assertion 55: PPP typography roles ─────────────────────────');
+  const roles = await page.evaluate(() => {
+    const pick = (s) => {
+      const e = document.querySelector(s);
+      if (!e) return null;
+      const c = getComputedStyle(e);
+      const fs = parseFloat(c.fontSize), lh = parseFloat(c.lineHeight);
+      return { fs, lh: fs ? +(lh / fs).toFixed(2) : null, fw: c.fontWeight, fam: c.fontFamily,
+        color: c.color, ls: c.letterSpacing, transform: c.textTransform };
+    };
+    return { display:pick('.kpi .v'), caption:pick('.kpi .l'), section:pick('.card h2'),
+      card:pick('.table-head h3.tt'), control:pick('.tf-btn'), body:pick('.ds-table td'), tick:pick('svg text.chart-tick') };
+  });
+  const role = (name, r, fs, lh, fw, extra = () => true) => ok(name,
+    !!r && Math.abs(r.fs - fs) < 0.6 && Math.abs(r.lh - lh) <= 0.04
+    && String(r.fw) === String(fw) && r.fam.includes('Segoe UI') && extra(r), JSON.stringify(r));
+  role('55 PPP display role computes 22 / 1.1 / 700', roles.display, 22, 1.1, 700);
+  role('55 PPP caption role computes 10 / 1.3 / uppercase / tracked', roles.caption, 10, 1.3, 400,
+    r => r.transform === 'uppercase' && parseFloat(r.ls) > 0);
+  role('55 PPP section-heading role computes 13 / 1.2 / 600', roles.section, 13, 1.2, 600);
+  role('55 PPP card-title role computes 13 / 1.2 / 700', roles.card, 13, 1.2, 700);
+  role('55 PPP control role computes 12 / 1.2 / 600', roles.control, 12, 1.2, 600);
+  role('55 PPP body role computes 13', roles.body, 13, 1.45, 400);
+  role('55 PPP tick role computes 11 / 1 / 600', roles.tick, 11, 1, 600);
+  await page.locator('#settingsBtn').click().catch(() => {});
+  const scale = await page.evaluate(() => {
+    const sel = document.querySelector('[data-setting="fontScale"]');
+    const value = document.querySelector('.kpi .v');
+    const tick = document.querySelector('svg text.chart-tick');
+    if (!sel || !value || !tick) return { missing: true };
+    const snap = () => ({ display: parseFloat(getComputedStyle(value).fontSize),
+      displayLh: +(parseFloat(getComputedStyle(value).lineHeight) / parseFloat(getComputedStyle(value).fontSize)).toFixed(2),
+      tick: parseFloat(getComputedStyle(tick).fontSize) });
+    const before = snap();
+    sel.value = 'small'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    const small = Object.assign(snap(), { dataset: document.body.dataset.fontScale });
+    sel.value = 'normal'; sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return { before, small, restored: document.body.dataset.fontScale };
+  });
+  ok('55 PPP font-scale control scales roles, not ticks, and keeps line-height ratios',
+    !scale.missing && scale.small.dataset === 'small' && scale.restored === 'normal'
+    && Math.abs(scale.small.display - scale.before.display * 0.9) < 0.6
+    && Math.abs(scale.small.displayLh - scale.before.displayLh) < 0.04
+    && Math.abs(scale.small.tick - scale.before.tick) < 0.1, JSON.stringify(scale));
+  await page.evaluate(() => { const m = document.querySelector('.help-modal:not([hidden])'); if (m) m.hidden = true; });
 }
 
 // Spec §3.7: the welcome overlay hides the shell until the first successful load. Tier 2 therefore
@@ -370,6 +484,8 @@ async function runTier2(page, cfg, workbookPath) {
     await toggle.click();
     await page.waitForTimeout(200);
   } else skipped('sidebar toggle behavior — not enabled for this dashboard or shell is hidden');
+  if (cfg.typographyPPP && reveal.loaded) await lintTypographyPPP(page);
+  else if (cfg.typographyPPP) skipped('55 PPP computed typography (shell not visible)');
   if (cfg.contentScroll) await lintContentScroll(page, cfg, reveal.loaded);
 }
 
@@ -663,7 +779,369 @@ async function runTier3(page, cfg, workbookPath) {
   // ── Status bar content ──
   const sbText = await page.locator('.status-bar').textContent().catch(() => '');
   const sbFile = workbookPath.split(/[\\/]/).pop();
-  ok('status bar shows selected file and version', sbText.includes(sbFile) && /MDL Dashboard v\d/.test(sbText), `text=${sbText}`);
+  ok('status bar shows selected file and version', sbText.includes(sbFile) && /Dashboard v\d/.test(sbText), `text=${sbText}`);
+  if (cfg.statusBarChrome) {
+    // Owner direction 2026-12-02 (PPP I-118): the right group carries version, page update
+    // date and copyright; the bar must not repeat panel counts or the filter state.
+    ok('status bar shows version, update date and copyright', /Updated \d{1,2} \w+ \d{4}/.test(sbText)
+      && sbText.includes('© UESH 2026') && !/shown|Filter:/.test(sbText), `text=${sbText}`);
+    ok('global filter strip shows a summary', (await page.locator('#filterArea').textContent().catch(() => '')).startsWith('Global filters'));
+  }
+  if (cfg.fullExport) {
+    // PPP I-119 — menu bar contract. Spec §4 assertion 31: the top-menu Export workbook carries
+    // one worksheet per table across all data pages; spec I145: the file name prefixes the
+    // Project Title. The menu-bar Load action must be wired (it reopens the welcome), and the
+    // sidebar toggle must collapse the bar even when a resizer-set inline width exists.
+    ok('export menu carries the full workbook item', await page.locator('#exportMenu [data-export=xlsx]').count() > 0);
+    ok('load workbook action is wired', await page.evaluate(() => typeof document.getElementById('loadBtn').onclick === 'function'));
+    const w0 = await page.evaluate(() => document.getElementById('navSidebar').getBoundingClientRect().width);
+    await page.evaluate(() => { const sb = document.getElementById('navSidebar'); sb.style.width = '213px'; document.getElementById('sbToggle').click(); });
+    await page.waitForTimeout(350);
+    const w1 = await page.evaluate(() => document.getElementById('navSidebar').getBoundingClientRect().width);
+    await page.evaluate(() => document.getElementById('sbToggle').click());
+    await page.waitForTimeout(350);
+    ok('sidebar toggle collapses and restores a parked width', w0 > 100 && w1 < 10, `w0=${w0} w1=${w1}`);
+    try {
+      const [dl] = await Promise.all([
+        page.waitForEvent('download', { timeout: 30000 }),
+        (async () => { await page.click('#exportBtn'); await page.click('#exportMenu [data-export=xlsx]'); })(),
+      ]);
+      const fname = dl.suggestedFilename();
+      const buf = readFileSync(await dl.path());
+      const zipOk = buf.length > 1000 && buf[0] === 0x50 && buf[1] === 0x4b;
+      const projTitle = await page.locator('#projTitle').textContent().catch(() => '');
+      ok('full workbook export downloads a valid XLSX', zipOk && fname.includes(projTitle.trim()) && fname.endsWith('.xlsx'),
+        `file=${fname} bytes=${buf.length} zip=${zipOk}`);
+    } catch (e) {
+      ok('full workbook export downloads a valid XLSX', false, e.message.split('\n')[0]);
+    }
+    // PPP I-120 — Load Workbook shows ONLY the welcome: the whole shell (#dash holds the menu
+    // bar, warning area, content and status bar) hides until the next build reveals it again.
+    await page.click('#loadBtn');
+    await page.waitForTimeout(500);
+    const reload = await page.evaluate(() => {
+      const dash = document.getElementById('dash');
+      return { dash: getComputedStyle(dash).display, welcome: document.getElementById('welcome').style.display,
+        shellGone: !dash.offsetParent, bannerGone: getComputedStyle(document.getElementById('errBanner')).display === 'none' };
+    });
+    ok('reload shows only the welcome page', reload.dash === 'none' && reload.welcome === 'flex'
+      && reload.shellGone && reload.bannerGone, JSON.stringify(reload));
+    await injectWorkbook(page, workbookPath, cfg);
+    await page.waitForTimeout(4000);
+    ok('dashboard shell returns after a fresh load', await page.evaluate(() => {
+      const dash = document.getElementById('dash');
+      return getComputedStyle(dash).display !== 'none' && !!dash.querySelector('.menubar');
+    }));
+  }
+  if (cfg.c1Timebar) {
+    // PPP I-121 — §4.2 C1 period time bar (rev 1.66/1.67/1.100/1.101) and chart (rev 1.60/1.64/1.104).
+    ok('c1 dual-handle track carries the data-c1period contract', await page.evaluate(() =>
+      !!document.querySelector('#poWin [data-c1period="from"]') && !!document.querySelector('#poWin [data-c1period="to"]')));
+    ok('c1 svg follows the host width (no fixed pixel width)', await page.evaluate(() => {
+      const svg = document.querySelector('#svg-po');
+      return svg && /width:100%/.test(svg.getAttribute('style') || '');
+    }));
+    const msgText = await page.evaluate(() => document.getElementById('poWinMsg').textContent.trim());
+    ok('c1 period text uses the Month – Month format',
+      /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} – (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/.test(msgText), msgText);
+    ok('c1 handles carry aria-valuetext', await page.evaluate(() =>
+      [...document.querySelectorAll('#poWin [data-c1period]')].every(i => (i.getAttribute('aria-valuetext') || '').length > 0)));
+    const tb = await page.evaluate(() => ({
+      ticks: document.querySelectorAll('#poTsTicks [data-c1month]').length,
+      yearTicks: document.querySelectorAll('#poTsTicks .c1-ts-year').length,
+      active: document.querySelectorAll('#poTsTicks .is-active').length,
+      near: document.querySelectorAll('#poTsTicks .is-near').length,
+    }));
+    ok('c1 time bar carries one tick per reporting month', tb.ticks > 3 && tb.yearTicks >= 1 && tb.near === 2 && tb.active + tb.near === tb.ticks, JSON.stringify(tb));
+    const yLabels = await page.evaluate(() =>
+      (document.querySelector('#svg-po').innerHTML.match(/text-anchor="end"/g) || []).length);
+    ok('c1 y axis uses the nice-number standard (at most 8 labels)', yLabels >= 2 && yLabels <= 8, String(yLabels));
+    // Preset chips: 6M selects and stores; a manual handle move clears the chip.
+    const before = await page.evaluate(() => document.querySelector('#poWin [data-c1period="to"]').value);
+    await page.evaluate(() => { const btn = document.querySelector('.sb-item[data-page=schedule]'); if (btn) btn.click(); });
+    await page.waitForTimeout(600);
+    await page.click('#poWin [data-c1preset="6M"]');
+    await page.waitForTimeout(400);
+    const after6 = await page.evaluate(() => ({
+      on: document.querySelector('#poWin [data-c1preset="6M"]').getAttribute('aria-pressed'),
+      from: Number(document.querySelector('#poWin [data-c1period="from"]').value),
+      to: Number(document.querySelector('#poWin [data-c1period="to"]').value),
+    }));
+    ok('c1 6M preset selects six months ending at to', after6.on === 'true' && after6.to - after6.from === 5, JSON.stringify(after6));
+    await page.evaluate(() => { const wt = document.querySelector('#poWin [data-c1period="to"]'); wt.value = +wt.value - 1; wt.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.waitForTimeout(400);
+    const cleared = await page.evaluate(() => document.querySelector('#poWin [data-c1preset="6M"]').getAttribute('aria-pressed'));
+    ok('c1 manual handle move clears the stored preset', cleared === 'false' && Number(before) > 0, 'chip=' + cleared);
+    await page.click('#poWin [data-c1preset="All"]');
+    await page.waitForTimeout(400);
+    // I-135 / I-134 / I-137 — row gap, drag-repaint split, help copy.
+    ok('c1 time bar keeps a 2px gap to the chart top', await page.evaluate(() =>
+      getComputedStyle(document.getElementById('poWin')).marginBottom === '2px'));
+    const split = await page.evaluate(() => {
+      const svg = document.querySelector('#svg-po');
+      svg.setAttribute('data-rebuild-probe', '1');
+      const wt = document.querySelector('#poWin [data-c1period="to"]');
+      const fillBefore = document.getElementById('poTsFill').style.width;
+      wt.value = Math.max(1, +wt.value - 1);
+      wt.dispatchEvent(new Event('input', { bubbles: true }));
+      const r = {
+        probe: document.querySelector('#svg-po').getAttribute('data-rebuild-probe'),
+        fillMoved: document.getElementById('poTsFill').style.width !== fillBefore,
+        msg: document.getElementById('poWinMsg').textContent.trim(),
+      };
+      wt.dispatchEvent(new Event('change', { bubbles: true }));
+      r.probeAfterChange = document.querySelector('#svg-po').getAttribute('data-rebuild-probe');
+      return r;
+    });
+    ok('c1 input updates only the track visuals; change repaints once',
+      split.probe === '1' && split.fillMoved && split.probeAfterChange === null && / – /.test(split.msg), JSON.stringify(split));
+    const html = await page.content();
+    ok('c1 help copy names the track handles, not From / To sliders', !html.includes('From / To sliders'));
+  }
+  if (cfg.segB21) {
+    // PPP I-132/I-136 — §7.5 B2.1 segmented standard (rev 1.69/1.71; the MDL/PPP deviation
+    // was retired at rev 1.101, so the Sub reference states are normative here).
+    // The manual handle move above cleared the stored preset — restore one active chip first.
+    await page.click('#poWin [data-c1preset="All"]');
+    await page.waitForTimeout(400);
+    const states = await page.evaluate(() => {
+      const style = [...document.querySelectorAll('style')].map(s => s.textContent).join('');
+      const probe = document.createElement('i');
+      probe.style.cssText = 'background:var(--navy);color:var(--surface2);border-color:var(--blue)';
+      document.body.appendChild(probe);
+      const navyBg = getComputedStyle(probe).backgroundColor;
+      const surface2Fg = getComputedStyle(probe).color;
+      const blueBorder = getComputedStyle(probe).borderTopColor;
+      probe.style.background = 'var(--surface2)';
+      const surface2Bg = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      const on = document.querySelector('#poWin .seg button.on') || document.querySelector('.seg button.on');
+      const off = [...document.querySelectorAll('#poWin .seg button')].find(b => !b.classList.contains('on'));
+      return {
+        navyBg, surface2Bg, surface2Fg, blueBorder,
+        onBg: getComputedStyle(on).backgroundColor, onFg: getComputedStyle(on).color,
+        off: off ? { bg: getComputedStyle(off).backgroundColor, fg: getComputedStyle(off).color } : null,
+        style,
+      };
+    });
+    ok('seg tokens resolve from the :root group (--seg-h, --tool-gap, B2.1 colours)',
+      /--seg-h:var\(--btn-h\)/.test(states.style) && /--tool-gap:8px/.test(states.style) &&
+      /--seg-active-bg:var\(--navy\)/.test(states.style) && /--seg-hover-bg:var\(--surface2\)/.test(states.style));
+    ok('seg active chip fills --navy with white text',
+      states.onBg === states.navyBg && states.onFg === 'rgb(255, 255, 255)', states.onBg + ' / ' + states.onFg);
+    if (states.off) {
+      await page.hover('#poWin .seg button:not(.on)');
+      await page.waitForTimeout(300); /* the .seg colour transition is .15s */
+      const hov = await page.evaluate(() => {
+        const b = document.querySelector('#poWin .seg button:not(.on)');
+        const cs = getComputedStyle(b);
+        return { bg: cs.backgroundColor, fg: cs.color };
+      });
+      ok('seg inactive chip hovers --surface2 with --blue text',
+        hov.bg === states.surface2Bg && hov.fg === states.blueBorder, JSON.stringify(hov));
+    }
+    const onBgBefore = states.onBg;
+    await page.hover('#poWin .seg button.on');
+    await page.waitForTimeout(300); /* the .seg colour transition is .15s */
+    const onBgHover = await page.evaluate(() => getComputedStyle(document.querySelector('#poWin .seg button.on')).backgroundColor);
+    ok('seg active chip keeps its fill on hover', onBgHover === onBgBefore);
+    ok('seg focus ring sits inside at offset -2px',
+      /\.seg button:focus-visible\{outline:2px solid var\(--seg-focus\);outline-offset:-2px\}/.test(states.style));
+  }
+  if (cfg.c1Print) {
+    // PPP I-133 — §4.2 rev 1.102/1.100: print keeps the period text, hides track and chips.
+    await page.emulateMedia({ media: 'print' });
+    const pr = await page.evaluate(() => ({
+      tool: getComputedStyle(document.querySelector('#scPanel .ctool.chart-actions')).display,
+      body: getComputedStyle(document.querySelector('#scPanel .c1-ts-body')).display,
+      seg: getComputedStyle(document.querySelector('#scPanel .c1-ts .seg')).display,
+      msg: getComputedStyle(document.getElementById('poWinMsg')).display,
+    }));
+    await page.emulateMedia({ media: 'screen' });
+    ok('c1 print hides the tool row, track and chip group',
+      pr.tool === 'none' && pr.body === 'none' && pr.seg === 'none', JSON.stringify(pr));
+    ok('c1 print keeps the period text', pr.msg !== 'none', pr.msg);
+  }
+  if (cfg.c1ChartBody) {
+    // PPP I-138 — §4.2 rev 1.124: chart-only S-curves follow the C1 visual standard.
+    // I-155 — check the full-domain visuals on All, then use the 6M preset only for
+    // geometry-sensitive bar-value and hover checks (All is below the 9 px bar threshold at 1280 px).
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.evaluate(() => document.querySelector('#poWin [data-c1preset="All"]')?.click());
+    await page.waitForTimeout(250);
+    const chart = await page.evaluate(() => {
+      const svg = document.querySelector('#svg-po');
+      const stops = [...svg.querySelectorAll('linearGradient stop')];
+      const areas = [...svg.querySelectorAll('path.sc-area')];
+      const zone = svg.querySelector('.plot-zone');
+      const card = document.querySelector('#scPanel .c-card');
+      return {
+        gradients: svg.querySelectorAll('linearGradient').length,
+        stops: stops.length, stopOpacity: stops.map(s => s.getAttribute('stop-opacity')),
+        areas: areas.length, areaPointer: areas.every(p => p.getAttribute('pointer-events') === 'none' && p.getAttribute('d').startsWith('M ')),
+        svgBoards: svg.querySelectorAll('.chart-board').length,
+        zoneStroke: zone && zone.getAttribute('stroke'),
+        cardBorder: getComputedStyle(card).borderWidth,
+        wrapBorder: getComputedStyle(document.querySelector('#poChart')).borderWidth,
+        svgW: Math.round(svg.getBoundingClientRect().width),
+      };
+    });
+    ok('c1 chart draws one tokenised area fill per cumulative series',
+      chart.gradients === 3 && chart.stops === 6 && chart.areas === 3 && chart.areaPointer &&
+      chart.stopOpacity.every(v => parseFloat(v) > 0 && parseFloat(v) < 1), JSON.stringify(chart));
+    // I-139 — one .c-card board around the whole component and one SVG plot zone; no nested
+    // .chartwrap / .chart-board duplicates around the chart body.
+    ok('c1 chart has one board border and one plot-zone border, no duplicates',
+      chart.cardBorder === '1px' && chart.wrapBorder === '0px' && chart.svgBoards === 0 && !!chart.zoneStroke,
+      JSON.stringify({ card: chart.cardBorder, wrap: chart.wrapBorder, svgBoards: chart.svgBoards, zone: chart.zoneStroke }));
+    // Independent domain check: use the workbook dates via the ground-truth model, not the view.
+    const P = view.panels.po;
+    const toKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    let maxIdx = -1;
+    (model.packages || model.records || model.planned || []).forEach(r => ['poPlan', 'poForecast', 'poActual'].forEach(f => {
+      const v = r[f], d = v instanceof Date ? v : (typeof v === 'string' && /^\d{4}-\d{2}/.test(v) ? new Date(v) : null);
+      if (d && !isNaN(d)) { const idx = P.months.indexOf(toKey(d)); if (idx > maxIdx) maxIdx = idx; }
+    }));
+    const expectedLast = Math.max(maxIdx + 1, P.projStartIdx || 0);
+    ok('c1 domain ends exactly one month after the last data month',
+      P.months.length - 1 === expectedLast, `last=${P.months.length - 1} expected=${expectedLast} (${P.months[P.months.length - 1]})`);
+    await page.evaluate(() => document.querySelector('#poWin [data-c1preset="6M"]')?.click());
+    try {
+      await page.waitForFunction(() => {
+        const bands = document.querySelectorAll('#svg-po .po-band');
+        const b = bands[5];
+        return bands.length === 6 && !!b && b.getBoundingClientRect().width >= 44;
+      }, undefined, { timeout: 2000, polling: 50 });
+    } catch { /* diagnostics below report the actual geometry. */ }
+    const labelsState = await page.evaluate(() => {
+      const svg = document.querySelector('#svg-po');
+      const labels = [...svg.querySelectorAll('text.bar-value')];
+      const band5 = svg.querySelectorAll('.po-band')[5];
+      return {
+        labels: labels.length,
+        rotated: labels.filter(t => /^rotate\(-90 /.test(t.getAttribute('transform') || '')).length,
+        anchored: labels.filter(t => t.getAttribute('text-anchor') === 'start').length,
+        bandW: band5 ? band5.getAttribute('data-band-w') : null,
+        svgW: Math.round(svg.getBoundingClientRect().width),
+      };
+    });
+    ok('c1 bar values are vertical, rotated 90° bottom-to-top',
+      labelsState.labels > 0 && labelsState.rotated === labelsState.labels && labelsState.anchored === labelsState.labels,
+      JSON.stringify(labelsState));
+    // I-155 — dispatch real coordinates on a mid-chart band and retry the synthetic event.
+    const dispatchProbe = () => page.evaluate(() => {
+      const bands = [...document.querySelectorAll('#svg-po .po-band')];
+      const b = bands[5];
+      if (!b) return { dispatched: false, bandCount: bands.length, reason: 'missing band 5' };
+      const rect = b.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      b.dispatchEvent(new PointerEvent('pointermove', {
+        bubbles: true, cancelable: true, pointerType: 'mouse', clientX: x, clientY: y,
+      }));
+      b.dispatchEvent(new PointerEvent('pointerover', {
+        bubbles: true, cancelable: true, pointerType: 'mouse', clientX: x, clientY: y,
+      }));
+      return {
+        dispatched: true, bandCount: bands.length, snap: b.getAttribute('data-snap'),
+        bandX: b.getAttribute('data-band-x'), bandW: b.getAttribute('data-band-w'),
+        bandRectW: rect.width, x, y,
+      };
+    });
+    let probe = await dispatchProbe();
+    let activated = probe.dispatched;
+    let probeAttempts = 1;
+    const waitActive = () => page.waitForFunction(() => {
+      const band = document.querySelector('#svg-po .sc-hover-band');
+      return !!band && getComputedStyle(band).display !== 'none' && parseFloat(band.getAttribute('width')) > 0;
+    }, undefined, { timeout: 100, polling: 25 }).then(() => true).catch(() => false);
+    if (activated) activated = await waitActive();
+    while (probe.dispatched && !activated && probeAttempts < 5) {
+      await page.waitForTimeout(50);
+      probe = await dispatchProbe();
+      probeAttempts++;
+      activated = await waitActive();
+    }
+    const hov = await page.evaluate(() => {
+      const band = document.querySelector('#svg-po .sc-hover-band');
+      const snap = document.querySelector('#svg-po .chart-snap');
+      if (!band || !snap) return { present: false };
+      return {
+        present: true,
+        band: getComputedStyle(band).display, opacity: parseFloat(band.getAttribute('fill-opacity')),
+        pointer: band.getAttribute('pointer-events'), width: parseFloat(band.getAttribute('width')),
+        snap: getComputedStyle(snap).display, dash: getComputedStyle(snap).strokeDasharray,
+      };
+    });
+    ok('c1 crosshair band activates on hover with the snap line',
+      activated && hov.present && hov.band !== 'none' && hov.opacity === 0.08 && hov.pointer === 'none' && hov.width > 0 &&
+      hov.snap !== 'none' && /3(px)?(,\s*| )3(px)?/.test(hov.dash || ''), JSON.stringify({ probe, activated, attempts: probeAttempts, hov }));
+    // Restore the full domain before ordering, guides and export checks.
+    await page.evaluate(() => document.querySelector('#poWin [data-c1preset="All"]')?.click());
+    await page.waitForTimeout(250);
+    // I-141 — hit bands sit behind the marks; reference lines cannot steal hover.
+    const order = await page.evaluate(() => {
+      const svg = document.querySelector('#svg-po');
+      const marks = [...svg.querySelectorAll('[data-tip]:not(.po-band)')];
+      const band = svg.querySelector('.po-band');
+      const refs = [...svg.querySelectorAll('line[stroke-dasharray],text')].filter(n => /^(Start|Today)$/.test(n.textContent));
+      return {
+        behind: !!band && marks.every(m => !!(band.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        refsTransparent: refs.length > 0 && refs.every(n => n.getAttribute('pointer-events') === 'none'),
+      };
+    });
+    ok('c1 hit bands sit behind marks and reference guides are pointer-transparent',
+      order.behind && order.refsTransparent, JSON.stringify(order));
+    // Keyboard focus on the wrapper (outside the SVG) must activate the first month band.
+    await page.focus('#poChart');
+    await page.waitForTimeout(250);
+    const kb = await page.evaluate(() => ({
+      band: getComputedStyle(document.querySelector('#svg-po .sc-hover-band')).display,
+      snap: getComputedStyle(document.querySelector('#svg-po .chart-snap')).display,
+      focus: document.activeElement && document.activeElement.id,
+    }));
+    ok('c1 keyboard focus activates the month band and centre line',
+      kb.band !== 'none' && kb.snap !== 'none' && kb.focus === 'poChart', JSON.stringify(kb));
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+    await page.waitForTimeout(150);
+    const scrolled = await page.evaluate(() => ({
+      band: getComputedStyle(document.querySelector('#svg-po .sc-hover-band')).display,
+      snap: getComputedStyle(document.querySelector('#svg-po .chart-snap')).display,
+    }));
+    ok('c1 scroll clears BOTH the band and the centre line',
+      scrolled.band === 'none' && scrolled.snap === 'none', JSON.stringify(scrolled));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    const esc = await page.evaluate(() => ({
+      tip: getComputedStyle(document.querySelector('.chart-tip') || document.body).display,
+      rows: document.querySelectorAll('#dash .row-hover,#dash .col-hover,#dash .cell-hover').length,
+    }));
+    ok('c1 Escape clears transient crosshair state', esc.rows === 0, JSON.stringify(esc));
+    // Capture the serialized SVG during a real PNG export, made while the crosshair is active.
+    await page.evaluate(() => {
+      const orig = XMLSerializer.prototype.serializeToString;
+      window.__origSer = orig;
+      XMLSerializer.prototype.serializeToString = function (node) {
+        const xml = orig.call(this, node);
+        if (node.querySelector && node.querySelector('.plot-zone')) window.__serCapture = xml;
+        return xml;
+      };
+    });
+    try {
+      await Promise.all([
+        page.waitForEvent('download', { timeout: 20000 }),
+        page.click('#scPanel [data-svg="svg-po"][data-act="dl"]'),
+      ]);
+    } catch (e) {
+      ok('c1 PNG/Copy strips transient crosshair state (download completed)', false, e.message.split('\n')[0]);
+    }
+    const xml = await page.evaluate(() => {
+      XMLSerializer.prototype.serializeToString = window.__origSer;
+      return window.__serCapture || '';
+    });
+    ok('c1 PNG/Copy strips transient crosshair state',
+      xml.includes('sc-area') && !xml.includes('sc-hover-band') && !xml.includes('chart-snap') && !xml.includes('po-band'),
+      `bytes=${xml.length}`);
+  }
 }
 
 // ── Tier 4: layout geometry — I-90 grid foundation / I-89 executable sample ───
@@ -1521,6 +1999,61 @@ async function lintL3(page, cfg = {}) {
   } else skipped('I-96: windowing (filtered row count is 500 or less)');
 }
 
+// ── Tier 4e: §4.3 pagination (spec rev 1.57). Windowing is a DIFFERENT contract; a table
+// that materialises at most 200 rows must be checked directly, not inferred from win-pad rows.
+async function lintPagination(page, cfg) {
+  const p = cfg.pagination;
+  if (!p) { skipped('§4.3 pagination (not configured)'); return; }
+  console.log('\n── Tier 4e: §4.3 pagination ──────────────────────────────────');
+  for (const t of p.tables) {
+    const r = await page.evaluate(sel => {
+      const active = (document.body.dataset.page || '').toLowerCase();
+      if (active && active !== sel.page.toLowerCase()) return { skip: true };
+      const table = document.querySelector(sel.table);
+      const count = document.querySelector(sel.count);
+      const txt = count ? count.textContent.trim() : '';
+      const m = txt.match(/Page (\d+) \/ (\d+)/);
+      return { table: !!table, rows: table ? table.querySelectorAll('tbody tr:not(.win-pad)').length : 0,
+        pads: table ? table.querySelectorAll('tr.win-pad').length : 0,
+        pager: document.querySelectorAll(sel.pager).length, txt,
+        page: m ? Number(m[1]) : 0, pages: m ? Number(m[2]) : 0 };
+    }, t);
+    if (r.skip) { skipped(`${t.page}: pagination (page not active)`); continue; }
+    ok(`${t.page}: at most 200 rows materialised`, !!r.table && r.rows > 0 && r.rows <= p.rowsPerPage, JSON.stringify(r));
+    ok(`${t.page}: full count and Page n / total reported`, /[0-9]/.test(r.txt) && r.page >= 1 && r.pages >= r.page, r.txt);
+    ok(`${t.page}: paginated table does not also window`, r.pads === 0, `pads=${r.pads}`);
+    if (r.pages > 1) ok(`${t.page}: Previous and Next reachable`, r.pager >= 2, `controls=${r.pager}`);
+    else skipped(`${t.page}: Previous and Next (single-page data)`);
+  }
+}
+
+// ── Tier 4f: §4 tool-row placement. There was no browser assertion for this anywhere;
+// geometry checks measured the table, not where its controls sat relative to the title.
+async function lintToolRowPlacement(page, cfg) {
+  const tcfg = cfg.toolRow;
+  if (!tcfg) { skipped('§4 tool-row placement (not configured)'); return; }
+  console.log('\n── Tier 4f: §4 tool-row placement ───────────────────────────');
+  for (const t of tcfg.tables) {
+    const r = await page.evaluate(sel => {
+      const active = (document.body.dataset.page || '').toLowerCase();
+      if (active && active !== sel.page.toLowerCase()) return { skip: true };
+      const title = document.querySelector(sel.title), card = document.querySelector(sel.card);
+      const tools = document.querySelector(sel.tools), table = document.querySelector(sel.table);
+      if (!title || !card || !tools || !table) return { missing: true };
+      const box = e => { const b = e.getBoundingClientRect(); return { top: b.top, left: b.left }; };
+      const filters = tools.querySelector('.tool-filters'), actions = tools.querySelector('.tool-actions');
+      return { inCard: card.contains(tools) && card.contains(table), below: box(tools).top >= box(title).top,
+        beforeTable: box(tools).top <= box(table).top,
+        filters: filters ? box(filters) : null, actions: actions ? box(actions) : null };
+    }, t);
+    if (r.skip) { skipped(`${t.page}: tool-row placement (page not active)`); continue; }
+    ok(`${t.page}: tool row is inside the card, below the title and above the table`,
+      !r.missing && r.inCard && r.below && r.beforeTable, JSON.stringify(r));
+    ok(`${t.page}: filters left, actions right`,
+      !r.missing && !!r.filters && !!r.actions && r.filters.left < r.actions.left, JSON.stringify(r));
+  }
+}
+
 // ── Tier 4d: control text contrast (spec §5.1 / §A1) ────────────────────────────
 // Every visible control must have readable text against its own background. This guards the
 // regression where a borderless override (`.app-menu .btn{background:transparent}`) clobbered
@@ -1725,6 +2258,17 @@ async function runTier4(page, cfg, workbookPath) {
       await lintL3(page, cfg);
     }
   }
+  // §4.3 / §4 audits use their own page list. They intentionally do NOT reuse layoutPages:
+  // geometry checks on every paginated page surface unrelated pre-existing split-header noise.
+  const auditedPages = [...new Set(
+    ((cfg.pagination && cfg.pagination.tables) || []).concat((cfg.toolRow && cfg.toolRow.tables) || [])
+      .map(t => t.page))];
+  for (const pg of auditedPages) {
+    await visitPage(page, pg);
+    await lintPagination(page, cfg);
+    await lintToolRowPlacement(page, cfg);
+  }
+  if (auditedPages.length) await visitPage(page, 'Overview');
 
   // Tier 4c — table chrome. Compulsory: runs whenever a page is loaded at all. Without a pipeline
   // module (PPP, I-76) the workbook can still be handed to the page by file drop, so the panels
@@ -2479,6 +3023,71 @@ async function lintTableCrosshair(page, cfg) {
           !p.missing && /linear-gradient/.test(p.image || '') && p.imageAlpha != null && p.imageAlpha >= 0.14 && (p.color || '').includes('rgba') === false && /0px 0px 0px 2px inset|inset 0(?:px)? 0(?:px)? 0(?:px)? 2px/.test(p.shadow || ''),
           `pinned=${JSON.stringify(p)}`);
       } else skipped(`${name}: pinned-cell tint check (no visible pinned data cell)`);
+    }
+    if (s.rowHeaderCellSelector) {
+      const rh = page.locator(s.rowHeaderCellSelector).first();
+      if (await rh.count()) {
+        await rh.hover();
+        await page.waitForTimeout(s.hoverWaitMs);
+        const rhProbe = await page.evaluate(() => {
+          const cell = document.querySelector('[data-table-crosshair] tbody th.cell-hover');
+          if (!cell) return { missing: true };
+          const scope = cell.closest('.ds-split') || cell.closest('table');
+          const heads = [...scope.querySelectorAll('tbody th.col-hover')].filter(c => c !== cell);
+          return {
+            missing: false,
+            count: heads.length,
+            shadows: heads.map(c => getComputedStyle(c).boxShadow),
+            weights: heads.map(c => parseInt(getComputedStyle(c).fontWeight, 10)),
+          };
+        });
+        ok(`${name}: body row headers in the hovered column stay border-free (§7.2.16)`,
+          !rhProbe.missing && rhProbe.count > 0 && rhProbe.shadows.every(sh => sh === 'none') && rhProbe.weights.every(w => w < 700),
+          `rowheads=${JSON.stringify(rhProbe)}`);
+      } else skipped(`${name}: body-row-header border-free check (no visible tbody row-header cell)`);
+    }
+    if (s.touch) {
+      await page.mouse.move(s.outside.x, s.outside.y);
+      await page.waitForTimeout(s.hoverWaitMs);
+      await page.evaluate(sel => {
+        const el = document.querySelector(sel);
+        if (el) el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+      }, s.cellSelector.replace(/:visible/g, ''));
+      await page.waitForTimeout(s.hoverWaitMs);
+      const touched = await page.evaluate(() => ({
+        cells: document.querySelectorAll('[data-table-crosshair] .cell-hover').length,
+        rows: document.querySelectorAll('[data-table-crosshair] .row-hover').length,
+      }));
+      ok(`${name}: touch tap activates the shared crosshair`,
+        touched.cells === 1 && touched.rows === 1, `touched=${JSON.stringify(touched)}`);
+    }
+    if (s.print) {
+      await page.locator(s.cellSelector).first().hover();
+      await page.waitForTimeout(s.hoverWaitMs);
+      await page.emulateMedia({ media: 'print' });
+      await page.waitForTimeout(s.hoverWaitMs);
+      const printed = await page.evaluate(() => {
+        if (!document.querySelector('[data-table-crosshair] .cell-hover')) return { cleared: true };
+        const c = document.querySelector('[data-table-crosshair] td.cell-hover');
+        if (!c) return { missing: true };
+        const cs = getComputedStyle(c);
+        return { cleared: false, bg: cs.backgroundColor, image: cs.backgroundImage, shadow: cs.boxShadow, weight: cs.fontWeight };
+      });
+      await page.emulateMedia({ media: 'screen' });
+      ok(`${name}: print neutralises the transient crosshair`,
+        printed.cleared || (!printed.missing && printed.shadow === 'none' && /transparent|rgba\(0, 0, 0, 0\)/.test(printed.bg)),
+        `printed=${JSON.stringify(printed)}`);
+    }
+    if (s.escape) {
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(s.hoverWaitMs);
+      const esc = await page.evaluate(() => ({
+        rows: document.querySelectorAll('[data-table-crosshair] .row-hover').length,
+        cols: document.querySelectorAll('[data-table-crosshair] .col-hover').length,
+        cells: document.querySelectorAll('[data-table-crosshair] .cell-hover').length
+      }));
+      ok(`${name}: Escape clears every transient class`,
+        esc.rows === 0 && esc.cols === 0 && esc.cells === 0, `esc=${JSON.stringify(esc)}`);
     }
     await page.mouse.move(s.outside.x, s.outside.y);
     await page.waitForTimeout(s.hoverWaitMs);
@@ -3639,7 +4248,13 @@ async function lintWelcome(page, cfg, workbookPath) {
     return {
       slots: qa('.cw-slot').length, forbiddenHit: forbidden.filter(f => text.includes(f)),
       titles: qa('.cw-title').length, instr: qa('.cw-instr').length, prefix: /What this does/i.test(text),
+      logo: !!q('.cw-logo'), logoAlt: q('.cw-logo')?.getAttribute('alt') || '',
+      desc: (q('.cw-desc')?.textContent || '').trim(), checksHead: !!q('.cw-checks-h'),
+      checks: qa('.cw-checks li').map(x => x.textContent.trim()).filter(Boolean),
+      footText: foot?.textContent || '',
       footOutside: !!foot && !card?.contains(foot), footYear: (foot?.innerText || '').includes(String(new Date().getFullYear())),
+      themeBtnFont: (() => { const e = q('.cw-theme-btn'); if (!e) return null; const c = getComputedStyle(e); return { family: c.fontFamily, size: c.fontSize, weight: c.fontWeight }; })(),
+      themeMenuFont: (() => { const e = q('.cw-theme-menu button'); if (!e) return null; const c = getComputedStyle(e); return { family: c.fontFamily, size: c.fontSize, weight: c.fontWeight }; })(),
       help: !!q('.cw-help'), choose: !!drop?.querySelector('.cw-choose'),
       chooseButton: !!drop?.querySelector('button.cw-choose'), role: drop?.getAttribute('role'), tab: drop?.getAttribute('tabindex'),
       dropName: !!drop?.getAttribute('aria-label'), ratio: r && r.height ? r.width / r.height : 0, cardRatio: cs(card).aspectRatio,
@@ -3694,6 +4309,16 @@ async function lintWelcome(page, cfg, workbookPath) {
   ok('48 set-error area is role="alert"', m.alert);
   ok('48 slot list is aria-live', m.live);
   ok('49 reduced-motion rule present', m.reduced);
+  const exp = w.expect || {};
+  if (exp.logo) ok('57 welcome logo renders', m.logo && !!m.logoAlt, `logo ${m.logo} / alt "${m.logoAlt}"`);
+  if (exp.description) ok('57 welcome description renders', m.desc.length > 0, `description "${m.desc}"`);
+  if (Number.isInteger(exp.checks)) ok('57 welcome check list renders', m.checksHead && m.checks.length === exp.checks, `lines ${m.checks.length} / want ${exp.checks}`);
+  if (exp.footerVersion) ok('59 welcome footer version matches', m.footText.includes(exp.footerVersion), `footer "${m.footText.slice(0, 80)}"`);
+  if (exp.themePickerFont && m.themeBtnFont) {
+    const b = m.themeBtnFont, menu = m.themeMenuFont;
+    ok('58 theme button uses the shared font stack', b.family.includes('Segoe UI') && b.size === '12px' && b.weight === '600', JSON.stringify(b));
+    ok('58 theme menu uses the shared font stack', !!menu && menu.family.includes('Segoe UI') && menu.size === '12px', JSON.stringify(menu));
+  }
   // 48 / 52 — optional extra-file pick (needs cfg.welcome.extraFile, a path to a non-required .xlsx)
   if (w.extraFile && existsSync(w.extraFile)) {
     await page.setInputFiles('.cw-input', w.extraFile);
@@ -3708,11 +4333,14 @@ async function lintWelcome(page, cfg, workbookPath) {
   // 49 — load phases (optional, needs a workbook)
   if (w.loadCheck && workbookPath && existsSync(workbookPath)) {
     await page.evaluate(() => {
-      window.__cwSeen = { busy: false, allDisabled: true, ready: false, openOk: false, heights: [] };
+      window.__cwSeen = { busy: false, allDisabled: true, ready: false, openOk: false, openStyle: null, heights: [] };
       new MutationObserver(() => {
         const c = document.querySelector('.cw-card'); if (c) window.__cwSeen.heights.push(c.getBoundingClientRect().height);
         if (document.querySelector('.cw-ready[role="status"]')) { window.__cwSeen.ready = true;
-          const o = document.querySelector('.cw-open'); if (o && !o.disabled && document.activeElement === o) window.__cwSeen.openOk = true; }
+          const o = document.querySelector('.cw-open'); if (o && !o.disabled && document.activeElement === o) window.__cwSeen.openOk = true;
+          if (o && !window.__cwSeen.openStyle) { const s = getComputedStyle(o);
+            window.__cwSeen.openStyle = { display:s.display, minHeight:s.minHeight, paddingTop:s.paddingTop, paddingRight:s.paddingRight,
+              radius:s.borderTopLeftRadius, fontSize:s.fontSize, lineHeight:s.lineHeight, family:s.fontFamily, weight:s.fontWeight }; } }
         if (document.querySelector('.cw-phases[aria-busy="true"]')) {
           window.__cwSeen.busy = true;
           if ([...document.querySelectorAll('.cw-screen button:not(.cw-help)')].some(b => !b.disabled)) window.__cwSeen.allDisabled = false;
@@ -3720,20 +4348,41 @@ async function lintWelcome(page, cfg, workbookPath) {
       }).observe(document.body, { subtree: true, childList: true, attributes: true });
     });
     try { await injectWorkbook(page, workbookPath, cfg); } catch (e) { console.log('  INFO: Tier 7 load —', e.message.split('\n')[0]); }
-    const seen = await page.evaluate(() => window.__cwSeen);
+    await page.waitForTimeout(250);
+    const seen = await page.evaluate(() => {
+      const o = document.querySelector('.cw-open');
+      if (o) { const s = getComputedStyle(o); window.__cwSeen.openStyle = { tag:o.tagName, cls:o.className, display:s.display, minHeight:s.minHeight, paddingTop:s.paddingTop, paddingRight:s.paddingRight,
+        radius:s.borderTopLeftRadius, fontSize:s.fontSize, lineHeight:s.lineHeight, family:s.fontFamily, weight:s.fontWeight }; }
+      return window.__cwSeen;
+    });
     ok('49 load phases render on the welcome (aria-busy)', seen.busy);
     ok('49 buttons disabled while loading', seen.allDisabled);
     ok('49 success hold shows the ready status', seen.ready);
     ok('49 Open now is enabled and focused during the hold', seen.openOk);
+    const o = seen.openStyle;
+    ok('49 Open now uses the shared button geometry', !!o && o.minHeight === '32px'
+      && o.paddingTop === '7px' && o.paddingRight === '14px' && o.radius === '6px'
+      && o.fontSize === '12px' && Math.abs(parseFloat(o.lineHeight) / parseFloat(o.fontSize) - 1.2) < 0.05
+      && o.family.includes('Segoe UI') && o.weight === '600'
+      && ['inline-flex', 'flex'].includes(o.display), JSON.stringify(o));
     const hs = seen.heights.filter(v => v > 0);
     ok('52 card height constant through load and hold', hs.length > 0 && hs.every(v => Math.abs(v - m.cardH) <= 1), `min ${Math.min(...hs)} / max ${Math.max(...hs)} / empty ${m.cardH}`);
   } else skipped('49 load phases (loadCheck off or no workbook)');
   // 50 — static rules on the delivered HTML
   const html = readFileSync(cfg.htmlPath, 'utf8');
-  const block = (html.match(/\/\* ===== (?:common|shared)\/welcome\/welcome\.css[\s\S]*?(?=\/\* ===== |<\/style>)/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
+  const block = (html.match(/\/\* ===== (?:common|shared)\/welcome\/welcome\.css[\s\S]*?(?=\/\* ===== (?:common|shared)\/|\/\* ===== sub\/engine\/dashboard\.css|<\/style>)/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
   ok('50 inlined welcome CSS found', block.length > 0);
   ok('50 welcome CSS has no literal colour', !/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(/.test(block));
   ok('50 welcome CSS has no min-height override', !/min-height/.test(block));
+  ok('50 welcome text controls use the shared font stack', !/font:inherit/.test(block)
+    && !/font-family:var\(--font-ui,/.test(block)
+    && /\.cw-help\{[^}]*font-family:var\(--font-ui\)/.test(block)
+    && /\.cw-sum-d\{[^}]*font-family:var\(--font-ui\)/.test(block)
+    && /\.cw-remove\{[^}]*font-family:var\(--font-ui\)/.test(block));
+  ok('50 welcome typography uses the §6 role scale', /\.cw-title\{[^}]*font-size:calc\(var\(--fs-display\) \* var\(--font-scale\)\)/.test(block)
+    && /\.cw-theme-btn\{[^}]*font-size:calc\(var\(--fs-control\) \* var\(--font-scale\)\)/.test(block)
+    && /\.cw-foot\{[^}]*font-size:calc\(var\(--fs-meta\) \* var\(--font-scale\)\)/.test(block));
+  ok('50 welcome button base is governing', /\.btn\{[^}]*display:inline-flex[^}]*min-height:var\(--btn-h\)[^}]*padding:7px 14px/.test(html));
   ok('50 test hook does not classify by file name', !/_loadFile[\s\S]{0,400}\/(?:master document list|submittal log)\/i/i.test(html));
 }
 
@@ -3746,7 +4395,11 @@ async function ensureLoadedForTier5(page, cfg, workbookPath) {
   // Always start from a known state. Earlier tiers leave the page wherever they last navigated —
   // sometimes on another page (whose panels exist but hold no chart), sometimes with no data at
   // all — so a stale element from a previous tier cannot be used as the readiness signal.
-  const ready = (cfg.c1 && cfg.c1.panelSelector) || (cfg.c3 && cfg.c3.boardSelector) || '.panel';
+  const ready = cfg.tier5ReadySelector
+    || (cfg.c1 && cfg.c1.panelSelector)
+    || (cfg.c3 && cfg.c3.boardSelector)
+    || (cfg.tableCrosshair && cfg.tableCrosshair.tableSelector)
+    || '.panel';
   try {
     await page.goto(dashboardUrl(cfg));
     await injectWorkbook(page, workbookPath, cfg);
@@ -3813,10 +4466,58 @@ for (const name of dashboards) {
     else if (!(await ensureLoadedForTier6(page, cfg, workbookPath))) { skipped('Tier 6 hover window (no dashboard data)'); }
     else { await lintHoverWindow(page, cfg); }
   }
-  
+
 // ── Tier 8: §18.4 theme system — AA contrast per theme (spec §8.2 assertion 54) ──────────────
 // Config-gated by cfg.themes. Runs on whatever page state Tier 2 already reached (no reload); cycling
 // data-theme does not require the dashboard to be loaded.
+async function lintLayoutSetting(page, cfg) {
+  const ls = cfg.settingsLayout;
+  if (!ls) { skipped('27 Settings layout control — no settingsLayout config'); return; }
+  console.log('\n── Assertion 27: Settings layout control ───────────────');
+  const forbidden = await page.evaluate(() => {
+    const hit = e => /layout/i.test([e.id, e.getAttribute('aria-label'), e.title, e.textContent].filter(Boolean).join(' '));
+    const menu = [...document.querySelectorAll('header button, .menu-bar button, [data-shell="menu-bar"] button, .mb-icon, .mb-btn')]
+      .filter(hit).map(e => e.id || e.getAttribute('aria-label') || (e.textContent || '').trim());
+    const content = document.querySelectorAll('[data-shell="content"] [data-setting="layout"], [data-shell="content"] select[id*="layout" i], [data-shell="content"] button[id*="layout" i]').length;
+    return { menu, content };
+  });
+  ok('27 no layout control in menu bar', forbidden.menu.length === 0, JSON.stringify(forbidden.menu));
+  ok('27 no layout control in content area', forbidden.content === 0, `found ${forbidden.content}`);
+  if (!ls.offered) {
+    const any = await page.locator('[data-setting="layout"]').count();
+    ok('27 no Settings layout select when not offered', any === 0, `found ${any}`);
+    return;
+  }
+  const btn = page.locator(ls.settingsButton || '#settingsBtn');
+  if (await btn.count() === 0) { ok('27 Settings button exists', false, 'not found'); return; }
+  await btn.first().click();
+  const sel = page.locator('[data-setting="layout"]');
+  const n = await sel.count();
+  ok('27 Settings layout select exists', n === 1, `found ${n}`);
+  if (n !== 1) return;
+  const meta = await sel.evaluate(e => ({
+    tag: e.tagName,
+    data: e.getAttribute('data-setting'),
+    label: (document.querySelector(`label[for="${e.id}"]`)?.textContent || '').trim(),
+    values: [...e.options].map(o => o.value),
+    labels: [...e.options].map(o => o.textContent.trim()),
+  }));
+  ok('27 select is labelled and has data-setting', meta.tag === 'SELECT' && meta.data === 'layout' && /layout/i.test(meta.label), JSON.stringify(meta));
+  ok('27 select has named values and labels', JSON.stringify(meta.values) === JSON.stringify(['one','two','three']) && JSON.stringify(meta.labels) === JSON.stringify(['One','Two','Three']), JSON.stringify(meta));
+  await sel.selectOption('three');
+  const applied = await page.evaluate(() => ({
+    body: document.body.dataset.layout,
+    stored: Object.keys(localStorage).filter(k => /layout/i.test(k)).map(k => [k, localStorage.getItem(k)]),
+  }));
+  ok('27 value saved in localStorage', applied.stored.some(([, v]) => v === 'three'), JSON.stringify(applied.stored));
+  ok('27 applied to body dataset', applied.body === 'three', `body.layout=${applied.body}`);
+  await page.reload();
+  let loaded = false;
+  try { await page.waitForFunction(() => document.body.dataset.layout === 'three', null, { timeout: 15000 }); loaded = true; } catch (e) {}
+  const after = await page.evaluate(() => document.body.dataset.layout);
+  ok('27 applied on load', loaded && after === 'three', `body.layout=${after}`);
+}
+
 const THEME_PAIRS_DEFAULT = [
   ['Body text', '--text', '--surface', 4.5], ['Link', '--link', '--surface', 4.5],
   ['Text on primary button', '--on-fill', '--btn-bg', 4.5], ['Chrome text', '--chrome-fg', '--chrome-bg', 4.5],
@@ -3843,7 +4544,11 @@ async function lintThemes(page, cfg) {
     ok('56 no fixed SVG text fills', noFixedSvgText);
   }
   const themes = t.list || ['light', 'dark', 'sky', 'ocean', 'presentation', 'contrast'];
-  const pairs = t.pairs || THEME_PAIRS_DEFAULT;
+  const pairs = [...(t.pairs || THEME_PAIRS_DEFAULT)];
+  if (cfg.welcome) {
+    pairs.push(['Welcome guide text', '--welcome-left-fg', '--welcome-left-bg', 4.5]);
+    pairs.push(['Welcome guide accent', '--welcome-accent', '--welcome-left-bg', 4.5]);
+  }
   for (const theme of themes) {
     const results = await page.evaluate(({ theme, pairs }) => {
       const prev = document.documentElement.dataset.theme;
@@ -3904,6 +4609,7 @@ async function lintThemes(page, cfg) {
     const has = /cw-theme-btn/.test(html) && /"themePicker"\s*:/.test(html);
     ok('54 welcome top bar exposes a theme picker', has);
   } else skipped('54 welcome theme picker (no welcome config for this dashboard)');
+  await lintLayoutSetting(page, cfg);
 }
 
 if (!targetTier || targetTier === 7) {

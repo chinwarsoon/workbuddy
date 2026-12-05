@@ -1,0 +1,239 @@
+PASS - Issue Progress panel renders an SVG
+PASS - Issue Progress panel has no error box
+PASS - status bar shows no render issues
+PASS - all 8 panels numbered  [count=8]
+PASS - shell markers present
+PASS - warning area is inside content
+PASS - sidebar toggle and resizer present
+PASS - left sidebar has the five MDL pages
+PASS - Breakdown is not in MDL sidebar
+PASS - active page label shown in title bar
+PASS - Print / Save PDF control removed
+PASS - top menu Export present
+PASS - per-page panel membership present  [count=8]
+PASS - Settings layout select has one/two/three
+PASS - Settings font scale select has small/normal/large
+PASS - font scale persists and applies to body
+FAIL - download name uses PROJECT_purpose_date
+PASS - workbook writer returns XLSX blob  [size=3446]
+PASS - workbook collector finds rendered tables  [tables=6]
+PASS - global :focus-visible rule present
+PASS - icon-btn is 26px square (min-height cannot be overridden by .btn)
+PASS - icon buttons use .icon-btn alone, never combined with .btn  [combined=0]
+PASS - modal close ✕ is A4 — no size/padding override that would break the square
+PASS - icon buttons use spec class .icon-btn  [count=17]
+PASS - no legacy .btn-mini in bundle
+PASS - scrollers use spec class .tableScroll  [count=5]
+PASS - no legacy scroller classes in bundle
+PASS - app title sourced from worksheet Project Title  [title=TWRP C3B2]
+PASS - no hard-coded full dashboard title in app header
+PASS - meta line sits in left brand block (.ttl-stack)
+PASS - action buttons grouped in right .actions  [btns=3]
+PASS - dashboard title not hard-coded when absent
+PASS - welcome uses the shared .cw-screen
+PASS - welcome has one file slot
+PASS - welcome has one heading and one instruction
+PASS - welcome has no lead-in label
+PASS - Choose control is inside the drop area
+PASS - drop area is a named group, not focusable
+PASS - Choose control is a native button
+PASS - slot list is aria-live
+PASS - set-error area uses role=alert
+PASS - footer is inside the task panel
+PASS - Help button is in the top bar
+PASS - guide panel shows three steps, one current
+PASS - guide panel shows the check list
+PASS - Choose is primary before any file is ready
+PASS - footer has the current year
+PASS - shared welcome CSS inlined before MDL code
+PASS - delivered HTML has no literal common/ path
+PASS - old local .welcome CSS removed
+PASS - shared --font-ui stack inlined from common
+PASS - all 13 role-size tokens are defined
+PASS - all scaled role sizes use the font-scale token
+PASS - tick sizes stay fixed
+PASS - line heights are not scaled
+PASS - no local --font token remains
+PASS - SVG text resolves the shared font token
+PASS - I-169 count badge has one 700-weight rule
+PASS - I-169 select base has weight 600
+PASS - I-169 chip count uses the chip-count role
+PASS - I-170 surface text uses --accent
+PASS - I-171 chrome text uses theme tokens
+PASS - I-171 status error uses --error-fg
+PASS - I-171 banners and toasts use matched semantic pairs
+PASS - I-171 filled controls use --btn-bg with --on-fill
+PASS - I-171 SVG text uses theme tokens
+PASS - two individual filter buttons in top bar  [count=2]
+PASS - Discipline + Stage triggers exist
+PASS - no single combined Filters button
+PASS - each trigger owns an anchored panel
+PASS - filter panels start closed
+FAIL - trigger badge shows All by default
+PASS - master All checkbox + dismiss hint at top of each dropdown (no Clear button)
+PASS - no search box inside dropdown
+PASS - no explanation text inside dropdown
+PASS - no bottom filtered-note in dropdown
+PASS - no Clear-all button in the bar
+PASS - excluded stages are still offered in the Stage filter  [excluded options=Deleted,Void,Superseded]
+PASS - excluded stages load DESELECTED (not counted)  [state=Deleted:off,Void:off,Superseded:off]
+PASS - counted stages load selected
+PASS - excluded stages still offered when no row uses them  [items=M2,Stage 1,Stage 2,Stage 3,Stage 4,Stage 5,Stage 6,Stage 7,Deleted,Void,Superseded]
+PASS - those are flagged never-counted too
+PASS - never-counted rows carry a visible "not counted" hint  [hints=3]
+PASS - include-excluded toggle removed
+PASS - authority/approval filters removed
+PASS - Total Planned starts at full active set  [before=5127]
+PASS - Empty selection (master unchecked) → zero documents  [afterClear=0]
+FAIL - badge shows None selected after Clear  [badge=(none)]
+PASS - All restores the full set (single combined pass)  [afterAll=5127]
+PASS - Pending Review KPI card present  [val=0]
+PASS - Not Submitted KPI card present  [val=4885]
+PASS - Record Error KPI card present  [val=0]
+PASS - detail table renders Not Submitted pill (p-nsub)  [hasDetail=true]
+FAIL - ticking an excluded stage adds its documents  [base=5127 ticked=5127]
+FAIL - Stage badge switches to "N of M selected" once an excluded stage is ticked  [badge=(10)]
+PASS - unticking it restores the baseline count  [restored=5127 base=5127]
+PASS - welcome config is inlined from ui_help.json
+PASS - common version meta matches manifest
+PASS - every on-screen table uses .ds-table  [tables=11]
+PASS - .ds-table base rule present
+PASS - .ds-table themed sticky header
+PASS - .ds-table single bottom rule
+PASS - severity chips use spec .sev-error/.sev-warning/.sev-info and a fixed-size SVG glyph  [sev cells=215]
+PASS - no legacy .sev-err/.sev-warn in bundle
+PASS - two independent Validation panels present  [rules=true issues=true]
+PASS - rules panel has one chip subtitle row  [Loaded rules 35Fired rules 15]
+PASS - rules panel has no meta note and no card title
+PASS - rules empty state uses one cell per visible column so header/body widths stay paired  [no colspan empty row in the rules table]
+PASS - rules table shows five columns in spec order  [Severity|Code|Group|Description|Count]
+PASS - rules tool row has CSV and Columns in the right group
+PASS - rule severity cells carry fixed-size SVG glyphs  [rules=15]
+PASS - issues panel has one chip row with all count chips and severities  [All issues 13,102Shown issues 13,102Error 5075Warning 8027Info 0]
+PASS - data-validation-count hook is unique  [hooks=1]
+PASS - issues panel has no details drawer and no meta note
+PASS - issue columns start Severity, Rule, Doc No  [Severity|Rule|Doc No|Field|Value|Message|Source Tab|Row|]
+PASS - issue tool row splits filters left and actions right
+PASS - issue pager uses panel-local data-vpage and page jump  [pager=2]
+PASS - issue DOM materializes at most 200 rows  [rows=200]
+PASS - per-issue severity cells carry fixed-size SVG glyphs  [rows=200]
+PASS - matrix drill cells exist  [count=10]
+PASS - drill cells expose aria-expanded
+PASS - drill cells are keyboard-operable  [tags=BUTTON]
+PASS - clicking a drill opens exactly one row  [open=1]
+PASS - opened drill has aria-expanded=true
+PASS - clipped-list row-count chips present  [count=3]
+PASS - no legacy MDL_Overdue.csv literal
+PASS - no legacy MDL_issue_list.csv literal
+PASS - no legacy MDL_document_list.csv literal
+PASS - export helper xp() used
+PASS - help trigger present
+FAIL - help modal labelled by title
+FAIL - help close has aria-label
+PASS - W-FORMULA fatal warning shows in the top errBanner  [<div class="sys-banner-item fatal">⛔ <b>W-FORMULA</b>SNo. (column A) contains 385 spreadsheet formula-error cells (e.g. ]
+PASS - warn toggle button present and visible (≥1 warning)
+PASS - warn badge shows notice count  [8]
+PASS - warning bar visible by default
+PASS - toggle collapses bar + aria-pressed=true
+PASS - badge still shows count when collapsed
+PASS - toggle re-expands bar + aria-pressed=false
+PASS - collapse preference persisted
+PASS - chart panel has its own board (not panel-flat)  [panel]
+PASS - chart cards are the grid's direct children  [children=2]
+PASS - no nested chart card (exactly one border per chart)  [nested=0]
+PASS - chart card titles are the stable group names  [Documents | Issues]
+PASS - card heading does not track the selected breakdown  [heading="Documents" picked="Approval Status"]
+PASS - S-curve plot is wrapped in one chart card board inside the panel  [chart curve-card]
+PASS - period window sits on the card board, not the panel area
+PASS - period window is not in the panel head
+PASS - curve card has no sub-title h3  [h3=0]
+FAIL - curve note follows PPP wording
+PASS - no window-relative explain text (absolute cumulative)
+FAIL - every month is labelled on the x axis  [months=0 labels=0]
+PASS - chart width scales with the month count  [w=2420 months=0]
+PASS - cumulative lines use PPP dash patterns (6,3 / 2,2)
+PASS - cumulative lines 2.5 weight + round caps
+PASS - point markers r=3 present
+PASS - bar values printed (12 px)
+PASS - Start marker red dashed 5,3
+PASS - Today marker grey dashed when in range, never navy  [todayDrawn=true]
+FAIL - 5 y gridlines  [n=0]
+PASS - axis / label text uses the 11 px tick role
+PASS - no HTML legend; in-SVG legend names the Cum. series
+PASS - Bars toggle present with aria-pressed  [true]
+PASS - Bars toggle hides the monthly bars  [before=63 after=0]
+PASS - bars hidden forces the shared scale (no right axis, no dual note)
+PASS - Bars toggle restores the monthly bars  [n=63]
+PASS - controls form one right-aligned cluster on the card board
+FAIL - cluster order = period window -> Bars -> PNG -> Copy  [ctl-bars btn btn-secondary | csv btn btn-secondary | dl btn btn-secondary | cp btn btn-secondary]
+PASS - cluster has no Reset button (removed 2026-10-13)  [Bars | ⤓ CSV | ⤓ PNG | ⧉ Copy]
+PASS - every cluster button uses the standard .btn class  [ctl-bars btn btn-secondary | csv btn btn-secondary | dl btn btn-secondary | cp btn btn-secondary]
+PASS - CSS contract: .chart-actions right-aligns to the card
+PASS - CSS contract: .sc-win .msg is muted 12px
+PASS - CSS contract: .sc-win .msg pushed right
+PASS - Interactive Chart cards keep controls inside the card and right-aligned (general rule §4.1)
+PASS - scale mode consistent: dual note iff right axis drawn  [dual=false]
+PASS - guardrail: separate scales engage only when r = maxCum/maxBar > 10  [r=0.00 dual=false]
+PASS - sortable headers are keyboard-reachable <button type="button"> inside a <th>  [buttons=28]
+PASS - every sortable header carries aria-sort, and only sortable ones do  [th=28 btns=28]
+PASS - aria-sort uses only the three spec states  [none,descending]
+PASS - comparator: empty sorts LAST in both directions
+PASS - comparator: the em-dash blank placeholder counts as empty (RC-6)
+PASS - comparator: numbers compare numerically, not lexically
+PASS - comparator: dates compare chronologically
+PASS - comparator: enums use business order, unknown values last
+PASS - Overdue list defaults to Delay (days) descending  [descending]
+FAIL - Overdue rows are genuinely in descending delay order
+PASS - Overdue table and controls share one card  [card tool row found]
+PASS - Overdue Type and count sit in the left filter group
+PASS - CSV and Columns sit in the right action group
+PASS - Overdue panel head keeps only Help and Collapse  [controls=0]
+PASS - Overdue tool row uses token padding
+PASS - Overdue pager uses a panel-local page attribute  [pager=2]
+PASS - Overdue list materializes at most one 200-row page  [rows=200]
+PASS - Document No. and Document Title are adjacent  [doc=1 title=2]
+PASS - Overdue date and status headers use type alignment  [date=num status=enum]
+PASS - Matrix has no sortable headers (sorting removed)  [btns=0]
+PASS - Matrix headers carry no aria-sort  [th=0]
+PASS - Matrix Discipline header is a static label (no sort button)
+PASS - Matrix TOTAL row stays pinned last
+PASS - Issue-list Severity is sortable
+PASS - ascending Severity puts Error first (tier order, not alphabetical)  [sev-error,sev-error,sev-error]
+PASS - Detail: Source Tab is not sortable, Active is  [cols=8]
+PASS - Documents tool row sits below the title and inside its card  [title=24 tools=324 table=2293]
+PASS - Documents pager uses a panel-local attribute, not page routing  [data-dpage prev/next]
+PASS - Documents materialises at most 200 rows and reports the full count  [rows=200 count=5127 docs · Page 1 / 26]
+PASS - Documents Next advances one page without changing the sidebar page  [5127 docs · Page 1 / 26 -> 5127 docs · Page 2 / 26]
+PASS - Documents Previous returns to page 1  [5127 docs · Page 1 / 26]
+PASS - no in-panel filter buttons (tf-btn / cfPanel) remain on any panel  [issue/detail/overdue filter buttons absent]
+PASS - Overdue panel exposes no per-column filter buttons (Delay / Source Tab / Planned removed)  [delay=false sourceTab=false planned=false]
+PASS - Overdue Type dropdown filters to the selected type  [200 -> 200, type=Overdue — Submission, mismatches=false]
+PASS - the Overdue count updates with the selection  [359 docs · Page 1 / 2]
+PASS - clearing Overdue Type restores the full list  [200 vs 200]
+PASS - Overdue rows use the shared zebra design, not a row-level fill class  [over=0]
+PASS - Overdue CSV is hidden when no rows match  [hidden=true]
+PASS - Overdue Type options come from the Code sheet block (no hard-coded "1st-submission")  [Overdue — Submission | Overdue — Resubmission | Overdue — Client Review]
+PASS - Overdue Type labels use the canonical §4A.6 wording  [Overdue — Submission | Overdue — Resubmission | Overdue — Client Review]
+PASS - no panel head uses the filter-trigger look (.tf-btn) — chooser has its own class  [found=0]
+PASS - column chooser uses .cc-btn / .cc-wrap (own class, no filter badge)  [classes=cc-btn]
+PASS - column chooser panel uses .cc-panel, no longer .tf-panel / .cf-panel  [chooser panel class ok]
+PASS - Validation Issues panel offers a Rule select in the left tool group  [rule select in tool-filters]
+PASS - Rule options are the codes that actually fired, with counts  [V-02 | V-03 | V-04 | V-07]
+PASS - rule filter narrows the issue table to that code only  [200 -> 1, code=V-02]
+PASS - issue count switches to "N of M issues"  [13102 issues · Page 1 / 66 -> 1 of 13102 issues]
+PASS - Shown issues hook follows the local Rule filter  [13,102 -> 1]
+PASS - severity summary chips still describe the whole run (unchanged)  [Error 5075Warning 8027Info 0]
+PASS - rule filter leaves the Detail table untouched  [5127 docs · Page 1 / 26]
+PASS - clearing the rule filter restores every issue  [200 vs 200]
+PASS - I-172 exportTheme reads the active thead background  [#123456]
+PASS - I-172 exportTheme reads the active thead foreground  [#fedcba]
+PASS - I-172 S-curve export uses theme header fill
+PASS - I-172 S-curve export uses theme header text
+PASS - I-172 S-curve export uses theme muted tick text
+PASS - I-172 S-curve export drops legacy navy literal
+PASS - I-172 matrix export uses theme header fill
+PASS - I-172 matrix export uses theme header text
+PASS - I-172 matrix export uses theme warning tint
+PASS - I-172 matrix export drops legacy literals
+
+225/237 checks passed

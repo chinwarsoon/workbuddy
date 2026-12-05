@@ -1,0 +1,100 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 8: §18.4 theme system — AA contrast per theme ──────────────
+  PASS 56 no near-white literal text on chrome
+  PASS 56 semantic banner and toast pairs are matched
+  PASS 56 no fixed SVG text fills
+  FAIL light: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL light: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL light: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL light: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL light: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL light: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL light: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL light: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL light: 56 computed text contrast >= 4.5:1 no listed element rendered
+  FAIL dark: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL dark: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL dark: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL dark: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL dark: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL dark: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL dark: 56 computed text contrast >= 4.5:1 no listed element rendered
+  FAIL sky: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL sky: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL sky: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL sky: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL sky: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL sky: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL sky: 56 computed text contrast >= 4.5:1 no listed element rendered
+  FAIL ocean: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL ocean: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL ocean: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL ocean: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL ocean: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL ocean: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL ocean: 56 computed text contrast >= 4.5:1 no listed element rendered
+  FAIL presentation: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL presentation: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL presentation: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL presentation: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL presentation: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL presentation: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL presentation: 56 computed text contrast >= 4.5:1 no listed element rendered
+  FAIL contrast: Body text (--text on --surface) >= 4.5:1 unresolved
+  FAIL contrast: Link (--link on --surface) >= 4.5:1 unresolved
+  FAIL contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 unresolved
+  FAIL contrast: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1 unresolved
+  FAIL contrast: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1 unresolved
+  FAIL contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 unresolved
+  FAIL contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1 unresolved
+  FAIL contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1 unresolved
+  FAIL contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 unresolved
+  FAIL contrast: Error chip (--error-fg on --error-bg) >= 4.5:1 unresolved
+  FAIL contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL contrast: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1 unresolved
+  FAIL contrast: 56 computed text contrast >= 4.5:1 no listed element rendered
+  PASS 54 welcome top bar exposes a theme picker
+
+── Assertion 27: Settings layout control ───────────────
+  PASS 27 no layout control in menu bar
+  PASS 27 no layout control in content area
+  FAIL 27 Settings button exists not found
+
+════════════════════════════════════════════════════════════
+RESULT: 6 passed, 79 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

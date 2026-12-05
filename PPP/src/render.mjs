@@ -1,4 +1,9 @@
-﻿/* PPP render - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+/* PPP render - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.8 - 2026-12-02 - CodeBuddy (AI): I-121 — S-curve panel spec conformance:
+     dual-handle range track (data-c1period), preset chips (6M/12M/24M/YTD/All), two-row
+     chart head (tool row + time bar row), tick marks (data-c1month), Month – Month period
+     text, rotated bold --text2 Y-axis caption, nice-number Y ticks, responsive SVG width,
+     aria-label/aria-valuetext on inputs. Closes I-122 through I-131.
    Revision 1.7 - 2026-12-01 - CodeBuddy (AI): I-105 — remove the stray `async` token left above the
      I-103 load-flow state; the module now imports in Node and the browser.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged.
@@ -46,7 +51,7 @@ function showError(msg){
   const welcome=document.getElementById('welcome');
   if(welcome) welcome.style.display='flex';
 }
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
+function toast(msg,kind){ const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show'+(kind?' toast-'+kind:''); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
 
 /* ============== build ============== */
 /* STATE (I-30): single source of truth. The view is a pure function of
@@ -65,7 +70,7 @@ export const STATE = {
   chartView:{ packages:'status', data:'dqByRule' }, // interactive panel selected breakdowns
   prefs:{ chartType:{}, poBars:true }, // chartType: key -> 'bar' | 'pie' (persisted); poBars is session-only
   poWin:{ from:0, to:0, _n:0 },     // PO period window over month indices
-  ui:{ typeFilterBound:false, collapsed:{}, valCols:{ value:true, message:true } } // panel state + one-time DOM wiring guards
+  ui:{ typeFilterBound:false, collapsed:{}, valCols:{ value:true, message:true }, ruleCols:{ group:true, description:true }, valCode:'', valPage:1 } // panel state + one-time DOM wiring guards
 };
 
 /* ---- chart-type preference (persisted, I-30) ---- */
@@ -325,6 +330,7 @@ function stageError(stage, err){
 
 /* Single render entry (I-30): one derive step, then paint-only renderers. */
 export function render(){
+  applyFontScale();
   if(!STATE.model) return;
   let v;
   try{ v=deriveView(STATE.model, STATE); }
@@ -343,16 +349,18 @@ export function render(){
   safeCall(()=>paintWarnings(v), 'warnBtn');
   safeCall(()=>setupPanels(), 'panels');
   safeCall(()=>syncAllSplits(), 'split');
+  safeCall(()=>assignCrosshairIds(), 'crosshair');
 }
 
-/* Active-filter strip inside the content zone (§3.1 data-shell="filter-area"). */
+/* Active-filter strip inside the content zone (§3.1 data-shell="filter-area"). The strip is
+   always visible and summarises the global filters, mirroring the MDL filter strip. */
 function paintFilterArea(v){
   const el=document.getElementById('filterArea'); if(!el) return;
   const chips=[];
   const cats=STATE.filter.cats;
   if(cats && cats.size) chips.push('<span class="fchip">'+esc(cats.size+' of '+v.catList.length+' categories')+'</span>');
   if(v.status.search){ const lab={all:'All columns',title:'Title',packageNo:'Package no.',discipline:'Discipline',itemCategory:'Item category',status:'Status'}[v.status.searchField]||'All columns'; chips.push('<span class="fchip">Search ('+esc(lab)+'): '+esc(v.status.search)+'</span>'); }
-  el.innerHTML=chips.join('');
+  el.innerHTML='Global filters — '+(chips.length?chips.join(''):'<span class="fchip">All packages (no filter applied)</span>');
 }
 
 /* Warning toggle: the count is derived; the user controls visibility only. */
@@ -363,15 +371,19 @@ function paintWarnings(v){
   if(b){ b.setAttribute('aria-pressed', String(!STATE.ui.warnHidden)); b.classList.toggle('active', n>0); }
 }
 
-/* Live status bar (MDL .status-bar equivalent): fixed bottom, navy, white text. */
+/* Live status bar (spec §3.6 / AGENTS §18.2): full-width chrome strip. Left group holds the
+   current state and the loaded file; the right group holds the version, the page update date
+   and the copyright. Counts and filter state are NOT repeated here — they live in the panel
+   chips and the global filter strip (§3.1 data-shell="filter-area"). */
+const APP_VERSION = '1.59';
 function updateStatusBar(s){
   const bar=document.getElementById('statusBar'); if(!bar) return;
   bar.hidden=false;
-  bar.innerHTML='<span>'+s.total+' packages</span>'
-    +'<span>'+s.shown+' shown</span>'
-    +'<span>'+s.started+' started ('+s.pct+'%)</span>'
-    +'<span>As-of '+fmt(s.today)+'</span>'
-    +'<span>Filter: '+s.filt+'</span>';
+  const file=STATE.filename?'<span><b>File:</b> '+esc(STATE.filename)+'</span>':'';
+  bar.innerHTML='<span class="sb-left"><span class="sb-dot" title="Workbook loaded"></span>'
+    +file+'</span>'
+    +'<span class="sb-right">PPP Dashboard v'+APP_VERSION
+    +' · Updated '+fmt(s.today)+' · © UESH 2026</span>';
 }
 
 /* I-31 (Wave 2): split the former buildDashboard() into three single-purpose
@@ -382,6 +394,7 @@ function updateStatusBar(s){
 export function buildDashboard(result, filename){
   const {model, vctx} = buildModel(result, filename);
   STATE.model = model;
+  STATE.filename = filename;
 
   STATE.filter.cats=null;
 
@@ -414,7 +427,7 @@ export function buildDashboard(result, filename){
   window.scrollTo(0,0);
 }
 
-function renderCodeMap(model){
+export function renderCodeMap(model){
   const ci=model.codeInfo||{}, LM=model.lookupMeta||{};
   const parts=[];
   parts.push('<b>Code sheet:</b> '+(ci.fieldCount||0)+' field mapping(s) read from A/B');
@@ -450,24 +463,27 @@ function sevIcon(sev){
   const s=sev==='error'?'error':(sev==='warning'?'warning':'info');
   const label=s==='error'?'Error':(s==='warning'?'Warning':'Info');
   const shape = s==='error'
-    ? '<circle cx="7" cy="7" r="6" fill="#C62828"/><path d="M4.3 4.3l5.4 5.4M9.7 4.3l-5.4 5.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'
+    ? '<circle cx="7" cy="7" r="6" fill="var(--error-fg)"/><path d="M4.3 4.3l5.4 5.4M9.7 4.3l-5.4 5.4" stroke="var(--on-fill)" stroke-width="1.7" stroke-linecap="round"/>'
     : (s==='warning'
       ? '<path d="M7 1.4l6 11.2H1z" fill="#F9A825"/><path d="M7 5v4M7 10.6v1" stroke="#3a2a00" stroke-width="1.5" stroke-linecap="round"/>'
       : '<circle cx="7" cy="7" r="6" fill="#1E88E5"/><path d="M7 6v5M7 3.6v1" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>');
   return '<span class="sev sev-'+s+'"><svg class="sev-svg" width="14" height="14" viewBox="0 0 14 14" role="img" aria-label="'+label+'">'+shape+'</svg></span>';
 }
-function renderRuleRef(refs, data){
+function renderRuleRef(refs, data, cols){
   const el=document.getElementById('vref'); if(!el) return;
+  const csv=document.getElementById('vrefExport'); if(csv) csv.hidden = !refs.length;
   if(!refs.length){ el.innerHTML='<div class="empty">No rule fired.</div>'; return; }
   const n={}; (data||[]).forEach(i=>{ n[i.code]=(n[i.code]||0)+1; });
-  el.innerHTML='<table class="ds-table"><colgroup><col style="width:52px"><col style="width:86px"><col style="width:18%"><col><col style="width:70px"></colgroup>'
-    +'<thead><tr><th scope="col">Sev</th><th scope="col">Code</th>'
-    +'<th scope="col">Group</th><th scope="col">Description</th><th scope="col" class="num">Count</th></tr></thead><tbody>'
-    +refs.map(r=>'<tr><td>'+sevIcon(r.sev||'info')+'</td>'
-      +'<td class="rulecell"'+(r.desc?' title="'+esc(r.desc)+'"':'')+'><code>'+esc(r.code)+'</code></td>'
-      +'<td>'+esc(r.group||'—')+'</td>'
-      +'<td>'+(r.desc?esc(r.desc):'<span class="ds-warn">not listed in the Error table — the dashboard\u2019s built-in wording is used</span>')+'</td>'
-      +'<td class="num">'+(n[r.code]||0)+'</td></tr>').join('')+'</tbody></table>';
+  const heads=[{label:'Sev',w:'56px'},{label:'Code',w:'88px'}]
+    .concat(cols.group?[{label:'Group',w:'120px'}]:[])
+    .concat(cols.description?[{label:'Description'}]:[])
+    .concat([{label:'Count',num:true,w:'72px'}]);
+  const body=refs.map(r=>'<tr><td>'+sevIcon(r.sev||'info')+'</td>'
+    +'<td class="rulecell"'+(r.desc?' title="'+esc(r.desc)+'"':'')+'><code>'+esc(r.code)+'</code></td>'
+    +(cols.group?'<td>'+esc(r.group||'—')+'</td>':'')
+    +(cols.description?'<td>'+(r.desc?esc(r.desc):'<span class="ds-warn">not listed in the Error table — the dashboard\u2019s built-in wording is used</span>')+'</td>':'')
+    +'<td class="num">'+(n[r.code]||0)+'</td></tr>').join('');
+  el.innerHTML=splitTable(heads, '', body);
 }
 const VAL_COLS=[['value','Value'],['message','Message']];
 function splitTable(cols, headRows, bodyRows){
@@ -508,17 +524,37 @@ function syncAllSplits(){
     sc.addEventListener('scroll',()=>{ const port=sp.querySelector('.vheadwrap'); if(port) port.scrollLeft=sc.scrollLeft; },{passive:true});
   });
 }
-function renderValidation(view, model){
+export function renderValidation(view, model){
   const iss=view.issues;
-  document.getElementById('vmap').innerHTML = renderCodeMap(model);
-  renderRuleRef(iss.refs, iss.data);
-  const dc=iss.counts;
-  const n=document.getElementById('vcount'); if(n) n.textContent=(iss.total||0)+' issues';
-  document.getElementById('vchips').innerHTML =
-    (dc.error?'<span class="vchip e">'+dc.error+' Error'+(dc.error>1?'s':'')+'</span>':'')+
-    (dc.warning?'<span class="vchip w">'+dc.warning+' Warning'+(dc.warning>1?'s':'')+'</span>':'')+
-    (dc.info?'<span class="vchip i">'+dc.info+' Info</span>':'')+
-    (iss.total?'':'<span class="vchip ok">No issues</span>');
+  const pchip=(family,label,n,hook)=>'<span class="pchip '+family+'">'+label+' <b'+(hook?' data-validation-count':'')+'>'+n+'</b></span>';
+  renderRuleRef(iss.refs, iss.data, STATE.ui.ruleCols);
+  const refChips=document.getElementById('vrefChips');
+  if(refChips) refChips.innerHTML=pchip('violet','Loaded rules',(STATE.report&&STATE.report.ruleCount)||0)
+    +pchip('neutral','Fired rules',iss.refs.length);
+  const dc=iss.counts, all=iss.data.length;
+  const code=STATE.ui.valCode||'';
+  const shown=code?iss.data.filter(i=>i.code===code):iss.data;
+  const per=200, pages=Math.max(1,Math.ceil(shown.length/per));
+  if(STATE.ui.valPage>pages) STATE.ui.valPage=pages;
+  const page=STATE.ui.valPage, rows=shown.slice((page-1)*per,page*per);
+  const chips=document.getElementById('vchips');
+  if(chips) chips.innerHTML=pchip('green','All issues',all)+pchip('neutral','Shown issues',shown.length,true)
+    +'<span class="vchip e">Error '+dc.error+'</span>'
+    +'<span class="vchip w">Warning '+dc.warning+'</span>'
+    +'<span class="vchip i">Info '+dc.info+'</span>';
+  const cf=document.getElementById('vCodeFilter');
+  if(cf){
+    const codes=[...new Set(iss.refs.map(r=>r.code))];
+    cf.innerHTML='<option value="">All rules</option>'+codes.map(c=>'<option value="'+esc(c)+'"'+(c===code?' selected':'')+'>'+esc(c)+'</option>').join('');
+    cf.value=code;
+  }
+  const pager=document.getElementById('vPager');
+  if(pager) pager.innerHTML='<button type="button" id="vPrev"'+(page===1?' disabled':'')+'>‹ Prev</button>'
+    +'<span>Page '+page+' / '+pages+'</span>'
+    +'<select id="vPage" aria-label="Issue page">'+Array.from({length:pages},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===page?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select>'
+    +'<button type="button" id="vNext"'+(page===pages?' disabled':'')+'>Next ›</button>';
+  const exp=document.getElementById('vExport'); if(exp) exp.hidden=!shown.length;
+  const vc=document.getElementById('vCols'); if(vc) vc.setAttribute('aria-pressed', String(!(STATE.ui.valCols.value||STATE.ui.valCols.message)));
   const sb=document.getElementById('errBanner');
   if(sb){
     if(iss.banner.length){
@@ -532,34 +568,46 @@ function renderValidation(view, model){
       sb.classList.toggle('hidden', !!STATE.ui.warnHidden);
     } else { closeBanner(sb); }
   }
-  const rows=iss.data;
-  const cols=[{label:'Sev',w:'6%'},{label:'Rule',w:'12%'},{label:'Package',w:'24%'},{label:'Field',w:'14%'}]
-    .concat(STATE.ui.valCols.value?[{label:'Value',w:'12%'}]:[])
+  const cols=[{label:'Sev',w:'56px'},{label:'Rule',w:'88px'},{label:'Package',w:'24%'},{label:'Field',w:'14%'}]
+    .concat(STATE.ui.valCols.value?[{label:'Value',w:'130px'}]:[])
     .concat(STATE.ui.valCols.message?[{label:'Message'}]:[]);
-  const body=rows.map(i=>'<tr><td>'+sevIcon(i.sev)+'</td>'
-    +'<td class="rulecell"'+(i.desc?' title="'+esc(i.desc)+'"':'')+'>'+esc(i.code)+'</td>'
+  const body=rows.map(i=>'<tr><td class="ds-pinned pin-1">'+sevIcon(i.sev)+'</td>'
+    +'<td class="rulecell ds-pinned pin-2"'+(i.desc?' title="'+esc(i.desc)+'"':'')+'>'+esc(i.code)+'</td>'
     +'<td>'+esc(trunc(i.pkg,28))+'</td><td>'+esc(i.field)+'</td>'
     +(STATE.ui.valCols.value?'<td>'+esc(trunc(i.value,26))+'</td>':'')
     +(STATE.ui.valCols.message?'<td>'+esc(i.msg)+'</td>':'')+'</tr>').join('');
-  document.getElementById('vtable').innerHTML=rows.length?splitTable(cols, null, body):'<div class="empty">No data issues.</div>';
-  const sub=document.getElementById('vsub');
-  if(sub) sub.textContent=rows.length+' rows';
+  const host=document.getElementById('vtable');
+  if(host) host.innerHTML=shown.length?splitTable(cols, null, body):'<div class="empty">No data issues.</div>';
 }
 
 /* ============== charts ============== */
-const PIE_COLORS=['#1E88E5','#2E7D32','#F9A825','#C62828','#64748B','#7E57C2','#26A69A','#EC407A','#8D6E63','#42A5F5','#9CCC65','#FF7043'];
+const PIE_COLORS=['chart1','chart2','chart3','chart4','chart5','chart6'];
 /* Chart geometry + colour palette (I-35 / I-34). Centralised so a dimension
-   or colour is changed in one place. Colours stay literal hex (not CSS vars)
-   because the chart SVG is serialised to a PNG, where document CSS custom
-   properties do not resolve. */
-export const CHART = {
+   or colour is changed in one place. Categorical colours name §6 theme chart
+   tokens and are resolved through CHART() at paint time; serialized PNG/Copy
+   output receives the already-resolved values. */
+const CHART_GEOMETRY = {
   W:760, RW:46, padT:12, RH:30, BH:18,
   pie:{ R:100, r:58, cx:130, legendX:290, rowH:24, topN:8 },
   group:{ h:280, padL:34, padR:10, padT:18, padB:48 },
-  ink:'#0F2D52', muted:'#64748B', grey:'#B8C2CC', accent:'#1E88E5',
-  accentDark:'#0b2240', goodDark:'#2E7D32',
-  axis:'#D9E1E8', grid:'#EDF1F5', white:'#FFFFFF'
 };
+const CHART_TOKENS = {
+  ink:'text', muted:'text2', grey:'text3', accent:'accent', accentDark:'text',
+  goodDark:'ok-fg', axis:'border', grid:'line', white:'surface',
+  chart1:'chart-1', chart2:'chart-2', chart3:'chart-3',
+  chart4:'chart-4', chart5:'chart-5', chart6:'chart-6',
+};
+export function CHART(key){
+  if (key in CHART_GEOMETRY) return CHART_GEOMETRY[key];
+  const token = CHART_TOKENS[key] || key;
+  try {
+    const value = getComputedStyle(document.body).getPropertyValue('--' + token).trim();
+    return value || 'var(--' + token + ')';
+  } catch (e) {
+    return 'var(--' + token + ')';
+  }
+}
+Object.assign(CHART, CHART_GEOMETRY);
 /* The METRICS registry + renderCat + svgStage were replaced by the interactive
    breakdown panel (INTER_BREAK / renderInteractive) — see above. The shared
    providers (statusItems, critItems, tallyItems) and chart helpers (svgHBar,
@@ -575,7 +623,7 @@ function tallyItems(pkgs, field, opts={}){
   return list.map(([k,v])=>({label:(opts.label&&opts.label[k])?opts.label[k]:(k==='(blank)'&&opts.blankLabel?opts.blankLabel:k), value:v}));
 }
 export function svgHBar(items, opts={}){
-  const W=CHART.W, RW=CHART.RW, padT=CHART.padT, RH=CHART.RH, BH=CHART.BH;
+  const W=CHART("W"), RW=CHART("RW"), padT=CHART("padT"), RH=CHART("RH"), BH=CHART("BH");
   const maxLen=Math.max(8,...items.map(i=>String(i.label).length));
   const LW=opts.LW||Math.min(360, Math.max(160, maxLen*7+16));
   const H=padT+items.length*RH+8;
@@ -588,15 +636,15 @@ export function svgHBar(items, opts={}){
     /* Each bar gets its OWN categorical colour, drawn from the same palette (and the same
        position indexing) the pie uses, so a category keeps one colour across bar ↔ pie.
        A semantic per-item colour (e.g. status counts) still overrides the palette. */
-    const col=it.color||PIE_COLORS[idx%PIE_COLORS.length];
+    const col=it.color||CHART(PIE_COLORS[idx%PIE_COLORS.length]);
     const maxChars=Math.floor((LW-16)/7);
     const tot=items.reduce((a,b)=>a+b.value,0)||0;
     const share=tot?Math.round(it.value/tot*100):0;
     const tip='<div class="tt-h">'+esc(it.label)+'</div><div class="tt-r"><span><span class="tt-sw" style="background:'+col+'"></span>'+esc(opts.unit||'Packages')+'</span><b>'+it.value+'</b></div><div class="tt-f"><span>Total '+tot+'</span><b>'+share+'%</b></div>';
     s+='<rect x="'+plotX+'" y="'+y+'" width="'+plotW+'" height="'+RH+'" fill="transparent" data-tip="'+esc(tip)+'"/>';
-    s+='<text x="'+(LW-10)+'" y="'+(y+BH-4)+'" text-anchor="end" fill="'+CHART.ink+'" style="font-size:13px" data-tip="'+esc(tip)+'">'+esc(trunc(it.label,maxChars))+'</text>';
+    s+='<text x="'+(LW-10)+'" y="'+(y+BH-4)+'" text-anchor="end" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))" data-tip="'+esc(tip)+'">'+esc(trunc(it.label,maxChars))+'</text>';
     s+='<rect x="'+plotX+'" y="'+y+'" width="'+bw+'" height="'+BH+'" rx="4" fill="'+col+'" data-label="'+esc(it.label)+'" data-value="'+it.value+'" data-tip="'+esc(tip)+'"/>';
-    s+='<text x="'+(plotX+bw+8)+'" y="'+(y+BH-4)+'" fill="'+CHART.muted+'" style="font-size:13px" data-tip="'+esc(tip)+'">'+it.value+'</text>';
+    s+='<text x="'+(plotX+bw+8)+'" y="'+(y+BH-4)+'" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600" data-tip="'+esc(tip)+'">'+it.value+'</text>';
   });
   return s+'</svg>';
 }
@@ -618,11 +666,11 @@ export function topN(items,n){
   const top=sorted.slice(0,n), rest=sorted.slice(n);
   const otherVal=rest.reduce((s,i)=>s+i.value,0);
   const out=top.slice();
-  if(otherVal>0) out.push({label:'Other ('+rest.length+' categories)',value:otherVal,color:CHART.grey,otherLabels:rest.map(i=>i.label)});
+  if(otherVal>0) out.push({label:'Other ('+rest.length+' categories)',value:otherVal,color:CHART("grey"),otherLabels:rest.map(i=>i.label)});
   return out;
 }
 export function svgPie(items, opts={}){
-  const W=CHART.W;
+  const W=CHART("W");
   /* I-26: the slice cap is a token now (was a literal 8 buried here), so raising
      or lowering it is one edit in CHART. The cap is a LEGIBILITY limit, not a
      data limit — the bar chart shows every value; the pie answers "who are the
@@ -630,10 +678,10 @@ export function svgPie(items, opts={}){
      was a no-op: every input already passed the filter above, and topN() only
      appends "Other" when its sum is > 0. Removed rather than left in place as a
      decoration that reads like a guarantee. */
-  const data=topN(items.filter(i=>i.value>0),CHART.pie.topN);
+  const data=topN(items.filter(i=>i.value>0),CHART("pie").topN);
   const total=data.reduce((s,i)=>s+i.value,0);
   if(!total) return '<div class="empty">No data to chart.</div>';
-  const R=CHART.pie.R, r=CHART.pie.r, cx=CHART.pie.cx, legendX=CHART.pie.legendX, rowH=CHART.pie.rowH;
+  const R=CHART("pie").R, r=CHART("pie").r, cx=CHART("pie").cx, legendX=CHART("pie").legendX, rowH=CHART("pie").rowH;
   const H=Math.max(230, 24+data.length*rowH+20);
   const cy=H/2;
   const id=opts.svgId||('svg-'+Math.random().toString(36).slice(2));
@@ -641,41 +689,41 @@ export function svgPie(items, opts={}){
   let a0=-Math.PI/2;
   data.forEach((it,i)=>{
     const frac=it.value/total; const a1=a0+frac*Math.PI*2;
-    const col=it.color||PIE_COLORS[i%PIE_COLORS.length];
+    const col=it.color||CHART(PIE_COLORS[i%PIE_COLORS.length]);
     /* I-26: a merged slice lists what it swallowed, so the collapse is never
        silent. The visible legend text is still `it.label` — unchanged copy. */
     const ttl=it.label+(it.otherLabels&&it.otherLabels.length?' — '+it.otherLabels.join(', '):'');
     const d = frac>=0.9999 ? (donutPath(cx,cy,R,r,a0,a0+Math.PI)+' '+donutPath(cx,cy,R,r,a0+Math.PI,a0+Math.PI*2)) : donutPath(cx,cy,R,r,a0,a1);
     const tip='<div class="tt-h">'+esc(ttl)+'</div><div class="tt-r"><span><span class="tt-sw" style="background:'+col+'"></span>'+esc(opts.unit||'Packages')+'</span><b>'+it.value+'</b></div><div class="tt-f"><span>Total '+total+'</span><b>'+Math.round(frac*100)+'%</b></div>';
-    s+='<path d="'+d+'" fill="'+col+'" stroke="'+CHART.white+'" stroke-width="1.5" data-label="'+esc(it.label)+'" data-value="'+it.value+'" data-tip="'+esc(tip)+'"/>';
+    s+='<path d="'+d+'" fill="'+col+'" stroke="'+CHART("white")+'" stroke-width="1.5" data-label="'+esc(it.label)+'" data-value="'+it.value+'" data-tip="'+esc(tip)+'"/>';
     a0=a1;
   });
-  s+='<text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" fill="'+CHART.ink+'" style="font-size:26px;font-weight:700">'+total+'</text>';
-  s+='<text x="'+cx+'" y="'+(cy+15)+'" text-anchor="middle" fill="'+CHART.muted+'" style="font-size:13px">packages</text>';
+  s+='<text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-display) * var(--font-scale));font-weight:700">'+total+'</text>';
+  s+='<text x="'+cx+'" y="'+(cy+15)+'" text-anchor="middle" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600">packages</text>';
   data.forEach((it,i)=>{
-    const y=24+i*rowH; const col=it.color||PIE_COLORS[i%PIE_COLORS.length];
+    const y=24+i*rowH; const col=it.color||CHART(PIE_COLORS[i%PIE_COLORS.length]);
     const ttl=it.label+(it.otherLabels&&it.otherLabels.length?' — '+it.otherLabels.join(', '):'');
     const share=Math.round(it.value/total*100);
     const tip='<div class="tt-h">'+esc(ttl)+'</div><div class="tt-r"><span><span class="tt-sw" style="background:'+col+'"></span>'+esc(opts.unit||'Packages')+'</span><b>'+it.value+'</b></div><div class="tt-f"><span>Total '+total+'</span><b>'+share+'%</b></div>';
     s+='<rect x="'+legendX+'" y="'+(y-9)+'" width="11" height="11" rx="2.5" fill="'+col+'" data-tip="'+esc(tip)+'"/>';
-    s+='<text x="'+(legendX+18)+'" y="'+y+'" fill="'+CHART.ink+'" style="font-size:14px" data-tip="'+esc(tip)+'">'+esc(trunc(it.label,32))+'</text>';
-    s+='<text x="'+(W-10)+'" y="'+y+'" text-anchor="end" fill="'+CHART.muted+'" style="font-size:14px">'+it.value+' · '+Math.round(it.value/total*100)+'%</text>';
+    s+='<text x="'+(legendX+18)+'" y="'+y+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))" data-tip="'+esc(tip)+'">'+esc(trunc(it.label,32))+'</text>';
+    s+='<text x="'+(W-10)+'" y="'+y+'" text-anchor="end" fill="'+CHART("muted")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+it.value+' · '+Math.round(it.value/total*100)+'%</text>';
   });
   return s+'</svg>';
 }
 function svgGrouped(cats, opts, series, lines){
   const id=opts&&opts.svgId?opts.svgId:('svg-'+Math.random().toString(36).slice(2));
-  const w=Math.max(380, cats.length*64+50), h=CHART.group.h, padL=CHART.group.padL, padR=CHART.group.padR, padT=CHART.group.padT, padB=CHART.group.padB;
+  const w=Math.max(380, cats.length*64+50), h=CHART("group").h, padL=CHART("group").padL, padR=CHART("group").padR, padT=CHART("group").padT, padB=CHART("group").padB;
   const plotW=w-padL-padR, plotH=h-padT-padB;
   const maxV=Math.max(1,...series.flatMap(s=>s.values),...(lines||[]).flatMap(l=>l.values));
   let s='<svg id="'+id+'" role="img" aria-label="'+esc((opts&&opts.ariaLabel)||'chart')+'" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px;display:block">';
-  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
-  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(w-padR)+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
-  for(let i=0;i<=4;i++){ const v=Math.round(maxV*i/4), y=padT+plotH-(v/maxV)*plotH; s+='<text x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end" fill="'+CHART.muted+'" style="font-size:13px">'+v+'</text><line x1="'+padL+'" y1="'+y+'" x2="'+(w-padR)+'" y2="'+y+'" stroke="'+CHART.grid+'"/>'; }
+  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
+  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(w-padR)+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
+  for(let i=0;i<=4;i++){ const v=Math.round(maxV*i/4), y=padT+plotH-(v/maxV)*plotH; s+='<text x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600">'+v+'</text><line x1="'+padL+'" y1="'+y+'" x2="'+(w-padR)+'" y2="'+y+'" stroke="'+CHART("grid")+'"/>'; }
   const gw=plotW/cats.length, n=series.length, bw=Math.min(18,(gw*0.66)/n);
   cats.forEach((c,ci)=>{ const gx=padL+ci*gw+gw/2; series.forEach((ser,si)=>{ const v=ser.values[ci], bh=(v/maxV)*plotH, x=gx-(n*bw)/2+si*bw, y=padT+plotH-bh;
     s+='<rect x="'+x+'" y="'+y+'" width="'+(bw-2)+'" height="'+bh+'" fill="'+ser.color+'" rx="2"><title>'+esc(c)+': '+ser.name+' = '+v+'</title></rect>'; });
-    s+='<text x="'+gx+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART.muted+'" style="font-size:13px">'+esc(c)+'</text>'; });
+    s+='<text x="'+gx+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600">'+esc(c)+'</text>'; });
   /* overlay lines */
   if(lines&&lines.length){
     lines.forEach(line=>{
@@ -685,8 +733,8 @@ function svgGrouped(cats, opts, series, lines){
     });
   }
   let lx=padL;
-  series.forEach(ser=>{ s+='<rect x="'+lx+'" y="'+(h-12)+'" width="10" height="10" fill="'+ser.color+'" rx="2"/><text x="'+(lx+14)+'" y="'+(h-3)+'" fill="'+CHART.ink+'" style="font-size:13px">'+ser.name+'</text>'; lx+=14+ser.name.length*6+18; });
-  if(lines&&lines.length) lines.forEach(line=>{ s+='<line x1="'+lx+'" y1="'+(h-7)+'" x2="'+(lx+16)+'" y2="'+(h-7)+'" stroke="'+line.color+'" stroke-width="2" stroke-dasharray="'+(line.dash||'')+'"/><text x="'+(lx+20)+'" y="'+(h-3)+'" fill="'+CHART.ink+'" style="font-size:13px">'+line.name+'</text>'; lx+=20+line.name.length*6+18; });
+  series.forEach(ser=>{ s+='<rect x="'+lx+'" y="'+(h-12)+'" width="10" height="10" fill="'+ser.color+'" rx="2"/><text x="'+(lx+14)+'" y="'+(h-3)+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+ser.name+'</text>'; lx+=14+ser.name.length*6+18; });
+  if(lines&&lines.length) lines.forEach(line=>{ s+='<line x1="'+lx+'" y1="'+(h-7)+'" x2="'+(lx+16)+'" y2="'+(h-7)+'" stroke="'+line.color+'" stroke-width="2" stroke-dasharray="'+(line.dash||'')+'"/><text x="'+(lx+20)+'" y="'+(h-3)+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+line.name+'</text>'; lx+=20+line.name.length*6+18; });
   return s+'</svg>';
 }
 
@@ -730,7 +778,7 @@ function supplierBuyerPEItems(pkgs){
   return Object.entries(m).map(([k,v])=>({label:k,value:v})).sort((a,b)=>b.value-a.value);
 }
 function stageOverdueItems(pkgs, today){
-  return STAGES.map(([k,,lab])=>({label:lab, value:pkgs.filter(p=>stageIsOverdue(p,k,today)).length, color:'#C62828'}));
+  return STAGES.map(([k,,lab])=>({label:lab, value:pkgs.filter(p=>stageIsOverdue(p,k,today)).length, color:CHART('chart4')}));
 }
 function scheduleHealth(p, today){
   if(STAGES.some(([k])=>stageIsOverdue(p,k,today))) return 'Overdue';
@@ -745,7 +793,7 @@ function scheduleHealth(p, today){
 function scheduleHealthItems(pkgs, today){
   const t={'On-track':0,'At-risk':0,'Overdue':0};
   pkgs.forEach(p=>{ t[scheduleHealth(p,today)]++; });
-  const col={'On-track':'#2E7D32','At-risk':'#F9A825','Overdue':'#C62828'};
+  const col={'On-track':CHART('chart2'),'At-risk':CHART('chart3'),'Overdue':CHART('chart4')};
   return ['On-track','At-risk','Overdue'].map(k=>({label:k,value:t[k],color:col[k]}));
 }
 function dqByRuleItems(model, report){
@@ -820,7 +868,7 @@ function statusItems(pkgs, model){
   }
   Object.entries(t).forEach(([k,v])=>{
     if(used.has(k)) return;
-    if(k==='(blank)'){ items.push({label:'Not Specified (blank)',value:v,color:CHART.grey}); return; }
+    if(k==='(blank)'){ items.push({label:'Not Specified (blank)',value:v,color:CHART("grey")}); return; }
     items.push({label:canon(k)||k, value:v});
   });
   return items;
@@ -847,7 +895,7 @@ function critItems(pkgs, model){
   });
   const extra={};
   pkgs.forEach(p=>{ const v=p.criticality; if(v==null||v==='') return; const s=String(v).trim(); if(!known.has(s) && !descSet.has(s.toLowerCase())) extra[s]=(extra[s]||0)+1; });
-  Object.entries(extra).forEach(([k,v])=>items.push({label:k+' (not in Code list)',value:v,color:'#F9A825'}));
+  Object.entries(extra).forEach(([k,v])=>items.push({label:k+' (not in Code list)',value:v,color:CHART('chart3')}));
   return items;
 }
 function leadStats(pkgs){
@@ -861,7 +909,7 @@ function leadItems(pkgs, mode){
   st.vals.forEach(v=>{ if(v<=90)b.le90++; else if(v<=180)b.b91_180++; else if(v<=270)b.b181_270++; else b.gt270++; });
   const buckets=[{label:'≤ 90 days',value:b.le90},{label:'91 – 180 days',value:b.b91_180},{label:'181 – 270 days',value:b.b181_270},{label:'> 270 days',value:b.gt270}];
   if(mode==='pie') return buckets;
-  return [{label:'Estimated',value:st.withN},{label:'Not estimated',value:st.blankN,color:'#B8C2CC'}].concat(buckets);
+  return [{label:'Estimated',value:st.withN},{label:'Not estimated',value:st.blankN,color:CHART('grey')}].concat(buckets);
 }
 /* renderCat() and svgStage() were removed with the per-category metric cards;
    the interactive panel (renderInteractive) now owns all categorical charts. */
@@ -897,22 +945,136 @@ function showTip(html,left,top){
   el.style.left=x+'px'; el.style.top=y+'px';
 }
 function hideTip(){ if(tipEl) tipEl.classList.remove('show'); }
+/* §7.2.16 (I-140) — ONE shared row/column/intersection crosshair for every PPP table.
+   Adapted from the MDL reference binder: stable data-col-id per logical column, split-header
+   pairing by that explicit id, fine-pointer hover, touch tap, keyboard arrows/focus, Escape,
+   and clearing on leave/blur/print/repaint. Nested detail tables scope to themselves. */
+let crosshairBound=false, crosshairState=null, crosshairObserver=null;
+function assignCrosshairIds(){
+  document.querySelectorAll('#dash table.ds-table').forEach(t=>{
+    t.setAttribute('data-table-crosshair','');
+    t.querySelectorAll('.ds-gut').forEach(c=>c.removeAttribute('data-col-id'));
+    const thead=t.querySelector('thead');
+    if(thead && !thead.querySelector('[data-col-id]')){
+      const rows=[...thead.querySelectorAll('tr')], leaf=rows[rows.length-1];
+      if(leaf) [...leaf.children].forEach((c,i)=>{ if(!c.classList.contains('ds-gut')){ c.dataset.colId='c'+i; c.tabIndex=0; } });
+    }
+    t.querySelectorAll('tbody tr,tfoot tr').forEach(tr=>{
+      [...tr.children].forEach((c,i)=>{
+        if(c.classList.contains('ds-gut')) return;
+        if(!c.dataset.colId) c.dataset.colId='c'+i;
+        c.tabIndex=0;
+      });
+    });
+  });
+  if(!crosshairObserver && typeof MutationObserver==='function'){
+    const dash=document.getElementById('dash');
+    if(dash){ crosshairObserver=new MutationObserver(()=>assignCrosshairIds()); crosshairObserver.observe(dash,{childList:true,subtree:true}); }
+  }
+}
+function clearCrosshair(){
+  if(!crosshairState) return;
+  crosshairState.cell.classList.remove('cell-hover');
+  if(crosshairState.row) crosshairState.row.classList.remove('row-hover');
+  if(crosshairState.rowHead) crosshairState.rowHead.classList.remove('rowhead-hover');
+  crosshairState.cols.forEach(c=>c.classList.remove(crosshairState.linked?'col-active':'col-hover'));
+  crosshairState=null;
+}
+function applyCrosshair(cell){
+  const table=cell && cell.closest ? cell.closest('table[data-table-crosshair]') : null;
+  const id=cell && cell.dataset ? cell.dataset.colId : null;
+  if(!table || !table.closest('#dash') || !id){ clearCrosshair(); return; }
+  if(crosshairState && crosshairState.cell===cell) return;
+  clearCrosshair();
+  /* A nested drill-down table owns its state; it must not highlight the enclosing row. */
+  const nested=!!table.parentElement && !!table.parentElement.closest('table');
+  const scope=nested?table:(table.closest('.ds-split')||table.closest('.splitcard')||table);
+  const cols=[...scope.querySelectorAll('[data-col-id]')].filter(c=>c.dataset.colId===id);
+  const row=cell.closest('tr');
+  if(row && row.closest('tbody')) row.classList.add('row-hover');
+  const rowHead=row ? row.querySelector('th[scope="row"]') : null;
+  if(rowHead && rowHead!==cell) rowHead.classList.add('rowhead-hover');
+  const linked=table.classList.contains('chart-linked-table');
+  if(!linked) cols.forEach(c=>c.classList.add('col-hover'));
+  cell.classList.add('cell-hover');
+  crosshairState={cell,row,rowHead,cols,linked};
+}
+function bindTableCrosshair(){
+  if(crosshairBound) return;
+  crosshairBound=true;
+  const finePointer=typeof window.matchMedia!=='function' || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.addEventListener('pointermove',e=>{
+    if(!finePointer) return;
+    const cell=e.target && e.target.closest ? e.target.closest('[data-col-id]') : null;
+    applyCrosshair(cell);
+  },{passive:true});
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch') return;
+    const cell=e.target && e.target.closest ? e.target.closest('[data-col-id]') : null;
+    if(cell){ applyCrosshair(cell); setTimeout(clearCrosshair,400); }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ clearCrosshair(); hideTip();
+      document.querySelectorAll('.chart-snap,.sc-hover-band').forEach(l=>{ l.style.display='none'; }); return; }
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+    const cell=e.target && e.target.closest ? e.target.closest('[data-col-id]') : null;
+    if(!cell) return;
+    const table=cell.closest('table[data-table-crosshair]'); if(!table) return;
+    const nested=!!table.parentElement && !!table.parentElement.closest('table');
+    const scope=nested?table:(table.closest('.ds-split')||table.closest('.splitcard')||table);
+    const cells=[...scope.querySelectorAll('[data-col-id]')];
+    let target=null;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      const rowCells=cells.filter(c=>c.parentElement===cell.parentElement);
+      const i=rowCells.indexOf(cell);
+      if(i>=0) target=rowCells[i+(e.key==='ArrowRight'?1:-1)];
+    } else {
+      const colCells=cells.filter(c=>c.dataset.colId===cell.dataset.colId);
+      const i=colCells.indexOf(cell);
+      if(i>=0) target=colCells[i+(e.key==='ArrowDown'?1:-1)];
+    }
+    if(target){ e.preventDefault(); target.focus(); applyCrosshair(target); }
+  });
+  document.addEventListener('focusin',e=>{
+    const target=e.target;
+    const cell=target && target.closest ? (target.closest('[data-col-id]') || (target.matches&&target.matches('tr')?target.querySelector('td[data-col-id]'):null)) : null;
+    applyCrosshair(cell);
+  });
+  document.addEventListener('focusout',e=>{ if(!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-col-id]')) clearCrosshair(); });
+  document.addEventListener('pointerleave',clearCrosshair,true);
+  window.addEventListener('blur',clearCrosshair);
+  window.addEventListener('beforeprint',clearCrosshair);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) clearCrosshair(); });
+}
 /* Spec 4.6 snap line: one dashed vertical line in the hovered chart, moved to the datum. */
 function setSnap(node, x){
   const svg=node&&node.closest?node.closest('svg'):null;
   const ln=svg?svg.querySelector('.chart-snap'):null;
-  if(!ln) return;
-  if(x==null){ ln.style.display='none'; return; }
-  ln.setAttribute('x1',x); ln.setAttribute('x2',x);
-  ln.style.display='';
+  const band=svg?svg.querySelector('.sc-hover-band'):null;
+  if(x==null){
+    if(ln) ln.style.display='none';
+    if(band) band.style.display='none';
+    return;
+  }
+  if(ln){ ln.setAttribute('x1',x); ln.setAttribute('x2',x); ln.style.display=''; }
+  /* I-138 — C1 crosshair: activate the tokenised column band on the hovered month. */
+  if(band && node.dataset && node.dataset.bandX!=null){
+    band.setAttribute('x',node.dataset.bandX);
+    band.setAttribute('width',node.dataset.bandW);
+    band.style.display='';
+  }
 }
 function initTips(){
   const node=e=>e.target&&e.target.closest?e.target.closest('[data-tip]'):null;
-  document.addEventListener('pointermove',e=>{
+  const hover=e=>{
     const t=node(e); if(!t||e.pointerType==='touch') return;
     showTip(t.getAttribute('data-tip'),e.clientX+14,e.clientY+14);
     setSnap(t,t.getAttribute('data-snap'));
-  },{passive:true});
+  };
+  /* I-155 — pointerover catches the first entry when a browser or synthetic probe does not
+     deliver a subsequent pointermove; the shared handler remains idempotent. */
+  document.addEventListener('pointermove',hover,{passive:true});
+  document.addEventListener('pointerover',hover,{passive:true});
   document.addEventListener('pointerout',e=>{
     const t=node(e); if(!t) return;
     if(e.relatedTarget&&t.contains(e.relatedTarget)) return;
@@ -925,10 +1087,16 @@ function initTips(){
   });
   document.addEventListener('focusin',e=>{
     const t=e.target&&e.target.closest?(e.target.closest('[data-tip-first]')||e.target.closest('[data-tip]')):null;
-    if(t){ const b=t.getBoundingClientRect(); showTip(t.getAttribute('data-tip-first')||t.getAttribute('data-tip'),b.left,b.bottom+6); }
+    if(t){ const b=t.getBoundingClientRect(); showTip(t.getAttribute('data-tip-first')||t.getAttribute('data-tip'),b.left,b.bottom+6);
+      /* I-141 — a focusable chart wrapper lives OUTSIDE the SVG: look inside it so keyboard
+         focus activates the first month band and centre line, not just the summary tooltip. */
+      const svg=t.closest&&t.closest('svg')?t.closest('svg'):(t.querySelector?t.querySelector('svg'):null);
+      const band=svg?svg.querySelector('.po-band[data-snap]'):null;
+      if(band) setSnap(band,band.getAttribute('data-snap')); }
   });
-  document.addEventListener('focusout',()=>{ hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); });
-  window.addEventListener('scroll',()=>{ hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); },true);
+  document.addEventListener('focusout',()=>{ hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); document.querySelectorAll('.sc-hover-band').forEach(l=>{ l.style.display='none'; }); });
+  /* I-141 — scroll clears BOTH transient parts; Escape is handled by bindTableCrosshair(). */
+  window.addEventListener('scroll',()=>{ hideTip(); document.querySelectorAll('.chart-snap,.sc-hover-band').forEach(l=>{ l.style.display='none'; }); },true);
 }
 function renderKPIs(kpis){
   document.getElementById('kpis').innerHTML=kpis.map(k=>'<div class="kpi'+(k.c?' '+k.c:'')+'" tabindex="0" role="group" aria-label="'+esc(k.l)+': '+esc(k.v)+'" data-tip="'+esc(tipForKPI(k))+'"><div class="v">'+k.v+'</div><div class="l">'+k.l+'</div></div>').join('');
@@ -941,22 +1109,84 @@ function renderKPIs(kpis){
    P2: the month domain, the counts and the period window are computed in deriveView; this
    module keeps only the paint step and the slider wiring. */
 function ym(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
-function mLabel(ymStr){ const a=ymStr.split('-'); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+a[1])-1]+" '"+a[0].slice(2); }
+function mLabel(ymStr){ const a=ymStr.split('-'); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][(+a[1])-1]+' '+a[0]; }
+/* Nice-number Y tick standard (spec §4.2 rev 1.64). Returns {yMax, yStep, intervals}. */
+function niceAxisTicks(M, H){
+  const maxIntervals=Math.min(7,Math.floor(H/40));
+  const steps=[1,2,2.5,5];
+  let s=1;
+  outer: for(let exp=0;exp<10;exp++){
+    for(const base of steps){
+      s=base*Math.pow(10,exp-2);
+      if(s>=1 && Math.ceil(M/s)<=maxIntervals) break outer;
+    }
+  }
+  if(s<1) s=1;
+  const intervals=Math.max(1,Math.ceil(M/s));
+  return {yMax:intervals*s, yStep:s, intervals};
+}
 
 function renderPOMonthly(po){
   if(!po){
     document.getElementById('poChart').innerHTML='<div class="empty">PO dates are not stored as Excel dates in this file. Update the PO Plan / Forecast / Actual columns to real dates, then reload.</div>';
-    document.getElementById('poProjNote').textContent='';
     document.getElementById('poWinMsg').textContent='';
     return;
   }
   const n=po.months.length;
-  const wf=document.querySelector('#poWin .wf'), wt=document.querySelector('#poWin .wt');
-  if(wf){ wf.min=0; wf.max=n-1; wf.value=po.window.from; }
-  if(wt){ wt.min=0; wt.max=n-1; wt.value=po.window.to; }
-  const note=document.getElementById('poProjNote');
-  if(note) note.innerHTML = po.projStart ? ('Project start: <b>'+esc(po.projStartLabel)+'</b> &middot; red dashed line = project start, grey line = today') : 'Grey line = today';
+  /* Sync dual-handle inputs (data-c1period="from"/"to") */
+  const wf=document.querySelector('#poWin [data-c1period="from"]');
+  const wt=document.querySelector('#poWin [data-c1period="to"]');
+  if(wf){ wf.min=0; wf.max=n-1; wf.value=po.window.from;
+    wf.setAttribute('aria-valuetext', mLabel(po.months[po.window.from])); }
+  if(wt){ wt.min=0; wt.max=n-1; wt.value=po.window.to;
+    wt.setAttribute('aria-valuetext', mLabel(po.months[po.window.to])); }
+  /* Restore the stored preset (spec §4.2 rev 1.67, I-123) — once per loaded view. */
+  const saved=getPref('poPreset');
+  if(saved && saved!==po.__presetApplied){ po.__presetApplied=saved;
+    if(saved==='6M'||saved==='12M'||saved==='24M'){ const k=saved==='6M'?6:saved==='12M'?12:24;
+      STATE.poWin.to=n-1; STATE.poWin.from=Math.max(0,n-1-(k-1)); }
+    else if(saved==='YTD'){ applyC1Preset(po,saved); }
+    if(wf) wf.value=STATE.poWin.from; if(wt) wt.value=STATE.poWin.to;
+  }
+  syncPresetChips(po);
   drawPPSCurve();
+}
+/* C1 time bar paint (spec §4.2 rev 1.101, I-122/I-125): thumb-compensated fill and one subtle
+   tick per reporting month — default 1×6px --border, January 1×10px --text2 with its 9px year
+   label centred above the track; months inside the window carry the active state and the two
+   handle months the near state; both states use --blue. Ticks never take pointer events. */
+function paintTimeBar(po){
+  const body=document.querySelector('#poWin .c1-ts-body'); if(!body) return;
+  const n=po.months.length, a=STATE.poWin.from, b=STATE.poWin.to, denom=Math.max(1,n-1);
+  const posPct=i=>'calc(var(--c1-thumb)/2 + (100% - var(--c1-thumb)) * '+(i/denom).toFixed(6)+')';
+  const fill=body.querySelector('.c1-ts-fill');
+  if(fill){ fill.style.left=posPct(a); fill.style.width='calc((100% - var(--c1-thumb)) * '+((b-a)/denom).toFixed(6)+')'; }
+  const ticks=body.querySelector('.c1-ts-ticks');
+  if(ticks) ticks.innerHTML=po.months.map((mk,i)=>{
+    const isYear=mk.endsWith('-01');
+    const cls='c1-ts-tick'+(isYear?' is-year':'')+((i===a||i===b)?' is-near':(i>=a&&i<=b?' is-active':''));
+    return '<span class="'+cls+'" data-c1month="'+i+'" style="left:'+posPct(i)+'">'
+      +(isYear?'<span class="c1-ts-year">'+esc(mk.slice(0,4))+'</span>':'')+'</span>';
+  }).join('');
+}
+/* Apply a named preset to the window (spec §4.2 rev 1.67, I-123). Month presets select whole
+   months ending at the current `to` index clamped at 0; YTD runs from January of the as-of year
+   through the last month at or before the as-of month; All selects [0, N-1]. */
+function applyC1Preset(po,name){
+  const n=po.months.length;
+  if(name==='YTD'){
+    const today=todayMidnight();
+    const jan=today.getFullYear()+'-01', asof=ym(today);
+    STATE.poWin.from=Math.max(0,po.months.indexOf(jan));
+    let t=po.months.indexOf(asof);
+    if(t<0){ t=0; for(let i=0;i<n;i++){ if(po.months[i]<=asof) t=i; } }
+    STATE.poWin.to=t;
+  } else if(name==='All'||!name){
+    STATE.poWin.from=0; STATE.poWin.to=n-1;
+  } else {
+    const k=name==='6M'?6:name==='12M'?12:24;
+    STATE.poWin.to=STATE.poWin.to; STATE.poWin.from=Math.max(0,STATE.poWin.to-(k-1));
+  }
 }
 /* Panel 3 = ONE combined chart sharing a single time axis AND a single y-scale: monthly BARS
    (that month's count) + cumulative S-curve LINES (running total) are plotted against the same
@@ -967,60 +1197,84 @@ function svgPoCombo(P,a,b,opts){
   const showBars=STATE.prefs.poBars;
   const cats=P.months.slice(a,b+1), m=cats.length;
   if(m<=0) return '<div class="empty">No months in range.</div>';
-  const h=CHART.group.h+34, padL=CHART.group.padL, padR=18, padT=CHART.group.padT, padB=CHART.group.padB;
+  const h=CHART("group").h+34, padL=CHART("group").padL+14, padR=18, padT=CHART("group").padT, padB=CHART("group").padB;
   /* 3.4.1: follow the host width, never a first-render width. 320 px is the floor. */
   const w=Math.max(320, Math.floor((opts&&opts.w)||Math.max(440, m*64+padL+padR))), plotW=w-padL-padR, plotH=h-padT-padB;
-  /* All three series are ALWAYS drawn: when a package has no Forecast date the data already
-     falls back to the Plan date, so Forecast can never be "missing" — it mirrors Plan when the
-     column is blank. Each series is cut off at the last month holding that kind of date. */
+  /* I-138 — the three series and their area fills resolve from the theme --chart-1/2/3 tokens
+     (§4.2 rev 1.124; PNG/Copy serialize the resolved colours). */
   const bars=[
-    {name:'Planned', color:'#1E88E5',v:P.pNew,cut:P.lastPlanIdx},
-    {name:'Forecast',color:'#F9A825',v:P.fNew,cut:P.lastForecastIdx},
-    {name:'Actual',  color:'#2E7D32',v:P.aNew,cut:P.lastActualIdx}
+    {name:'Planned', color:CHART('chart1'),v:P.pNew,cut:P.lastPlanIdx},
+    {name:'Forecast',color:CHART('chart3'),v:P.fNew,cut:P.lastForecastIdx},
+    {name:'Actual',  color:CHART('chart2'),v:P.aNew,cut:P.lastActualIdx}
   ];
   const lines=[
-    {name:'Cum. Plan',    color:'#1E88E5',v:P.pCum,dash:'6,3',cut:P.lastPlanIdx},
-    {name:'Cum. Forecast',color:'#F9A825',v:P.fCum,dash:'2,2',cut:P.lastForecastIdx},
-    {name:'Cum. Actual',  color:'#2E7D32',v:P.aCum,dash:'',   cut:P.actualEndIdx}
+    {name:'Cum. Plan',    color:CHART('chart1'),v:P.pCum,dash:'6,3',cut:P.lastPlanIdx,grad:'po-area-plan'},
+    {name:'Cum. Forecast',color:CHART('chart3'),v:P.fCum,dash:'2,2',cut:P.lastForecastIdx,grad:'po-area-forecast'},
+    {name:'Cum. Actual',  color:CHART('chart2'),v:P.aCum,dash:'',   cut:P.actualEndIdx,grad:'po-area-actual'}
   ];
   const sl=o=>o.v.slice(a,b+1);
-  /* SINGLE shared y-scale (§4.2). Two independent axes (bars on barMax, curves on cumMax) made
-     the same number render at two different heights — a bar of 5 looked taller than a cumulative
-     point of 5, which read as "the cumulative curve is lower than the bar". One scale keeps
-     monthly and cumulative values directly comparable. */
-  const maxV=Math.max(1,...bars.flatMap(sl),...lines.flatMap(sl));
+  /* SINGLE shared y-scale (§4.2). */
+  const M=Math.max(1,...bars.flatMap(sl),...lines.flatMap(sl));
+  /* Nice-number Y ticks (spec §4.2 rev 1.64, I-127) */
+  const {yMax,yStep,intervals}=niceAxisTicks(M,plotH);
   const gw=plotW/m, cx=i=>padL+i*gw+gw/2;
-  const y=v=>padT+plotH-(v/maxV)*plotH;
-  let s='<svg id="svg-po" role="img" aria-label="PO plan, forecast and actual: monthly bars with cumulative S-curve" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="width:'+w+'px;height:'+h+'px;display:block">';
-  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
-  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(padL+plotW)+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
-  for(let i=0;i<=4;i++){
-    const gv=Math.round(maxV*i/4), gy=y(gv);
-    s+='<text x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end" fill="'+CHART.muted+'" style="font-size:13px">'+gv+'</text>';
-    s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(padL+plotW)+'" y2="'+gy+'" stroke="'+CHART.grid+'"/>';
+  const y=v=>padT+plotH-(v/yMax)*plotH;
+  /* Responsive SVG: width:100% not a fixed pixel value (spec §4.2 rev 1.60, I-130) */
+  let s='<svg id="svg-po" role="img" aria-label="PO plan, forecast and actual: monthly bars with cumulative S-curve" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px;display:block">';
+  /* I-138 — tokenised area fills (one gradient per visible cumulative series) and the C1 column
+     band, both behind the grid, bars and curves. Transient hover state is never painted into the
+     export: chartToCanvas() serializes a clone with .sc-hover-band and .chart-snap removed. */
+  s+='<defs>'+lines.map(se=>'<linearGradient id="'+se.grad+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+se.color+'" stop-opacity=".22"/><stop offset="100%" stop-color="'+se.color+'" stop-opacity=".02"/></linearGradient>').join('')+'</defs>';
+  /* I-139 — the chart board is the .c-card border around the whole component; no second SVG
+     border here. The plot-zone rect below supplies the only in-chart border for PNG/Copy. */
+  s+='<rect class="sc-hover-band" x="0" y="'+padT+'" width="0" height="'+plotH+'" fill="'+CHART('accent')+'" fill-opacity=".08" pointer-events="none" style="display:none"/>';
+  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
+  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(padL+plotW)+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
+  /* Area paths beneath each cumulative line, drawn behind grid lines and bars. */
+  lines.forEach(se=>{
+    const pts=[];
+    for(let abs=a;abs<=b;abs++){
+      if(se.cut!==undefined&&abs>se.cut) break;
+      pts.push(cx(abs-a).toFixed(1)+','+y(se.v[abs]).toFixed(1));
+    }
+    if(pts.length>1) s+='<path class="sc-area" d="M '+pts[0].split(',')[0]+','+(padT+plotH)+' L '+pts.join(' L ')+' L '+pts[pts.length-1].split(',')[0]+','+(padT+plotH)+' Z" fill="url(#'+se.grad+')" stroke="none" pointer-events="none"/>';
+  });
+  /* Bordered plot zone (§4.2 rev 1.124) — the chart-only board carries its own plot border. */
+  s+='<rect class="plot-zone" x="'+padL+'" y="'+padT+'" width="'+plotW+'" height="'+plotH+'" fill="none" stroke="'+CHART('axis')+'" stroke-width="1"/>';
+  /* Nice-number grid lines and tick labels (I-127) */
+  for(let i=0;i<=intervals;i++){
+    const gv=i*yStep, gy=y(gv);
+    s+='<text x="'+(padL-6)+'" y="'+(gy+3)+'" text-anchor="end" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:700">'+gv+'</text>';
+    s+='<line x1="'+padL+'" y1="'+gy+'" x2="'+(padL+plotW)+'" y2="'+gy+'" stroke="'+CHART("grid")+'"/>';
   }
-  s+='<text x="'+(padL-6)+'" y="'+(padT-6)+'" text-anchor="end" fill="'+CHART.muted+'" style="font-size:13px">Pkgs</text>';
+  /* Rotated bold --text2 Y-axis caption (spec §4.2 rev 1.104, I-128) */
+  const captionX=padL-28, captionY=padT+plotH/2;
+  s+='<text x="'+captionX+'" y="'+captionY+'" text-anchor="middle" fill="'+CHART("muted")+'" style="font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:700" transform="rotate(-90 '+captionX+' '+captionY+')">Pkgs</text>';
+  /* I-141 — transparent hit bands are emitted BEFORE the bars/circles so marks keep their
+     own nearest-datum tooltip; the reference lines below are pointer-transparent. */
+  cats.forEach((c,ci)=>{ const bx=padL+ci*gw; s+='<rect class="po-band" x="'+bx.toFixed(1)+'" y="'+padT+'" width="'+gw.toFixed(1)+'" height="'+plotH+'" fill="transparent" data-snap="'+(bx+gw/2).toFixed(1)+'" data-band-x="'+bx.toFixed(1)+'" data-band-w="'+gw.toFixed(1)+'" data-tip="'+esc(tipForMonth(ci))+'"/>'; });
   cats.forEach((c,ci)=>{
     const ai=a+ci, lab=mLabel(c);
     if(showBars){
       const nb=bars.length, bw=Math.min(18,(gw*0.62)/nb);
       bars.forEach((se,si)=>{
-        if(se.cut!==undefined && ai>se.cut) return;   // stop at this series' last real date
-        const v=se.v[ai], bh=(v/maxV)*plotH, x=cx(ci)-(nb*bw)/2+si*bw, y=padT+plotH-bh;
-        s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+Math.max(0,bh).toFixed(1)+'" fill="'+se.color+'" rx="2" data-month="'+esc(lab)+'" data-series="'+esc(se.name)+'" data-value="'+v+'" data-tip="'+esc(tipForMonth(ci))+'"/>';
-        /* value printed above every non-zero bar */
-        if(v>0&&bw>=9) s+='<text x="'+(x+(bw-2)/2).toFixed(1)+'" y="'+(y-3).toFixed(1)+'" text-anchor="middle" fill="'+CHART.ink+'" style="font-size:12px">'+v+'</text>';
+        if(se.cut!==undefined && ai>se.cut) return;
+        const v=se.v[ai], bh=(v/yMax)*plotH, x=cx(ci)-(nb*bw)/2+si*bw, yb=padT+plotH-bh;
+        s+='<rect x="'+x.toFixed(1)+'" y="'+yb.toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+Math.max(0,bh).toFixed(1)+'" fill="'+se.color+'" rx="2" data-month="'+esc(lab)+'" data-series="'+esc(se.name)+'" data-value="'+v+'" data-tip="'+esc(tipForMonth(ci))+'"/>';
+        /* I-138 — §4.2: non-zero bar values print vertically, rotated 90° bottom-to-top. */
+        if(v>0&&bw>=9){ const tx=(x+(bw-2)/2).toFixed(1), ty=(yb-3).toFixed(1);
+          s+='<text class="bar-value" x="'+tx+'" y="'+ty+'" text-anchor="start" transform="rotate(-90 '+tx+' '+ty+')" fill="'+CHART('ink')+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale));font-variant-numeric:tabular-nums">'+v+'</text>'; }
       });
     }
-    s+='<text x="'+cx(ci).toFixed(1)+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART.muted+'" style="font-size:13px" data-tip="'+esc(tipForMonth(ci))+'">'+esc(lab)+'</text>';
+    s+='<text x="'+cx(ci).toFixed(1)+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:600" data-tip="'+esc(tipForMonth(ci))+'">'+esc(lab)+'</text>';
   });
   lines.forEach(se=>{
     const xs=[],vals=[];
     for(let abs=a;abs<=b;abs++){
-      if(se.cut!==undefined && abs>se.cut) break;   // stop at this series' last real date
+      if(se.cut!==undefined && abs>se.cut) break;
       xs.push(abs); vals.push(se.v[abs]);
     }
-    if(!vals.length) return;   // nothing recorded yet -> draw nothing, never a flat zero line
+    if(!vals.length) return;
     const pts=vals.map((v,i)=>cx(xs[i]-a).toFixed(1)+','+y(v).toFixed(1));
     if(pts.length>1) s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+se.color+'" stroke-width="2.5" stroke-dasharray="'+se.dash+'" stroke-linejoin="round" stroke-linecap="round"/>';
     vals.forEach((v,i)=>{ s+='<circle cx="'+cx(xs[i]-a).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3" fill="'+se.color+'" data-month="'+esc(mLabel(cats[xs[i]-a]))+'" data-series="'+esc(se.name)+'" data-value="'+v+'" data-tip="'+esc(tipForMonth(xs[i]-a))+'"/>'; });
@@ -1031,19 +1285,28 @@ function svgPoCombo(P,a,b,opts){
     const sw=c=>'<span class="tt-sw" style="background:'+c+'"></span>';
     const pct=GT?Math.round(tot/GT*100):0;
     return '<div class="tt-h">'+esc(mLabel(cats[ci]))+'</div>'
-      +'<div class="tt-r"><span>'+sw('#1E88E5')+'Planned</span><b>'+pv+'</b></div>'
-      +'<div class="tt-r"><span>'+sw('#F9A825')+'Forecast</span><b>'+fv+'</b></div>'
-      +'<div class="tt-r"><span>'+sw('#2E7D32')+'Actual</span><b>'+av+'</b></div>'
+      +'<div class="tt-r"><span>'+sw(bars[0].color)+'Planned</span><b>'+pv+'</b></div>'
+      +'<div class="tt-r"><span>'+sw(bars[1].color)+'Forecast</span><b>'+fv+'</b></div>'
+      +'<div class="tt-r"><span>'+sw(bars[2].color)+'Actual</span><b>'+av+'</b></div>'
       +'<div class="tt-f"><span>Month total '+tot+'</span><b>'+pct+'%</b></div>'; }
-  const mkY=(idx,color,dash,label)=>{ if(idx<a||idx>b) return ''; const x=cx(idx-a).toFixed(1); return '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+plotH)+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/><text x="'+x+'" y="'+(padT+11)+'" text-anchor="middle" fill="'+color+'" style="font-size:13px">'+label+'</text>'; };
-  cats.forEach((c,ci)=>{ const bx=padL+ci*gw; s+='<rect class="po-band" x="'+bx.toFixed(1)+'" y="'+padT+'" width="'+gw.toFixed(1)+'" height="'+plotH+'" fill="transparent" data-snap="'+(bx+gw/2).toFixed(1)+'" data-tip="'+esc(tipForMonth(ci))+'"/>'; });
+  /* I-141 — Start/Today guides are pointer-transparent so they cannot steal month hover. */
+  const mkY=(idx,color,dash,label)=>{ if(idx<a||idx>b) return ''; const x=cx(idx-a).toFixed(1); return '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+plotH)+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'" pointer-events="none"/><text x="'+x+'" y="'+(padT+11)+'" text-anchor="middle" fill="'+color+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))" pointer-events="none">'+label+'</text>'; };
   s+='<line class="chart-snap" x1="0" x2="0" y1="'+padT+'" y2="'+(padT+plotH)+'" style="display:none"/>';
-  if(P.projStartIdx>=0) s+=mkY(P.projStartIdx,'#C62828','5,3','Start');
-  if(P.todayIdx>=0) s+=mkY(P.todayIdx,'#B8C2CC','2,2','Today');
+  if(P.projStartIdx>=0) s+=mkY(P.projStartIdx,CHART('chart4'),'5,3','Start');
+  if(P.todayIdx>=0) s+=mkY(P.todayIdx,CHART('grey'),'2,2','Today');
   let lx=padL;
-  if(showBars) bars.forEach(se=>{ s+='<rect x="'+lx+'" y="'+(h-13)+'" width="10" height="10" fill="'+se.color+'" rx="2"></rect><text x="'+(lx+14)+'" y="'+(h-4)+'" fill="'+CHART.ink+'" style="font-size:13px">'+se.name+'</text>'; lx+=14+se.name.length*7+20; });
-  lines.forEach(se=>{ s+='<line x1="'+lx+'" y1="'+(h-8)+'" x2="'+(lx+16)+'" y2="'+(h-8)+'" stroke="'+se.color+'" stroke-width="2.5" stroke-dasharray="'+se.dash+'"/><text x="'+(lx+20)+'" y="'+(h-4)+'" fill="'+CHART.ink+'" style="font-size:13px">'+se.name+'</text>'; lx+=20+se.name.length*7+20; });
+  if(showBars) bars.forEach(se=>{ s+='<rect x="'+lx+'" y="'+(h-13)+'" width="10" height="10" fill="'+se.color+'" rx="2"></rect><text x="'+(lx+14)+'" y="'+(h-4)+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+se.name+'</text>'; lx+=14+se.name.length*7+20; });
+  lines.forEach(se=>{ s+='<line x1="'+lx+'" y1="'+(h-8)+'" x2="'+(lx+16)+'" y2="'+(h-8)+'" stroke="'+se.color+'" stroke-width="2.5" stroke-dasharray="'+se.dash+'"/><text x="'+(lx+20)+'" y="'+(h-4)+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+se.name+'</text>'; lx+=20+se.name.length*7+20; });
   return s+'</svg>';
+}
+/* Sync preset chip active state (spec §4.2 rev 1.67, I-123). */
+function syncPresetChips(po){
+  const a=STATE.poWin.from, b=STATE.poWin.to, n=po.months.length;
+  const preset=STATE.prefs.chartType.poPreset;
+  document.querySelectorAll('#poWin [data-c1preset]').forEach(btn=>{
+    const on=(btn.getAttribute('data-c1preset')===preset);
+    btn.classList.toggle('on',on); btn.setAttribute('aria-pressed',String(on));
+  });
 }
 function drawPPSCurve(){
   const P=STATE.view&&STATE.view.panels.po; if(!P) return;
@@ -1065,10 +1328,18 @@ function drawPPSCurve(){
   host.innerHTML=svg;
   const first=host.querySelector('[data-tip]');
   host.setAttribute('data-tip-first', first ? first.getAttribute('data-tip') : '');
-  const msg=document.getElementById('poWinMsg'); if(msg) msg.textContent=P.months[a]+' → '+P.months[b]+'  ('+(b-a+1)+'/'+P.months.length+' months)';
+  /* Period text: Month – Month (spec §4.2 rev 1.101, I-126) */
+  const msg=document.getElementById('poWinMsg');
+  if(msg) msg.textContent=mLabel(P.months[a])+' – '+mLabel(P.months[b]);
+  /* Update aria-valuetext on handles */
+  const wf=document.querySelector('#poWin [data-c1period="from"]');
+  const wt=document.querySelector('#poWin [data-c1period="to"]');
+  if(wf) wf.setAttribute('aria-valuetext', mLabel(P.months[a]));
+  if(wt) wt.setAttribute('aria-valuetext', mLabel(P.months[b]));
+  /* Fill + month ticks (spec §4.2 rev 1.101, I-125) */
+  paintTimeBar(P);
 }
-/* "Bars" toggle - hides the monthly bars so the cumulative S-curve can be read on its own.
-   Wired from boot() so importing this module in Node has no DOM side effect. */
+/* "Bars" toggle and preset chip wiring — from boot() so no DOM side effect on import. */
 function wirePoBars(){
   const btn=document.getElementById('poBarsBtn'); if(!btn) return;
   const sync=()=>{ btn.setAttribute('aria-pressed',String(STATE.prefs.poBars)); btn.style.opacity=STATE.prefs.poBars?'1':'.55'; };
@@ -1078,32 +1349,32 @@ function wirePoBars(){
 function svgLine(P,a,b){
   const cats=P.months.slice(a,b+1), m=cats.length;
   if(m<=0) return '<div class="empty">No months in range.</div>';
-  const H=CHART.group.h, padL=CHART.group.padL, padR=CHART.group.padR, padT=CHART.group.padT, padB=CHART.group.padB;
+  const H=CHART("group").h, padL=CHART("group").padL, padR=CHART("group").padR, padT=CHART("group").padT, padB=CHART("group").padB;
   const W=Math.max(380, m*46+padL+padR), plotW=W-padL-padR, plotH=H-padT-padB;
   const maxV=Math.max(1,...P.pCum.slice(a,b+1),...(P.hasForecast?P.fCum.slice(a,b+1):[]),...P.aCum.slice(a,b+1));
   let s='<svg role="img" aria-label="Cumulative PO S-curve" xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">';
-  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
-  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-padR)+'" y2="'+(padT+plotH)+'" stroke="'+CHART.axis+'"/>';
+  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
+  s+='<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-padR)+'" y2="'+(padT+plotH)+'" stroke="'+CHART("axis")+'"/>';
   for(let i=0;i<=4;i++){ const v=Math.round(maxV*i/4), y=padT+plotH-(v/maxV)*plotH;
-    s+='<text x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end" fill="'+CHART.muted+'" style="font-size:13px">'+v+'</text>';
-    s+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="'+CHART.grid+'"/>'; }
+    s+='<text x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600">'+v+'</text>';
+    s+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="'+CHART("grid")+'"/>'; }
   const xAt=i=> padL + (m===1?plotW/2: i*plotW/(m-1));
   const yAt=v=> padT+plotH-(v/maxV)*plotH;
-  const mk=(absIdx,color,dash,label)=>{ if(absIdx<a||absIdx>b) return ''; const x=xAt(absIdx-a); return '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+plotH)+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/><text x="'+x+'" y="'+(padT-5)+'" text-anchor="middle" fill="'+color+'" style="font-size:13px">'+label+'</text>'; };
-  if(P.projStartIdx>=0) s+=mk(P.projStartIdx,'#C62828','5,3','Start');
-  if(P.todayIdx>=0) s+=mk(P.todayIdx,'#B8C2CC','2,2','Today');
-  const series=[{name:'Plan',color:CHART.accent,vals:P.pCum}];
-  if(P.hasForecast) series.splice(1,0,{name:'Forecast',color:'#F9A825',vals:P.fCum});
-  series.push({name:'Actual',color:CHART.goodDark,vals:P.aCum});
+  const mk=(absIdx,color,dash,label)=>{ if(absIdx<a||absIdx>b) return ''; const x=xAt(absIdx-a); return '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+plotH)+'" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/><text x="'+x+'" y="'+(padT-5)+'" text-anchor="middle" fill="'+color+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+label+'</text>'; };
+  if(P.projStartIdx>=0) s+=mk(P.projStartIdx,CHART('chart4'),'5,3','Start');
+  if(P.todayIdx>=0) s+=mk(P.todayIdx,CHART('grey'),'2,2','Today');
+  const series=[{name:'Plan',color:CHART("accent"),vals:P.pCum}];
+  if(P.hasForecast) series.splice(1,0,{name:'Forecast',color:CHART('chart3'),vals:P.fCum});
+  series.push({name:'Actual',color:CHART("goodDark"),vals:P.aCum});
   series.forEach(se=>{
     const pts=se.vals.slice(a,b+1).map((v,i)=>xAt(i)+','+yAt(v)).join(' ');
     s+='<polyline points="'+pts+'" fill="none" stroke="'+se.color+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     s+='<circle cx="'+xAt(m-1)+'" cy="'+yAt(se.vals[b])+'" r="3" fill="'+se.color+'"/>';
   });
   const step=Math.max(1,Math.ceil(m/12));
-  cats.forEach((c,i)=>{ if(i%step===0||i===m-1){ s+='<text x="'+xAt(i)+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART.muted+'" style="font-size:13px">'+mLabel(c)+'</text>'; } });
+  cats.forEach((c,i)=>{ if(i%step===0||i===m-1){ s+='<text x="'+xAt(i)+'" y="'+(padT+plotH+15)+'" text-anchor="middle" fill="'+CHART("muted")+'" class="chart-tick" style="font-family:var(--font-ui);font-size:var(--fs-tick);line-height:1;font-weight:600">'+mLabel(c)+'</text>'; } });
   let lx=padL;
-  series.forEach(se=>{ s+='<rect x="'+lx+'" y="'+(H-12)+'" width="10" height="10" fill="'+se.color+'" rx="2"/><text x="'+(lx+14)+'" y="'+(H-3)+'" fill="'+CHART.ink+'" style="font-size:13px">'+se.name+'</text>'; lx+=14+se.name.length*7+18; });
+  series.forEach(se=>{ s+='<rect x="'+lx+'" y="'+(H-12)+'" width="10" height="10" fill="'+se.color+'" rx="2"/><text x="'+(lx+14)+'" y="'+(H-3)+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+se.name+'</text>'; lx+=14+se.name.length*7+18; });
   s+='</svg>';
   return s;
 }
@@ -1252,7 +1523,6 @@ function renderBenchmark(){
   const cols=[{label:'Equipment Category',w:'52%'},{label:'Typical Lead Time',num:true,w:'26%'},{label:'Approx Days',num:true,w:'22%'}];
   const body=BENCH_ROWS.map(r=>'<tr><th scope="row">'+r[0]+'</th><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td></tr>').join('');
   host.innerHTML=splitTable(cols, '', body);
-  const sub=document.getElementById('benchSub'); if(sub) sub.textContent=BENCH_ROWS.length+' rows';
 }
 export function benchCsvRows(){
   return [['Equipment Category','Typical Lead Time','Approx Days']].concat(BENCH_ROWS.map(r=>r.slice()));
@@ -1261,7 +1531,11 @@ export function benchCsvRows(){
 
 /* ============== chart → image ============== */
 async function chartToCanvas(svgEl){
-  const xml=new XMLSerializer().serializeToString(svgEl);
+  /* I-138 — serialize a sanitized clone: transient crosshair band/snap and hit bands never
+     reach PNG/Copy, even when the export is clicked mid-hover (§4.2 rev 1.124). */
+  const clone=svgEl.cloneNode(true);
+  clone.querySelectorAll('.chart-snap,.sc-hover-band,.po-band').forEach(el=>el.remove());
+  const xml=new XMLSerializer().serializeToString(clone);
   const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
   const natW=svgEl.width.baseVal.value||svgEl.viewBox.baseVal.width||760;
   const natH=svgEl.height.baseVal.value||svgEl.viewBox.baseVal.height||280;
@@ -1273,7 +1547,7 @@ async function chartToCanvas(svgEl){
   await new Promise((res,rej)=>{ img.onload=res; img.onerror=()=>rej(new Error('SVG could not be rasterised')); img.src=src; });
   const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle=CHART.white; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle=CHART("white"); ctx.fillRect(0,0,w,h);
   ctx.drawImage(img,0,0,w,h);
   return canvas;
 }
@@ -1288,18 +1562,18 @@ function downloadBlob(blobOrUrl,name){
   setTimeout(()=>{ a.remove(); if(typeof blobOrUrl!=='string'){ try{ URL.revokeObjectURL(a.href); }catch(e){} } }, 4000);
 }
 async function copyChart(svgId,name){
-  const el=document.getElementById(svgId); if(!el){ toast('Nothing to export'); return; }
+  const el=document.getElementById(svgId); if(!el){ toast('Nothing to export','warning'); return; }
   let canvas;
-  try{ canvas=await chartToCanvas(el); }catch(e){ toast('Export failed: '+e.message); return; }
+  try{ canvas=await chartToCanvas(el); }catch(e){ toast('Export failed: '+e.message,'error'); return; }
   // Prefer the OS clipboard (image). Fall back to a PNG file download everywhere else.
   try{
     if(navigator.clipboard && window.ClipboardItem && canvas.toBlob){
       const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-      if(blob){ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); toast('Chart copied to clipboard'); return; }
+      if(blob){ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); toast('Chart copied to clipboard','success'); return; }
     }
   }catch(e){ /* fall through to file download */ }
-  try{ downloadBlob(canvas.toDataURL('image/png'), name+'.png'); toast('Copied as PNG download'); }
-  catch(e2){ toast('Copy failed: '+e2.message); }
+  try{ downloadBlob(canvas.toDataURL('image/png'), name+'.png'); toast('Copied as PNG download','success'); }
+  catch(e2){ toast('Copy failed: '+e2.message,'error'); }
 }
 /* ============== load flow ============== */
 // I-103 — CommonWelcome adoption. `pending` caches the parsed workbook between inspect() and
@@ -1340,10 +1614,14 @@ async function loadFile(filesByKey, report){
   return () => buildDashboard(result, file.name);
 }
 /* Phase B: dark-theme toggle (persisted in localStorage) */
-function getTheme(){ try{ return localStorage.getItem('ppp-chart-theme'); }catch(e){ return null; } }
+function getTheme(){ try{ return localStorage.getItem('ppp-theme'); }catch(e){ return null; } }
 const THEMES=['light','dark','sky','ocean','presentation','contrast'];
+const FONT_SCALES=['small','normal','large'];
+function getFontScale(){ try{ const v=localStorage.getItem(prefKey('fontScale')); return FONT_SCALES.indexOf(v)>=0?v:'normal'; }catch(e){ return 'normal'; } }
+function applyFontScale(){ const v=getFontScale(); if(document.body) document.body.dataset.fontScale=v; const s=document.getElementById('fontScaleSel'); if(s) s.value=v; return v; }
+function setFontScale(v){ const x=FONT_SCALES.indexOf(v)>=0?v:'normal'; try{ localStorage.setItem(prefKey('fontScale'),x); }catch(e){} applyFontScale(); }
 function applyTheme(t){ const d=document.documentElement; const v=THEMES.indexOf(t)>=0?t:'light'; if(v==='light'){ d.removeAttribute('data-theme'); } else { d.setAttribute('data-theme',v); } const b=document.getElementById('themeBtn'); if(b) b.textContent = (v==='light') ? '🌙' : '☀'; }
-function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-chart-theme', next); }catch(e){} applyTheme(next); }
+function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-theme', next); }catch(e){} applyTheme(next); }
 /* Help modal (MDL pattern): one shared popup opened per-panel via the HELP map */
 const HELP = {
   general:{title:'Using this dashboard',body:`
@@ -1354,8 +1632,9 @@ Export downloads either the validation list or the PO look-ahead list as CSV.</p
 <p><b>Categories</b> narrows the package set. <b>Search</b> filters by the column chosen in its picker (all columns by default), covering package title, package number,
 discipline or status. Both combine, and every panel updates.</p>
 <h4>Settings and Help</h4>
-<p><b>Settings</b> (left panel, bottom) holds the theme. <b>Help</b> opens this dialog; each panel also has
-its own <code>?</code> button.</p>
+<p><b>Settings</b> (left panel, bottom) holds the theme and font size. Font size offers Small / Normal /
+Large and scales every text role except chart ticks; line heights stay fixed. <b>Help</b> opens this
+dialog; each panel also has its own <code>?</code> button.</p>
 <h4>Warning area</h4>
 <p>Warnings from the loaded workbook appear inside the content area. The menu-bar button shows the count
 and hides or shows them.</p>`},
@@ -1393,14 +1672,14 @@ and hides or shows them.</p>`},
   <li><b>?</b> — this help popup.</li>
   <li><b>Collapse</b> (<code>−</code>/<code>+</code>) — hides both chart cards.</li>
 </ul>`},
-  scPanel:{title:'PO Plan vs Actual — Panel 3',body:`
+  scPanel:{title:'PO Plan vs Actual — Panel 1',body:`
 <h4>What it shows</h4>
 <p>One combined chart on a single time axis and a <b>single y-scale</b>: <b>monthly bars</b> = POs
 due in that month, and <b>cumulative S-curve lines</b> = running totals. Both use the same scale
 and the one value axis on the left, so a bar and a curve point with the same value sit at the
 same height. Plan, Forecast and Actual are each drawn as both a bar series and a cumulative
 line.</p>
-<p>Drag the <b>Period window</b> From / To sliders to focus a date range. <b>Bars</b> toggles the
+<p>Drag the <b>Period window</b> track handles to focus a date range. <b>Bars</b> toggles the
 monthly bars off so the cumulative S-curve can be read alone.
 Forecast is always shown — a package with no Forecast date falls back to its <b>Plan</b> date, so
 the Forecast series mirrors Plan when that column is blank. Plan and Forecast stop at their last
@@ -1408,10 +1687,10 @@ real date; the cumulative <b>Actual</b> line runs through <b>today</b>, while Ac
 the latest month with an actual PO. Each bar shows its count above it. The red dashed line marks
 project start, the grey line marks today. Use ⤓ PNG / ⧉ Copy to export.</p>
 <ul>
-  <li>Drag the <b>Period window</b> sliders to focus a date range.</li>
+  <li>Drag the <b>Period window</b> track handles to focus a date range.</li>
   <li>The red dashed line marks project start; the grey line marks today.</li>
 </ul>`},
-  lookPanel:{title:'PO Look-Ahead — Panel 4',body:`
+  lookPanel:{title:'PO Look-Ahead — Panel 2',body:`
 <h4>What it shows</h4>
 <p>Packages whose <b>PO Plan</b> date falls inside the selected horizon, earliest first, in a
 scrollable data table. It is <b>forward-looking only</b>: a package whose PO has already been
@@ -1433,7 +1712,7 @@ issued (it has a PO Actual date) is complete and is not listed.</p>
 </ul>
 <p>The row count is shown next to the horizon control. The table is a fixed-height scroller, so a
 long list never stretches the page — scroll inside it to see the rest.</p>`},
-  ovlPanel:{title:'Overdue by Stage — Panel 5',body:`
+  ovlPanel:{title:'Overdue by Stage — Panel 1',body:`
 <h4>What it shows</h4>
 <p>Packages past their due date, with a drill-down into each package.</p>
 <h4>Controls</h4>
@@ -1447,12 +1726,25 @@ long list never stretches the page — scroll inside it to see the rest.</p>`},
       <b>Only one row can be open at a time</b> — opening another closes the previous one.</li>
 </ul>
 <p>The table is a fixed-height scroller, so a long overdue list never stretches the page.</p>`},
-  benchPanel:{title:'Lead Time Benchmark — Panel 6',body:`
+  benchPanel:{title:'Lead Time Benchmark — Panel 1',body:`
 <h4>What it shows</h4>
-<p>External 2026 industry reference lead times for equipment categories. Use to sanity-check the Estimated Lead Time on each package and confirm with the vendor at quotation.</p>`},
-  vcard:{title:'Data Validation — Panel 7',body:`
+<p>External 2026 industry reference lead times for equipment categories, shown on the Reference page. Use to sanity-check the Estimated Lead Time on each package and confirm with the vendor at quotation. Use <b>⤓ CSV</b> to download the full reference list.</p>`},
+  vrefPanel:{title:'Validation Rules — Panel 1',body:`
 <h4>What it shows</h4>
-<p>System / config checks run against the PPP data and the Code sheet. Per-package data issues are listed below; use <b>Export CSV</b> for the full list. System / config notices now appear in the top warning bar above the dashboard; fix the source data in Excel and reload to clear per-package issues.</p>`},
+<p>One row per fired validation rule, de-duplicated, with its severity, code, group, description and fired count. Rule wording comes from the Code sheet Error table; a rule missing there uses the dashboard wording and is marked. <b>Columns</b> hides or shows Group and Description; <b>⤓ CSV</b> downloads every fired rule.</p>
+<h4>Code sheet map</h4>
+<p><!--CODEMAP--></p>
+<p>The actionable per-package rows live in the Validation Issues panel. System / config notices appear in the top warning bar above the dashboard.</p>`},
+  vissPanel:{title:'Validation Issues — Panel 2',body:`
+<h4>What it shows</h4>
+<p>Per-package data issues with severity, rule, package, field, value and message. The chip row reports all issues, the code-filtered shown count and the three severity counts.</p>
+<h4>Controls</h4>
+<ul>
+  <li><b>Prev</b> / <b>Next</b> and the page picker move through the filtered list 200 rows at a time. Only the current page is drawn.</li>
+  <li>The rule picker narrows only this table and its <b>Shown issues</b> chip; it never changes the active sidebar page or the Rules panel.</li>
+  <li><b>Columns</b> hides or shows Value and Message. <b>⤓ CSV</b> downloads the full filtered set, not just the current page.</li>
+</ul>
+<p>Fix the source data in Excel and reload to clear per-package issues.</p>`},
 };
 let helpModalEl=null;
 function ensureHelpModal(){
@@ -1469,10 +1761,13 @@ function openHelp(id){
   const h=HELP[id]; if(!h) return;
   const m=ensureHelpModal();
   m.querySelector('#helpTitle').textContent=h.title;
-  m.querySelector('#helpBody').innerHTML=h.body;
+  const body=h.body.replace('<!--CODEMAP-->', id==='vrefPanel'&&STATE.model
+    ? renderCodeMap(STATE.model)
+    : 'The Code sheet map is shown after a workbook is loaded.');
+  m.querySelector('#helpBody').innerHTML=body;
   m.hidden=false;
 }
-/* §4 panel chrome for every top-level panel: number by DOM order (after render), title row with
+/* §4 panel chrome for every top-level panel: number from 1 within each page (after render), title row with
    Help `?` left of Collapse `−`, and a collapse state that outlives the re-rendered element. */
 function panelCollapsed(id){
   if(STATE.ui.collapsed[id]==null){
@@ -1484,9 +1779,15 @@ function panelCollapsed(id){
 function setupPanels(){
   const body=document.getElementById('dashBody'); if(!body||!body.querySelectorAll) return;
   const panels=[...body.querySelectorAll(':scope > .card')];
-  panels.forEach((sec,i)=>{
+  const panelNo={}, byPage={};
+  panels.forEach(sec=>{
+    const pg=sec.getAttribute('data-page')||'';
+    (byPage[pg]=byPage[pg]||[]).push(sec);
+  });
+  Object.keys(byPage).forEach(pg=>byPage[pg].forEach((sec,i)=>{ panelNo[sec.id]=i+1; }));
+  panels.forEach(sec=>{
     if(!sec.id) return;
-    sec.setAttribute('data-panel', String(i+1));
+    sec.setAttribute('data-panel', String(panelNo[sec.id]||1));
     let head=sec.querySelector(':scope > .panel-head');
     if(!head){
       head=document.createElement('div'); head.className='panel-head';
@@ -1533,8 +1834,21 @@ export function validationCsvRows(report){
   return [['Severity','Rule','Package','Field','Value','Message']].concat(
     report.issues.map(i=>[i.sev,i.code,i.pkg,i.field,i.value,i.msg]));
 }
+export function ruleCsvRows(refs, data){
+  if(!refs||!refs.length) return [];
+  const n={}; (data||[]).forEach(i=>{ n[i.code]=(n[i.code]||0)+1; });
+  return [['Severity','Code','Group','Description','Count']].concat(
+    refs.map(r=>[r.sev||'info',r.code,r.group||'',r.desc||'',n[r.code]||0]));
+}
 export function rowsToCsv(rows){
   return rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+/* §4 rev 1.89 — one filename grammar for every table download. */
+export function csvName(purpose){
+  const p=(STATE.model&&STATE.model.project)||{};
+  const slug=String(p.title||p.code||'project').trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'project';
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  return slug+'_'+purpose+'_'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.csv';
 }
 
 /* ============== P6.1 shell wiring ============== */
@@ -1547,19 +1861,24 @@ function ensureSettingsModal(){
     '<div class="body"><div class="settings-row"><div><div class="lbl">Theme</div>' +
     '<div class="hint">Applied to this browser and remembered.</div></div>' +
     '<div class="theme-opts">' +
-      ['light','dark','sky','ocean','presentation'].map(x=>'<button type="button" data-theme-opt="'+x+'">'+x.charAt(0).toUpperCase()+x.slice(1)+'</button>').join('') +
+      THEMES.map(x=>'<button type="button" data-theme-opt="'+x+'">'+x.charAt(0).toUpperCase()+x.slice(1)+'</button>').join('') +
       '</div></div>' +
-    '<div class="settings-row"><div><div class="lbl">KPI density</div>' +
-    '<div class="hint">Use the layout button in the menu bar. It cycles 6 → 3 → 2 columns.</div></div>' +
-    '<div class="hint" id="settingsLayout">1</div></div></div></div>';
+    '<div class="settings-row"><div><label class="lbl" for="fontScaleSel">Font size</label>' +
+    '<div class="hint">Scales every text role except chart ticks. Line heights stay fixed.</div></div>' +
+    '<select id="fontScaleSel" class="inter-sel" data-setting="fontScale" aria-label="Font size">' +
+      FONT_SCALES.map(x=>'<option value="'+x+'">'+x.charAt(0).toUpperCase()+x.slice(1)+'</option>').join('') +
+    '</select></div></div></div>';
   m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; });
   m.querySelector('.close').onclick=()=>{ m.hidden=true; };
   m.querySelectorAll('[data-theme-opt]').forEach(b=>b.onclick=()=>{
     const opt=b.getAttribute('data-theme-opt');
-    try{ localStorage.setItem('ppp-chart-theme', opt); }catch(e){}
+    try{ localStorage.setItem('ppp-theme', opt); }catch(e){}
     applyTheme(opt);
     syncThemeOpts();
   });
+  const fs=m.querySelector('#fontScaleSel');
+  if(fs) fs.onchange=()=>setFontScale(fs.value);
+  applyFontScale();
   (document.body||document.documentElement).appendChild(m);
   settingsModalEl=m; return m;
 }
@@ -1567,12 +1886,82 @@ function syncThemeOpts(){
   const cur=THEMES.indexOf(getTheme())>=0?getTheme():'light';
   document.querySelectorAll('[data-theme-opt]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-theme-opt')===cur));
 }
-function applyLayout(){
-  const n=parseInt(getPref('layout'),10);
-  const mode=[1,2,3].includes(n)?n:1;
-  const body=document.getElementById('dashBody'); if(body) body.setAttribute('data-layout',String(mode));
-  const lab=document.getElementById('settingsLayout'); if(lab) lab.textContent=String(mode);
+/* §4 (assertion 31, I146) — the top-menu Export workbook carries ONE WORKSHEET PER TABLE across
+   all data pages, each page in its current view state. Spec I145 — the file name prefixes the
+   Project Title (fallback Project Code). The ZIP/XLSX builder mirrors the MDL implementation. */
+const CRC32_TABLE=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=CRC32_TABLE[(c^u8[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function utf8Bytes(s){
+  if(typeof TextEncoder==='function') return new TextEncoder().encode(s);
+  const out=[]; for(let i=0;i<s.length;i++){ let c=s.charCodeAt(i); if(c<0x80) out.push(c); else if(c<0x800){ out.push(0xC0|(c>>6),0x80|(c&63)); } else { out.push(0xE0|(c>>12),0x80|((c>>6)&63),0x80|(c&63)); } }
+  return new Uint8Array(out);
 }
+function zipFiles(files){
+  const chunks=[], central=[]; let offset=0; const dosTime=0, dosDate=0x21;
+  for(const f of files){
+    const name=utf8Bytes(f.name), data=utf8Bytes(f.data), crc=crc32(data);
+    const lh=new Uint8Array(30); const lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true); lv.setUint16(4,20,true); lv.setUint16(6,0x0800,true); lv.setUint16(8,0,true);
+    lv.setUint16(10,dosTime,true); lv.setUint16(12,dosDate,true); lv.setUint32(14,crc,true);
+    lv.setUint32(18,data.length,true); lv.setUint32(22,data.length,true); lv.setUint16(26,name.length,true); lv.setUint16(28,0,true);
+    chunks.push(lh,name,data);
+    const ch=new Uint8Array(46); const cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true); cv.setUint16(8,0x0800,true);
+    cv.setUint16(10,0,true); cv.setUint16(12,dosTime,true); cv.setUint16(14,dosDate,true); cv.setUint32(16,crc,true);
+    cv.setUint32(20,data.length,true); cv.setUint32(24,data.length,true); cv.setUint16(28,name.length,true);
+    cv.setUint32(42,offset,true); central.push(ch,name);
+    offset += lh.length + name.length + data.length;
+  }
+  const cdSize=central.reduce((n,p)=>n+p.length,0); const end=new Uint8Array(22); const ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true); ev.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xlsxXmlEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;'); }
+function xlsxColRef(n){ let s=''; n++; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function xlsxSheetXml(t){
+  const head=(t.headers&&t.headers.length?[t.headers]:[]);
+  const rows=head.concat(t.rows||[]);
+  const body=rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>'<c r="'+xlsxColRef(ci)+(ri+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xlsxXmlEsc(v)+'</t></is></c>').join('')+'</row>').join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+body+'</sheetData></worksheet>';
+}
+function workbookTables(){
+  const out=[];
+  document.querySelectorAll('section.card').forEach(panel=>{
+    const h2=panel.querySelector('.panel-head h2');
+    panel.querySelectorAll('table').forEach(tbl=>{
+      if(tbl.closest('.chart-tip')) return;
+      if(tbl.classList.contains('vheadtab')) return;
+      const rows=[...tbl.tBodies].flatMap(tb=>[...tb.rows]).filter(r=>!r.classList.contains('win-pad')).map(r=>[...r.cells].filter(c=>!c.classList.contains('ds-gut')).map(c=>c.textContent.trim()));
+      if(!rows.length) return;
+      const htab=tbl.closest('.splitcard') && tbl.closest('.splitcard').querySelector('.vheadtab');
+      const hr=tbl.tHead && tbl.tHead.rows[tbl.tHead.rows.length-1] || htab && htab.tHead && htab.tHead.rows[htab.tHead.rows.length-1];
+      const headers=hr?[...hr.cells].filter(c=>!c.classList.contains('ds-gut')).map(c=>c.textContent.trim()):[];
+      out.push({name:(h2&&h2.textContent.trim())||panel.dataset.label||panel.id||'Table',headers,rows});
+    });
+  });
+  return out;
+}
+function buildWorkbook(tables){
+  const files=[], used=new Set();
+  const sheets=tables.map((t,i)=>{ let n=String(t.name||('Sheet '+(i+1))).replace(/[\\/?*\[\]:]/g,'_').slice(0,31)||('Sheet '+(i+1)); if(used.has(n)) n=(n.slice(0,27)+'_'+(i+1)).slice(0,31); used.add(n); return {n,r:'rId'+(i+1)}; });
+  files.push({name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'});
+  files.push({name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});
+  files.push({name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xlsxXmlEsc(s.n)+'" sheetId="'+(i+1)+'" r:id="'+s.r+'"/>').join('')+'</sheets></workbook>'});
+  files.push({name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="'+s.r+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'});
+  files.push({name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs></styleSheet>'});
+  tables.forEach((t,i)=>files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:xlsxSheetXml(t)}));
+  return zipFiles(files);
+}
+function exportWorkbook(){
+  const tables=workbookTables();
+  if(!tables.length){ toast('No tables to export.','warning'); return; }
+  const blob=buildWorkbook(tables), url=URL.createObjectURL(blob), a=document.createElement('a');
+  const base=(document.getElementById('projTitle').textContent||document.getElementById('dashTitle').textContent||'PPP').trim()||'PPP';
+  a.href=url; a.download=base+' - all tables.xlsx'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000); toast('Workbook exported: '+tables.length+' worksheets.','success');
+}
+
 function wireShell(){
   /* left sidebar: toggle (menu bar), resize, navigation */
   const sb=document.getElementById('navSidebar');
@@ -1580,6 +1969,12 @@ function wireShell(){
   if(toggle&&sb) toggle.onclick=()=>{
     const col=sb.classList.toggle('collapsed');
     toggle.setAttribute('aria-expanded',String(!col));
+    /* I-119: a resizer-set inline width overrides the .collapsed{width:0} rule (inline style
+       beats the class), so the bar stayed open after a resize. Park the inline width while
+       collapsed and restore it on reopen, then re-sync the split tables to the new column. */
+    if(col){ sb.dataset.w=sb.style.width||''; sb.style.width=''; }
+    else if(sb.dataset.w){ sb.style.width=sb.dataset.w; }
+    if(typeof syncAllSplits==='function') safeCall(()=>syncAllSplits(),'toggle');
   };
   /* 3.4.1 / 3.2: on a narrow viewport the sidebar starts collapsed (the toggle still opens it),
      so navigation stays reachable at every width without consuming the content column. */
@@ -1598,12 +1993,13 @@ function wireShell(){
     });
     window.addEventListener('mouseup',()=>{
       if(!drag) return; drag=false;
+      if(sb.classList.contains('collapsed')) return; /* I-119: never park a width on a collapsed bar */
       try{ localStorage.setItem('ppp-sidebar-w',String(Math.round(sb.getBoundingClientRect().width))); }catch(e){}
     });
     try{ const w=parseInt(localStorage.getItem('ppp-sidebar-w'),10); if(w>=140&&w<=320) sb.style.width=w+'px'; }catch(e){}
   }
   const pageName=document.getElementById('pageName');
-  const PAGE_LABELS={overview:'Overview',schedule:'PO Schedule',overdue:'Overdue',quality:'Data Quality'};
+  const PAGE_LABELS={overview:'Overview',schedule:'PO Schedule',overdue:'Overdue',quality:'Data Quality',reference:'Reference'};
   const dashBody=document.getElementById('dashBody');
   function setPage(p){
     const v=PAGE_LABELS[p]?p:'overview';
@@ -1619,12 +2015,18 @@ function wireShell(){
   let savedPage='overview'; try{ savedPage=localStorage.getItem('ppp-page')||'overview'; }catch(e){}
   setPage(savedPage);
   initTips();
+  assignCrosshairIds();
+  bindTableCrosshair();
   const settingsBtn=document.getElementById('settingsBtn');
   if(settingsBtn) settingsBtn.onclick=()=>{ const m=ensureSettingsModal(); syncThemeOpts(); m.hidden=false; };
   const helpBtn=document.getElementById('helpBtn');
   if(helpBtn) helpBtn.onclick=()=>openHelp('general');
 
-  /* menu bar: export, search, warnings, layout */
+  /* menu bar: export, search, warnings */
+  /* I-119: the menu-bar Load action (§3.1 highlighted primary) returns to the welcome so a new
+     workbook can replace the loaded session. The welcome module owns its own state reset. */
+  const loadBtn=document.getElementById('loadBtn');
+  if(loadBtn) loadBtn.onclick=()=>{ if(typeof window.__pppReopenWelcome==='function') window.__pppReopenWelcome(); };
   const exportBtn=document.getElementById('exportBtn');
   const exportMenu=document.getElementById('exportMenu');
   if(exportBtn&&exportMenu) exportBtn.onclick=e=>{
@@ -1634,7 +2036,8 @@ function wireShell(){
   };
   document.querySelectorAll('#exportMenu [data-export]').forEach(b=>b.onclick=()=>{
     exportMenu.classList.remove('open'); exportBtn.setAttribute('aria-expanded','false');
-    if(b.getAttribute('data-export')==='val') exportValidationCsv(); else exportLookCsv();
+    const kind=b.getAttribute('data-export');
+    if(kind==='xlsx') exportWorkbook(); else if(kind==='val') exportValidationCsv(); else exportLookCsv();
   });
   const searchBtn=document.getElementById('searchBtn');
   const searchPop=document.getElementById('searchPop');
@@ -1681,16 +2084,6 @@ function wireShell(){
     const b=document.getElementById('errBanner'); if(b) b.classList.toggle('hidden',!!STATE.ui.warnHidden);
     warnBtn.setAttribute('aria-pressed',String(!STATE.ui.warnHidden));
   };
-  const layoutBtn=document.getElementById('layoutBtn');
-  if(layoutBtn) layoutBtn.onclick=()=>{
-    const raw=parseInt(getPref('layout'),10);
-    const cur=[1,2,3].includes(raw)?raw:1;
-    const next=cur===1?2:cur===2?3:1;
-    setPref('layout',next);
-    applyLayout();
-  };
-  applyLayout();
-
   /* one document click closes the popovers */
   document.addEventListener('click',e=>{
     [['exportMenu','exportBtn'],['searchPop','searchBtn']].forEach(([mid,bid])=>{
@@ -1747,6 +2140,9 @@ document.getElementById('dash').addEventListener('click',e=>{
   }
   const seg=e.target.closest('.seg');
   if(seg){ const btn=e.target.closest('button'); if(btn){ const key=seg.getAttribute('data-key'), t=btn.getAttribute('data-t');
+    /* I-121: the S-curve preset chips are a .seg group without data-key — the period handler
+       owns them, so a null key must not reach setPref. */
+    if(!key) return;
     if(key==='interactive'||key.indexOf('inter-')===0){ setPref(key,t); render(); }
     else if(key==='look'){ setPref(key,t); render(); }  /* horizon change re-derives and repaints */
     else if(key==='ovlStage'){ setPref(key,t); render(); }  /* stage change re-derives and repaints */
@@ -1755,74 +2151,174 @@ document.getElementById('dash').addEventListener('click',e=>{
      data-act is the behaviour hook and .btn-secondary is purely the shared A3 presentation class. */
   const copy=e.target.closest('[data-act="copy"]'), dl=e.target.closest('[data-act="dl"]');
   if(copy){ const id=copy.getAttribute('data-svg'); copyChart(id,(document.getElementById('projTitle').textContent||'chart')+' '+(id||'chart')); }
-  if(dl){ const id=dl.getAttribute('data-svg'); const el=document.getElementById(id); if(el){ chartToCanvas(el).then(c=>{ downloadBlob(c.toDataURL('image/png'), (document.getElementById('projTitle').textContent||'chart')+' '+(id||'chart')+'.png'); toast('Downloaded PNG'); }).catch(err=>toast('Export failed: '+err.message)); } else { toast('Nothing to export'); } }
+  if(dl){ const id=dl.getAttribute('data-svg'); const el=document.getElementById(id); if(el){ chartToCanvas(el).then(c=>{ downloadBlob(c.toDataURL('image/png'), (document.getElementById('projTitle').textContent||'chart')+' '+(id||'chart')+'.png'); toast('Downloaded PNG','success'); }).catch(err=>toast('Export failed: '+err.message,'error')); } else { toast('Nothing to export','warning'); } }
 });
 function exportLookCsv(){
   const L=STATE.view&&STATE.view.panels.look;
   const rows=lookCsvRows(L);
-  if(!rows.length){ toast('Nothing to export'); return; }
-  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), (document.getElementById('projTitle').textContent||'packages')+' - PO look-ahead '+L.h+'m.csv');
-  toast('Look-ahead exported ('+L.list.length+' rows)');
+  if(!rows.length){ toast('Nothing to export','warning'); return; }
+  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), csvName('look-ahead'));
+  toast('Look-ahead exported ('+L.list.length+' rows)','success');
 }
 function exportValidationCsv(){
-  const rows=validationCsvRows(STATE.report);
-  if(!rows.length){ toast('Nothing to export'); return; }
-  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), (document.getElementById('projTitle').textContent||'validation')+' - validation report.csv');
-  toast('Validation report exported');
+  const iss=STATE.view&&STATE.view.issues;
+  const code=STATE.ui.valCode||'';
+  const data=iss?(code?iss.data.filter(i=>i.code===code):iss.data):[];
+  const rows=validationCsvRows({issues:data});
+  if(!rows.length){ toast('Nothing to export','warning'); return; }
+  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), csvName('issues'));
+  toast('Issues exported ('+data.length+' rows)','success');
+}
+function exportRuleCsv(){
+  const iss=STATE.view&&STATE.view.issues;
+  const rows=ruleCsvRows(iss&&iss.refs, iss&&iss.data);
+  if(!rows.length){ toast('Nothing to export','warning'); return; }
+  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), csvName('rules'));
+  toast('Rules exported ('+(rows.length-1)+' rows)','success');
 }
 function exportOverdueCsv(){
   const ov=STATE.view&&STATE.view.panels.overdue;
   const rows=overdueCsvRows(ov);
-  if(!rows.length){ toast('Nothing to export'); return; }
-  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), (document.getElementById('projTitle').textContent||'packages')+' - overdue '+ov.sel+'.csv');
-  toast('Overdue list exported ('+ov.rows.length+' rows)');
+  if(!rows.length){ toast('Nothing to export','warning'); return; }
+  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), csvName('overdue'));
+  toast('Overdue list exported ('+ov.rows.length+' rows)','success');
 }
 function exportBenchCsv(){
   const rows=benchCsvRows();
-  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), (document.getElementById('projTitle').textContent||'lead time')+' - benchmark.csv');
-  toast('Benchmark list exported ('+(rows.length-1)+' rows)');
+  downloadBlob(new Blob(['\ufeff'+rowsToCsv(rows)],{type:'text/csv;charset=utf-8'}), csvName('benchmark'));
+  toast('Benchmark list exported ('+(rows.length-1)+' rows)','success');
 }
 /* §7.8 — CSV export of the look-ahead list: same UTF-8 BOM rule as the validation report, and
    the exported rows are exactly the rows on screen (same filter, same sort, same horizon). */
 const lookExp=document.getElementById('lookExport'); if(lookExp) lookExp.addEventListener('click', exportLookCsv);
 const vExp=document.getElementById('vExport'); if(vExp) vExp.addEventListener('click', exportValidationCsv);
+const vrefExp=document.getElementById('vrefExport'); if(vrefExp) vrefExp.addEventListener('click', exportRuleCsv);
 const ovlExp=document.getElementById('ovlExport'); if(ovlExp) ovlExp.addEventListener('click', exportOverdueCsv);
 const benchExp=document.getElementById('benchExport'); if(benchExp) benchExp.addEventListener('click', exportBenchCsv);
+const repaintValidation=()=>{ if(!STATE.view) return; safeCall(()=>renderValidation(STATE.view, STATE.model), 'vcard'); syncAllSplits(); };
 const vCols=document.getElementById('vCols');
 if(vCols) vCols.addEventListener('click', ()=>{
   const cols=STATE.ui.valCols;
   const compact=cols.value||cols.message;   // full → compact (hide Value + Message) → full
   cols.value=!compact; cols.message=!compact;
   vCols.setAttribute('aria-pressed', String(compact));
-  vCols.textContent=compact?'Columns':'Columns';
-  if(STATE.view) safeCall(()=>renderValidation(STATE.view, STATE.model), 'vcard');
+  repaintValidation();
 });
+const vrefCols=document.getElementById('vrefCols');
+if(vrefCols) vrefCols.addEventListener('click', ()=>{
+  const cols=STATE.ui.ruleCols;
+  const compact=cols.group||cols.description;
+  cols.group=!compact; cols.description=!compact;
+  vrefCols.setAttribute('aria-pressed', String(compact));
+  repaintValidation();
+});
+const vCode=document.getElementById('vCodeFilter');
+if(vCode) vCode.addEventListener('change', ()=>{
+  STATE.ui.valCode=vCode.value||'';
+  STATE.ui.valPage=1;
+  repaintValidation();
+});
+const vPager=document.getElementById('vPager');
+if(vPager){
+  vPager.addEventListener('click', e=>{
+    const id=e.target&&e.target.id;
+    if(id!=='vPrev'&&id!=='vNext') return;
+    const iss=STATE.view&&STATE.view.issues; if(!iss) return;
+    const rows=STATE.ui.valCode?iss.data.filter(i=>i.code===STATE.ui.valCode):iss.data;
+    const pages=Math.max(1,Math.ceil(rows.length/200));
+    STATE.ui.valPage=Math.min(pages,Math.max(1,(STATE.ui.valPage||1)+(id==='vNext'?1:-1)));
+    repaintValidation();
+  });
+  vPager.addEventListener('change', e=>{
+    if(!e.target||e.target.id!=='vPage') return;
+    STATE.ui.valPage=Math.max(1,parseInt(e.target.value,10)||1);
+    repaintValidation();
+  });
+}
 const _cpy=document.getElementById('cpyYear'); if(_cpy) _cpy.textContent=new Date().getFullYear();
 wireShell();
 (function(){
   const win=document.getElementById('poWin'); if(!win) return;
-  const wf=win.querySelector('.wf'), wt=win.querySelector('.wt');
-  if(wf) wf.addEventListener('input',()=>{ if(!STATE.view||!STATE.view.panels.po)return; STATE.poWin.from=+wf.value; drawPPSCurve(); });
-  if(wt) wt.addEventListener('input',()=>{ if(!STATE.view||!STATE.view.panels.po)return; STATE.poWin.to=+wt.value; drawPPSCurve(); });
+  /* Dual-handle inputs (data-c1period, spec §4.2 rev 1.66, I-122/I-129).
+     I-134 — §4.2 drag-and-repaint: `input` updates ONLY the track visuals (fill, tick states,
+     period text, both aria-valuetext values, chip states); the `change` event performs the ONE
+     full repaint. A crossing handle pushes the other, never inverting the range. */
+  const wf=win.querySelector('[data-c1period="from"]'), wt=win.querySelector('[data-c1period="to"]');
+  const clearPreset=()=>{ delete STATE.prefs.chartType.poPreset; try{ localStorage.removeItem(prefKey('poPreset')); }catch(e){} };
+  const trackOnly=P=>{
+    paintTimeBar(P);
+    const msg=document.getElementById('poWinMsg');
+    if(msg) msg.textContent=mLabel(P.months[STATE.poWin.from])+' – '+mLabel(P.months[STATE.poWin.to]);
+    const f=win.querySelector('[data-c1period="from"]'), t=win.querySelector('[data-c1period="to"]');
+    if(f) f.setAttribute('aria-valuetext', mLabel(P.months[STATE.poWin.from]));
+    if(t) t.setAttribute('aria-valuetext', mLabel(P.months[STATE.poWin.to]));
+  };
+  const onFrom=()=>{
+    if(!STATE.view||!STATE.view.panels.po) return;
+    STATE.poWin.from=Math.min(+wf.value, STATE.poWin.to);
+    wf.value=STATE.poWin.from;
+    clearPreset(); syncPresetChips(STATE.view.panels.po);
+    trackOnly(STATE.view.panels.po);
+  };
+  const onTo=()=>{
+    if(!STATE.view||!STATE.view.panels.po) return;
+    STATE.poWin.to=Math.max(+wt.value, STATE.poWin.from);
+    wt.value=STATE.poWin.to;
+    clearPreset(); syncPresetChips(STATE.view.panels.po);
+    trackOnly(STATE.view.panels.po);
+  };
+  if(wf){ wf.addEventListener('input',onFrom); wf.addEventListener('change',()=>{ if(STATE.view&&STATE.view.panels.po) drawPPSCurve(); }); }
+  if(wt){ wt.addEventListener('input',onTo); wt.addEventListener('change',()=>{ if(STATE.view&&STATE.view.panels.po) drawPPSCurve(); }); }
+  /* Preset chips (spec §4.2 rev 1.67, I-123) — stored as ONE preset name in view state. */
+  win.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-c1preset]'); if(!btn) return;
+    const P=STATE.view&&STATE.view.panels.po; if(!P) return;
+    const name=btn.getAttribute('data-c1preset');
+    applyC1Preset(P,name);
+    STATE.prefs.chartType.poPreset=name;
+    try{ localStorage.setItem(prefKey('poPreset'),name); }catch(err){}
+    const wf2=win.querySelector('[data-c1period="from"]'), wt2=win.querySelector('[data-c1period="to"]');
+    if(wf2){ wf2.value=STATE.poWin.from; wf2.setAttribute('aria-valuetext', mLabel(P.months[STATE.poWin.from])); }
+    if(wt2){ wt2.value=STATE.poWin.to; wt2.setAttribute('aria-valuetext', mLabel(P.months[STATE.poWin.to])); }
+    drawPPSCurve();
+    syncPresetChips(P);
+  });
 })();
 // I-103 — CommonWelcome adoption. applyTheme/getTheme (PPP's own theme persistence) run first so the
 // welcome page itself paints in the saved theme, matching MDL's applyShellPrefs()-before-render fix (T1).
 applyTheme(getTheme());
+applyFontScale();
 if (WELCOME_CONFIG.themePicker) WELCOME_CONFIG.themePicker.current = document.documentElement.getAttribute('data-theme') || 'light';
 const welcomeRoot = document.getElementById('welcome');
 if (welcomeRoot) {
-  const welcome = CommonWelcome.render(welcomeRoot, WELCOME_CONFIG, {
+  const welcomeHandlers = {
     inspect: inspectFile,
     load: loadFile,
     onHelp: () => openHelp('welcome'),
-    onThemeChange: key => { try{ localStorage.setItem('ppp-chart-theme', key); }catch(e){} applyTheme(key); },
+    onThemeChange: key => { try{ localStorage.setItem('ppp-theme', key); }catch(e){} applyTheme(key); },
     onStatus: (level, message) => {
       if (level === 'error') console.error(message);
       else if (level === 'warning') console.warn(message);
     },
-  });
+  };
+  let welcome = CommonWelcome.render(welcomeRoot, WELCOME_CONFIG, welcomeHandlers);
   // Expose for harness-layout Tier 3 and Tier 7 injection (§3.8.5) — never called in normal browser use.
   if (typeof window !== 'undefined') window._loadFile = f => welcome.accept([f]);
+  /* I-119: menu-bar Load Workbook — destroy the finished welcome, render a fresh one and reveal
+     the overlay, so a new workbook can replace the loaded session through the normal §3.7 path. */
+  if (typeof window !== 'undefined') window.__pppReopenWelcome = () => {
+    try { welcome.destroy(); } catch(e){}
+    welcome = CommonWelcome.render(welcomeRoot, WELCOME_CONFIG, welcomeHandlers);
+    if (typeof window !== 'undefined') window._loadFile = f => welcome.accept([f]);
+    /* I-120: the reload state shows ONLY the welcome (§3.7). The whole shell lives inside #dash —
+       menu bar, warning area, content and status bar — so hiding #dash removes all of them until
+       the next buildDashboard reveals it again. Any open notice banner is closed first. */
+    const dashEl=document.getElementById('dash'); if(dashEl) dashEl.style.display='none';
+    const eb=document.getElementById('errBanner'); if(eb) closeBanner(eb);
+    const t=document.getElementById('toast'); if(t) t.classList.remove('show');
+    welcomeRoot.style.display = 'flex';
+  };
 }
 }
+
 

@@ -1,3 +1,4 @@
+// Revision 1.14 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120/I-172 — cache-empty status is shown as unavailable; Pending Review reads SUR; approval is a separate dimension; exportTheme() drives S-curve, matrix and canvas colors.
 // Revision 1.13 | 2026-12-01 | AWS Quick (AI) | I-173 - the welcome load() phases (Reading/Checking/Building) could
 // resolve within one tick for a small/already-parsed workbook, so the phase list flashed by invisibly before
 // the 10s success hold. common welcome 1.4.3 adds a phaseMinMs floor enforced inside report(); this handler
@@ -42,7 +43,7 @@
 // render.mjs — DOM rendering + filters + export for the MDL dashboard (browser).
 // Uses pipeline.buildModel + xlsx-reader.readXlsx. No external dependencies.
 import { readXlsx } from './xlsx-reader.mjs';
-import { buildModel, parseCodeSheet, EXCLUDE_STAGES, approvalCategory } from './pipeline.mjs';
+import { buildModel, parseCodeSheet, EXCLUDE_STAGES, approvalCategory, submissionCategory } from './pipeline.mjs';
 
 const COLORS = { blue:'#1E88E5', green:'#2E7D32', amber:'#F9A825', red:'#C62828', slate:'#64748B', navy:'#0F2D52', grey:'#B8C2CC', blueGrey:'#78909C', purple:'#8E24AA', accent:'#1B6FD6', text:'#1E2733', text2:'#48525F', error:'#A91E1E' };
 const PALETTE = ['#1E88E5','#2E7D32','#F9A825','#C62828','#64748B','#7E57C2','#26A69A','#EC407A','#8D6E63','#42A5F5','#9CCC65','#FF7043'];
@@ -52,12 +53,35 @@ const PALETTE = ['#1E88E5','#2E7D32','#F9A825','#C62828','#64748B','#7E57C2','#2
 // paint (rare) fall back to the literal tables so nothing renders unstyled.
 const CHART_KEY_TO_VAR = { blue:'blue', green:'green', amber:'amber', red:'red', navy:'navy', slate:'slate',
   grey:'status-neutral-fg', blueGrey:'status-neutral2-fg', purple:'status-purple-fg',
-  accent:'accent', text:'text', text2:'text2', error:'error-fg' };
+  accent:'accent', text:'text', text2:'text2', line:'line', border:'border', error:'error-fg' };
 function CHART(key){
   try{
     const v = getComputedStyle(document.body).getPropertyValue('--'+(CHART_KEY_TO_VAR[key]||key)).trim();
     return v || COLORS[key];
   }catch(e){ return COLORS[key]; }
+}
+// One resolver for every exported image. SVG-to-canvas cannot resolve CSS custom
+// properties, so the export path must snapshot the active theme before it paints.
+function exportTheme(){
+  const get = (name, fallback) => {
+    try { return getComputedStyle(document.body).getPropertyValue(name).trim() || fallback; }
+    catch(e){ return fallback; }
+  };
+  return {
+    surface: get('--surface', '#fff'),
+    bg: get('--bg', '#F6F8FA'),
+    subBg: get('--ds-sub-bg', '#F2F6FB'),
+    zebra: get('--ds-zebra', '#F9FBFD'),
+    line: get('--line', '#D8E0EA'),
+    border: get('--border', '#D8E0EA'),
+    text: get('--text', '#2B3440'),
+    text2: get('--text2', '#48525F'),
+    muted: get('--muted', '#6b7785'),
+    theadBg: get('--thead-bg', get('--navy', '#0F2D52')),
+    theadFg: get('--thead-fg', get('--on-fill', '#fff')),
+    warnBg: get('--warn-bg', '#FFF9C4'),
+    warnFg: get('--warn-fg', '#7a5b12'),
+  };
 }
 function CHART_SERIES(i){
   try{
@@ -76,7 +100,7 @@ const KPI_TIP_META = {
   'Approved w/ Comments': ['Documents approved with comments.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is AWC.'],
   'Rejected (REJ)': ['Documents rejected at review.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is REJ.'],
   'Not Approved (NAP)': ['Documents marked not approved.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is NAP.'],
-  'Pending Review': ['Submitted documents awaiting an approval outcome.', 'Actual 1st Issue Date (U), Y', 'Count active documents in the Submitted – Pending Review category.'],
+  'Pending Review': ['Submitted documents currently under review.', 'Submission Status (W)', 'Count active documents whose Submission Status is SUR, regardless of Latest Approval Status.'],
   'Not Submitted': ['Active documents with no first issue date.', 'Actual 1st Issue Date (U)', 'Count active documents with blank U and no approval category.'],
   'Record Error': ['Active documents with inconsistent submission or approval data.', 'U, Y, approval classifier', 'Count active documents in the Record Error category.'],
   'Overdue – 1st Sub': ['First submission past its due date.', 'Forecast (T), Planned (S), Actual (U)', 'Count active documents with due ≤ today and blank U. T falls back to S.'],
@@ -221,8 +245,11 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .toolbar .tool-actions{margin-left:auto;display:flex;gap:var(--tool-gap);align-items:center;flex-wrap:wrap}
 .toolbar.matrix-tools{padding:var(--tool-pad);margin-bottom:0}
 .toolbar.overdue-tools{padding:var(--tool-pad);margin-bottom:0}
+.toolbar.document-tools{padding:var(--tool-pad);margin-bottom:0}
 .overdue-tools .cnt{margin-left:0}
+.document-tools .cnt{margin-left:0}
 .overdue-card.c-card{border:0;padding:0}
+.document-card.c-card{border:0;padding:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .panel-head h2{margin:0}
 .panel-head h3{margin:0;font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;color:var(--accent)}
@@ -248,7 +275,7 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .help-modal .body code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:calc(var(--fs-body) * var(--font-scale))}
 .help-modal .body .def{background:var(--bg);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
 .help{font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--btn-h);padding:7px 14px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{filter:brightness(.97)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn-primary{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
@@ -550,7 +577,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table td.ds-pinned{position:sticky;background:var(--surface)}
 /* Pinned HEADER cells must keep the navy header fill, not a white one — otherwise the
    inherited white header text (th{color:#fff}) becomes white-on-white (MDL I-105). */
-.ds-table th.ds-pinned{position:sticky;background:var(--navy)}
+.ds-table th.ds-pinned{position:sticky;background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}
 .ds-table td.ds-pinned{z-index:1}
 .ds-table thead th.ds-pinned{z-index:4}
 .ds-table td.ds-pinned{box-shadow:1px 0 0 var(--border)}
@@ -784,7 +811,7 @@ function curveChart(p, from, to, forExport, plotW){
     else g+=`<line x1="${lx}" y1="${legendBottom-8-dy}" x2="${lx+18}" y2="${legendBottom-8-dy}" stroke="${e.c}" stroke-width="2.5"${e.dash?` stroke-dasharray="${e.dash}"`:''}/><text x="${lx+24}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">${e.lab}</text>`;
   });
   ticks.vals.forEach(v=>{ const y=Y(v);
-    g+=`<line x1="0" y1="${y.toFixed(1)}" x2="${pw.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#EAEFF5" stroke-width="1"/>`; });
+    g+=`<line x1="0" y1="${y.toFixed(1)}" x2="${pw.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${CHART('line')}" stroke-width="1"/>`; });
   if(dual){
     const rTicks=curveNiceTicks(maxBarY);
     rTicks.vals.forEach(v=>{ const y=Yb(v);
@@ -809,11 +836,11 @@ function curveChart(p, from, to, forExport, plotW){
     g+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''} points="${pts.map(i=>`${Xc(i).toFixed(1)},${Y(p[k][i]||0).toFixed(1)}`).join(' ')}"/>`;
     pts.forEach(i=>{ const v=p[k][i]||0; g+=`<circle cx="${Xc(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="${c}"><title>${lab} ${monthLabel(p.months[i])}: ${v}</title></circle>`; });
   });
-  g+=`<line x1="0" y1="${T+PH}" x2="${pw.toFixed(1)}" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/><line x1="0" y1="${T}" x2="0" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/>`;
+  g+=`<line x1="0" y1="${T+PH}" x2="${pw.toFixed(1)}" y2="${T+PH}" stroke="${CHART('border')}" stroke-width="1"/><line x1="0" y1="${T}" x2="0" y2="${T+PH}" stroke="${CHART('border')}" stroke-width="1"/>`;
   if(typeof p.projStartIdx==='number' && p.projStartIdx>=from && p.projStartIdx<=to){ const x=Xc(p.projStartIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('error')}">Start</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="${CHART('red')}" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('error')}">Start</text>`; }
   if(typeof p.asofIdx==='number' && p.asofIdx>=from && p.asofIdx<=to){ const x=Xc(p.asofIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#B8C2CC" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">Today</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="${CHART('grey')}" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">Today</text>`; }
   const points=idx.map(i=>({cx:Xc(i),month:monthLabel(p.months[i]),p:p.pNew[i]||0,f:p.fNew[i]||0,a:p.aNew[i]||0,pc:p.pCum[i]||0,fc:p.fCum[i]||0,ac:p.aCum[i]||0}));
   const svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Issue Progress chart, ${mode} scale">${defs}${g}</svg>`;
   return {svg,W,H,pw,PH,T,gw,mode,dual,ticks,points,legendRows,yticks:ticks.vals.map(v=>({v,y:Y(v)})),refBand:CURVE_REF_BAND_H};
@@ -824,7 +851,7 @@ function svgToBlob(svgEl, cb){
   const url = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
   const img = new Image();
   img.onload = ()=>{ const c=document.createElement('canvas'),scale=2; c.width=img.width*scale; c.height=img.height*scale;
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d'); ctx.fillStyle=exportTheme().surface; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
     c.toBlob(b=>cb(b),'image/png'); };
   img.onerror = ()=>cb(null); img.src = url;
 }
@@ -900,8 +927,10 @@ if (typeof document !== 'undefined' && !toastKeydownBound) {
 
 function statusColor(name){
   return ({APP:CHART('green'),AWC:CHART('amber'),REJ:CHART('red'),NAP:CHART('slate'),'Not Available':CHART('grey'),
-           'Submitted – Pending Review':CHART('blue'),'Submitted – Status Unavailable':CHART('grey'),
-           'Not Submitted':CHART('blueGrey'),'Record Error':CHART('purple'),
+           'No Approval':CHART('grey'),'Status Unavailable':CHART('grey'),'Submitted – Status Unavailable':CHART('grey'),
+           'Under Review':CHART('blue'),'Returned for Revision':CHART('amber'),'Not for Submission':CHART('grey'),
+           'No Status':CHART('blueGrey'),'Not Submitted':CHART('blueGrey'),'Record Error':CHART('purple'),
+           'Submitted – Pending Review':CHART('blue'),
            YES:CHART('green'),NO:CHART('slate'),
            'On track':CHART('green'),'At risk':CHART('amber'),
            'Overdue – 1st':CHART('red'),'Overdue – Resub':CHART('red'),'Overdue – Client':CHART('red')})[name] || CHART('blue');
@@ -927,12 +956,13 @@ export function deriveView(model, state){
 
   // KPIs
   const cnt = p => active.filter(p).length;
-  // I-78: approval-derived KPIs come from the single approvalCategory classifier (I-77) — the
-  // submission gate (Actual 1st Issue Date) takes precedence over Latest Approval Status, so the
-  // four approval KPIs count Case 3 only; three new cards surface Pending Review / Not Submitted /
-  // Record Error. The submission gate treats a date formula-error as present.
+  // I-120: Pending Review is a Submission Status dimension (W = SUR). Approval KPIs
+  // remain approval-only and are gated by Actual 1st Issue Date; the two dimensions
+  // may overlap, so their counts must not be summed as if they were exclusive.
   const catCount = {};
   active.forEach(r => { const c = approvalCategory(r); catCount[c] = (catCount[c]||0)+1; });
+  const subCount = {};
+  active.forEach(r => { const c = submissionCategory(r); subCount[c] = (subCount[c]||0)+1; });
   const isSubmitted = r => (r.fields['Actual 1st Issue Date']||'')!=='' || !!(r.fieldErrors && r.fieldErrors.has('Actual 1st Issue Date'));
   const kpis = {
     totalPlanned: active.length,
@@ -941,7 +971,7 @@ export function deriveView(model, state){
     approvedAWC: catCount['AWC']||0,
     rejected: catCount['REJ']||0,
     notApproved: catCount['NAP']||0,
-    pendingReview: catCount['Submitted – Pending Review']||0,
+    pendingReview: subCount['Under Review']||0,
     notSubmitted: catCount['Not Submitted']||0,
     recordError: catCount['Record Error']||0,
     asBuiltYes: cnt(r=>r.fields['As-Built']==='YES'),
@@ -1687,7 +1717,8 @@ const HELP = {
 <ul>
 <li><strong>Total Planned</strong> — number of active documents.</li>
 <li><strong>Submitted</strong> — active documents with a value in <em>Actual 1st Issue Date</em> (col U); a spreadsheet formula-error in that cell counts as submitted.</li>
-<li><strong>Approved (APP) / Approved w/ Comments (AWC) / Rejected (REJ) / Not Approved (NAP)</strong> — derived from the single approval classifier, which gates on <em>Actual 1st Issue Date</em> (col U) over <em>Latest Approval Status</em> (col Y): these four count only documents that are BOTH submitted and carry the matching approval code (Case 3). The classifier also produces three further cards: <strong>Pending Review</strong> (submitted, no approval status yet), <strong>Not Submitted</strong> (no Actual 1st Issue Date and no approval), and <strong>Record Error</strong> (an approval status present without a submission date, or an unrecognized status code — the record must be corrected first).</li>
+<li><strong>Approved (APP) / Approved w/ Comments (AWC) / Rejected (REJ) / Not Approved (NAP)</strong> — derived from <em>Latest Approval Status</em> (col Y), gated on <em>Actual 1st Issue Date</em> (col U): these four count only documents that are BOTH submitted and carry the matching approval code. Approval is independent of <em>Submission Status</em> (col W), so a document can be both Under Review and Approved. The classifier also produces <strong>Not Submitted</strong> (no Actual 1st Issue Date), and <strong>Record Error</strong> (an approval status present without a submission date, or an unrecognized status code — the record must be corrected first).</li>
+<li><strong>Pending Review</strong> — active documents whose <em>Submission Status</em> (col W) is SUR, regardless of <em>Latest Approval Status</em>.</li>
 <li><strong>Overdue – 1st Sub / Resub / Client</strong> — the three overdue counts (same rules as Panel 5).</li>
 <li><strong>As-Built Required (YES) / Vendor Data (YES)</strong> — active documents where <em>As-Built</em> (col P) / <em>Vendor Data</em> (col R) is "YES" (a requirement / by-vendor flag, not a submission status).</li>
 <li><strong>Active Disciplines</strong> — the number of different <em>UESH Discipline</em> (col C) values.</li>
@@ -1734,7 +1765,7 @@ const HELP = {
 <h4>How it is worked out</h4>
 <ul>
 <li>Pick a category from the dropdown (Discipline, Stage, Authority, Approval, Doc Type, or a data-quality breakdown) — the chart shows how many documents fall in each value.</li>
-<li>The <strong>Approval</strong> chart shows the full approval split, gated on <em>Actual 1st Issue Date</em> (col U): APP, AWC, REJ, NAP (only when submitted), plus <em>Submitted – Pending Review</em>, <em>Submitted – Status Unavailable</em>, <em>Not Submitted</em>, and <em>Record Error</em> (an approval status present without a submission date, or an unrecognized status code).</li>
+<li>The <strong>Approval</strong> chart shows the approval dimension only, gated on <em>Actual 1st Issue Date</em> (col U): APP, AWC, REJ, NAP (only when submitted), plus <em>No Approval</em>, <em>Status Unavailable</em>, <em>Not Submitted</em>, and <em>Record Error</em>. It does not use <em>Submission Status</em> (col W); Pending Review is a separate submission measure.</li>
 <li>The <strong>Schedule Variance</strong> chart splits documents into On track, At risk, and the three Overdue groups.</li>
 <li>Switch <strong>Bar / Pie</strong>; if a category has more than 12 values the chart stays a bar.</li>
 <li><strong>⤓ PNG / ⧉ Copy</strong> export the chart shown.</li>
@@ -1963,17 +1994,17 @@ function matrixReportHTML(matrix){
   }).join('');
   const tot = matrix.reduce((a,m)=>{ a.Planned+=m.Planned; a.Submitted+=m.Submitted; a.PlanMo+=m.PlanMo; a.FcastMo+=m.FcastMo; a.ActualMo+=m.ActualMo; a.Approved+=m.Approved; a.AWC+=m.AWC; a.REJ+=m.REJ; a.NAP+=m.NAP; a.ov1+=m.ov1; a.ov2+=m.ov2; a.ov3+=m.ov3; return a; }, {Planned:0,Submitted:0,PlanMo:0,FcastMo:0,ActualMo:0,Approved:0,AWC:0,REJ:0,NAP:0,ov1:0,ov2:0,ov3:0});
   const tfoot = `<tfoot><tr><td>TOTAL</td><td>${tot.Planned}</td><td>${subFmt(tot.Submitted)}</td><td${tint}>${tot.PlanMo}</td><td${tint}>${tot.FcastMo}</td><td${tint}>${tot.ActualMo}</td><td>${tot.Approved}</td><td>${tot.AWC}</td><td>${tot.REJ}</td><td>${tot.NAP}</td><td>${tot.ov1}</td><td>${tot.ov2}</td><td>${tot.ov3}</td><td></td></tr></tfoot>`;
-  const tvar = (name, fallback) => { try { return getComputedStyle(document.body).getPropertyValue(name).trim() || fallback; } catch { return fallback; } };
-  const cSurface = tvar('--surface','#fff'), cNavy = tvar('--navy','#0F2D52'), cLine = tvar('--line','#d8e0ea');
-  const cZebra = tvar('--ds-zebra','#F9FBFD'), cBg = tvar('--bg','#F6F8FA'), cSub = tvar('--ds-sub-bg','#F2F6FB'), cMuted = tvar('--muted','#6b7785');
+  const et = exportTheme();
+  const cSurface = et.surface, cNavy = et.theadBg, cLine = et.line;
+  const cZebra = et.zebra, cBg = et.bg, cSub = et.subBg, cMuted = et.muted;
   const css = `.matrix{width:100%;border-collapse:collapse;font-size:12px;background:${cSurface}}
     .matrix th,.matrix td{border-bottom:1px solid ${cLine};padding:4px 8px;text-align:center;white-space:nowrap}
-    .ds-table thead th{background:${cNavy};color:#fff;font-weight:600}
+    .ds-table thead th{background:${cNavy};color:${et.theadFg};font-weight:600}
     .matrix th:first-child,.matrix td:first-child{text-align:left}
-    .matrix thead tr.group th{background:${cNavy};color:#fff;font-weight:700}
-    .matrix thead tr.group th.tint{background:#FFF9C4;color:#7a5b12}
-    .matrix th.tint{background:#FFF9C4;color:#7a5b12}
-    .matrix td.col-tint{background:#FFF9C4}
+    .matrix thead tr.group th{background:${cNavy};color:${et.theadFg};font-weight:700}
+    .matrix thead tr.group th.tint{background:${et.warnBg};color:${et.warnFg}}
+    .matrix th.tint{background:${et.warnBg};color:${et.warnFg}}
+    .matrix td.col-tint{background:${et.warnBg}}
     .matrix tfoot td{background:${cBg};font-weight:700;border-top:2px solid ${cNavy}}
     .matrix tbody tr:nth-child(even){background:${cZebra}}
     .matrix tbody tr.sub{background:${cSub}}
@@ -2110,7 +2141,7 @@ function cfToggle(o){
 // ---------- windowed rendering (I-96, spec §7.2.8) ----------
 // Renders only the visible window plus `overscan` rows, with spacer rows above and
 // below so the scrollbar still represents the FULL list. The control row keeps
-// reporting the full count (§4.3 contract); sorting, filtering, search and export
+// reporting the full count (§4.3 contract); sorting, filtering, search and file output
 // keep reading the full array — windowing is a rendering detail and never enters
 // the data layer.
 const WINDOW_THRESHOLD = 500;          // D39: windowing engages above 500 rows
@@ -2867,6 +2898,7 @@ function curveExportMarkup(st){
   const p=st.progress, cols=[]; for(let i=scurveWin.from;i<=scurveWin.to;i++) cols.push(i);
   const W=curvePlotWidth(st, cols.length);
   const g=curveChart(p,scurveWin.from,scurveWin.to,true,W);
+  const et=exportTheme();
   let chart=g.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   let fontUi='sans-serif';
   try{ const cs=getComputedStyle(document.body);
@@ -2874,20 +2906,18 @@ function curveExportMarkup(st){
     fontUi=cs.getPropertyValue('--font-ui').trim()||fontUi;
   }catch(e){ ['blue','amber','green'].forEach(n=>{ chart=chart.split(`var(--${n})`).join(COLORS[n]); }); }
   chart=chart.split('var(--font-ui)').join(fontUi);
-  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="${fontUi}" font-size="${FS_TICK}" fill="#6b7785">${curveTickText(t.v)}</text>`).join('');
+  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="${fontUi}" font-size="${FS_TICK}" fill="${et.muted}">${curveTickText(t.v)}</text>`).join('');
   const rowH=20, headH=24, tableH=headH+6*rowH;
-  let tableGap=10, headFill='#0F2D52', headFg='#fff';
+  let tableGap=10;
   try{ const cs=getComputedStyle(document.body);
     tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))||tableGap;
-    headFill=cs.getPropertyValue('--thead-bg').trim()||cs.getPropertyValue('--navy').trim()||headFill;
-    headFg=cs.getPropertyValue('--thead-fg').trim()||headFg;
   }catch(e){}
   const tableY=g.H+tableGap, H=tableY+tableH;
   const gutter=CURVE_GUTTER_W, right=CURVE_RIGHT_W, cw=g.pw/Math.max(1,cols.length), sx=gutter+cols.length*cw;
-  let t=`<rect x="0" y="${tableY}" width="${W}" height="${tableH}" fill="#fff"/>`;
+  let t=`<rect x="0" y="${tableY}" width="${W}" height="${tableH}" fill="${et.surface}"/>`;
   const cell=(x,y,w,h,text,align,header)=>{
-    t+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" fill="${header?headFill:'#fff'}" stroke="#D8E0EA" stroke-width="1"/>`;
-    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="${fontUi}" font-size="${FS_TICK}" fill="${header?headFg:'#2B3440'}">${text}</text>`;
+    t+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" fill="${header?et.theadBg:et.surface}" stroke="${et.line}" stroke-width="1"/>`;
+    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="${fontUi}" font-size="${FS_TICK}" fill="${header?et.theadFg:et.text}">${text}</text>`;
   };
   cell(0,tableY,gutter,headH,'Reporting Month','left',true);
   cols.forEach((i,j)=>cell(gutter+j*cw,tableY,cw,headH,monthLabel(p.months[i]),'right',true));
@@ -2898,13 +2928,13 @@ function curveExportMarkup(st){
     cols.forEach((i,j)=>cell(gutter+j*cw,y,cw,rowH,String(p[k][i]||0),'right',false));
     cell(sx,y,right,rowH,'','left',false);
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 ${W+60} ${H}" width="${W+60}" height="${H}"><rect x="-60" y="0" width="${W+60}" height="${H}" fill="#fff"/>${chart}${yTicks}${t}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 ${W+60} ${H}" width="${W+60}" height="${H}"><rect x="-60" y="0" width="${W+60}" height="${H}" fill="${et.surface}"/>${chart}${yTicks}${t}</svg>`;
 }
 function curveSVGToBlob(markup, cb){
   const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
   const img=new Image();
   img.onload=()=>{ const c=document.createElement('canvas'),scale=2; c.width=img.width*scale; c.height=img.height*scale;
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d'); ctx.fillStyle=exportTheme().surface; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
     c.toBlob(b=>cb(b),'image/png'); };
   img.onerror=()=>cb(null); img.src=url;
 }
@@ -3374,8 +3404,8 @@ function renderDetail(panel, recs, model, state, rerender){
     ...cols.map(c=>({key:c, label:c, sortable:true, type:'text'}))
   ];
   const detailGet = (r,key)=> key==='__src' ? r.sourceTab : key==='__active' ? (r.isActive?'Yes':'No') : (r.fields[key]);
-  // No in-panel column filters (removed 2026-10-20): the Document Detail Table shows every
-  // active document, scoped only by the global Discipline/Stage chips (top bar).
+  // Rows are scoped only by the global Discipline/Stage chips; the panel-local tool row carries
+  // pagination, count, CSV and the column-visibility chooser (§4.3 / rev 1.124).
   // restore persisted sort (§7.2.6)
   const sp = getPref('detail_sort','');
   if(/^(-?1)\|/.test(sp)){ const [d,c]=sp.split('|'); if(detailCols.some(x=>x.key===c)) state.sort={col:c, dir:Number(d)}; }
@@ -3385,12 +3415,15 @@ function renderDetail(panel, recs, model, state, rerender){
   const detailCell = (c, r) => {
     if(c.key === '__src') return esc(r.sourceTab);
     if(c.key === '__active') return `<span class="${r.isActive?'act':'ina'}">${r.isActive?'Y':'N'}</span>`;
-    if(c.key === 'Latest Approval Status'){   // I-80: show the derived approval category, not just the raw code
+    if(c.key === 'Latest Approval Status'){   // I-80 / I-120: approval dimension only
       const cat = approvalCategory(r);
-      const m = {'APP':'p-app','AWC':'p-awc','REJ':'p-rej','NAP':'p-nap','Submitted – Pending Review':'p-pend','Submitted – Status Unavailable':'p-unav','Not Submitted':'p-nsub','Record Error':'p-rerr'};
+      const m = {'APP':'p-app','AWC':'p-awc','REJ':'p-rej','NAP':'p-nap','No Approval':'p-pend','Status Unavailable':'p-unav','Submitted – Status Unavailable':'p-unav','Not Submitted':'p-nsub','Record Error':'p-rerr'};
       const cls = m[cat] || '';
       const label = ['APP','AWC','REJ','NAP'].includes(cat) ? (r.fields['Latest Approval Status']||'') : cat;
       return { html: esc(label), cls };
+    }
+    if(r.fieldCacheEmpty && r.fieldCacheEmpty.has(c.key)){
+      return { html: '<span title="Formula result is not cached">Cache empty</span>', cls: 'p-unav' };
     }
     const val = r.fields[c.key]; const cls = statusPill(c.key, val); return { html: esc(val), cls };
   };
@@ -3401,42 +3434,65 @@ function renderDetail(panel, recs, model, state, rerender){
   const detailEmpty = () => `<tr><td class="empty" colspan="${grid.visible().length}">No documents to display.</td></tr>`;
   let rows = recs;
   if(state.sort.col){ rows = dsSorted(rows, detailCols, state.sort, detailGet); }
-  const setCnt = () => { const c = panel.querySelector('#dCnt'); if(c) c.textContent = (rows.length<recs.length) ? `${rows.length} of ${recs.length} docs` : `${rows.length} docs`; };
-  const paintBody = () => { const tb = panel.querySelector('tbody'); if(tb) tb.innerHTML = rows.length ? rows.map(detailRowHTML).join('') : detailEmpty(); };
-  const renderBody = () => { if(win && win.enabled) win.redraw(); else paintBody(); setCnt(); };
+  // §4.3 — pagination takes precedence over windowing for large bounded tables.
+  const PAGE_SIZE = 200;
+  let page = 1;
+  const pageCount = () => Math.max(1, Math.ceil(rows.length/PAGE_SIZE));
+  const pageRows = () => rows.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE);
+  const countText = () => {
+    const pc = pageCount(), base = rows.length<recs.length ? `${rows.length} of ${recs.length} docs` : `${rows.length} docs`;
+    return pc>1 ? `${base} · Page ${page} / ${pc}` : base;
+  };
+  const setCnt = () => { const c = panel.querySelector('#dCnt'); if(c) c.textContent = countText(); };
+  const paintBody = () => { const tb = panel.querySelector('tbody'); if(tb) tb.innerHTML = rows.length ? pageRows().map(detailRowHTML).join('') : detailEmpty(); };
   // §7.2.15 — the fragment's header row carries the gutter CELL as well as the gutter column, so the
   // fragment's column count matches its <colgroup> and the navy runs the full card width. aria-hidden:
   // it reserves the scrollbar, it is not a column.
   const detailFragHead = () => detailHeadRow().replace('</tr>', '<th class="ds-gut" aria-hidden="true"></th></tr>');
   // §7.2.15 (4) — ONE column grid: the fragment carries the body's columns plus the .ds-gut gutter.
   const detailFragCols = () => grid.colgroupHTML().replace('</colgroup>', '<col class="ds-gut" style="width:var(--ds-sbw,0px)"></colgroup>');
-  panel.innerHTML=`<div class="panel-head"><h2>Document Detail Table</h2>
-      <div class="head-actions"><button id="dCsv" class="csv btn btn-secondary" title="Download document list as CSV">⤓ CSV</button><span class="cnt" id="dCnt">${rows.length} docs</span></div></div>
-    <div class="splitbox splitcard">`
+  panel.innerHTML=`<div class="panel-head"><h2>Document Detail Table</h2><div class="head-actions"></div></div>
+    <div class="panel-body"><div class="c-card document-card">
+      <div class="toolbar document-tools">
+        <div class="tool-filters">
+          <button type="button" class="pg btn btn-secondary" data-dpage="prev" title="Previous page" aria-label="Previous document page">Previous</button>
+          <label class="lbl">Page:<select class="inter-sel" id="dPage" title="Jump to a document page" aria-label="Jump to a document page"></select></label>
+          <button type="button" class="pg btn btn-secondary" data-dpage="next" title="Next page" aria-label="Next document page">Next</button>
+          <span class="cnt" id="dCnt">${countText()}</span>
+        </div>
+        <div class="tool-actions"><button id="dCsv" class="csv btn btn-secondary" title="Download all documents as CSV">⤓ CSV</button></div>
+      </div>
+      <div class="splitbox splitcard">`
     + `<div class="vheadwrap"><table class="ds-table vheadtab" id="dHead"><caption class="sr-only">Document Detail Table — column headers.</caption>${detailFragCols()}<thead>${detailFragHead()}</thead></table></div>`
     + `<div class="tableScroll"><table class="ds-table"><caption class="sr-only">Document Detail Table — one row per document: Source Tab and Active identify the record, followed by the ${cols.length} contract fields.</caption>${grid.colgroupHTML()}<tbody>
-    ${rows.length?rows.map(detailRowHTML).join(''):detailEmpty()}
+    ${rows.length?pageRows().map(detailRowHTML).join(''):detailEmpty()}
     </tbody></table></div>`
-    + `</div>`;
-  setCnt();
+    + `</div></div></div>`;
   const sc = panel.querySelector('.tableScroll');
   const dHead = panel.querySelector('#dHead');
-  // L3 windowing (I-96): only the visible window is drawn; the count stays the full one
-  const win = makeWindow(sc, {
-    rowHeight: 40, overscan: 8, total: () => rows.length,
-    render: (s, e) => rows.slice(s, e).map(detailRowHTML).join(''),
-    full: () => rows.length ? rows.map(detailRowHTML).join('') : detailEmpty()
-  });
-  // I-116 — the sort buttons now live in the HEADER FRAGMENT, so that is what the handler binds to.
-  wireSort(dHead, detailCols, state.sort, ()=>{ rows = dsSorted(rows, detailCols, state.sort, detailGet); renderBody(); }, 'detail_sort', detailFragHead);
-  // No in-panel column filters on this panel (removed 2026-10-20); the column-visibility
-  // chooser below is the only popover here.
-  panel.querySelector('.head-actions');
-  // L3 grid (I-95): chooser + resize; grips are re-attached whenever the header is rebuilt
-  // I-116 — the header lives in its own table, so the resizer is given BOTH halves: grips attach in
-  // the fragment, and every width is written to both colgroups.
+  const csvBtn = panel.querySelector('#dCsv');
+  const prevBtn = panel.querySelector('[data-dpage="prev"]');
+  const nextBtn = panel.querySelector('[data-dpage="next"]');
+  const pageSel = panel.querySelector('#dPage');
+  const paint = ()=>{
+    const pc = pageCount();
+    if(page>pc) page=pc;
+    paintBody(); setCnt();
+    csvBtn.hidden = !rows.length;
+    prevBtn.hidden = nextBtn.hidden = pageSel.hidden = pc<=1;
+    prevBtn.disabled = page<=1;
+    nextBtn.disabled = page>=pc;
+    pageSel.innerHTML = Array.from({length:pc},(_,i)=>`<option value="${i+1}"${i+1===page?' selected':''}>${i+1} / ${pc}</option>`).join('');
+  };
+  prevBtn.onclick = ()=>{ page=Math.max(1,page-1); paint(); };
+  nextBtn.onclick = ()=>{ page=Math.min(pageCount(),page+1); paint(); };
+  pageSel.onchange = ()=>{ page=Math.max(1,Math.min(pageCount(),Number(pageSel.value)||1)); paint(); };
+  // I-116 — the sort buttons live in the HEADER FRAGMENT, so that is what the handler binds to.
+  wireSort(dHead, detailCols, state.sort, ()=>{ rows = dsSorted(rows, detailCols, state.sort, detailGet); page=1; paint(); }, 'detail_sort', detailFragHead);
+  // L3 grid (I-95): chooser + resize. The chooser is a layout control, so it sits in tool-actions.
+  // I-116 — the header lives in its own table, so the resizer is given BOTH halves.
   const dResize = grid.resizer(sc.querySelector('table'), dHead);
-  grid.chooser(panel.querySelector('.head-actions'));
+  grid.chooser(panel.querySelector('.tool-actions'));
   grid.refresh = () => {
     const t = sc.querySelector('table');
     const cg = t.querySelector('colgroup'); if(cg) cg.innerHTML = grid.colgroupHTML().replace(/^<colgroup>|<\/colgroup>$/g, '');
@@ -3445,14 +3501,15 @@ function renderDetail(panel, recs, model, state, rerender){
       const th = dHead.querySelector('thead'); if(th) th.innerHTML = detailFragHead();
     }
     dResize.addGrips();
-    renderBody();
+    paint();
   };
   // §18 split-header contract (3, 5) — width pin + gutter + horizontal lock-step, shared helper.
   // This is the UNAVOIDABLE case of §7.2.15 invariant 5: 27 columns at a 60 px floor need 1620 px
   // against a 1216 px panel, so the scrollbar stays and lock-step is what the invariant requires.
   wireSplitHeader(panel, '#dHead', '.tableScroll');
-  // §7.2.10 — export parity: the CSV MUST read the same sorted array the renderer used
-  panel.querySelector('#dCsv').onclick=()=>{ if(!rows.length){ toast('Nothing to export','info'); return; } downloadCSV(xp('document_list')+'.csv', docsCSV(model, rows)); toast('CSV downloaded','success'); };
+  // §7.2.10 — export parity: the CSV MUST cover the full sorted set, not the current page.
+  csvBtn.onclick=()=>{ if(!rows.length){ toast('Nothing to export','info'); return; } downloadCSV(xp('document_list')+'.csv', docsCSV(model, rows)); toast('CSV downloaded','success'); };
+  paint();
 }
 function statusPill(field, val){
   if(field==='Latest Approval Status'){ return ({APP:'p-app',AWC:'p-awc',REJ:'p-rej',NAP:'p-nap'})[val]||''; }

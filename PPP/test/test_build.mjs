@@ -8,6 +8,11 @@
  * Run: node test/test_build.mjs
  * Revision 1.0 - 2026-10-30 - opencode (AI): first build layer (P4).
  * Revision 1.1 - 2026-11-01 - opencode (AI): P6.3. Asserts the 72 px two-line KPI card and the canonical .btn-secondary CSV actions.
+ * Revision 1.2 - 2026-12-04 - CodeBuddy (AI): I-143 — five-page routing, a Reference-page check,
+ *   and two separate validation panels replace the old four-page and stacked-card assertions.
+ * Revision 1.3 - 2026-12-04 - CodeBuddy (AI): P10-04…P10-09 — static reference checks inspect
+ *   markup only; the VM stub runs CommonWelcome; the browser loads .cw-input; six themes and the
+ *   ppp-theme key are asserted; the submit colour follows the active accent token.
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -26,6 +31,7 @@ const XLSX = path.resolve('TWRP C3B2 - Procurement Package Plan.xlsx');
 const html = fs.readFileSync(HTML, 'utf8');
 const scriptBlocks = [...html.matchAll(/<script\b[^>]*>/gi)];
 const scriptCode = (html.match(/<script>([\s\S]*)<\/script>/) || [])[1] || '';
+const markup = html.replace(/<script>[\s\S]*<\/script>/, '');
 
 console.log('='.repeat(72));
 console.log('A. artifact shape (spec §3.9)');
@@ -35,10 +41,10 @@ ok('exactly one script block', scriptBlocks.length === 1 && (html.match(/<\/scri
 ok('the script is inline (no src)', !/<script[^>]*\ssrc\s*=/i.test(html));
 ok('no ES import statement in the script', !/^\s*import\s/m.test(scriptCode) && !/\bfrom\s+['"]\.{1,2}\//.test(scriptCode));
 ok('no dynamic import or fetch', !/\bimport\s*\(/.test(scriptCode) && !/\bfetch\s*\(/.test(scriptCode) && !/XMLHttpRequest/.test(scriptCode));
-const localHref = [...html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map(m => m[1])
+const localHref = [...markup.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map(m => m[1])
   .filter(v => !/^(#|data:|https?:|mailto:)/i.test(v));
 ok('no local href/src reference', localHref.length === 0, localHref.join(', ') || 'none');
-const https = [...html.matchAll(/https?:\/\/[^\s"'<>]+/gi)].map(m => m[0]);
+const https = [...markup.matchAll(/https?:\/\/[^\s"'<>]+/gi)].map(m => m[0]);
 const nonSvg = https.filter(u => !/^http:\/\/www\.w3\.org\/2000\/svg$/.test(u));
 ok('no external http(s) reference except the SVG namespace', nonSvg.length === 0, nonSvg.join(', ') || 'none');
 ok('no CDN font or stylesheet', !/fonts\.(googleapis|gstatic)|cdnjs|unpkg|jsdelivr/i.test(html));
@@ -65,8 +71,9 @@ function makeEl(id) {
     classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
     addEventListener() {}, removeEventListener() {}, appendChild(n) { return n; }, removeChild() {},
     insertBefore() {}, setAttribute() {}, getAttribute() { return null; }, removeAttribute() {},
-    querySelector() { return null; }, querySelectorAll() { return []; }, closest() { return null; },
+    querySelector(s) { return makeEl('q:' + s); }, querySelectorAll() { return []; }, closest() { return null; },
     click() {}, focus() {}, remove() {}, getBoundingClientRect() { return { width: 1, height: 1, top: 0, left: 0 }; },
+    get ownerDocument() { return documentStub; },
     get innerHTML() { return this._html; }, set innerHTML(v) { this._html = String(v); },
     get textContent() { return this._text; }, set textContent(v) { this._text = String(v); } };
 }
@@ -93,7 +100,7 @@ try {
   ok('the built page renders six KPI cards', values.length === 6, values.join(' | '));
   ok('built KPI values equal deriveView', JSON.stringify(values) === JSON.stringify(gt.kpis.map(k => String(k.v))),
     values.join(' | ') + '  vs  ' + gt.kpis.map(k => k.v).join(' | '));
-  ok('the built status bar is written', getEl('statusBar')._html.includes('129 packages'));
+  ok('the built status bar is written', getEl('statusBar')._html.includes('Workbook loaded') && getEl('statusBar')._html.includes('PPP Dashboard v'));
   ok('the built validation panel reports the same warning count', getEl('vchips')._html.includes(String(gt.issues.counts.warning)));
   ok('the built page keeps #dash visible after load', !getEl('dash').classList.contains('hidden'));
 } catch (e) {
@@ -118,7 +125,7 @@ if (!chromium) {
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     await page.goto(pathToFileURL(HTML).href);
-    await page.setInputFiles('#fileInput', XLSX);
+    await page.setInputFiles('.cw-input', XLSX);
     await page.waitForSelector('#dash:not([hidden])', { timeout: 60000 });
     await page.waitForTimeout(500);
     const dom = await page.$$eval('#kpis .kpi .v', els => els.map(e => e.textContent.trim()));
@@ -149,8 +156,8 @@ if (!chromium) {
       legacy: document.querySelectorAll('.csv-btn').length,
       allSecondary: [...document.querySelectorAll('[data-act="csv"]')].every(b => b.classList.contains('btn-secondary')),
     }));
-    ok('§7.1: CSV actions are .btn-secondary with a data-act hook', a3.csv === 4 && a3.allSecondary && a3.legacy === 0, JSON.stringify(a3));
-    /* §6 / §8.2 #1: the five themes exist, each remaps the tokens, and text stays readable. */
+    ok('§7.1: CSV actions are .btn-secondary with a data-act hook', a3.csv === 5 && a3.allSecondary && a3.legacy === 0, JSON.stringify(a3));
+    /* §6 / §8.2 #1: the six shared themes exist, each remaps the tokens, and text stays readable. */
     const measure = () => page.evaluate(() => {
       const lum = rgb => { const [r, g, b] = rgb.match(/\d+/g).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -164,7 +171,7 @@ if (!chromium) {
     const out = [];
     await page.click('#settingsBtn');
     const opts = await page.locator('[data-theme-opt]').count();
-    for (const t of ['light', 'dark', 'sky', 'ocean', 'presentation']) {
+    for (const t of ['light', 'dark', 'sky', 'ocean', 'presentation', 'contrast']) {
       await page.click(`[data-theme-opt="${t}"]`);
       await page.waitForTimeout(60);
       const m = await measure();
@@ -173,10 +180,10 @@ if (!chromium) {
     }
     await page.evaluate(() => document.querySelectorAll('.help-modal').forEach(m => { m.hidden = true; }));
     const distinctBg = new Set(out.map(t => t.bg)).size;
-    ok('§6: five themes are offered in Settings', opts === 5, String(opts));
-    ok('§6: each theme sets its own background token', distinctBg === 5, out.map(t => t.theme + '=' + t.bg).join(' | '));
+    ok('§6: six themes are offered in Settings', opts === 6, String(opts));
+    ok('§6: each theme sets its own background token', distinctBg === 6, out.map(t => t.theme + '=' + t.bg).join(' | '));
     ok('§6: KPI value text stays readable in every theme (>= 3:1)', out.every(t => t.contrast >= 3), out.map(t => t.theme + '=' + t.contrast).join(' '));
-    ok('§6: the chosen theme is persisted', await page.evaluate(() => localStorage.getItem('ppp-chart-theme') === 'presentation'));
+    ok('§6: the chosen theme is persisted', await page.evaluate(() => localStorage.getItem('ppp-theme') === 'contrast'));
 
     /* §P8: page routing, detail payloads and severity icons. */
     const pages = await page.evaluate(() => {
@@ -198,16 +205,21 @@ if (!chromium) {
       out.quality = vis();
       out.title = document.getElementById('pageName').textContent;
       out.stored = localStorage.getItem('ppp-page');
+      document.querySelector('.sb-item[data-page="reference"]').click();
+      out.reference = vis();
+      out.referenceTitle = document.getElementById('pageName').textContent;
+      out.referenceStored = localStorage.getItem('ppp-page');
       document.querySelector('.sb-item[data-page="overview"]').click();
       return out;
     });
-    ok('P8: four menu items', JSON.stringify(pages.nav) === JSON.stringify(['overview', 'schedule', 'overdue', 'quality']), pages.nav.join(','));
+    ok('P8: five menu items', JSON.stringify(pages.nav) === JSON.stringify(['overview', 'schedule', 'overdue', 'quality', 'reference']), pages.nav.join(','));
     ok('P8: the overview page shows only KPI and charts', JSON.stringify(pages.initial) === JSON.stringify(['kpiPanel', 'charts']), pages.initial.join(','));
     ok('P8: the schedule page shows only PO plan and look-ahead', JSON.stringify(pages.schedule) === JSON.stringify(['scPanel', 'lookPanel']), pages.schedule.join(','));
     ok('P8: the overdue page shows only the overdue panel', JSON.stringify(pages.overdue) === JSON.stringify(['ovlPanel']), pages.overdue.join(','));
-    ok('P8: the quality page shows benchmark and validation', JSON.stringify(pages.quality) === JSON.stringify(['benchPanel', 'vcard']), pages.quality.join(','));
-    ok('P8: the page title follows the page', pages.title === 'Data Quality', pages.title);
-    ok('P8: the page is persisted', pages.stored === 'quality', String(pages.stored));
+    ok('P8: the quality page shows validation rules and issues', JSON.stringify(pages.quality) === JSON.stringify(['vrefPanel', 'vissPanel']), pages.quality.join(','));
+    ok('P8: the reference page shows only the benchmark', JSON.stringify(pages.reference) === JSON.stringify(['benchPanel']), pages.reference.join(','));
+    ok('P8: the page title follows the page', pages.title === 'Data Quality' && pages.referenceTitle === 'Reference', pages.title + ' / ' + pages.referenceTitle);
+    ok('P8: the page is persisted', pages.stored === 'quality' && pages.referenceStored === 'reference', String(pages.stored) + ' / ' + String(pages.referenceStored));
 
     /* §4 / assertion 19: stacked panels and stacked cards keep a real gap. */
     const gaps = await page.evaluate(() => {
@@ -217,8 +229,7 @@ if (!chromium) {
       document.querySelector('.sb-item[data-page="overview"]').click(); measure('overview');
       document.querySelector('.sb-item[data-page="schedule"]').click(); measure('schedule');
       document.querySelector('.sb-item[data-page="quality"]').click(); measure('quality');
-      const cards = [...document.querySelectorAll('#vcard .c-card')];
-      out.cards = cards.slice(1).map((e, i) => Math.round(e.getBoundingClientRect().top - cards[i].getBoundingClientRect().bottom));
+      out.cards = document.querySelectorAll('#vrefPanel .c-card, #vissPanel .c-card').length;
       document.querySelector('.sb-item[data-page="overview"]').click();
       const chartCards = [...document.querySelectorAll('#charts .c-card')];
       out.chartCards = chartCards.slice(1).map((e, i) => Math.round(e.getBoundingClientRect().left - chartCards[i].getBoundingClientRect().right));
@@ -226,7 +237,7 @@ if (!chromium) {
     });
     const gapOk = g => g >= 12 && g <= 16;
     ok('§4: stacked panels are separated (never touching)', gaps.overview.every(gapOk) && gaps.schedule.every(gapOk) && gaps.quality.every(gapOk), JSON.stringify(gaps));
-    ok('§4: stacked validation cards are separated by 12 px', gaps.cards.length > 0 && gaps.cards.every(g => g >= 12 && g <= 14), JSON.stringify(gaps.cards));
+    ok('§4: each validation panel owns one card', gaps.cards === 2, JSON.stringify(gaps.cards));
     ok('§4.1: the two chart cards are separated', gaps.chartCards.length > 0 && gaps.chartCards.every(g => g >= 12), JSON.stringify(gaps.chartCards));
     ok('P8: KPI cards are focusable and carry detail', pages.tabindex === true);
     ok('P8: every chart host is focusable and carries detail', pages.chartHosts.length >= 2 && pages.chartHosts.every(Boolean), JSON.stringify(pages.chartHosts));
@@ -326,6 +337,8 @@ if (!chromium) {
       const panel = document.getElementById('tfPanel');
       const head = panel.querySelector('.tf-head');
       const go = document.getElementById('searchGo'), gs = getComputedStyle(go);
+      const accentProbe = document.createElement('span'); accentProbe.style.color = 'var(--accent)'; document.body.appendChild(accentProbe);
+      const accent = getComputedStyle(accentProbe).color; accentProbe.remove();
       const pop = document.getElementById('searchPop');
       pop.classList.add('open');
       const goW = Math.round(go.getBoundingClientRect().width);
@@ -347,7 +360,7 @@ if (!chromium) {
         panelOrder: [...panel.children].map(e => e.className),
         headOrder: head ? [...head.children].map(e => e.className) : [],
         hasNote: !!(panel.querySelector('.tf-note')), hasDivider: !!(panel.querySelector('.tf-divider')), hasFooter: !!(panel.querySelector('.tf-foot')),
-        goW: goW, goBg: gs.backgroundColor, goRadius: gs.borderTopRightRadius,
+        goW: goW, goBg: gs.backgroundColor, accent, goRadius: gs.borderTopRightRadius,
         rowItems: document.querySelector('.search-row').children.length,
         colOptions: [...col.options].map(o => o.value), colClass: col.className,
         colBorderRight: ccs.borderRightWidth, colRadius: ccs.borderTopLeftRadius, rowTops,
@@ -360,7 +373,7 @@ if (!chromium) {
     ok('§7.1 B1: the panel order is master + note + divider, then the list, then the footer',
       JSON.stringify(controls.panelOrder) === JSON.stringify(['tf-head', 'tf-list', 'tf-foot']) && controls.hasNote && controls.hasDivider && controls.hasFooter, JSON.stringify(controls.panelOrder));
     ok('§7.1 B1: a selection shows the count badge and the filtered state', controls.picked.hidden === false && controls.picked.badge !== '0' && controls.picked.filtered === true && /selected/.test(controls.picked.foot), JSON.stringify(controls.picked));
-    ok('§7.1 A5: the search submit is affixed, accent-filled and right-rounded', controls.goW === 36 && controls.goBg === 'rgb(30, 136, 229)' && controls.goRadius === '6px' && controls.rowItems === 3, JSON.stringify(controls));
+    ok('§7.1 A5: the search submit is affixed, accent-filled and right-rounded', controls.goW === 36 && controls.goBg === controls.accent && controls.goRadius === '6px' && controls.rowItems === 3, JSON.stringify(controls));
     ok('§7.1 B5: the search row carries an attached column picker with All columns first',
       JSON.stringify(controls.colOptions) === JSON.stringify(['all', 'title', 'packageNo', 'discipline', 'itemCategory', 'status']) &&
       controls.colClass.includes('inter-sel') && controls.colClass.includes('is-attached'), JSON.stringify(controls.colOptions));

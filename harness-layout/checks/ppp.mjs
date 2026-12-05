@@ -5,6 +5,19 @@
 // Revision 1.1 - 2026-10-30 - opencode (AI): I-76 P4. src paths set, Tier 3 adapter added.
 // Revision 1.2 - 2026-11-01 - opencode (AI): P7. Split-header gates, inline classic declaration
 // and minGridTables: 0 (no resizable grid table) are set.
+// Revision 1.16 - 2026-12-03 - CodeBuddy (AI): I-142 — tableCrosshair.rowHeaderCellSelector enables the body-row-header border-free check on PPP's row-header columns.
+// Revision 1.15 - 2026-12-03 - CodeBuddy (AI): I-140 — tableCrosshair opts into the touch, print-neutralisation and Escape checks so the shared tier covers every PPP input path.
+// Revision 1.14 - 2026-12-03 - CodeBuddy (AI): I-140/I-141 — tier5ReadySelector keeps the shared table-crosshair tier independent of the MDL-only .panel readiness selector used by dashboards without cfg.c1/cfg.c3.
+// Revision 1.13 - 2026-12-03 - CodeBuddy (AI): I-140/I-141 — tableCrosshair enables the shared §7.2.16 assertion-22 tier on PPP's schedule, overdue and quality pages; c1ChartBody gains keyboard-focus, scroll-cleanup, Escape and hit-band/reference-line ordering checks.
+// Revision 1.12 - 2026-12-03 - CodeBuddy (AI): I-139 — c1ChartBody now enforces one chart board border (.c-card) plus one SVG plot-zone border, rejecting the duplicate .chartwrap / .chart-board borders added in I-138.
+// Revision 1.11 - 2026-12-03 - CodeBuddy (AI): I-138 — c1ChartBody enables the §4.2 rev 1.124 chart-only C1 checks: tokenised gradients and area fills, chart board and plot-zone borders, vertical bar-value labels, the crosshair band/snap activation and export stripping, plus an independent one-extra-month domain check against the workbook dates.
+// Revision 1.10 - 2026-12-03 - CodeBuddy (AI): I-132/I-133 — segB21 enables the §7.5 B2.1 segmented-state checks (computed active/hover/focus states, no active hover change, :root token group) and c1Print enables the print check (tool row, track and chips hidden, period text kept). c1Timebar gains the 2px row gap, the input/change repaint split and the track-handles help copy.
+// Revision 1.9 - 2026-12-02 - CodeBuddy (AI): I-121 — c1Timebar enables the §4.2 S-curve checks: dual-handle track with data-c1period, one tick per reporting month with January year labels and active/near states, Month – Month period text, preset chips with stored selection and aria-pressed, responsive SVG width, and the ≤ 8-label nice-number Y axis.
+// Revision 1.8 - 2026-12-02 - CodeBuddy (AI): I-120 — fullExport Tier 3 also checks the reload state: Load Workbook shows only the welcome and the shell returns after a fresh load.
+// Revision 1.7 - 2026-12-02 - CodeBuddy (AI): I-119 — fullExport enables the menu-bar checks: the Export menu carries the full-workbook XLSX item (spec §4 assertion 31), and Tier 3 downloads the workbook and verifies the file name and ZIP signature.
+// Revision 1.6 - 2026-12-02 - CodeBuddy (AI): I-117 — statusBarChrome enables the static status-bar chrome-token and left/right group checks.
+// Revision 1.5 - 2026-12-02 - CodeBuddy (AI): assertion 55 — typographyPPP enables static and computed PPP font-role checks. Monospace code is the one documented domain exception.
+// Revision 1.4 - 2026-12-02 - CodeBuddy (AI): I-102 / spec rev 1.123 — settingsLayout block enables assertion 27 and records that PPP offers no panel-layout control.
 // Revision 1.3 - 2026-12-01 - AWS Quick (AI): I-103 - welcome/themes/contrastUsage blocks added
 // to un-SKIP Tier 7/8 for PPP (spec rev 1.122, I-104 token migration fix set).
 import { resolve, dirname, basename } from 'node:path';
@@ -23,7 +36,30 @@ export default {
   renderPath:      src('render.mjs'),
   defaultWorkbook: resolve(pppRoot, 'TWRP C3B2 - Procurement Package Plan.xlsx'),
   // P8: the dashboard routes panels by page; measure each page that carries a table.
-  layoutPages: ['schedule', 'overdue', 'quality'],
+  layoutPages: ['schedule', 'overdue', 'quality', 'reference'],
+  settingsLayout: { offered: false, settingsButton: '#settingsBtn' },
+  typographyPPP: { chartText: true },
+  statusBarChrome: true,
+  fullExport: true,
+  c1Timebar: true,
+  segB21: true,
+  c1Print: true,
+  c1ChartBody: true,
+  /* I-140 — PPP has no cfg.c1/cfg.c3 board, so Tier 5 waits on the revealed shell. */
+  tier5ReadySelector: '#dash:not(.hidden)',
+  /* I-140 — the shared §7.2.16 crosshair tier. PPP pages are lowercase sidebar ids. */
+  tableCrosshair: {
+    tableSelector: 'table[data-table-crosshair]',
+    cellSelector:  'table[data-table-crosshair] tbody td[data-col-id]:visible',
+    hoverWaitMs:   80,
+    outside:       { x: 5, y: 5 },
+    pages:         ['schedule', 'overdue', 'quality', 'reference'],
+    touch:         true,
+    print:         true,
+    escape:        true,
+    /* I-142 — body row headers are not column headers and must stay border-free. */
+    rowHeaderCellSelector: 'table[data-table-crosshair] tbody th[data-col-id]:visible',
+  },
 
   // Tier 3 — DOM selectors
   kpiSelectors: {
@@ -96,12 +132,20 @@ export default {
   inlineClassicScript: true,
 
   // I-103 — spec §3.7 rev 1.122: PPP adopts the shared welcome module.
+  // I-111 — expect[] turns on the new content, footer and computed-font checks.
   welcome: {
     mode: 'auto',
     files: 1,
     doneDwellMs: 0,
     forbiddenText: ['TWRP C3B2'],
     loadCheck: true,
+    expect: {
+      logo: true,
+      description: true,
+      checks: 3,
+      footerVersion: 'Rev 1.59',
+      themePickerFont: true,
+    },
   },
 
   // Tier 8 — spec §18.4 / §8.2 assertion 54 (I-104): six-theme AA contrast sweep. PPP has no

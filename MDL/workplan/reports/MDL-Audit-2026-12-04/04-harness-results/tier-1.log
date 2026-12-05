@@ -1,0 +1,33 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 1: universal structure ─────────────────────────────────
+  PASS HTML document declares viewport sizing
+  PASS HTML does not depend on repository common assets
+  FAIL dashboard defines stable shell zone markers 
+  FAIL content declares filter-area and body zones 
+  PASS dashboard CSS is project-local
+  PASS dashboard ships a project-local module, linked or inlined
+  PASS dashboard refers to local or root-relative assets
+  PASS actions do not use div or td role=button
+  PASS configured source directory exists
+  PASS 51 common-version meta present
+  PASS 51 common-version equals manifest (or pin)
+  PASS 51 no literal common/ text in the delivered HTML
+  PASS 55 shared --font-ui stack is inlined
+  PASS 55 all 13 role-size tokens exist
+  PASS 55 scaled role sizes reference --font-scale
+  PASS 55 tick sizes stay fixed
+  PASS 55 line heights are not rescaled
+  PASS 55 SVG text resolves --font-ui
+  PASS 55 MDL font-scale control exists
+  PASS 55 font scale applies on load and repaint
+
+════════════════════════════════════════════════════════════
+RESULT: 18 passed, 2 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

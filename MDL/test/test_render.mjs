@@ -1,3 +1,4 @@
+// Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | I-172 — assert exportTheme() resolves the active header pair and generated S-curve/matrix markup contains no legacy color literals.
 // Revision 1.8 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
 // Revision 1.6 | 2026-11-28 | CodeBuddy (AI) | Table-header assertion follows the themed --thead-bg / --thead-fg contract instead of the retired navy literal.
 // Revision 1.5 | 2026-11-27 | AWS Quick (AI) | I-165 — top-bar Help test reads the header element; the logo data URI made the fixed 900-character window too short.
@@ -25,13 +26,14 @@ const commonVersion = JSON.parse(fs.readFileSync(new URL('../../common/manifest.
 const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 if (!scriptMatch) { console.error('FAIL: no module script found in bundle'); process.exit(1); }
 // Expose the internals the test needs (the bundle strips exports during build).
-let code = scriptMatch[1] + '\nglobalThis.__rd=renderDashboard; globalThis.__rx=readXlsx; globalThis.__bm=buildModel; globalThis.__gf=getFilterDefs; globalThis.__cmp=dsCmp; globalThis.__bw=buildWorkbook; globalThis.__wt=workbookTables; globalThis.__xp=xp;';
+let code = scriptMatch[1] + '\nglobalThis.__rd=renderDashboard; globalThis.__rx=readXlsx; globalThis.__bm=buildModel; globalThis.__gf=getFilterDefs; globalThis.__cmp=dsCmp; globalThis.__bw=buildWorkbook; globalThis.__wt=workbookTables; globalThis.__xp=xp; globalThis.__cem=curveExportMarkup; globalThis.__cs=()=>curveState; globalThis.__mrh=matrixReportHTML; globalThis.__setmm=v=>{matrixCurMonth=v;}; globalThis.__et=exportTheme;';
 
 const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>',
   { url: 'http://localhost/', pretendToBeVisual: true });
 const { window } = dom;
 const ctx = {
   window, document: window.document, navigator: window.navigator, localStorage: window.localStorage,
+  getComputedStyle: window.getComputedStyle.bind(window),
   HTMLElement: window.HTMLElement, Image: window.Image, XMLSerializer: window.XMLSerializer,
   Blob: window.Blob, URL: window.URL, console,
   requestAnimationFrame: cb => setTimeout(() => cb(Date.now()), 0),
@@ -520,6 +522,41 @@ ok('Detail: Source Tab is not sortable, Active is',
    dtTh.length > 2 && !dtTh[0].querySelector('.sort-btn') && !!dtTh[1].querySelector('.sort-btn'),
    `cols=${dtTh.length}`);
 
+// --- §4.3 — Documents now paginates at 200 rows with a tool row below the title. ---
+const dPanel = D.querySelector('#detailPanel');
+const dTitle = dPanel && dPanel.querySelector('.panel-head h2');
+const dCard = dPanel && dPanel.querySelector('.c-card');
+const dTools = dPanel && dPanel.querySelector('.toolbar.document-tools');
+const dBody = dPanel && dPanel.querySelector('tbody');
+const dCntEl = dPanel && dPanel.querySelector('#dCnt');
+const dMarkup = dPanel ? dPanel.innerHTML : '';
+const dTitleAt = dMarkup.indexOf('<h2>Document Detail Table</h2>');
+const dToolsAt = dMarkup.indexOf('toolbar document-tools');
+const dTableAt = dMarkup.indexOf('splitbox splitcard');
+ok('Documents tool row sits below the title and inside its card',
+   !!dTitle && !!dCard && !!dTools && dCard.contains(dTools) &&
+   dTitleAt >= 0 && dToolsAt > dTitleAt && dTableAt > dToolsAt,
+   `title=${dTitleAt} tools=${dToolsAt} table=${dTableAt}`);
+ok('Documents pager uses a panel-local attribute, not page routing',
+   !!dPanel && !!dPanel.querySelector('[data-dpage="prev"]') && !!dPanel.querySelector('[data-dpage="next"]') &&
+   !dPanel.querySelector('[data-page="prev"]'), 'data-dpage prev/next');
+ok('Documents materialises at most 200 rows and reports the full count',
+   !!dBody && dBody.querySelectorAll('tr').length > 0 && dBody.querySelectorAll('tr').length <= 200 &&
+   !!dCntEl && /docs/.test(dCntEl.textContent) && /Page \d+ \/ \d+/.test(dCntEl.textContent),
+   `rows=${dBody ? dBody.querySelectorAll('tr').length : 0} count=${dCntEl ? dCntEl.textContent : ''}`);
+const dNext = dPanel && dPanel.querySelector('[data-dpage="next"]');
+const dPrev = dPanel && dPanel.querySelector('[data-dpage="prev"]');
+if(dNext && dPrev && dCntEl && /Page 1 \/ [2-9]/.test(dCntEl.textContent)){
+  const before = dCntEl.textContent;
+  dNext.click();
+  ok('Documents Next advances one page without changing the sidebar page',
+     /Page 2 \/ /.test(dCntEl.textContent) && dCntEl.textContent !== before &&
+     D.body.dataset.page !== 'Documents' && dBody.querySelectorAll('tr').length <= 200,
+     `${before} -> ${dCntEl.textContent}`);
+  dPrev.click();
+  ok('Documents Previous returns to page 1', /Page 1 \/ /.test(dCntEl.textContent), dCntEl.textContent);
+}
+
 // --- In-panel column filters (I-93) were removed from EVERY panel (Overdue, Validation Issues,
 // Document Detail) in the 2026-10-20 cleanup — only the global Discipline/Stage chips (top bar)
 // and the Overdue Type dropdown remain as scope/filter controls. So there must be NO in-panel
@@ -619,6 +656,34 @@ if (vRule) {
   vRule.value = ''; vRule.dispatchEvent(new window.Event('change'));
   ok('clearing the rule filter restores every issue', D.querySelectorAll('#vBody tr').length === beforeRows,
      `${D.querySelectorAll('#vBody tr').length} vs ${beforeRows}`);
+}
+
+// --- I-172: exported images must snapshot the active theme, not the old navy literals. ---
+{
+  const vars = {
+    '--thead-bg':'#123456', '--thead-fg':'#fedcba', '--muted':'#445566', '--surface':'#abcdef',
+    '--line':'#334455', '--border':'#223344', '--text':'#111213', '--text2':'#222324',
+    '--warn-bg':'#fff0aa', '--warn-fg':'#664400', '--bg':'#eeeeee', '--ds-zebra':'#f0f0f0', '--ds-sub-bg':'#e0e0e0'
+  };
+  Object.entries(vars).forEach(([k, v]) => D.body.style.setProperty(k, v));
+  const et = ctx.__et();
+  const curveSt = ctx.__cs();
+  const curveSvg = curveSt ? ctx.__cem(curveSt) : '';
+  ok('I-172 exportTheme reads the active thead background', et.theadBg === vars['--thead-bg'], et.theadBg);
+  ok('I-172 exportTheme reads the active thead foreground', et.theadFg === vars['--thead-fg'], et.theadFg);
+  ok('I-172 S-curve export uses theme header fill', !!curveSvg && curveSvg.includes(`fill="${vars['--thead-bg']}"`));
+  ok('I-172 S-curve export uses theme header text', !!curveSvg && curveSvg.includes(`fill="${vars['--thead-fg']}"`));
+  ok('I-172 S-curve export uses theme muted tick text', !!curveSvg && curveSvg.includes(`fill="${vars['--muted']}"`));
+  ok('I-172 S-curve export drops legacy navy literal', !!curveSvg && !curveSvg.includes('#0F2D52'));
+
+  const fakeMatrix = [{ discipline:'BS', Planned:2, Submitted:1, PlanMo:1, FcastMo:1, ActualMo:1,
+    Approved:1, AWC:0, REJ:0, NAP:0, ov1:0, ov2:0, ov3:0, stages:[] }];
+  ctx.__setmm('2026-12');
+  const matrixHtml = ctx.__mrh(fakeMatrix);
+  ok('I-172 matrix export uses theme header fill', matrixHtml.includes(`background:${vars['--thead-bg']}`));
+  ok('I-172 matrix export uses theme header text', matrixHtml.includes(`color:${vars['--thead-fg']}`));
+  ok('I-172 matrix export uses theme warning tint', matrixHtml.includes(`background:${vars['--warn-bg']}`) && matrixHtml.includes(`color:${vars['--warn-fg']}`));
+  ok('I-172 matrix export drops legacy literals', !/0F2D52|#FFF9C4|#7a5b12/.test(matrixHtml));
 }
 
 let pass = 0;

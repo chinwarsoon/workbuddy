@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="common-version" content="1.5.1">
+<meta name="common-version" content="1.5.5">
 <style>
-/* ===== shared/tokens/tokens.css (tokens 1.4.0) ===== */
+/* ===== shared/tokens/tokens.css (tokens 1.4.1) ===== */
 /* shared/tokens/tokens.css
+ * Revision 1.4.1 | 2026-12-02 | CodeBuddy (AI) | C-13 — sky and contrast --welcome-accent values now pass 4.5:1 on --welcome-left-bg. Schema minimum raised from 3:1 for this heading colour.
  * Revision 1.4.0 | 2026-11-30 | CodeBuddy (AI) | C-09 — add the shared --font-ui stack. Build-time source only;
  * every dashboard build inlines this module into its standalone HTML. The delivered HTML has no runtime
  * reference to shared/. Spec rev 1.120 makes the token the one source for all dashboard font declarations.
@@ -73,7 +74,7 @@
  --ok-bg:#E1F5EA;--ok-fg:#16744B;--warn-bg:#FBF0D9;--warn-fg:#815A0C;--error-bg:#FBE7E7;--error-fg:#9E2E2E;
  --chart-1:#0B6CC4;--chart-2:#1C8E5B;--chart-3:#C58A1D;--chart-4:#C23B3B;--chart-5:#6E5BC9;--chart-6:#1AA7A0;
  --shadow:0 1px 3px rgba(20,60,90,.08);
- --welcome-left-bg:#D8ECFB;--welcome-left-fg:#0E2338;--welcome-left-border:#B9DCF2;--welcome-accent:#0B6CC4;--accent-purple:#6E5BC9;--badge-bg:#C23B3B;--status-amber2-bg:#FBE9D6;--status-amber2-fg:#814A14;--status-neutral-bg:#DCE9F3;--status-neutral-fg:#2B4A63;--status-neutral2-bg:#D4E5F0;--status-neutral2-fg:#1F3C53;--status-purple-bg:#E8E3F7;--status-purple-fg:#5A4AAE;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#EAF5FC;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
+ --welcome-left-bg:#D8ECFB;--welcome-left-fg:#0E2338;--welcome-left-border:#B9DCF2;--welcome-accent:#0A63B2;--accent-purple:#6E5BC9;--badge-bg:#C23B3B;--status-amber2-bg:#FBE9D6;--status-amber2-fg:#814A14;--status-neutral-bg:#DCE9F3;--status-neutral-fg:#2B4A63;--status-neutral2-bg:#D4E5F0;--status-neutral2-fg:#1F3C53;--status-purple-bg:#E8E3F7;--status-purple-fg:#5A4AAE;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#EAF5FC;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
 
 [data-theme="ocean"]{color-scheme:dark;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
  --bg:#07211F;--surface:#0D2E2B;--surface2:#133C38;--surface3:#1C4C46;--border:#215A53;--line:#1C4C46;
@@ -115,10 +116,18 @@
  --ok-bg:#E7F4EA;--ok-fg:#0F4214;--warn-bg:#FFF4D6;--warn-fg:#5C3C00;--error-bg:#FDE8E8;--error-fg:#8A0000;
  --chart-1:#004C9E;--chart-2:#1B5E20;--chart-3:#8A5A00;--chart-4:#A30000;--chart-5:#4B2477;--chart-6:#00635A;
  --shadow:none;
- --welcome-left-bg:#001526;--welcome-left-fg:#FFFFFF;--welcome-left-border:#000000;--welcome-accent:#005FCC;--accent-purple:#4B2477;--badge-bg:#A30000;--status-amber2-bg:#F3E3CF;--status-amber2-fg:#4A2C00;--status-neutral-bg:#E2E8F0;--status-neutral-fg:#1F2A37;--status-neutral2-bg:#DCE3EC;--status-neutral2-fg:#000000;--status-purple-bg:#EDE0F5;--status-purple-fg:#3A1A5C;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F1F5F9;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
+ --welcome-left-bg:#001526;--welcome-left-fg:#FFFFFF;--welcome-left-border:#000000;--welcome-accent:#2F86E8;--accent-purple:#4B2477;--badge-bg:#A30000;--status-amber2-bg:#F3E3CF;--status-amber2-fg:#4A2C00;--status-neutral-bg:#E2E8F0;--status-neutral-fg:#1F2A37;--status-neutral2-bg:#DCE3EC;--status-neutral2-fg:#000000;--status-purple-bg:#EDE0F5;--status-purple-fg:#3A1A5C;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F1F5F9;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
 
-/* ===== shared/welcome/welcome.css (welcome 1.4.2) ===== */
+/* ===== shared/welcome/welcome.css (welcome 1.4.6) ===== */
 /* shared/welcome/welcome.css
+ * Revision 1.4.6 | 2026-12-04 | CodeBuddy (AI) | PPP I-153 — the last shared welcome font-family
+ *   declarations resolve var(--font-ui) directly; the monospace exception is removed under the
+ *   strict §6 rev 1.120 font rule.
+ * Revision 1.4.5 | 2026-12-04 | CodeBuddy (AI) | I-146 — welcome typography now uses the §6 role tokens
+ *   and --font-scale in every adopter (PPP and MDL). Font-family declarations resolve --font-ui / --font-mono
+ *   directly; ticks are unaffected because the welcome has no chart ticks.
+ * Revision 1.3.4 | 2026-12-02 | CodeBuddy (AI) | C-14 — Help, ignored-file Details and slot remove controls use the shared --font-ui stack directly. The remaining `font:inherit` shorthands inherited project-specific fonts and could drift between adopters.
+ * Revision 1.3.3 | 2026-12-02 | CodeBuddy (AI) | C-12 — theme-picker font declarations now use the shared --font-ui stack. The former `font: ... inherit` shorthand was invalid and fell back to browser defaults.
  * Revision 1.3.2 | 2026-12-01 | CodeBuddy (AI) | C-10 — use verified theme text/fill pairs for welcome text, chips, primary buttons, and overlay.
  * Revision 1.3.1 | 2026-11-28 | AWS Quick (AI) | Test fixes: dropped the literal rgba() border on .cw-theme-dot for
  * var(--border); renamed .is-active -> .cw-is-active to satisfy the .cw- class-prefix test.
@@ -148,7 +157,7 @@
   --cw-err-fg:var(--danger,var(--error-fg,var(--red)));
   --cw-wait-fg:var(--warning,var(--amber,var(--blue)));
 }
-.cw-screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;overflow:auto;background:var(--bg);color:var(--text);font-family:var(--font-ui,var(--font,system-ui,-apple-system,'Segoe UI',sans-serif))}
+.cw-screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;overflow:auto;background:var(--bg);color:var(--text);font-family:var(--font-ui)}
 .cw-screen[hidden]{display:none}
 .cw-center{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
 .cw-card{width:var(--welcome-card-w);max-width:100%;display:grid;grid-template-rows:auto var(--welcome-card-h);background:var(--surface);border:1px solid var(--border);border-radius:var(--welcome-card-radius);box-shadow:var(--shadow);overflow:hidden}
@@ -156,84 +165,84 @@
 .cw-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px;border-bottom:1px solid var(--border)}
 .cw-brand{display:flex;align-items:center;gap:10px;min-width:0}
 .cw-logo{height:var(--welcome-logo-h);width:auto;flex:none;border-radius:6px}
-.cw-brand-t b{display:block;font-size:17px;line-height:1.1;color:var(--text)}
-.cw-brand-t small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3,var(--muted))}
-.cw-help{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cw-brand-t b{display:block;font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;color:var(--text)}
+.cw-brand-t small{display:block;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--text3,var(--muted))}
+.cw-help{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;color:var(--blue);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer}
 .cw-help:hover{text-decoration:underline}
 .cw-help:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
-.cw-help-ic{width:18px;height:18px;border:1.5px solid var(--blue);border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1}
+.cw-help-ic{width:18px;height:18px;border:1.5px solid var(--blue);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
 /* two columns 1 : 1.618 */
 .cw-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);height:100%;overflow:hidden}
 /* left: guide panel */
 .cw-left{display:flex;flex-direction:column;overflow:hidden;padding:36px 32px 28px;background:var(--welcome-left-bg);color:var(--welcome-left-fg)}
-.cw-title{margin:0;font-size:26px;line-height:1.2;font-weight:700;color:inherit}
-.cw-desc{margin:12px 0 0;font-size:14px;opacity:.78}
+.cw-title{margin:0;font-size:calc(var(--fs-display) * var(--font-scale));line-height:1.1;font-weight:700;color:inherit}
+.cw-desc{margin:12px 0 0;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;opacity:.78}
 .cw-steps{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
 .cw-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;opacity:.72}
-.cw-step b{display:block;font-size:14px}
-.cw-step-d{display:block;font-size:12.5px;opacity:.82}
-.cw-step-n{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:700}
+.cw-step b{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45}
+.cw-step-d{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;opacity:.82}
+.cw-step-n{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:calc(var(--fs-chip) * var(--font-scale));line-height:1.4;font-weight:700}
 .cw-step.is-now{opacity:1}.cw-step.is-now .cw-step-n{background:var(--welcome-left-fg);color:var(--welcome-left-bg);border-color:var(--welcome-left-fg)}
 .cw-step.is-done{opacity:1}.cw-step.is-done .cw-step-n{background:var(--cw-ok-fg);border-color:var(--cw-ok-fg);color:var(--surface)}
 .cw-checks{margin-top:auto;padding-top:16px;border-top:1px solid var(--welcome-left-line)}
-.cw-checks-h{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.78}
-.cw-checks ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.cw-checks-h{margin:0 0 10px;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;font-weight:400;letter-spacing:.03em;text-transform:uppercase;opacity:.78}
+.cw-checks ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45}
 .cw-checks li{display:flex;gap:10px}.cw-checks li::before{content:'✓';font-weight:700;color:var(--welcome-left-fg)}
 /* right: task panel */
 .cw-right{display:grid;grid-template-rows:auto var(--welcome-drop-h) auto minmax(0,1fr) auto auto;overflow:hidden;min-width:0;padding:30px 36px 18px}
-.cw-h{margin:0;font-size:18px;font-weight:600;color:var(--text)}
-.cw-instr{margin:6px 0 16px;font-size:13.5px;color:var(--text2,var(--muted))}
+.cw-h{margin:0;font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;font-weight:600;color:var(--text)}
+.cw-instr{margin:6px 0 16px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text2,var(--muted))}
 /* ONE fixed-height box for the drop area and the load stage (§3.7.1 rev 1.111) */
 .cw-box{position:relative;overflow:hidden;border-radius:12px;background:var(--surface)}
 .cw-drop{display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--border);cursor:pointer;transition:border-color .15s,background .15s}
 .cw-drop:hover{border-color:var(--blue);background:var(--soft)}
-.cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--text);font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:12px}
+.cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--text);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale))}
 .cw-top{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;min-width:0;text-align:center}
-.cw-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;margin-bottom:10px;background:var(--soft);color:var(--blue);font-size:22px}
-.cw-drop-t{font-size:15px;font-weight:600;color:var(--text)}
-.cw-or{font-size:12px;color:var(--text3,var(--muted));margin:4px 0 8px}
+.cw-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;margin-bottom:10px;background:var(--soft);color:var(--blue);font-size:calc(var(--fs-display) * var(--font-scale));line-height:1.1}
+.cw-drop-t{font-size:calc(var(--fs-card-title) * var(--font-scale));line-height:1.2;font-weight:700;color:var(--text)}
+.cw-or{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted));margin:4px 0 8px}
 .cw-choose{padding-left:22px;padding-right:22px;background:var(--surface);border:1px solid var(--blue);color:var(--blue)}
 .cw-choose.btn-primary{background:var(--btn-bg);color:var(--on-fill)}
 .cw-choose:focus-visible,.cw-load:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cw-prog{width:60%;height:4px;margin-top:12px;border-radius:2px;background:var(--border);overflow:hidden}
 .cw-prog>i{display:block;height:100%;background:var(--blue);transition:width .4s}
-.cw-types{margin-top:10px;font-size:12px;color:var(--text3,var(--muted))}
+.cw-types{margin-top:10px;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
 .cw-alert{display:none}
-.cw-top.is-err .cw-alert{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:420px;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--cw-err-fg)}
+.cw-top.is-err .cw-alert{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:420px;margin-bottom:4px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;font-weight:400;color:var(--cw-err-fg)}
 .cw-top.is-err .cw-drop-t{display:none}
 .cw-top.is-err .cw-drop-ic{background:var(--cw-err-bg);color:var(--cw-err-fg)}
 /* file list below the box */
-.cw-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3,var(--muted))}
-.cw-lh-n{font-family:var(--font-mono,ui-monospace,Consolas,monospace);font-size:12px;letter-spacing:0;text-transform:none}
-.cw-sum{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--text);font-size:11.5px;letter-spacing:0;text-transform:none}
-.cw-sum-d{border:0;background:none;padding:0;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.cw-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;font-weight:400;letter-spacing:.03em;text-transform:uppercase;color:var(--text3,var(--muted))}
+.cw-lh-n{font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;letter-spacing:0;text-transform:none}
+.cw-sum{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--text);font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;letter-spacing:0;text-transform:none}
+.cw-sum-d{border:0;background:none;padding:0;color:var(--blue);font-family:var(--font-ui);font-size:calc(var(--fs-meta) * var(--font-scale));font-weight:400;text-decoration:underline;cursor:pointer}
 .cw-slots{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0;overflow:auto}
 .cw-slots.is-cols{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:6px}
 .cw-slot{position:relative;display:grid;grid-template-columns:22px auto minmax(0,1fr) auto;gap:10px;align-items:center;height:var(--welcome-slot-h);padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:0}
 .cw-slots.is-cols .cw-slot{grid-template-columns:22px minmax(0,1fr) auto auto}
-.cw-slot-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--soft);color:var(--cw-wait-fg)}
-.cw-slot-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cw-slot-st{font-size:12px;color:var(--text3,var(--muted));text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cw-slot-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--fs-chip) * var(--font-scale));line-height:1.4;font-weight:700;background:var(--soft);color:var(--cw-wait-fg)}
+.cw-slot-name{font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-slot-st{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted));text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cw-slot.is-checking .cw-slot-st,.cw-slot.is-checking .cw-slot-n{color:var(--blue)}
 .cw-slot.is-accepted{border-color:var(--cw-ok-fg);background:var(--cw-ok-bg)}
 .cw-slot.is-accepted .cw-slot-n{background:var(--cw-ok-fg);color:var(--surface)}.cw-slot.is-accepted .cw-slot-st{color:var(--cw-ok-fg)}
 .cw-slot.is-rejected{border-color:var(--cw-err-fg);background:var(--cw-err-bg)}
 .cw-slot.is-rejected .cw-slot-n{background:var(--cw-err-fg);color:var(--surface)}.cw-slot.is-rejected .cw-slot-st{color:var(--cw-err-fg)}
-.cw-remove{border:0;background:none;padding:0 2px;color:var(--text3,var(--muted));font:inherit;cursor:pointer}
+.cw-remove{border:0;background:none;padding:0 2px;color:var(--text3,var(--muted));font-family:var(--font-ui);cursor:pointer}
 .cw-pop-host{position:relative}
-.cw-pop{position:absolute;left:0;right:0;bottom:100%;z-index:2;max-height:180px;overflow:auto;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:var(--shadow);font-size:12px}
+.cw-pop{position:absolute;left:0;right:0;bottom:100%;z-index:2;max-height:180px;overflow:auto;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:var(--shadow);font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
 .cw-pop[hidden]{display:none}.cw-pop ul{margin:4px 0 0;padding-left:16px}.cw-pop li{margin:2px 0}
 /* load stage and success hold: same box */
 .cw-stage{display:flex;flex-direction:column;justify-content:center;gap:var(--welcome-gap);padding:20px 28px;border:1.5px solid var(--border)}
 .cw-phases{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-.cw-phase{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text3,var(--muted))}
-.cw-phase-d{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;font-size:11px}
+.cw-phase{display:flex;align-items:center;gap:12px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text3,var(--muted))}
+.cw-phase-d{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
 .cw-phase.is-done{color:var(--text)}.cw-phase.is-done .cw-phase-d{background:var(--cw-ok-fg);border-color:var(--cw-ok-fg);color:var(--surface)}
 .cw-phase.is-running{color:var(--text);font-weight:600}.cw-phase.is-running .cw-phase-d{border-color:var(--blue);border-top-color:transparent;animation:cw-spin .8s linear infinite}
 .cw-phase.is-failed{color:var(--cw-err-fg)}.cw-phase.is-failed .cw-phase-d{background:var(--cw-err-fg);border-color:var(--cw-err-fg);color:var(--surface)}
 .cw-ready{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--cw-ok-fg);border-radius:8px;background:var(--cw-ok-bg)}
 .cw-ready-ic{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--cw-ok-fg);color:var(--surface)}
-.cw-ready b{color:var(--cw-ok-fg)}.cw-ready-s{font-size:12px;color:var(--text3,var(--muted))}
+.cw-ready b{color:var(--cw-ok-fg)}.cw-ready-s{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
 .cw-open{margin-left:auto;background:var(--surface);border:1px solid var(--cw-ok-fg);color:var(--cw-ok-fg)}
 .cw-open:focus-visible{outline:2px solid var(--cw-ok-fg);outline-offset:2px}
 .cw-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}
@@ -246,26 +255,26 @@
 .cw-act:empty{display:none}
 .cw-load{padding-left:20px;padding-right:20px;background:var(--surface);border:1px solid var(--border);color:var(--text3,var(--muted))}
 .cw-load.btn-primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--on-fill)}
-.cw-act-t{margin:0;font-size:12.5px;color:var(--text3,var(--muted))}
-.cw-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:11.5px;color:var(--text3,var(--muted))}
+.cw-act-t{margin:0;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
+.cw-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
 /* narrow viewport: the columns stack, the card height follows the content, the screen scrolls (§3.7.1 rev 1.111) */
 @media (max-width:900px){.cw-card{grid-template-rows:auto auto}.cw-cols{grid-template-columns:minmax(0,1fr)}.cw-left{padding:24px}.cw-checks{margin-top:20px}}
 @media (max-height:699px){.cw-card{grid-template-rows:auto auto}}
 .cw-overlay{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:var(--welcome-left-bg)}
 .cw-overlay.is-on{display:flex}
-.cw-overlay-box{border:2px dashed var(--welcome-left-fg);border-radius:16px;padding:40px 60px;color:var(--welcome-left-fg);font-size:20px;font-weight:600;text-align:center}
-.cw-overlay-box small{display:block;font-size:13px;font-weight:400;margin-top:6px}
+.cw-overlay-box{border:2px dashed var(--welcome-left-fg);border-radius:16px;padding:40px 60px;color:var(--welcome-left-fg);font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;font-weight:600;text-align:center}
+.cw-overlay-box small{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;font-weight:400;margin-top:6px}
 .cw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== theme picker (C-08, welcome.mjs 1.4.0) ===== */
 .cw-topbar-actions{display:flex;align-items:center;gap:10px}
 .cw-theme{position:relative}
-.cw-theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font:600 11.5px inherit;cursor:pointer}
+.cw-theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer}
 .cw-theme-btn:focus-visible{outline:2px solid var(--accent,var(--blue));outline-offset:2px}
 .cw-theme-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--border);display:inline-block}
 .cw-theme-menu{position:absolute;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:4px;min-width:150px;z-index:5}
 .cw-theme-menu[hidden]{display:none}
-.cw-theme-menu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:5px;font:500 12px inherit;cursor:pointer;text-align:left}
+.cw-theme-menu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:5px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer;text-align:left}
 .cw-theme-menu button:hover{background:var(--surface2,var(--soft))}
 .cw-theme-menu button.cw-is-active{font-weight:700}
 </style>
@@ -390,8 +399,11 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .toolbar .tool-actions{margin-left:auto;display:flex;gap:var(--tool-gap);align-items:center;flex-wrap:wrap}
 .toolbar.matrix-tools{padding:var(--tool-pad);margin-bottom:0}
 .toolbar.overdue-tools{padding:var(--tool-pad);margin-bottom:0}
+.toolbar.document-tools{padding:var(--tool-pad);margin-bottom:0}
 .overdue-tools .cnt{margin-left:0}
+.document-tools .cnt{margin-left:0}
 .overdue-card.c-card{border:0;padding:0}
+.document-card.c-card{border:0;padding:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .panel-head h2{margin:0}
 .panel-head h3{margin:0;font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;color:var(--accent)}
@@ -417,7 +429,7 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .help-modal .body code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:calc(var(--fs-body) * var(--font-scale))}
 .help-modal .body .def{background:var(--bg);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
 .help{font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--btn-h);padding:7px 14px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{filter:brightness(.97)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn-primary{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
@@ -719,7 +731,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table td.ds-pinned{position:sticky;background:var(--surface)}
 /* Pinned HEADER cells must keep the navy header fill, not a white one — otherwise the
    inherited white header text (th{color:#fff}) becomes white-on-white (MDL I-105). */
-.ds-table th.ds-pinned{position:sticky;background:var(--navy)}
+.ds-table th.ds-pinned{position:sticky;background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}
 .ds-table td.ds-pinned{z-index:1}
 .ds-table thead th.ds-pinned{z-index:4}
 .ds-table td.ds-pinned{box-shadow:1px 0 0 var(--border)}
@@ -845,7 +857,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <script type="module">
 const WELCOME_CONFIG = {"title":"Master Document List Dashboard","instruction":"Add the workbook; the dashboard opens once it passes the check.","files":[{"key":"mdl","name":"Master Document List","dashboardTitle":"Master Document List"}],"mode":"auto","phases":["Reading the workbook","Checking the data","Building the dashboard"],"help":"What file do I need?","footer":{"privacy":"Works fully offline — your data never leaves this browser","version":"Rev 1.9","owner":"UESH"},"successHoldMs":10000,"doneDwellMs":3000,"themePicker":{"current":"light","themes":[{"key":"light","label":"Light","dot":"#1B6FD6"},{"key":"dark","label":"Dark","dot":"#5AA9F5"},{"key":"sky","label":"Sky","dot":"#0B6CC4"},{"key":"ocean","label":"Ocean","dot":"#2FD7B6"},{"key":"presentation","label":"Presentation","dot":"#FFB454"},{"key":"contrast","label":"Contrast","dot":"#005FCC"}]},"description":"Load your Master Document List workbook to explore document status and progress.","checks":["The file is a readable Excel workbook","Its Code sheet has the Dashboard Title \"Master Document List\""],"logo":{"src":"data:image/jpeg;base64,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","alt":"logo"}};
 
-/* ===== shared/welcome/welcome.mjs (welcome 1.4.2) ===== */
+/* ===== shared/welcome/welcome.mjs (welcome 1.4.6) ===== */
 // shared/welcome/welcome.mjs
 // Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
 // phaseMinMs before it resolves, so each load phase gets its own visible hold instead of sharing the
@@ -1403,10 +1415,14 @@ function parseRels(xmlBytes){
   return map;
 }
 
-function cellValue(tagInner, shared){
-  // tagInner is the text of a <c ...>...</c> block
+function cellInfo(tagInner, shared){
+  // tagInner is the text of a <c ...>...</c> block. A formula cell can carry a
+  // cached <v> result. Excel sometimes stores <f> with <v/> (or no <v>) when the
+  // cache has not been populated. Keep that distinction so the pipeline can warn
+  // instead of silently treating the value as an intentional blank (I-119).
   const a = attrs(tagInner);
   const t = a.t || '';
+  const hasFormula = /<f\b/.test(tagInner);
   const isMatch = /<is>([\s\S]*?)<\/is>/.exec(tagInner);
   let vText = '';
   if(isMatch){
@@ -1417,18 +1433,21 @@ function cellValue(tagInner, shared){
     if(vMatch) vText = vMatch[1];
   }
   const v = vText.trim();
-  if(v === '') return undefined;
-  if(t === 's') return shared[parseInt(v,10)] ?? v;
-  if(t === 'inlineStr' || t === 'str') return v;
-  if(t === 'b') return v === '1' || v === 'true';
+  if(v === '') return { value: undefined, hasFormula, cacheEmpty: hasFormula };
+  let value;
+  if(t === 's') value = shared[parseInt(v,10)] ?? v;
+  else if(t === 'inlineStr' || t === 'str') value = v;
+  else if(t === 'b') value = v === '1' || v === 'true';
   // default: number (also covers date serials — pipeline converts by column type)
-  if(/^-?\d+(\.\d+)?$/.test(v)) return parseFloat(v);
-  return v;
+  else if(/^-?\d+(\.\d+)?$/.test(v)) value = parseFloat(v);
+  else value = v;
+  return { value, hasFormula, cacheEmpty: false };
 }
 
 function parseSheet(xmlBytes, shared){
   const xml = decodeUtf8(xmlBytes || new Uint8Array());
   const rows = []; // 1-based; rows[0] unused
+  const formulaCacheEmpty = [];
   // find each <c ...>...</c> OR self-closing (Excel never self-closes <c> with content, but be safe)
   const cRe = /<c\b([\s\S]*?)<\/c>/g; let m;
   while((m = cRe.exec(xml))){
@@ -1438,14 +1457,15 @@ function parseSheet(xmlBytes, shared){
     const ref = a.r; if(!ref) continue;
     const col = ref.replace(/\d+$/, '');
     const rowNum = parseInt(ref.match(/\d+$/)[0], 10);
-    const val = cellValue(block, shared);
-    if(val === undefined) continue;
+    const info = cellInfo(block, shared);
+    if(info.cacheEmpty) formulaCacheEmpty.push({ row: rowNum, col, ref });
+    if(info.value === undefined) continue;
     if(!rows[rowNum]) rows[rowNum] = {};
-    rows[rowNum][col] = val;
+    rows[rowNum][col] = info.value;
   }
   let maxRow = 0;
   for(let i=1;i<rows.length;i++) if(rows[i]) maxRow = i;
-  return { rows, maxRow };
+  return { rows, maxRow, formulaCacheEmpty };
 }
 
 async function readXlsx(buffer){
@@ -1454,15 +1474,18 @@ async function readXlsx(buffer){
   const sheetRid = parseWorkbook(files['xl/workbook.xml']);
   const rels = parseRels(files['xl/_rels/workbook.xml.rels']);
   const sheets = {};
+  const formulaCacheEmpty = [];
   for(const name of Object.keys(sheetRid)){
     const rid = sheetRid[name];
     let target = rels[rid] || '';
     target = target.replace(/^\//, '');
     const key = (target.startsWith('xl/') ? target : 'xl/' + target);
     const data = files[key];
-    sheets[name] = data ? parseSheet(data, shared) : { rows: [], maxRow: 0 };
+    const sheet = data ? parseSheet(data, shared) : { rows: [], maxRow: 0, formulaCacheEmpty: [] };
+    sheets[name] = sheet;
+    sheet.formulaCacheEmpty.forEach(c => formulaCacheEmpty.push({ ...c, sheet: name }));
   }
-  return { sheets, sharedStrings: shared };
+  return { sheets, sharedStrings: shared, formulaCacheEmpty };
 }
 
 
@@ -1532,33 +1555,53 @@ function isExcelError(v){
 // the Panel 8 table pills. Record Error stays a single umbrella (approval without submission,
 // or any unrecognized status code) — the user must correct the record first.
 const APPROVAL_CODES = new Set(['APP', 'AWC', 'REJ', 'NAP']);
+const CACHE_WARN_FIELDS = new Set(['Submission Status']);
 
 function fieldHasError(r, f){ return !!(r.fieldErrors && r.fieldErrors.has(f)); }
+function fieldCacheEmpty(r, f){ return !!(r.fieldCacheEmpty && r.fieldCacheEmpty.has(f)); }
 function fieldPresent(r, f){
   const v = r.fields[f];
   return (v !== undefined && v !== null && String(v).trim() !== '') || fieldHasError(r, f);
 }
 
+// I-120: Submission Status and Approval Status are independent dimensions.
+// A SUR row is Under Review even when an approval outcome (APP/AWC/REJ/NAP) is
+// also present. The two classifiers must not collapse into one another.
+function submissionCategory(r){
+  const f = 'Submission Status';
+  if(fieldCacheEmpty(r, f)) return 'Status Unavailable';
+  if(fieldHasError(r, f)) return 'Status Unavailable';
+  const raw = r.fields[f];
+  if(raw === undefined || raw === null || String(raw).trim() === '') return 'No Status';
+  const code = String(raw).trim().toUpperCase();
+  if(code === 'SUR') return 'Under Review';
+  if(code === 'RTR') return 'Returned for Revision';
+  if(code === 'NFS') return 'Not for Submission';
+  return code;
+}
+
+// Approval only. Submission Status does not participate. The Actual 1st Issue
+// Date gate remains because an approval code without a submission date is a
+// Record Error, not an approval result.
 function approvalCategory(r){
   const u = fieldPresent(r, 'Actual 1st Issue Date');
   const f = 'Latest Approval Status';
   const aRaw = r.fields[f];
   let a;
-  if(fieldHasError(r, f)) a = 'error';
+  if(fieldCacheEmpty(r, f) || fieldHasError(r, f)) a = 'unavailable';
   else if(aRaw === undefined || aRaw === null || String(aRaw).trim() === '') a = 'blank';
   else if(APPROVAL_CODES.has(aRaw)) a = aRaw;   // APP / AWC / REJ / NAP
   else a = 'invalid';                           // unrecognized present value
 
-  if(u){
-    if(a === 'error') return 'Submitted – Status Unavailable';
-    if(a === 'blank') return 'Submitted – Pending Review';
-    if(a === 'invalid') return 'Record Error';
-    return a;                                   // APP / AWC / REJ / NAP
+  if(!u){
+    if(a === 'invalid') return 'Record Error';   // bad status code, no submission
+    if(a === 'unavailable' || a === 'blank') return 'Not Submitted';
+    return 'Record Error';                       // known approval code but no submission (Case 4a)
   }
-  // not submitted
-  if(a === 'invalid') return 'Record Error';     // bad status code, no submission
-  if(a === 'error' || a === 'blank') return 'Not Submitted';
-  return 'Record Error';                         // known approval code but no submission (Case 4a)
+  if(a === 'unavailable') return 'Status Unavailable';
+  if(a === 'blank') return 'No Approval';
+  if(a === 'invalid') return 'Record Error';
+  return a;                                      // APP / AWC / REJ / NAP
 }
 
 // ============================================================================
@@ -1800,6 +1843,13 @@ const todayISO = options.today
   // --- consolidate ---
   const records = [];
   const errorCounts = {};   // I-74: per-field count of spreadsheet formula-error cells
+  const cacheEmptyCells = new Set((workbook.formulaCacheEmpty || []).map(c => `${c.sheet}!${c.row}:${c.col}`));
+  const cacheEmptyCounts = {}; // I-119: per-field count of formula cells with an empty cache
+  const cacheFieldByCol = new Map(fieldOrder.map(f => [letterOf(f), f]));
+  for(const c of (workbook.formulaCacheEmpty || [])){
+    const f = cacheFieldByCol.get(c.col);
+    if(f) cacheEmptyCounts[f] = (cacheEmptyCounts[f] || 0) + 1;
+  }
   const blankDocIssues = [];
   for(const tab of available){
     const sheet = workbook.sheets[tab]; if(!sheet) continue;
@@ -1810,7 +1860,10 @@ const todayISO = options.today
       if(hasContent && r > tabMaxDataRow) tabMaxDataRow = r;
       const fields = {};
       const fieldErrors = new Set();   // I-77: per-record set of fields whose raw cell was a formula-error token
+      const fieldCacheEmpty = new Set(); // I-119: formula cell exists, cached result is empty
       fieldOrder.forEach(f => {
+        const cacheKey = `${tab}!${r}:${letterOf(f)}`;
+        if(cacheEmptyCells.has(cacheKey)) fieldCacheEmpty.add(f);
         let v = row[letterOf(f)];
         if(v == null || v === '') return;                       // blank -> absent (undefined)
         if(typeof v === 'string' && isExcelError(v)){           // formula error -> absent + counted
@@ -1832,7 +1885,7 @@ const todayISO = options.today
       }
       const stage = fields['Stage'] || '';
       const isActive = !EXCLUDE_STAGES.includes(stage);
-      records.push({ sourceTab: tab, rownum: r, fields, fieldErrors, discipline: fields['UESH Discipline'] || '', stage, isActive, docNo });
+      records.push({ sourceTab: tab, rownum: r, fields, fieldErrors, fieldCacheEmpty, discipline: fields['UESH Discipline'] || '', stage, isActive, docNo });
     }
     if(tabMaxDataRow > listEndRow){
       warnings.push({ level:'warn', code:'W-ENDROW', tab, actual: tabMaxDataRow, limit: listEndRow,
@@ -1849,6 +1902,20 @@ const todayISO = options.today
     warnings.push({
       level: 'fatal', code: 'W-FORMULA', tab: f,
       message: `${f} (column ${letterOf(f)}) contains ${n} spreadsheet formula-error cell${n === 1 ? '' : 's'} (e.g. #VALUE!). These are not valid values and silently corrupt counts, so the affected KPIs / metrics are untrustworthy. In Excel, fix the formula errors (e.g. a referenced sheet such as SubmittalLog may be missing or broken), then force a full recalculation (Ctrl+Alt+F9) and save the file so values are stored; re-open here.`
+    });
+  }
+
+  // --- I-119: formula cells with an empty cache are unknown, not intentional blanks ---
+  // The reader retains the formula/cache distinction; the dashboard must not turn a
+  // missing cached result into a valid blank value. One warning per field keeps the
+  // 136-cell case readable while still exposing the exact count.
+  for(const f of fieldOrder){
+    if(!CACHE_WARN_FIELDS.has(f)) continue;
+    const n = cacheEmptyCounts[f];
+    if(!n) continue;
+    warnings.push({
+      level: 'warn', code: 'W-FORMULACACHE', tab: f,
+      message: `${f} (column ${letterOf(f)}) has ${n} formula cell${n === 1 ? '' : 's'} with an empty cached result. The dashboard leaves those cells unknown instead of treating them as blank. Open the workbook in Excel, force a full recalculation (Ctrl+Alt+F9), save it so the calculated values are stored, then reopen it here.`
     });
   }
 
@@ -1970,7 +2037,7 @@ const todayISO = options.today
   const completenessGroup = new Set(['V-17','V-18','V-19','V-20','V-21','V-22','V-23','V-24','V-25','V-26','V-27']);
 
   return {
-    meta: { generatedAt: new Date().toISOString(), workbookName: options.workbookName || '', today: todayISO, projectStartDate, listEndRow, projectTitle, dashboardTitle },
+    meta: { generatedAt: new Date().toISOString(), workbookName: options.workbookName || '', today: todayISO, projectStartDate, listEndRow, projectTitle, dashboardTitle, formulaCacheEmpty: (workbook.formulaCacheEmpty || []).length },
     contract: { columnMap, fieldOrder, reviewRules, errorBlock, noListYetDisciplines, lookups },
     tabs: { available, noListYet, excluded },
     records, issues, warnings, completenessGroup: [...completenessGroup],
@@ -1979,6 +2046,7 @@ const todayISO = options.today
 
 
 /* ===== render.mjs ===== */
+// Revision 1.14 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120/I-172 — cache-empty status is shown as unavailable; Pending Review reads SUR; approval is a separate dimension; exportTheme() drives S-curve, matrix and canvas colors.
 // Revision 1.13 | 2026-12-01 | AWS Quick (AI) | I-173 - the welcome load() phases (Reading/Checking/Building) could
 // resolve within one tick for a small/already-parsed workbook, so the phase list flashed by invisibly before
 // the 10s success hold. common welcome 1.4.3 adds a phaseMinMs floor enforced inside report(); this handler
@@ -2031,12 +2099,35 @@ const PALETTE = ['#1E88E5','#2E7D32','#F9A825','#C62828','#64748B','#7E57C2','#2
 // paint (rare) fall back to the literal tables so nothing renders unstyled.
 const CHART_KEY_TO_VAR = { blue:'blue', green:'green', amber:'amber', red:'red', navy:'navy', slate:'slate',
   grey:'status-neutral-fg', blueGrey:'status-neutral2-fg', purple:'status-purple-fg',
-  accent:'accent', text:'text', text2:'text2', error:'error-fg' };
+  accent:'accent', text:'text', text2:'text2', line:'line', border:'border', error:'error-fg' };
 function CHART(key){
   try{
     const v = getComputedStyle(document.body).getPropertyValue('--'+(CHART_KEY_TO_VAR[key]||key)).trim();
     return v || COLORS[key];
   }catch(e){ return COLORS[key]; }
+}
+// One resolver for every exported image. SVG-to-canvas cannot resolve CSS custom
+// properties, so the path must snapshot the active theme before it paints.
+function exportTheme(){
+  const get = (name, fallback) => {
+    try { return getComputedStyle(document.body).getPropertyValue(name).trim() || fallback; }
+    catch(e){ return fallback; }
+  };
+  return {
+    surface: get('--surface', '#fff'),
+    bg: get('--bg', '#F6F8FA'),
+    subBg: get('--ds-sub-bg', '#F2F6FB'),
+    zebra: get('--ds-zebra', '#F9FBFD'),
+    line: get('--line', '#D8E0EA'),
+    border: get('--border', '#D8E0EA'),
+    text: get('--text', '#2B3440'),
+    text2: get('--text2', '#48525F'),
+    muted: get('--muted', '#6b7785'),
+    theadBg: get('--thead-bg', get('--navy', '#0F2D52')),
+    theadFg: get('--thead-fg', get('--on-fill', '#fff')),
+    warnBg: get('--warn-bg', '#FFF9C4'),
+    warnFg: get('--warn-fg', '#7a5b12'),
+  };
 }
 function CHART_SERIES(i){
   try{
@@ -2055,7 +2146,7 @@ const KPI_TIP_META = {
   'Approved w/ Comments': ['Documents approved with comments.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is AWC.'],
   'Rejected (REJ)': ['Documents rejected at review.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is REJ.'],
   'Not Approved (NAP)': ['Documents marked not approved.', 'Latest Approval Status (Y), U', 'Count active submitted documents whose approval category is NAP.'],
-  'Pending Review': ['Submitted documents awaiting an approval outcome.', 'Actual 1st Issue Date (U), Y', 'Count active documents in the Submitted – Pending Review category.'],
+  'Pending Review': ['Submitted documents currently under review.', 'Submission Status (W)', 'Count active documents whose Submission Status is SUR, regardless of Latest Approval Status.'],
   'Not Submitted': ['Active documents with no first issue date.', 'Actual 1st Issue Date (U)', 'Count active documents with blank U and no approval category.'],
   'Record Error': ['Active documents with inconsistent submission or approval data.', 'U, Y, approval classifier', 'Count active documents in the Record Error category.'],
   'Overdue – 1st Sub': ['First submission past its due date.', 'Forecast (T), Planned (S), Actual (U)', 'Count active documents with due ≤ today and blank U. T falls back to S.'],
@@ -2200,8 +2291,11 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .toolbar .tool-actions{margin-left:auto;display:flex;gap:var(--tool-gap);align-items:center;flex-wrap:wrap}
 .toolbar.matrix-tools{padding:var(--tool-pad);margin-bottom:0}
 .toolbar.overdue-tools{padding:var(--tool-pad);margin-bottom:0}
+.toolbar.document-tools{padding:var(--tool-pad);margin-bottom:0}
 .overdue-tools .cnt{margin-left:0}
+.document-tools .cnt{margin-left:0}
 .overdue-card.c-card{border:0;padding:0}
+.document-card.c-card{border:0;padding:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .panel-head h2{margin:0}
 .panel-head h3{margin:0;font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;color:var(--accent)}
@@ -2227,7 +2321,7 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .help-modal .body code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:calc(var(--fs-body) * var(--font-scale))}
 .help-modal .body .def{background:var(--bg);border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
 .help{font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--btn-h);padding:7px 14px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;border:1px solid transparent;border-radius:6px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{filter:brightness(.97)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn-primary{background:var(--btn-bg);color:var(--on-fill);border-color:var(--btn-bg)}
@@ -2529,7 +2623,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table td.ds-pinned{position:sticky;background:var(--surface)}
 /* Pinned HEADER cells must keep the navy header fill, not a white one — otherwise the
    inherited white header text (th{color:#fff}) becomes white-on-white (MDL I-105). */
-.ds-table th.ds-pinned{position:sticky;background:var(--navy)}
+.ds-table th.ds-pinned{position:sticky;background:var(--thead-bg,var(--navy));color:var(--thead-fg,var(--on-fill))}
 .ds-table td.ds-pinned{z-index:1}
 .ds-table thead th.ds-pinned{z-index:4}
 .ds-table td.ds-pinned{box-shadow:1px 0 0 var(--border)}
@@ -2763,7 +2857,7 @@ function curveChart(p, from, to, forExport, plotW){
     else g+=`<line x1="${lx}" y1="${legendBottom-8-dy}" x2="${lx+18}" y2="${legendBottom-8-dy}" stroke="${e.c}" stroke-width="2.5"${e.dash?` stroke-dasharray="${e.dash}"`:''}/><text x="${lx+24}" y="${legendBottom-4-dy}" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">${e.lab}</text>`;
   });
   ticks.vals.forEach(v=>{ const y=Y(v);
-    g+=`<line x1="0" y1="${y.toFixed(1)}" x2="${pw.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#EAEFF5" stroke-width="1"/>`; });
+    g+=`<line x1="0" y1="${y.toFixed(1)}" x2="${pw.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${CHART('line')}" stroke-width="1"/>`; });
   if(dual){
     const rTicks=curveNiceTicks(maxBarY);
     rTicks.vals.forEach(v=>{ const y=Yb(v);
@@ -2788,11 +2882,11 @@ function curveChart(p, from, to, forExport, plotW){
     g+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''} points="${pts.map(i=>`${Xc(i).toFixed(1)},${Y(p[k][i]||0).toFixed(1)}`).join(' ')}"/>`;
     pts.forEach(i=>{ const v=p[k][i]||0; g+=`<circle cx="${Xc(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="${c}"><title>${lab} ${monthLabel(p.months[i])}: ${v}</title></circle>`; });
   });
-  g+=`<line x1="0" y1="${T+PH}" x2="${pw.toFixed(1)}" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/><line x1="0" y1="${T}" x2="0" y2="${T+PH}" stroke="#C9D4E0" stroke-width="1"/>`;
+  g+=`<line x1="0" y1="${T+PH}" x2="${pw.toFixed(1)}" y2="${T+PH}" stroke="${CHART('border')}" stroke-width="1"/><line x1="0" y1="${T}" x2="0" y2="${T+PH}" stroke="${CHART('border')}" stroke-width="1"/>`;
   if(typeof p.projStartIdx==='number' && p.projStartIdx>=from && p.projStartIdx<=to){ const x=Xc(p.projStartIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#C62828" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('error')}">Start</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="${CHART('red')}" stroke-width="1.5" stroke-dasharray="5,3"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('error')}">Start</text>`; }
   if(typeof p.asofIdx==='number' && p.asofIdx>=from && p.asofIdx<=to){ const x=Xc(p.asofIdx), lx=Math.max(28,Math.min(pw-28,x));
-    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="#B8C2CC" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">Today</text>`; }
+    g+=`<line x1="${x.toFixed(1)}" y1="${T-CURVE_REF_BAND_H}" x2="${x.toFixed(1)}" y2="${T+PH}" stroke="${CHART('grey')}" stroke-width="1.5" stroke-dasharray="2,2"/><text x="${lx.toFixed(1)}" y="${T-5}" text-anchor="middle" ${CURVE_FF} font-size="12" fill="${CHART('text2')}">Today</text>`; }
   const points=idx.map(i=>({cx:Xc(i),month:monthLabel(p.months[i]),p:p.pNew[i]||0,f:p.fNew[i]||0,a:p.aNew[i]||0,pc:p.pCum[i]||0,fc:p.fCum[i]||0,ac:p.aCum[i]||0}));
   const svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Issue Progress chart, ${mode} scale">${defs}${g}</svg>`;
   return {svg,W,H,pw,PH,T,gw,mode,dual,ticks,points,legendRows,yticks:ticks.vals.map(v=>({v,y:Y(v)})),refBand:CURVE_REF_BAND_H};
@@ -2803,7 +2897,7 @@ function svgToBlob(svgEl, cb){
   const url = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
   const img = new Image();
   img.onload = ()=>{ const c=document.createElement('canvas'),scale=2; c.width=img.width*scale; c.height=img.height*scale;
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d'); ctx.fillStyle=exportTheme().surface; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
     c.toBlob(b=>cb(b),'image/png'); };
   img.onerror = ()=>cb(null); img.src = url;
 }
@@ -2879,8 +2973,10 @@ if (typeof document !== 'undefined' && !toastKeydownBound) {
 
 function statusColor(name){
   return ({APP:CHART('green'),AWC:CHART('amber'),REJ:CHART('red'),NAP:CHART('slate'),'Not Available':CHART('grey'),
-           'Submitted – Pending Review':CHART('blue'),'Submitted – Status Unavailable':CHART('grey'),
-           'Not Submitted':CHART('blueGrey'),'Record Error':CHART('purple'),
+           'No Approval':CHART('grey'),'Status Unavailable':CHART('grey'),'Submitted – Status Unavailable':CHART('grey'),
+           'Under Review':CHART('blue'),'Returned for Revision':CHART('amber'),'Not for Submission':CHART('grey'),
+           'No Status':CHART('blueGrey'),'Not Submitted':CHART('blueGrey'),'Record Error':CHART('purple'),
+           'Submitted – Pending Review':CHART('blue'),
            YES:CHART('green'),NO:CHART('slate'),
            'On track':CHART('green'),'At risk':CHART('amber'),
            'Overdue – 1st':CHART('red'),'Overdue – Resub':CHART('red'),'Overdue – Client':CHART('red')})[name] || CHART('blue');
@@ -2906,12 +3002,13 @@ function deriveView(model, state){
 
   // KPIs
   const cnt = p => active.filter(p).length;
-  // I-78: approval-derived KPIs come from the single approvalCategory classifier (I-77) — the
-  // submission gate (Actual 1st Issue Date) takes precedence over Latest Approval Status, so the
-  // four approval KPIs count Case 3 only; three new cards surface Pending Review / Not Submitted /
-  // Record Error. The submission gate treats a date formula-error as present.
+  // I-120: Pending Review is a Submission Status dimension (W = SUR). Approval KPIs
+  // remain approval-only and are gated by Actual 1st Issue Date; the two dimensions
+  // may overlap, so their counts must not be summed as if they were exclusive.
   const catCount = {};
   active.forEach(r => { const c = approvalCategory(r); catCount[c] = (catCount[c]||0)+1; });
+  const subCount = {};
+  active.forEach(r => { const c = submissionCategory(r); subCount[c] = (subCount[c]||0)+1; });
   const isSubmitted = r => (r.fields['Actual 1st Issue Date']||'')!=='' || !!(r.fieldErrors && r.fieldErrors.has('Actual 1st Issue Date'));
   const kpis = {
     totalPlanned: active.length,
@@ -2920,7 +3017,7 @@ function deriveView(model, state){
     approvedAWC: catCount['AWC']||0,
     rejected: catCount['REJ']||0,
     notApproved: catCount['NAP']||0,
-    pendingReview: catCount['Submitted – Pending Review']||0,
+    pendingReview: subCount['Under Review']||0,
     notSubmitted: catCount['Not Submitted']||0,
     recordError: catCount['Record Error']||0,
     asBuiltYes: cnt(r=>r.fields['As-Built']==='YES'),
@@ -3666,7 +3763,8 @@ const HELP = {
 <ul>
 <li><strong>Total Planned</strong> — number of active documents.</li>
 <li><strong>Submitted</strong> — active documents with a value in <em>Actual 1st Issue Date</em> (col U); a spreadsheet formula-error in that cell counts as submitted.</li>
-<li><strong>Approved (APP) / Approved w/ Comments (AWC) / Rejected (REJ) / Not Approved (NAP)</strong> — derived from the single approval classifier, which gates on <em>Actual 1st Issue Date</em> (col U) over <em>Latest Approval Status</em> (col Y): these four count only documents that are BOTH submitted and carry the matching approval code (Case 3). The classifier also produces three further cards: <strong>Pending Review</strong> (submitted, no approval status yet), <strong>Not Submitted</strong> (no Actual 1st Issue Date and no approval), and <strong>Record Error</strong> (an approval status present without a submission date, or an unrecognized status code — the record must be corrected first).</li>
+<li><strong>Approved (APP) / Approved w/ Comments (AWC) / Rejected (REJ) / Not Approved (NAP)</strong> — derived from <em>Latest Approval Status</em> (col Y), gated on <em>Actual 1st Issue Date</em> (col U): these four count only documents that are BOTH submitted and carry the matching approval code. Approval is independent of <em>Submission Status</em> (col W), so a document can be both Under Review and Approved. The classifier also produces <strong>Not Submitted</strong> (no Actual 1st Issue Date), and <strong>Record Error</strong> (an approval status present without a submission date, or an unrecognized status code — the record must be corrected first).</li>
+<li><strong>Pending Review</strong> — active documents whose <em>Submission Status</em> (col W) is SUR, regardless of <em>Latest Approval Status</em>.</li>
 <li><strong>Overdue – 1st Sub / Resub / Client</strong> — the three overdue counts (same rules as Panel 5).</li>
 <li><strong>As-Built Required (YES) / Vendor Data (YES)</strong> — active documents where <em>As-Built</em> (col P) / <em>Vendor Data</em> (col R) is "YES" (a requirement / by-vendor flag, not a submission status).</li>
 <li><strong>Active Disciplines</strong> — the number of different <em>UESH Discipline</em> (col C) values.</li>
@@ -3713,7 +3811,7 @@ const HELP = {
 <h4>How it is worked out</h4>
 <ul>
 <li>Pick a category from the dropdown (Discipline, Stage, Authority, Approval, Doc Type, or a data-quality breakdown) — the chart shows how many documents fall in each value.</li>
-<li>The <strong>Approval</strong> chart shows the full approval split, gated on <em>Actual 1st Issue Date</em> (col U): APP, AWC, REJ, NAP (only when submitted), plus <em>Submitted – Pending Review</em>, <em>Submitted – Status Unavailable</em>, <em>Not Submitted</em>, and <em>Record Error</em> (an approval status present without a submission date, or an unrecognized status code).</li>
+<li>The <strong>Approval</strong> chart shows the approval dimension only, gated on <em>Actual 1st Issue Date</em> (col U): APP, AWC, REJ, NAP (only when submitted), plus <em>No Approval</em>, <em>Status Unavailable</em>, <em>Not Submitted</em>, and <em>Record Error</em>. It does not use <em>Submission Status</em> (col W); Pending Review is a separate submission measure.</li>
 <li>The <strong>Schedule Variance</strong> chart splits documents into On track, At risk, and the three Overdue groups.</li>
 <li>Switch <strong>Bar / Pie</strong>; if a category has more than 12 values the chart stays a bar.</li>
 <li><strong>⤓ PNG / ⧉ Copy</strong> the chart shown.</li>
@@ -3942,17 +4040,17 @@ function matrixReportHTML(matrix){
   }).join('');
   const tot = matrix.reduce((a,m)=>{ a.Planned+=m.Planned; a.Submitted+=m.Submitted; a.PlanMo+=m.PlanMo; a.FcastMo+=m.FcastMo; a.ActualMo+=m.ActualMo; a.Approved+=m.Approved; a.AWC+=m.AWC; a.REJ+=m.REJ; a.NAP+=m.NAP; a.ov1+=m.ov1; a.ov2+=m.ov2; a.ov3+=m.ov3; return a; }, {Planned:0,Submitted:0,PlanMo:0,FcastMo:0,ActualMo:0,Approved:0,AWC:0,REJ:0,NAP:0,ov1:0,ov2:0,ov3:0});
   const tfoot = `<tfoot><tr><td>TOTAL</td><td>${tot.Planned}</td><td>${subFmt(tot.Submitted)}</td><td${tint}>${tot.PlanMo}</td><td${tint}>${tot.FcastMo}</td><td${tint}>${tot.ActualMo}</td><td>${tot.Approved}</td><td>${tot.AWC}</td><td>${tot.REJ}</td><td>${tot.NAP}</td><td>${tot.ov1}</td><td>${tot.ov2}</td><td>${tot.ov3}</td><td></td></tr></tfoot>`;
-  const tvar = (name, fallback) => { try { return getComputedStyle(document.body).getPropertyValue(name).trim() || fallback; } catch { return fallback; } };
-  const cSurface = tvar('--surface','#fff'), cNavy = tvar('--navy','#0F2D52'), cLine = tvar('--line','#d8e0ea');
-  const cZebra = tvar('--ds-zebra','#F9FBFD'), cBg = tvar('--bg','#F6F8FA'), cSub = tvar('--ds-sub-bg','#F2F6FB'), cMuted = tvar('--muted','#6b7785');
+  const et = exportTheme();
+  const cSurface = et.surface, cNavy = et.theadBg, cLine = et.line;
+  const cZebra = et.zebra, cBg = et.bg, cSub = et.subBg, cMuted = et.muted;
   const css = `.matrix{width:100%;border-collapse:collapse;font-size:12px;background:${cSurface}}
     .matrix th,.matrix td{border-bottom:1px solid ${cLine};padding:4px 8px;text-align:center;white-space:nowrap}
-    .ds-table thead th{background:${cNavy};color:#fff;font-weight:600}
+    .ds-table thead th{background:${cNavy};color:${et.theadFg};font-weight:600}
     .matrix th:first-child,.matrix td:first-child{text-align:left}
-    .matrix thead tr.group th{background:${cNavy};color:#fff;font-weight:700}
-    .matrix thead tr.group th.tint{background:#FFF9C4;color:#7a5b12}
-    .matrix th.tint{background:#FFF9C4;color:#7a5b12}
-    .matrix td.col-tint{background:#FFF9C4}
+    .matrix thead tr.group th{background:${cNavy};color:${et.theadFg};font-weight:700}
+    .matrix thead tr.group th.tint{background:${et.warnBg};color:${et.warnFg}}
+    .matrix th.tint{background:${et.warnBg};color:${et.warnFg}}
+    .matrix td.col-tint{background:${et.warnBg}}
     .matrix tfoot td{background:${cBg};font-weight:700;border-top:2px solid ${cNavy}}
     .matrix tbody tr:nth-child(even){background:${cZebra}}
     .matrix tbody tr.sub{background:${cSub}}
@@ -4089,7 +4187,7 @@ function cfToggle(o){
 // ---------- windowed rendering (I-96, spec §7.2.8) ----------
 // Renders only the visible window plus `overscan` rows, with spacer rows above and
 // below so the scrollbar still represents the FULL list. The control row keeps
-// reporting the full count (§4.3 contract); sorting, filtering, search and 
+// reporting the full count (§4.3 contract); sorting, filtering, search and file output
 // keep reading the full array — windowing is a rendering detail and never enters
 // the data layer.
 const WINDOW_THRESHOLD = 500;          // D39: windowing engages above 500 rows
@@ -4846,6 +4944,7 @@ function curveExportMarkup(st){
   const p=st.progress, cols=[]; for(let i=scurveWin.from;i<=scurveWin.to;i++) cols.push(i);
   const W=curvePlotWidth(st, cols.length);
   const g=curveChart(p,scurveWin.from,scurveWin.to,true,W);
+  const et=exportTheme();
   let chart=g.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
   let fontUi='sans-serif';
   try{ const cs=getComputedStyle(document.body);
@@ -4853,20 +4952,18 @@ function curveExportMarkup(st){
     fontUi=cs.getPropertyValue('--font-ui').trim()||fontUi;
   }catch(e){ ['blue','amber','green'].forEach(n=>{ chart=chart.split(`var(--${n})`).join(COLORS[n]); }); }
   chart=chart.split('var(--font-ui)').join(fontUi);
-  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="${fontUi}" font-size="${FS_TICK}" fill="#6b7785">${curveTickText(t.v)}</text>`).join('');
+  const yTicks=g.yticks.map(t=>`<text x="-8" y="${(t.y+4).toFixed(1)}" text-anchor="end" font-family="${fontUi}" font-size="${FS_TICK}" fill="${et.muted}">${curveTickText(t.v)}</text>`).join('');
   const rowH=20, headH=24, tableH=headH+6*rowH;
-  let tableGap=10, headFill='#0F2D52', headFg='#fff';
+  let tableGap=10;
   try{ const cs=getComputedStyle(document.body);
     tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))||tableGap;
-    headFill=cs.getPropertyValue('--thead-bg').trim()||cs.getPropertyValue('--navy').trim()||headFill;
-    headFg=cs.getPropertyValue('--thead-fg').trim()||headFg;
   }catch(e){}
   const tableY=g.H+tableGap, H=tableY+tableH;
   const gutter=CURVE_GUTTER_W, right=CURVE_RIGHT_W, cw=g.pw/Math.max(1,cols.length), sx=gutter+cols.length*cw;
-  let t=`<rect x="0" y="${tableY}" width="${W}" height="${tableH}" fill="#fff"/>`;
+  let t=`<rect x="0" y="${tableY}" width="${W}" height="${tableH}" fill="${et.surface}"/>`;
   const cell=(x,y,w,h,text,align,header)=>{
-    t+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" fill="${header?headFill:'#fff'}" stroke="#D8E0EA" stroke-width="1"/>`;
-    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="${fontUi}" font-size="${FS_TICK}" fill="${header?headFg:'#2B3440'}">${text}</text>`;
+    t+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" fill="${header?et.theadBg:et.surface}" stroke="${et.line}" stroke-width="1"/>`;
+    t+=`<text x="${(align==='right'?x+w-5:x+5).toFixed(1)}" y="${y+h-5}" text-anchor="${align==='right'?'end':'start'}" font-family="${fontUi}" font-size="${FS_TICK}" fill="${header?et.theadFg:et.text}">${text}</text>`;
   };
   cell(0,tableY,gutter,headH,'Reporting Month','left',true);
   cols.forEach((i,j)=>cell(gutter+j*cw,tableY,cw,headH,monthLabel(p.months[i]),'right',true));
@@ -4877,13 +4974,13 @@ function curveExportMarkup(st){
     cols.forEach((i,j)=>cell(gutter+j*cw,y,cw,rowH,String(p[k][i]||0),'right',false));
     cell(sx,y,right,rowH,'','left',false);
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 ${W+60} ${H}" width="${W+60}" height="${H}"><rect x="-60" y="0" width="${W+60}" height="${H}" fill="#fff"/>${chart}${yTicks}${t}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 ${W+60} ${H}" width="${W+60}" height="${H}"><rect x="-60" y="0" width="${W+60}" height="${H}" fill="${et.surface}"/>${chart}${yTicks}${t}</svg>`;
 }
 function curveSVGToBlob(markup, cb){
   const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup);
   const img=new Image();
   img.onload=()=>{ const c=document.createElement('canvas'),scale=2; c.width=img.width*scale; c.height=img.height*scale;
-    const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
+    const ctx=c.getContext('2d'); ctx.fillStyle=exportTheme().surface; ctx.fillRect(0,0,c.width,c.height); ctx.scale(scale,scale); ctx.drawImage(img,0,0);
     c.toBlob(b=>cb(b),'image/png'); };
   img.onerror=()=>cb(null); img.src=url;
 }
@@ -5353,8 +5450,8 @@ function renderDetail(panel, recs, model, state, rerender){
     ...cols.map(c=>({key:c, label:c, sortable:true, type:'text'}))
   ];
   const detailGet = (r,key)=> key==='__src' ? r.sourceTab : key==='__active' ? (r.isActive?'Yes':'No') : (r.fields[key]);
-  // No in-panel column filters (removed 2026-10-20): the Document Detail Table shows every
-  // active document, scoped only by the global Discipline/Stage chips (top bar).
+  // Rows are scoped only by the global Discipline/Stage chips; the panel-local tool row carries
+  // pagination, count, CSV and the column-visibility chooser (§4.3 / rev 1.124).
   // restore persisted sort (§7.2.6)
   const sp = getPref('detail_sort','');
   if(/^(-?1)\|/.test(sp)){ const [d,c]=sp.split('|'); if(detailCols.some(x=>x.key===c)) state.sort={col:c, dir:Number(d)}; }
@@ -5364,12 +5461,15 @@ function renderDetail(panel, recs, model, state, rerender){
   const detailCell = (c, r) => {
     if(c.key === '__src') return esc(r.sourceTab);
     if(c.key === '__active') return `<span class="${r.isActive?'act':'ina'}">${r.isActive?'Y':'N'}</span>`;
-    if(c.key === 'Latest Approval Status'){   // I-80: show the derived approval category, not just the raw code
+    if(c.key === 'Latest Approval Status'){   // I-80 / I-120: approval dimension only
       const cat = approvalCategory(r);
-      const m = {'APP':'p-app','AWC':'p-awc','REJ':'p-rej','NAP':'p-nap','Submitted – Pending Review':'p-pend','Submitted – Status Unavailable':'p-unav','Not Submitted':'p-nsub','Record Error':'p-rerr'};
+      const m = {'APP':'p-app','AWC':'p-awc','REJ':'p-rej','NAP':'p-nap','No Approval':'p-pend','Status Unavailable':'p-unav','Submitted – Status Unavailable':'p-unav','Not Submitted':'p-nsub','Record Error':'p-rerr'};
       const cls = m[cat] || '';
       const label = ['APP','AWC','REJ','NAP'].includes(cat) ? (r.fields['Latest Approval Status']||'') : cat;
       return { html: esc(label), cls };
+    }
+    if(r.fieldCacheEmpty && r.fieldCacheEmpty.has(c.key)){
+      return { html: '<span title="Formula result is not cached">Cache empty</span>', cls: 'p-unav' };
     }
     const val = r.fields[c.key]; const cls = statusPill(c.key, val); return { html: esc(val), cls };
   };
@@ -5380,42 +5480,65 @@ function renderDetail(panel, recs, model, state, rerender){
   const detailEmpty = () => `<tr><td class="empty" colspan="${grid.visible().length}">No documents to display.</td></tr>`;
   let rows = recs;
   if(state.sort.col){ rows = dsSorted(rows, detailCols, state.sort, detailGet); }
-  const setCnt = () => { const c = panel.querySelector('#dCnt'); if(c) c.textContent = (rows.length<recs.length) ? `${rows.length} of ${recs.length} docs` : `${rows.length} docs`; };
-  const paintBody = () => { const tb = panel.querySelector('tbody'); if(tb) tb.innerHTML = rows.length ? rows.map(detailRowHTML).join('') : detailEmpty(); };
-  const renderBody = () => { if(win && win.enabled) win.redraw(); else paintBody(); setCnt(); };
+  // §4.3 — pagination takes precedence over windowing for large bounded tables.
+  const PAGE_SIZE = 200;
+  let page = 1;
+  const pageCount = () => Math.max(1, Math.ceil(rows.length/PAGE_SIZE));
+  const pageRows = () => rows.slice((page-1)*PAGE_SIZE, page*PAGE_SIZE);
+  const countText = () => {
+    const pc = pageCount(), base = rows.length<recs.length ? `${rows.length} of ${recs.length} docs` : `${rows.length} docs`;
+    return pc>1 ? `${base} · Page ${page} / ${pc}` : base;
+  };
+  const setCnt = () => { const c = panel.querySelector('#dCnt'); if(c) c.textContent = countText(); };
+  const paintBody = () => { const tb = panel.querySelector('tbody'); if(tb) tb.innerHTML = rows.length ? pageRows().map(detailRowHTML).join('') : detailEmpty(); };
   // §7.2.15 — the fragment's header row carries the gutter CELL as well as the gutter column, so the
   // fragment's column count matches its <colgroup> and the navy runs the full card width. aria-hidden:
   // it reserves the scrollbar, it is not a column.
   const detailFragHead = () => detailHeadRow().replace('</tr>', '<th class="ds-gut" aria-hidden="true"></th></tr>');
   // §7.2.15 (4) — ONE column grid: the fragment carries the body's columns plus the .ds-gut gutter.
   const detailFragCols = () => grid.colgroupHTML().replace('</colgroup>', '<col class="ds-gut" style="width:var(--ds-sbw,0px)"></colgroup>');
-  panel.innerHTML=`<div class="panel-head"><h2>Document Detail Table</h2>
-      <div class="head-actions"><button id="dCsv" class="csv btn btn-secondary" title="Download document list as CSV">⤓ CSV</button><span class="cnt" id="dCnt">${rows.length} docs</span></div></div>
-    <div class="splitbox splitcard">`
+  panel.innerHTML=`<div class="panel-head"><h2>Document Detail Table</h2><div class="head-actions"></div></div>
+    <div class="panel-body"><div class="c-card document-card">
+      <div class="toolbar document-tools">
+        <div class="tool-filters">
+          <button type="button" class="pg btn btn-secondary" data-dpage="prev" title="Previous page" aria-label="Previous document page">Previous</button>
+          <label class="lbl">Page:<select class="inter-sel" id="dPage" title="Jump to a document page" aria-label="Jump to a document page"></select></label>
+          <button type="button" class="pg btn btn-secondary" data-dpage="next" title="Next page" aria-label="Next document page">Next</button>
+          <span class="cnt" id="dCnt">${countText()}</span>
+        </div>
+        <div class="tool-actions"><button id="dCsv" class="csv btn btn-secondary" title="Download all documents as CSV">⤓ CSV</button></div>
+      </div>
+      <div class="splitbox splitcard">`
     + `<div class="vheadwrap"><table class="ds-table vheadtab" id="dHead"><caption class="sr-only">Document Detail Table — column headers.</caption>${detailFragCols()}<thead>${detailFragHead()}</thead></table></div>`
     + `<div class="tableScroll"><table class="ds-table"><caption class="sr-only">Document Detail Table — one row per document: Source Tab and Active identify the record, followed by the ${cols.length} contract fields.</caption>${grid.colgroupHTML()}<tbody>
-    ${rows.length?rows.map(detailRowHTML).join(''):detailEmpty()}
+    ${rows.length?pageRows().map(detailRowHTML).join(''):detailEmpty()}
     </tbody></table></div>`
-    + `</div>`;
-  setCnt();
+    + `</div></div></div>`;
   const sc = panel.querySelector('.tableScroll');
   const dHead = panel.querySelector('#dHead');
-  // L3 windowing (I-96): only the visible window is drawn; the count stays the full one
-  const win = makeWindow(sc, {
-    rowHeight: 40, overscan: 8, total: () => rows.length,
-    render: (s, e) => rows.slice(s, e).map(detailRowHTML).join(''),
-    full: () => rows.length ? rows.map(detailRowHTML).join('') : detailEmpty()
-  });
-  // I-116 — the sort buttons now live in the HEADER FRAGMENT, so that is what the handler binds to.
-  wireSort(dHead, detailCols, state.sort, ()=>{ rows = dsSorted(rows, detailCols, state.sort, detailGet); renderBody(); }, 'detail_sort', detailFragHead);
-  // No in-panel column filters on this panel (removed 2026-10-20); the column-visibility
-  // chooser below is the only popover here.
-  panel.querySelector('.head-actions');
-  // L3 grid (I-95): chooser + resize; grips are re-attached whenever the header is rebuilt
-  // I-116 — the header lives in its own table, so the resizer is given BOTH halves: grips attach in
-  // the fragment, and every width is written to both colgroups.
+  const csvBtn = panel.querySelector('#dCsv');
+  const prevBtn = panel.querySelector('[data-dpage="prev"]');
+  const nextBtn = panel.querySelector('[data-dpage="next"]');
+  const pageSel = panel.querySelector('#dPage');
+  const paint = ()=>{
+    const pc = pageCount();
+    if(page>pc) page=pc;
+    paintBody(); setCnt();
+    csvBtn.hidden = !rows.length;
+    prevBtn.hidden = nextBtn.hidden = pageSel.hidden = pc<=1;
+    prevBtn.disabled = page<=1;
+    nextBtn.disabled = page>=pc;
+    pageSel.innerHTML = Array.from({length:pc},(_,i)=>`<option value="${i+1}"${i+1===page?' selected':''}>${i+1} / ${pc}</option>`).join('');
+  };
+  prevBtn.onclick = ()=>{ page=Math.max(1,page-1); paint(); };
+  nextBtn.onclick = ()=>{ page=Math.min(pageCount(),page+1); paint(); };
+  pageSel.onchange = ()=>{ page=Math.max(1,Math.min(pageCount(),Number(pageSel.value)||1)); paint(); };
+  // I-116 — the sort buttons live in the HEADER FRAGMENT, so that is what the handler binds to.
+  wireSort(dHead, detailCols, state.sort, ()=>{ rows = dsSorted(rows, detailCols, state.sort, detailGet); page=1; paint(); }, 'detail_sort', detailFragHead);
+  // L3 grid (I-95): chooser + resize. The chooser is a layout control, so it sits in tool-actions.
+  // I-116 — the header lives in its own table, so the resizer is given BOTH halves.
   const dResize = grid.resizer(sc.querySelector('table'), dHead);
-  grid.chooser(panel.querySelector('.head-actions'));
+  grid.chooser(panel.querySelector('.tool-actions'));
   grid.refresh = () => {
     const t = sc.querySelector('table');
     const cg = t.querySelector('colgroup'); if(cg) cg.innerHTML = grid.colgroupHTML().replace(/^<colgroup>|<\/colgroup>$/g, '');
@@ -5424,14 +5547,15 @@ function renderDetail(panel, recs, model, state, rerender){
       const th = dHead.querySelector('thead'); if(th) th.innerHTML = detailFragHead();
     }
     dResize.addGrips();
-    renderBody();
+    paint();
   };
   // §18 split-header contract (3, 5) — width pin + gutter + horizontal lock-step, shared helper.
   // This is the UNAVOIDABLE case of §7.2.15 invariant 5: 27 columns at a 60 px floor need 1620 px
   // against a 1216 px panel, so the scrollbar stays and lock-step is what the invariant requires.
   wireSplitHeader(panel, '#dHead', '.tableScroll');
-  // §7.2.10 — parity: the CSV MUST read the same sorted array the renderer used
-  panel.querySelector('#dCsv').onclick=()=>{ if(!rows.length){ toast('Nothing to export','info'); return; } downloadCSV(xp('document_list')+'.csv', docsCSV(model, rows)); toast('CSV downloaded','success'); };
+  // §7.2.10 — parity: the CSV MUST cover the full sorted set, not the current page.
+  csvBtn.onclick=()=>{ if(!rows.length){ toast('Nothing to export','info'); return; } downloadCSV(xp('document_list')+'.csv', docsCSV(model, rows)); toast('CSV downloaded','success'); };
+  paint();
 }
 function statusPill(field, val){
   if(field==='Latest Approval Status'){ return ({APP:'p-app',AWC:'p-awc',REJ:'p-rej',NAP:'p-nap'})[val]||''; }

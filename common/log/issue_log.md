@@ -2,6 +2,9 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.16 | 2026-12-04 | CodeBuddy (AI) | **C-15 resolved.** Welcome typography uses the §6 role scale in both adopters. `welcome.css` 1.4.5 maps every text size through `calc(var(--fs-<role>) * var(--font-scale))` and uses direct `--font-ui` / `--font-mono` declarations. Harness 1.70 checks the delivered CSS; common welcome 79 / 0; PPP and MDL rebuilt. Evidence in U027 and PPP TL041. |
+| 1.15 | 2026-12-02 | CodeBuddy (AI) | **C-14 resolved.** Welcome Help, ignored-file Details and slot remove controls use `--font-ui` directly; no `font:inherit` remains. Manifest 1.5.4, welcome 1.4.4. Harness 1.57 and welcome tests 1.4.4 cover the rule. Evidence in U026. |
+| 1.14 | 2026-12-02 | CodeBuddy (AI) | **C-12 and C-13 resolved.** C-12: welcome theme-picker font now uses the shared `--font-ui` stack. C-13: sky and contrast `--welcome-accent` values pass 4.5:1 on `--welcome-left-bg`. Manifest 1.5.3, welcome 1.4.3, tokens 1.4.1. Evidence in U024, U025, PPP TL024 and MDL harness. |
 | 1.13 | 2026-12-01 | CodeBuddy (AI) | **C-11 resolved.** `welcome.mjs` 1.4.3a — `report(i)` now paints a phase and holds it for the full `phaseMinMs` before the host continues. Obs: Reading 301 ms, Checking 365 ms, Building 303 ms. `welcome.test.mjs` 1.4.3 adds a runtime assertion. Evidence in U023 and MDL TL048. |
 | 1.12 | 2026-12-01 | CodeBuddy (AI) | **C-10 resolved.** Welcome brand text, chips, check marks, primary buttons, and overlay now use verified theme text/fill pairs. `welcome.css` 1.3.2 and manifest 1.5.1. Spec rev 1.121. Evidence in U021 and MDL TL047. |
 | 1.11 | 2026-11-30 | CodeBuddy (AI) | **C-09 resolved.** The shared `--font-ui` stack now lives in `common/tokens/tokens.css` 1.4.0. Spec rev 1.120 permits build-time common tokens and makes font scale mandatory for MDL. Evidence in U020. |
@@ -31,11 +34,11 @@ five-section format from AGENTS.md §26.11.
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for `common/` |
 | ID scheme | `C-nn` (shared namespace; keep `common` in cross-references, e.g. `common C-07`) |
-| IDs used | C-01 … C-11 |
-| Next free ID | **C-12** |
+| IDs used | C-01 … C-15 |
+| Next free ID | **C-16** |
 | Format | Canonical (AGENTS.md §26.11) |
 | Related sources | `common/log/update_log.md` (U001–U014) · `common/workplan/Welcome-Page-Workplan.md` · `common/manifest.json` · `Dashboard-UI-Design-Spec.md` §3.7 · `AGENTS.md` §3 and §18.2 |
-| Row count | 11 |
+| Row count | 13 |
 | Recovery note | Reconstructed on 2026-11-28 from update-log and workplan evidence. The file was empty and untracked. No byte-exact backup existed. |
 
 **How to read this log**
@@ -90,9 +93,9 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 | `WONT_IMPLEMENT` ⛔ | 0 | — |
 | `OPEN_PARTIAL` 🟠 | 0 | — |
 | `APPROVED` 🔵 | 0 | — |
-| `RESOLVED` ✅ | 11 | C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11 |
+| `RESOLVED` ✅ | 15 | C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14, C-15 |
 | `ALIGNED` 🔗 | 0 | — |
-| **Total** | **11** | C-01 … C-11 (11 resolved) |
+| **Total** | **15** | C-01 … C-15 (15 resolved) |
 
 ---
 
@@ -100,7 +103,7 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 
 ### 4.1 Pending list
 
-No issue is in progress. The next free ID is C-12.
+No issue is in progress. The next free ID is C-15.
 
 ### 4.2 Closed list
 
@@ -117,6 +120,10 @@ No issue is in progress. The next free ID is C-12.
 | 9 | C-09 | 2026-11-30 | `RESOLVED` ✅ | U020 |
 | 10 | C-10 | 2026-12-01 | `RESOLVED` ✅ | U021, MDL TL047 |
 | 11 | C-11 | 2026-12-01 | `RESOLVED` ✅ | U023, MDL TL048 |
+| 12 | C-12 | 2026-12-02 | `RESOLVED` ✅ | U024, PPP TL024, MDL harness |
+| 13 | C-13 | 2026-12-02 | `RESOLVED` ✅ | U025, PPP TL024, MDL harness |
+| 14 | C-14 | 2026-12-02 | `RESOLVED` ✅ | U026, PPP TL042, MDL TL049 |
+| 15 | C-15 | 2026-12-04 | `RESOLVED` ✅ | U027, harness U047, PPP TL041 |
 
 ---
 
@@ -138,3 +145,7 @@ Canonical fields: `ID | Date | Phase | Severity | Title | Description | Status |
 | **C-09** | 2026-11-30 | W6 | 🟡 Medium | Shared font token has no common home | The spec required every font declaration to resolve `var(--font-ui)`, but `common/tokens/tokens.css` had no font token and MDL kept a local `--font`. | `RESOLVED` ✅ — 2026-11-30 | Common token module revision 1.4.0 | U020 added `--font-ui` to all six theme blocks, the token schema, tests, manifest 1.5.0 and both spec copies. MDL inlines the token into its standalone HTML. |
 | **C-10** | 2026-12-01 | W7 | 🟠 High | Welcome text and fills are too close to their backgrounds | Owner review of MDL contrast found `--navy` text on soft chips and brand text, `--cw-ok-bg` check marks on the guide panel, and `--surface` text on `--navy` overlay in dark themes. | `RESOLVED` ✅ — 2026-12-01 | `welcome.css` 1.3.2 | U021 moved guide colors back to shared theme tokens, changed chips and brand text to `--text`, used `--welcome-left-fg` for check marks and overlay text, and moved primary buttons to `--btn-bg` with `--on-fill`. |
 | **C-11** | 2026-12-01 | W7 | 🟠 High | Welcome load phases can share one hold | Visual check after I-173 showed `Checking the data…` for 67 ms and `Building the dashboard…` for 243 ms. The old `report()` subtracted elapsed time since the previous phase began, so slow host work consumed the next phase's hold. | `RESOLVED` ✅ — 2026-12-01 | `welcome.mjs` 1.4.3a | U023 changed `report(i)` to paint the phase and wait a full `phaseMinMs` before it resolves. `welcome.test.mjs` 1.4.3 checks all three holds. MDL visual check: Reading 301 ms, Checking 365 ms, Building 303 ms. |
+| **C-12** | 2026-12-02 | PPP I-109 | 🟡 Medium | Theme-picker font falls back to browser defaults | `welcome.css` used the invalid `font:600 11.5px inherit` and `font:500 12px inherit` shorthands. Computed styles showed Arial 13.33 px / 400 instead of the shared font stack. | `RESOLVED` ✅ — 2026-12-02 | `welcome.css` 1.3.3, manifest 1.5.2 | U024 split the declarations into `font-family:var(--font-ui)`, `font-size` and `font-weight`. PPP and MDL harness checks 58 confirm the computed button and menu fonts. |
+| **C-13** | 2026-12-02 | PPP I-113 | 🟠 High | Welcome accent heading fails AA in sky and contrast | The new harness token pair check measured 4.38:1 in sky and 3.09:1 in contrast. The schema accepted 3:1, while the spec names `--welcome-accent` a heading colour. | `RESOLVED` ✅ — 2026-12-02 | `tokens.css` 1.4.1, tokens schema 1.4.1, manifest 1.5.3 | U025 set sky `--welcome-accent` to `#0A63B2` (5.03:1) and contrast to `#2F86E8` (5.02:1). The schema minimum is now 4.5:1. Common tokens 179 / 0 and both harness runs pass the new pair. |
+| **C-14** | 2026-12-02 | PPP I-115 | 🟡 Medium | Welcome Help, Details and slot controls fall back to the browser font | Those controls used `font:inherit`, so their computed font was not the shared `--font-ui` stack. | `RESOLVED` ✅ — 2026-12-02 | `welcome.css` 1.4.4, manifest 1.5.4 | U026 replaced every `font:inherit` with explicit `font-family:var(--font-ui)` declarations. Harness 1.57 and welcome tests 1.4.4 confirm the computed fonts. |
+| **C-15** | 2026-12-04 | PPP I-146 | 🟡 Medium | Welcome typography ignores the §6 role scale | All welcome sizes were literals and did not respond to the three-step font-size preference. | `RESOLVED` ✅ — 2026-12-04 | `welcome.css` 1.4.5, manifest 1.5.4 | U027 mapped every welcome text size to a `--fs-*` role through `calc(... * var(--font-scale))` and resolved stacks directly to `--font-ui` / `--font-mono`. Harness 1.70 checks the delivered CSS in both adopters; common welcome tests 79 / 0. |

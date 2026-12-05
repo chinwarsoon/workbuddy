@@ -2,8 +2,32 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "common module manifest",
   "description": "Shared design source for the dashboards. Build-time only (AGENTS.md §3).",
-  "version": "1.5.1",
+  "version": "1.5.5",
   "revisionHistory": [
+    {
+      "revision": "1.5.5",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "welcome -> 1.4.6: the last welcome font-family declarations use --font-ui directly; the --font-mono exception is removed under the strict §6 font rule (PPP I-153)."
+    },
+    {
+      "revision": "1.5.4",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "welcome -> 1.4.4: Help, ignored-file Details and slot remove controls use the shared --font-ui stack directly; the remaining font:inherit shorthands are removed (common C-14)."
+    },
+    {
+      "revision": "1.5.3",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "tokens -> 1.4.1: sky and contrast --welcome-accent values pass 4.5:1 on --welcome-left-bg; schema minimum raised for the welcome accent heading (common C-13)."
+    },
+    {
+      "revision": "1.5.2",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "welcome -> 1.4.3: theme-picker controls use the shared --font-ui stack with explicit size and weight. The invalid `font: ... inherit` shorthand no longer falls back to browser defaults (common C-12)."
+    },
     {
       "revision": "1.5.1",
       "date": "2026-12-01",
@@ -98,7 +122,7 @@
   "modules": [
     {
       "name": "tokens",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "spec": "Dashboard-UI-Design-Spec.md §6 / AGENTS.md §18.4",
       "namespace": null,
       "css": [
@@ -110,7 +134,7 @@
     },
     {
       "name": "welcome",
-      "version": "1.4.2",
+      "version": "1.4.6",
       "spec": "Dashboard-UI-Design-Spec.md §3.7 rev 1.121",
       "namespace": "CommonWelcome",
       "css": [

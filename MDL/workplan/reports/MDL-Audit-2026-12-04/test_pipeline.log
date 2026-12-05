@@ -1,0 +1,133 @@
+1) Column map (Code!A12:C36)
+  PASS 25 fields mapped
+  PASS letters span A–Y
+2) Error block (Code!AI:AL) — 28 rules, valid severities
+  FAIL 28 error codes present got 35
+  PASS V-01..V-28 all present
+  PASS severities only Error/Warning/Info
+  FAIL severity distribution 7 Error / 20 Warning / 1 Info {"Warning":25,"Error":9,"Info":1}
+3) Lookups read at runtime from Code blocks (no hard-coded lists)
+  PASS stage lookup = 19
+  PASS UESH discipline lookup = 20
+  PASS doc type lookup = 63
+  FAIL discipline-code lookup = 20 got 27
+  PASS authority lookup = 6
+  PASS submission-status lookup = 4
+  PASS approval lookup = 4
+  PASS known value present: stage NA
+  PASS known value present: uesh Mech
+  PASS known value present: docType SN
+  PASS known value present: approval APP
+4) Review durations from Code!A9:C11
+  PASS firstClientReview = 20
+  PASS resubmissionDuration = 14
+5) Discipline tab discovery
+  FAIL 10 discipline tabs available ["Project","Construction","BS","CSA","QAQC","ICA","Process","Mech","Piping","Electrical","BIM"]
+  FAIL 10 disciplines with no list yet got 9
+6) Validation sourcing — severity & message from Code!AI:AL
+  PASS every issue severity matches Error block
+  PASS every issue message matches Error block rule text
+7) Green run — consolidated model is non-empty
+  PASS records > 0
+  PASS active records > 0
+  PASS issues > 0
+  PASS KPI totalPlanned equals active count
+  PASS charts.docsByDiscipline non-empty
+7b) KPI split + T‖S fallback (I-01..I-06)
+  PASS deriveView kpis has 3 overdue values
+  PASS overdueFirst uses T‖S fallback (matches recomputed)
+  PASS scheduleVariance split into 5 (On track/At risk/3 overdue)
+8) Contract-driven: lookup value sets equal what is in the workbook
+  PASS independently counted stage codes = 19
+
+RESULT: 27 passed, 5 failed
+9) Interactive filtering (deriveView)
+  FAIL default filter → active count 5058 vs 5127
+  PASS excluded stages excluded by default
+  PASS discipline filter narrows
+  PASS discipline filter only Process
+  FAIL ticking excluded stages has no effect (dataset has no excluded-stage records) 5058 vs 5127
+  PASS empty selection → zero rows
+  PASS search narrows by the selected column only (Document No.)
+  PASS rule filter keeps only that rule’s issues
+9b) deriveView KPI split reflects filtered active set
+  PASS deriveView kpis has 3 overdue numbers
+  PASS deriveView overdueFirst matches recomputed
+10) Matrix expansion data (I-12)
+  PASS matrix rows are disciplines
+  PASS matrix rows have 3 overdue columns
+  PASS matrix rows have stages arrays
+  PASS a discipline exposes stage breakdown with all columns
+  PASS stage planned sums to discipline planned
+  PASS stage overdue-1st sums to discipline overdue-1st
+11) Issue-progress timeline (I-16)
+  PASS monthlyProgress present
+  PASS months non-empty
+  PASS cumulative planned monotonic non-decreasing
+  PASS cumulative actual <= cumulative planned at end
+  PASS monthly planned sums to cumulative end
+12) Standardized table discovery — resilience (spec §3.1.1)
+  PASS field beyond row 36 discovered (Latest Approval Status -> Y)
+  PASS regular field still discovered (Stage -> B)
+  PASS moved lookup block discovered at column M
+  PASS moved block values read correctly
+13) Blank + formula-error normalization (I-74) and W-FORMULA warning (I-75)
+  PASS isExcelError detects #VALUE!
+  PASS isExcelError detects #REF!
+  PASS isExcelError detects #N/A
+  PASS isExcelError is case/space tolerant
+  PASS isExcelError rejects real values
+  PASS 4 records built
+  PASS valid approval status preserved (APP)
+  PASS blank approval status -> undefined
+  PASS error approval status -> undefined (not "#VALUE!")
+  PASS no record keeps an error token
+  PASS error approval date -> undefined
+  PASS one W-FORMULA warning per errored column (2)
+  PASS W-FORMULA is fatal
+  PASS Latest Approval Status warning count = 2
+  PASS Latest Approval Date warning count = 1
+  PASS W-FORMULA not duplicated into issues
+14) approvalCategory classifier + per-field error flag (I-77)
+  PASS 10 records built
+  PASS fieldErrors is a Set
+  PASS DOC-1 approval -> APP (SUR does not override approval)
+  PASS DOC-1 submission -> Under Review
+  PASS DOC-2 approval -> No Approval
+  PASS DOC-2 submission -> Returned for Revision
+  PASS DOC-3 approval -> Status Unavailable
+  PASS DOC-4 -> Record Error (invalid code, submitted)
+  PASS DOC-5 -> Not Submitted
+  PASS DOC-6 -> Record Error (approval w/o submission)
+  PASS DOC-7 -> Not Submitted (status error, no submission)
+  PASS DOC-8 -> Record Error (invalid code, no submission)
+  PASS DOC-9 -> APP (date error counts as submitted)
+  PASS DOC-10 -> No Approval (date error + blank status)
+  PASS DOC-3 fieldErrors has Latest Approval Status
+  PASS DOC-9 fieldErrors has Actual 1st Issue Date
+  PASS DOC-1 fieldErrors empty
+  PASS DOC-7 fieldErrors has Latest Approval Status
+  PASS W-RECERR notice fired for Record Error docs (DOC-6 + DOC-8)
+  PASS DOC-9 fieldCacheEmpty has Submission Status
+  PASS DOC-9 submission -> Status Unavailable (empty cache)
+  PASS W-FORMULACACHE fired once for Submission Status
+  PASS W-FORMULACACHE count is recorded in metadata
+  PASS Pending Review counts SUR (DOC-1 + DOC-3), not approval blanks
+  PASS APP stays independent and overlaps Under Review (DOC-1 + DOC-9)
+15) I-82: subOverdue gated to approvalCategory (REJ without submission excluded)
+  PASS subOverdue includes submitted+rejected+overdue (A)
+  PASS subOverdue excludes Record Error REJ w/o date (B)
+  PASS subOverdue excludes not-yet-overdue REJ (C)
+  PASS subOverdue count = 1
+16) I-87: scurveAxisMode guardrail (shared default, engage >10, revert <6, hysteresis 6-10)
+  PASS maxBar = 0 -> shared
+  PASS Bars toggle off -> shared
+  PASS r = 1 -> shared
+  PASS r = 12 from shared -> separate
+  PASS r = 9 from shared -> shared (below the 10 trip)
+  PASS r = 10 exactly -> shared (strict >)
+  PASS r = 8 while separate -> retained (hysteresis)
+  PASS r = 4 while separate -> reverts to shared
+  PASS maxCum = 0 -> shared
+
+RESULT: 104 passed, 7 failed

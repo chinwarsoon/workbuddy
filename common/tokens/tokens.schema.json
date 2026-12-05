@@ -236,7 +236,7 @@
         "label": "Welcome accent heading",
         "fg": "--welcome-accent",
         "bg": "--welcome-left-bg",
-        "minRatio": 3
+        "minRatio": 4.5
       },
       {
         "label": "Status chip: amber-2 (routed/transferred family)",

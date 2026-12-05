@@ -4,6 +4,12 @@
   "description": "Labels and user help for the project-local dashboard.",
   "revisionHistory": [
     {
+      "revision": "0.5",
+      "date": "2026-12-04",
+      "author": "Codex",
+      "summary": "Add the two-file shared welcome configuration, Code-sheet titles, load phases, Help copy, footer, checks, success hold, theme picker, and build-inlined logo."
+    },
+    {
       "revision": "0.4",
       "date": "2026-11-18",
       "author": "CodeBuddy (AI)",
@@ -80,6 +86,82 @@
       "NAP": "Not approved",
       "REJ": "Rejected",
       "INF": "For information"
+    }
+  },
+  "welcome": {
+    "title": "Document Submittal Dashboard",
+    "instruction": "Choose the Master Document List and Document Submittal Log. The dashboard checks both workbooks before it loads.",
+    "mode": "confirm",
+    "files": [
+      {
+        "key": "mdl",
+        "name": "Master Document List",
+        "dashboardTitle": "Master Document List"
+      },
+      {
+        "key": "log",
+        "name": "Document Submittal Log",
+        "dashboardTitle": "Document Submittal Log"
+      }
+    ],
+    "phases": [
+      "Reading the workbooks",
+      "Checking the data",
+      "Building the dashboard"
+    ],
+    "phaseMinMs": 300,
+    "successHoldMs": 1500,
+    "doneDwellMs": 0,
+    "help": "Choose the two required workbooks. Each workbook must contain a Code sheet with its Dashboard Title and both files must have the same Project Title.",
+    "description": "Load the two project workbooks to review planned documents, submissions, approvals, and review delays.",
+    "checks": [
+      "Code sheet dashboard title",
+      "Project title matches in both files",
+      "Workbook data and required fields"
+    ],
+    "brand": {
+      "name": "UESH",
+      "tagline": "Document control"
+    },
+    "footer": {
+      "privacy": "Works offline. Your data stays in this browser.",
+      "version": "Sub Dashboard",
+      "owner": "UESH"
+    },
+    "themePicker": {
+      "current": "light",
+      "themes": [
+        {
+          "key": "light",
+          "label": "Light",
+          "dot": "var(--chart-1)"
+        },
+        {
+          "key": "dark",
+          "label": "Dark",
+          "dot": "var(--chart-1)"
+        },
+        {
+          "key": "sky",
+          "label": "Sky",
+          "dot": "var(--chart-1)"
+        },
+        {
+          "key": "ocean",
+          "label": "Ocean",
+          "dot": "var(--chart-1)"
+        },
+        {
+          "key": "presentation",
+          "label": "Presentation",
+          "dot": "var(--chart-1)"
+        },
+        {
+          "key": "contrast",
+          "label": "Contrast",
+          "dot": "var(--chart-1)"
+        }
+      ]
     }
   }
 }

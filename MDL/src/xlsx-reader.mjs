@@ -114,10 +114,14 @@ function parseRels(xmlBytes){
   return map;
 }
 
-function cellValue(tagInner, shared){
-  // tagInner is the text of a <c ...>...</c> block
+function cellInfo(tagInner, shared){
+  // tagInner is the text of a <c ...>...</c> block. A formula cell can carry a
+  // cached <v> result. Excel sometimes stores <f> with <v/> (or no <v>) when the
+  // cache has not been populated. Keep that distinction so the pipeline can warn
+  // instead of silently treating the value as an intentional blank (I-119).
   const a = attrs(tagInner);
   const t = a.t || '';
+  const hasFormula = /<f\b/.test(tagInner);
   const isMatch = /<is>([\s\S]*?)<\/is>/.exec(tagInner);
   let vText = '';
   if(isMatch){
@@ -128,18 +132,21 @@ function cellValue(tagInner, shared){
     if(vMatch) vText = vMatch[1];
   }
   const v = vText.trim();
-  if(v === '') return undefined;
-  if(t === 's') return shared[parseInt(v,10)] ?? v;
-  if(t === 'inlineStr' || t === 'str') return v;
-  if(t === 'b') return v === '1' || v === 'true';
+  if(v === '') return { value: undefined, hasFormula, cacheEmpty: hasFormula };
+  let value;
+  if(t === 's') value = shared[parseInt(v,10)] ?? v;
+  else if(t === 'inlineStr' || t === 'str') value = v;
+  else if(t === 'b') value = v === '1' || v === 'true';
   // default: number (also covers date serials — pipeline converts by column type)
-  if(/^-?\d+(\.\d+)?$/.test(v)) return parseFloat(v);
-  return v;
+  else if(/^-?\d+(\.\d+)?$/.test(v)) value = parseFloat(v);
+  else value = v;
+  return { value, hasFormula, cacheEmpty: false };
 }
 
 function parseSheet(xmlBytes, shared){
   const xml = decodeUtf8(xmlBytes || new Uint8Array());
   const rows = []; // 1-based; rows[0] unused
+  const formulaCacheEmpty = [];
   // find each <c ...>...</c> OR self-closing (Excel never self-closes <c> with content, but be safe)
   const cRe = /<c\b([\s\S]*?)<\/c>/g; let m;
   while((m = cRe.exec(xml))){
@@ -149,14 +156,15 @@ function parseSheet(xmlBytes, shared){
     const ref = a.r; if(!ref) continue;
     const col = ref.replace(/\d+$/, '');
     const rowNum = parseInt(ref.match(/\d+$/)[0], 10);
-    const val = cellValue(block, shared);
-    if(val === undefined) continue;
+    const info = cellInfo(block, shared);
+    if(info.cacheEmpty) formulaCacheEmpty.push({ row: rowNum, col, ref });
+    if(info.value === undefined) continue;
     if(!rows[rowNum]) rows[rowNum] = {};
-    rows[rowNum][col] = val;
+    rows[rowNum][col] = info.value;
   }
   let maxRow = 0;
   for(let i=1;i<rows.length;i++) if(rows[i]) maxRow = i;
-  return { rows, maxRow };
+  return { rows, maxRow, formulaCacheEmpty };
 }
 
 export async function readXlsx(buffer){
@@ -165,13 +173,16 @@ export async function readXlsx(buffer){
   const sheetRid = parseWorkbook(files['xl/workbook.xml']);
   const rels = parseRels(files['xl/_rels/workbook.xml.rels']);
   const sheets = {};
+  const formulaCacheEmpty = [];
   for(const name of Object.keys(sheetRid)){
     const rid = sheetRid[name];
     let target = rels[rid] || '';
     target = target.replace(/^\//, '');
     const key = (target.startsWith('xl/') ? target : 'xl/' + target);
     const data = files[key];
-    sheets[name] = data ? parseSheet(data, shared) : { rows: [], maxRow: 0 };
+    const sheet = data ? parseSheet(data, shared) : { rows: [], maxRow: 0, formulaCacheEmpty: [] };
+    sheets[name] = sheet;
+    sheet.formulaCacheEmpty.forEach(c => formulaCacheEmpty.push({ ...c, sheet: name }));
   }
-  return { sheets, sharedStrings: shared };
+  return { sheets, sharedStrings: shared, formulaCacheEmpty };
 }

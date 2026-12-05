@@ -2,6 +2,9 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 3.41 | 2026-12-05 | Codex | **Welcome, theme, and font work complete.** Tasks WEL-S01–WEL-S11, THEME-S01–THEME-S05, and FONT-S01–FONT-S04 are done. Welcome and theme contrast checks pass. The full harness retains unrelated failures recorded in TEST-058. Issues I154, I155, I157, and I158 are resolved; I156 remains open. |
+| 3.40 | 2026-12-04 | Codex | **Welcome, theme, and font compliance planned.** The Sub workplan now lists the current welcome requirements and splits theme adoption (`I157`) from typography (`I158`). The issue log records the welcome evidence and separate theme and font issues. No other project files changed. |
+| 3.39 | 2026-12-04 | Codex | **Framework workplan refreshed.** The opening now defines dashboard scope, current state, phase control, and record ownership. The stale shell and welcome summary is corrected. The missing C4 phase report and the Sub theme and font adoption are tracked as open work (`I156`, `I157`). Related log records are updated. No product files changed. |
 | 3.38 | 2026-11-26 | AWS Quick (AI) | **Welcome follow-up phase is now the full Sub plan; the shared plan moved to `common/workplan/Welcome-Page-Workplan.md`** (`I155`, `I154`, OPEN). Tasks WEL-S08–WEL-S10 added. The rev 0.5 shared plan is archived as `sub/archive/Welcome-Page-Workplan_v0.5_2026-11-26.md`. Docs only. No `git` commit and no push. |
 | 3.37 | 2026-11-26 | AWS Quick (AI) | **Follow-up phase planned — welcome page to UI spec §3.7 rev 1.107 (`I155`, `I154`, both `OPEN`).** Owner instruction: UI spec first, then MDL → PPP → Sub. New section at the end with tasks WEL-S01–WEL-S07, all `PLANNED`. Main plan: new `workplan/Welcome-Page-Workplan.md` (WP-WELCOME-001). Docs only. No `git` commit and no push. |
 | 3.36 | 2026-11-19 | CodeBuddy (AI) | **Documentation reconciliation for `I151`, `I152` and `I153`.** Owner instruction: "proceed document fixes" after the read-only audit. Added C4-01–C4-05 and C4S-01–C4S-05 task rows below, restored the missing `I151` issue detail row, added priority rows 88–90, added update records U065 / U066 and test records TEST-055 / TEST-056, and added the update / test / workplan references to the `I152` and `I153` resolutions. The issue detail table now has 153 rows and matches the status summary. No code, CSS, test, sample, generated HTML or UI spec copy changed. No `git` commit and no push. |
@@ -164,13 +167,12 @@
 
 > **Project**: TWRP C3B2 — Document Submittal Log Interactive Dashboard
 > **Document ID**: SUB-WP-001
-> **Version**: 2.3 (Option B shell + hardened welcome: MDL full-screen welcome overlay, golden-ratio drop area, load buttons inside drop, no hardcoded project title; spec §3.7 / AGENTS.md §18.2 updated; data engine unchanged)
-> **Date**: 2026-10-24
-> **Status**: Approved — Waves 1, 2, 2.1, 3, 4, 7, 8, and 9 (spec update + Option B rebuild + hardened welcome) complete; Wave 4.2 C3 panel revision complete (T15.3, T15.4, T15.5, and T15.6 complete and refined 2026-10-26); Wave 5 regression and Wave 6 owner review remain; Wave 4.1 discipline correction is complete. The dashboard uses the MDL two-row header + navy left navigation sidebar (spec `AGENTS.md` §18.2 / `Dashboard-UI-Design-Spec.md` §3.1, updated 2026-10-24): no icon bar, no right sidebar, light default, logo from `./asset/logo.jpg`. The welcome is a full-screen MDL overlay (no dashboard parts until load) with a golden-ratio drop area holding the load buttons and no hardcoded project title (spec §3.7). The earlier non-compliant UI is archived in `sub/archive/`. A static sample page is in
-> `sub/archive/Document-Submittal-Dashboard-Sample.html`. The page is a review-only mockup. It is not
-> wired to Excel.
-> **Reference**: use the MDL Dashboard for data-pipeline logic where it applies. Follow `AGENTS.md`
-> §18 and `Dashboard-UI-Design-Spec.md` for the UI shell and behavior.
+> **Version**: 3.39 (workplan revision)
+> **Date**: 2026-12-04
+> **Status**: Framework workplan. The dashboard shell and data pipeline are in use. The welcome and shared theme adoption remain open. C4 implementation is complete; its phase report remains open as `I156`. See the issue, update, and test logs for current records.
+> **Objective**: Keep one approved plan for the Sub dashboard scope, architecture, phases, and acceptance gates.
+> **Scope**: This plan covers the Sub dashboard from workbook intake through the standalone HTML, release checks, and future phases. It defines the project baseline, phase order, acceptance gates, and links to detailed records.
+> **Reference**: Follow `AGENTS.md` and `Dashboard-UI-Design-Spec.md`. Use the shared design plans for shared modules.
 > **Writing standard**: this document follows ASD-STE100 Issue 9 for its prose.
 
 ---
@@ -179,16 +181,54 @@
 
 | § | Section |
 |---|---------|
-| 1 | Summary and Purpose |
-| 2 | Guiding Principles |
-| 3 | Excel Data Structure and Contract |
-| 4 | Dashboard Modules |
-| 5 | Validation Rules |
-| 6 | Technical Architecture |
-| 7 | Workplan (Waves) |
-| 8 | Decisions Captured from Review |
-| 9 | Open Questions and Assumptions |
-| 10 | Future Enhancements |
+| 0.1 | [Framework and record ownership](#01-framework-and-record-ownership) |
+| 1 | [Summary and Purpose](#1-summary-and-purpose) |
+| 2 | [Guiding Principles](#2-guiding-principles) |
+| 3 | [Excel Data Structure and Contract](#3-excel-data-structure-and-contract) |
+| 4 | [Dashboard Modules](#4-dashboard-modules) |
+| 5 | [Validation Rules](#5-validation-rules) |
+| 6 | [Technical Architecture](#6-technical-architecture) |
+| 7 | [Workplan (Waves)](#7-workplan-waves) |
+| 8 | [Decisions Captured from Review](#8-decisions-captured-from-review) |
+| 9 | [Open Questions and Assumptions](#9-open-questions-and-assumptions) |
+| 10 | [Future Enhancements](#10-future-enhancements) |
+| 11 | [Data Flow by Surface](#11-data-flow-by-surface-high-level) |
+| 12 | [Active Follow-up Phases](#follow-up-phases) |
+| 13 | [Typography follow-up](#font-follow-up) |
+
+## 0.1 Framework and record ownership
+
+This is the framework workplan for the Sub dashboard. It defines the product scope, system baseline,
+phase order, acceptance gates, and links to detailed records. It does not replace the three project logs.
+
+| Record | Owns | Rule |
+|---|---|---|
+| This workplan | Dashboard scope, architecture, phase plan, task status, dependencies, risks, and acceptance gates | Keep the project view current. Link to issue and phase records. |
+| `sub/log/issue_log.md` | Defects, decisions that need work, severity, status, task links, and closure evidence | Add each issue here. Keep its description and resolution in the issue record. |
+| `sub/log/update_log.md` | Completed changes and document updates | Add an update entry as work proceeds. Link affected issues, workplan tasks, and test records. |
+| `sub/log/test_log.md` | Test runs and validation results | Record the command, scope, result, environment, and limits. State when no product test ran. |
+| `sub/workplan/reports/` | Phase test reports | Add one report after each phase. Link it from the workplan and logs. |
+
+**Phase control.** Plan each phase before implementation. Record approval, start and end times, tasks,
+deliverables, risks, pass conditions, and report links. Do not add tasks to a completed phase. Track
+new work in a follow-up phase. Mark a task complete only after implementation and required checks pass.
+
+**Issue control.** Use the issue log for each defect. Do not use the workplan history as an issue list.
+Each issue task links to a workplan task. At closure, link the issue to its update and test records.
+
+**Current record set (2026-12-04).** Open issues: `I154`–`I158`. Approved work:
+`I136`. Deferred study: `I120`. Resolved work includes `I152` and `I153`. See the issue log for the full
+status count. The latest update and test records are `U069` and `TEST-057`.
+
+| ID | Scope | Category | Status | Phase |
+|---|---|---|---|---|
+| I120 | Study separate bar scaling for late C1 periods | Investigation | DEFERRED_STUDY | C1 follow-up |
+| I136 | Implement the approved plot-to-table gap rule | UI | APPROVED | C3 follow-up |
+| I154 | Fix workbook classification in the test hook | Code | OPEN | Welcome W5 |
+| I155 | Adopt the shared welcome page | UI | OPEN | Welcome W5 |
+| I156 | File the required C4 phase report | Docs | OPEN | C4 close-out |
+| I157 | Adopt the six shared themes and theme tokens | UI | OPEN | Theme follow-up |
+| I158 | Align Sub text with the shared font and type scale | Typography | OPEN | Typography follow-up |
 
 ---
 
@@ -203,13 +243,14 @@ The dashboard shows submission counts, status mix, review turnaround, review del
 outcome, and on-time performance. It also shows a coverage view. The coverage view shows how many
 planned documents have a submission. It also shows the documents that are pending.
 
-The dashboard will use the shell defined in `AGENTS.md` §18.2. It will use the icon bar, left and right
-sidebars, content toolbar, scrollable content area, and full-width status bar. The left sidebar will
-show navigation and file controls. The content toolbar will hold the page title and actions. A shared filter area in the content body will hold global filters.
+The dashboard uses the two-row header and left navigation sidebar. It has no icon bar, right sidebar,
+or content toolbar. The Settings and Help dialogs, global filters, content area, and status bar follow
+the current UI specification.
 
-The dashboard follows `AGENTS.md` §18.2 for shell geometry and behavior. It follows
-`Dashboard-UI-Design-Spec.md` for project-local UI assets, panels, tables, and filter behavior.
-Dashboard pages do not use `common/`. The pipeline uses native browser modules without a bundler. The local server uses Python standard-library modules, and Node.js runs tests. The user selects both workbooks for each load.
+The current Sub build uses project-local CSS and JavaScript. Its welcome, theme, and typography still
+need shared design adoption. Track welcome work in `I155`, theme work in `I157`, and typography work
+in `I158`. The standalone build inlines its runtime code. The pipeline uses browser modules. Python
+runs the local server. Node.js runs the project tests. Each load uses both required workbooks.
 
 ---
 
@@ -1875,25 +1916,81 @@ tasks **C4-01–C4-05**, **C4S-01–C4S-05**; issue log **1.59–1.63**; update 
 **0.37–0.38**, `dashboard.css` **2.27–2.28**, `render.test.mjs` **0.40–0.41**,
 `sample-c4.mjs` **0.3–0.4**. No `git` commit and no push.
 
-## Follow-up phase — Welcome page to UI spec §3.7 rev 1.107 (`I155`, `I154`)
+<a id="follow-up-phases"></a>
+## Follow-up phase — Shared welcome page (`I155`, `I154`)
 
-> **Target updated 2026-11-27:** common welcome **1.2.0**, spec §3.7 **rev 1.111** (two-column card: top bar with Help, guide panel, task panel; fixed height; file list below the drop box; ignored-file summary; success hold). `readAndBuild()` returns an opener for the success hold. Full task update at the start of W5.
+> **Historical target (2026-11-27):** common welcome **1.2.0**, spec §3.7 **rev 1.111**. This target is not a current version pin.
 
-**Status: OPEN — not started.** Logged 2026-11-26. This is a **new follow-up phase**, not a change to any
+**Current baseline (2026-12-04):** UI spec rev 1.124 and common manifest 1.5.4. At phase start, review
+the shared welcome workplan and use its current module contract. Confirm `readAndBuild()` returns an
+opener for the success hold. Update this phase plan before implementation.
+
+**Status: COMPLETE.** Implemented and verified on 2026-12-05. This is a **new follow-up phase**, not a change to any
 `✅ COMPLETE` phase (AGENTS.md §15 phase scope freeze). Shared design plan: `../common/workplan/Welcome-Page-Workplan.md`
 (WP-WELCOME-001), phase W5. This section is the Sub implementation plan. Sequence: spec → MDL → PPP → Sub; this phase starts after PPP closes.
 Mode: `confirm` — two files (Master Document List, Document Submittal Log). Step 1 chooses and checks
 the files; step 2 is the `Load dashboard` click (owner decision D4, 2026-11-25).
 
+**Timeline:** Implementation and verification completed 2026-12-05.
+
+**Dependencies:** Shared theme and typography adoption (`I157`, `I158`) completed with this phase.
+The Sub build inlines shared tokens 1.5.5 before the welcome module.
+
 | ID | Category | Status | Work | Pass condition |
 |---|---|---|---|---|
-| WEL-S01 | Config | PLANNED | Add the welcome configuration to `ui_help.json`: `files[2]`, mode `confirm`, phases, help. | The welcome renders from the configuration; no hardcoded file count or name. |
-| WEL-S02 | Slots | PLANNED | Render two slots from `fileInfo` with four states; file error on its slot; set error once in `role="alert"`. | Assertion 48 passes. |
-| WEL-S03 | Actions | PLANNED | Two-step indicator; one primary `Load dashboard (n of 2)`; `Choose files` secondary, inside the drop area. | Assertion 47 passes. |
-| WEL-S04 | Progress | PLANNED | Show the load phases on the welcome card at the three points in `readAndBuild()`: after read, after `buildModel`, after `paint` (R1, R4). | Assertion 49 passes; no progress only in the hidden status bar. |
-| WEL-S05 | Style | PLANNED | `.welcome-err` hex → tokens; `.welcome-screen` `overflow:auto`; title-bar `h1` from the model; year from code; page footer and help link. | Assertions 44–46 and 50 pass. |
-| WEL-S06 | Test hook | PLANNED | `window._loadFile` classifies by `Dashboard Title` through `inspectFile()` (`I154`). | Assertion 50 passes for the hook. |
-| WEL-S07 | Tests | PLANNED | `render.test.mjs`; enable the harness welcome check (assertions 43–50) for Sub; rebuild the standalone HTML. | No new test failures. |
-| WEL-S08 | Build | PLANNED | `build/standalone.mjs`: call `inlineCommon({ modules: ['welcome'] })`; common CSS before `dashboard.css`, common JS before the engine; write `<meta name="common-version">`. The HTML template's welcome markup becomes the `CommonWelcome` root; `dashboard.js` passes the configuration and the `inspect` / `load` handlers. | Assertion 51 passes. |
-| WEL-S09 | Cleanup | PLANNED | Archive, then remove, the old `.onboarding` / `.welcome-err` CSS and the welcome markup (AGENTS.md §6). | No old welcome classes remain. |
-| WEL-S10 | Close-out | PLANNED | Add the `welcome` block to `harness-layout/checks/sub.mjs` (`mode: 'confirm'`, `files: 2`); `knowledge.json` common version; Sub issue, update and test logs; report; status row in the shared plan. Run the harness with `python sub/serve.py --port 8765`. | `I155` and `I154` → `RESOLVED`. |
+| WEL-S01 | Config | ✅ DONE | Add the welcome configuration to `ui_help.json`: two file types, `confirm` mode, phases, help, brand, checks, hold times, and theme picker. | The module renders every value from configuration; it hard-codes no file name, count, mode, or theme choice. |
+| WEL-S02 | Slots | ✅ DONE | Render one slot per required file with needed, checking, accepted, and rejected states; assign each file only to its own type. | Both required files show separate status and errors. Extra files appear in one ignored-file summary. |
+| WEL-S03 | Actions | ✅ DONE | Use the two-step indicator and one primary `Load dashboard (n of 2)` action. Keep `Choose files` secondary and inside the drop area. | One primary action appears in each state. Keyboard and drop paths follow §3.7. |
+| WEL-S04 | Progress | ✅ DONE | Show Reading, Checking, and Building on the welcome card. Await each `report(i)` call during `readAndBuild()`. | Each phase is visible for the configured minimum time; the hidden status bar is not the only progress display. |
+| WEL-S05 | Layout and content | ✅ DONE | Use the shared card width `clamp(880px, 72vw, 1040px)`, 600 px column row, 1:1.618 column split, 228 px drop/load box, file list, and task footer. Stack columns below 900 px and allow internal scroll on short screens. | Assertions 45 and 52 pass. Every welcome state keeps the required card height and drop/load geometry. |
+| WEL-S06 | Errors and labels | ✅ DONE | Move welcome text to `ui_help.json`; use token pairs and `role="alert"`; render the project title from loaded data and the year from code. | No welcome copy is hard-coded in markup. Errors, Help, privacy, version, and year follow §3.7. |
+| WEL-S07 | Test hook | ✅ DONE | Route `window._loadFile` through `inspectFile()` and classify by Code-sheet `Dashboard Title` (`I154`). | Renamed files use the same validation and slot assignment as the user path. |
+| WEL-S08 | Theme picker | ✅ DONE | Configure `CommonWelcome` to show the theme picker and call the Sub theme handler. | The picker appears before load and applies the selected theme. |
+| WEL-S09 | Build | ✅ DONE | Inline the shared welcome module at build time; place its CSS after tokens and before project overrides; write the common version meta value. | The standalone HTML passes assertions 43–51 and has no runtime `common/` reference. |
+| WEL-S10 | Tests | ✅ DONE | Add Sub welcome tests and enable the welcome and theme-picker harness checks. Rebuild the standalone HTML. | Assertions 43–51 and 54 pass for Sub. |
+| WEL-S11 | Cleanup and close-out | ✅ DONE | Archive the old welcome markup and CSS. Update project logs, knowledge version, phase report, and shared-plan status. | No old welcome classes remain. `I154` and `I155` close with linked update, test, and report records. |
+
+## Follow-up phase — C4 phase report (`I156`)
+
+**Status: OPEN.** The C4 implementation phase has test records for `I152` and `I153`, but no phase
+report in `sub/workplan/reports/`. AGENTS.md §16 requires a report after each phase. This follow-up
+records the missing close-out work. Do not change the completed C4 implementation scope.
+
+**Timeline:** Not started. Set start and end times after approval. Use the recorded test entries as the
+source for the report. The main risk is missing evidence from the old run; link TEST-055 and TEST-056.
+
+| ID | Category | Status | Work | Pass condition |
+|---|---|---|---|---|
+| DOC-01 | [Docs] | PLANNED | Prepare the C4 phase report with the test scope, results, files, limits, and links to this workplan and the three logs. | The report follows AGENTS.md §16 and is linked from the issue, update, and test records. |
+
+## Follow-up phase — Shared theme design (`I157`)
+
+**Status: COMPLETE.** Sub inlines shared token module 1.5.5 and uses all six themes. Shared chrome,
+navigation, header, accent, chart, and welcome tokens are active. Keep typography evidence in the
+separate `I158` phase.
+
+**Dependency:** WP-THEME-001 and the current UI spec were reviewed. **Timeline:** Completed and verified
+2026-12-05.
+
+| ID | Category | Status | Work | Pass condition |
+|---|---|---|---|---|
+| THEME-S01 | [Plan] | ✅ DONE | Review Sub theme settings, saved values, chart colors, and build files against `common/workplan/Theme-Rework-Workplan.md` and the current UI spec. | The approved plan names files, dependencies, migration behavior, and acceptance checks. |
+| THEME-S02 | [Build] | ✅ DONE | Inline `common/tokens` and remove duplicate project theme-token declarations. | The standalone build carries the shared token values and has no runtime common-file reference. |
+| THEME-S03 | [Theme] | ✅ DONE | Add the six names `light`, `dark`, `sky`, `ocean`, `presentation`, and `contrast`; apply and save the selected theme on load and repaint. | Settings offers all six themes. Old saved values use the documented fallback. |
+| THEME-S04 | [Charts] | ✅ DONE | Read chart colors from `--chart-1` through `--chart-6` and semantic status tokens. | Each theme uses its own chart family and no governed chart code uses a fixed palette. |
+| THEME-S05 | [Testing] | ✅ DONE | Add Sub theme checks, run shared and project checks, rebuild the standalone HTML, and file the phase report. | Six-theme, computed-contrast, standalone, and regression checks pass or link to open issues. |
+
+<a id="font-follow-up"></a>
+## Follow-up phase — Shared typography (`I158`)
+
+**Status: COMPLETE.** Sub uses the shared `--font-ui` stack and all thirteen §6 text roles in CSS,
+inline styles, SVG, and the shared welcome page. A `fontScale` Settings control is not required.
+
+**Dependency:** Shared theme tokens 1.5.5 are inlined. **Timeline:** Completed and verified 2026-12-05.
+
+| ID | Category | Status | Work | Pass condition |
+|---|---|---|---|---|
+| FONT-S01 | [Audit] | ✅ DONE | Map every HTML and SVG text element to a §6 role, its size, weight, case, alignment, color token, and allowed background. | The audit covers CSS declarations, inline styles, generated SVG, and the welcome module. |
+| FONT-S02 | [Code] | ✅ DONE | Use the shared `--font-ui` stack in CSS, inline styles, and SVG text. Remove the duplicate local font-stack declaration. | Every font declaration resolves the shared token. |
+| FONT-S03 | [Code] | ✅ DONE | Align Sub text with the thirteen §6 roles and their background-pairing rules. Keep tick labels at fixed size. | Each role follows the spec. Text-color and background pairs pass contrast checks in all six themes. |
+| FONT-S04 | [Testing] | ✅ DONE | Add role and contrast checks, run project checks, rebuild the standalone HTML, and file a phase report. | Typography, contrast, standalone, and regression checks pass or link to open issues. |

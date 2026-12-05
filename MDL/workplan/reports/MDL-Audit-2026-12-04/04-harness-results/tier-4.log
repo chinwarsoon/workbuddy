@@ -1,0 +1,175 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 4: layout geometry (I-90 / I-89) ──────────────────
+  INFO: I-89 sample — 6 visible table(s) — advisory only (archived review artefact)
+  PASS I-89 sample table#0 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#0 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#0 [ds-table]: header height = 40px
+  PASS I-89 sample table#0 [ds-table]: row heights uniform (5/5 rows, 0 collapsed)
+  PASS I-89 sample table#0 [ds-table]: every row = 40px
+  PASS I-89 sample table#0 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#0 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#1 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#1 [ds-table]: header height = 40px
+  PASS I-89 sample table#1 [ds-table]: row heights uniform (10/10 rows, 0 collapsed)
+  PASS I-89 sample table#1 [ds-table]: every row = 40px
+  PASS I-89 sample table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#2 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#2 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#2 [ds-table]: header height = 40px
+  PASS I-89 sample table#2 [ds-table]: row heights uniform (3/3 rows, 0 collapsed)
+  PASS I-89 sample table#2 [ds-table]: every row = 40px
+  PASS I-89 sample table#2 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#2 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#3 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#3 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#3 [ds-table]: header height = 40px
+  PASS I-89 sample table#3 [ds-table]: row heights uniform (12/12 rows, 0 collapsed)
+  PASS I-89 sample table#3 [ds-table]: every row = 40px
+  PASS I-89 sample table#3 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#3 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#4 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#4 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#4 [ds-table]: header height = 40px
+  PASS I-89 sample table#4 [ds-table]: row heights uniform (12/20 rows, 1 collapsed)
+  PASS I-89 sample table#4 [ds-table]: every row = 40px
+  PASS I-89 sample table#4 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#4 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#5 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#5 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#5 [ds-table]: header height = 40px
+  PASS I-89 sample table#5 [ds-table]: row heights uniform (1/1 rows, 0 collapsed)
+  WARN I-89 sample table#5 [ds-table]: every row = 40px offending heights: 56.5
+  PASS I-89 sample table#5 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#5 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  WARN I-89 sample: ONE row metric across all tables (I-90 core) spread=16.50px across 43 rows
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  PASS search popover: controls on one row with elongated search field (≥200px)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  PASS Discipline Summary Matrix: every header cell paints its column dividing line
+  INFO: I-90 live (default) — 2 visible table(s) of 11 in DOM
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: header height = 40px
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live  table#1 [matrix ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live  table#1 [matrix ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live  table#1 [matrix ds-table]: header height (body half of a split pair)
+  PASS I-90 live  table#1 [matrix ds-table]: row heights uniform (10/10 rows, 0 collapsed)
+  PASS I-90 live  table#1 [matrix ds-table]: every row = 40px
+  PASS I-90 live  table#1 [matrix ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live  table#1 [matrix ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live : ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  PASS I-95: issue chooser opens and offers columns (6 selectable)
+  PASS I-95: issue chooser has a master and keeps every pinned column checked
+  PASS I-95: issue chooser hides one column — colgroup, header and body all shrink together
+  PASS I-95: issue chooser persists the choice (D40)
+  PASS I-95: overdue — dragging a grip widens the column
+  PASS I-163: overdue — header and body columns stay aligned after resize
+  PASS I-95: overdue — the width reaches the body half too (one write, both colgroups)
+  PASS I-95: the new width is persisted (D40)
+  SKIP I-95: overdue — width restore measurement (table-layout:fixed redistributes col widths; style 110→110px, rendered 110→110px)
+  PASS I-163: validation_rules — every header label stays visible at its minimum width
+  PASS I-95: validation_rules — dragging a grip widens the column
+  PASS I-163: validation_rules — header and body columns stay aligned after resize
+  PASS I-95: validation_rules — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: validation_rules — width restore measurement (table-layout:fixed redistributes col widths; style 141→141px, rendered 141→141px)
+  PASS I-95: issue — dragging a grip widens the column
+  PASS I-163: issue — header and body columns stay aligned after resize
+  PASS I-95: issue — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: issue — width restore measurement (table-layout:fixed redistributes col widths; style 84.0781→84.125px, rendered 84→84px)
+  PASS I-95: detail — dragging a grip widens the column
+  PASS I-163: detail — header and body columns stay aligned after resize
+  PASS I-95: detail — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: detail — width restore measurement (table-layout:fixed redistributes col widths; style 120→120px, rendered 120→120px)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  PASS Documents: at most 200 rows materialised
+  PASS Documents: full count and Page n / total reported
+  PASS Documents: paginated table does not also window
+  PASS Documents: Previous and Next reachable
+  SKIP Validation: pagination (page not active)
+  SKIP Overdue: pagination (page not active)
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  PASS Documents: tool row is inside the card, below the title and above the table
+  PASS Documents: filters left, actions right
+  SKIP Validation: tool-row placement (page not active)
+  SKIP Overdue: tool-row placement (page not active)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  SKIP Documents: pagination (page not active)
+  PASS Validation: at most 200 rows materialised
+  PASS Validation: full count and Page n / total reported
+  PASS Validation: paginated table does not also window
+  PASS Validation: Previous and Next reachable
+  SKIP Overdue: pagination (page not active)
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  SKIP Documents: tool-row placement (page not active)
+  PASS Validation: tool row is inside the card, below the title and above the table
+  PASS Validation: filters left, actions right
+  SKIP Overdue: tool-row placement (page not active)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  SKIP Documents: pagination (page not active)
+  SKIP Validation: pagination (page not active)
+  PASS Overdue: at most 200 rows materialised
+  PASS Overdue: full count and Page n / total reported
+  PASS Overdue: paginated table does not also window
+  PASS Overdue: Previous and Next reachable
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  SKIP Documents: tool-row placement (page not active)
+  SKIP Validation: tool-row placement (page not active)
+  PASS Overdue: tool row is inside the card, below the title and above the table
+  PASS Overdue: filters left, actions right
+
+── Tier 4c: table chrome (compulsory) ───────────────────────
+  INFO: 2 panel title(s) via ".panel-head h2", 1 table(s) with a header
+  PASS table title colour: all 2 titles resolve to ONE colour
+  PASS table title colour: the shared colour is opaque (not transparent)
+  PASS table title metrics: all 2 titles share one font size and weight
+  PASS I-161: every body table uses the shared --ds-zebra colour
+  PASS sticky headers #0: declared header fragment is not sticky (pinned cells excepted), has no scroller, pairs with a body
+  SKIP sticky headers: scroll proof (no scrollable table scroller)
+  PASS split-header #0 [matrixHead]: header sits flush against its body (no gap)
+  PASS split-header #0 [matrixHead]: one rounded container — card has radius, inner scroller none
+  PASS split-header #0 [matrixHead]: one visible outer border on the table wrapper
+  PASS split-header #0 [matrixHead]: outer corners are rounded, not right-angled
+  PASS split-header #0 [matrixHead]: column rule paints in place (cell is a containing block, ::after is a 1px absolute rule)
+  PASS split-header #0 [matrixHead]: header alignment matches its data column (paired by position)
+  PASS split-header #0 [matrixHead]: header columns align with body columns
+  PASS split-header #0 [matrixHead]: header width equals its body's width plus the scrollbar gutter
+  PASS split-header #0 [matrixHead]: columns fit the display area (no horizontal overflow)
+  PASS split-header #0: header follows the body's horizontal scroll (overflow forced — the pair fitted at this width)
+
+════════════════════════════════════════════════════════════
+RESULT: 103 passed, 0 failed, 2 advisory warnings, 30 skipped
+════════════════════════════════════════════════════════════

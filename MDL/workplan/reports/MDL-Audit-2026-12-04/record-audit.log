@@ -1,0 +1,54 @@
+{
+  "issueLog": {
+    "uniqueIds": 178,
+    "detailSections": 52,
+    "registerRows": 133,
+    "summary": {
+      "OPEN": 0,
+      "IN_PROGRESS": 0,
+      "DEFERRED": 0,
+      "DEFERRED_STUDY": 0,
+      "DEFERRED_REVIEW": 0,
+      "WONT_IMPLEMENT": 0,
+      "OPEN_PARTIAL": 0,
+      "APPROVED": 0,
+      "RESOLVED": 170,
+      "ALIGNED": 1
+    },
+    "total": 171,
+    "summarySum": 171
+  },
+  "knowledge": {
+    "version": "1.0.13",
+    "totalResolved": 170,
+    "issueStates": {
+      "I-119": "RESOLVED",
+      "I-120": "RESOLVED",
+      "I-172": "RESOLVED"
+    },
+    "matchesResolvedCount": true
+  },
+  "references": {
+    "updateIdsInWorkplan": 23,
+    "missingUpdates": [],
+    "testIdsInWorkplan": 25,
+    "missingTests": [],
+    "findingIdsInMainWorkplan": {
+      "A-01": true,
+      "A-02": true,
+      "B-OBS-01": true,
+      "C-01": true,
+      "C-02": true,
+      "D-01": true,
+      "D-02": true,
+      "D-03": true,
+      "E-01": true,
+      "E-02": true,
+      "E-03": true,
+      "E-04": true,
+      "F-01": true,
+      "F-02": true
+    },
+    "missingEvidence": []
+  }
+}

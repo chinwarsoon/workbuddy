@@ -12,7 +12,7 @@
     "description": "Single-file, offline procurement dashboard driven entirely by the Code sheet contract inside the source workbook.",
     "purpose": "Show package scope, procurement stage coverage, PO issuance trend, look-ahead work, overdue packages, and data-quality findings from one Procurement Package Plan workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-03"
   },
   "architecture_overview": {
     "status": "Modular pipeline (P1-P4, 2026-10-30): src/xlsx-reader.mjs (S0/S1), src/pipeline.mjs (contract, S2, S3, stage helpers, isExcelError/isAbsent) and src/render.mjs (S4 deriveView, paint-only S5, CSV row builders, boot). deriveView(model, STATE) is the only aggregation step. Blank and formula-error cells are absent at S2; S3 emits a fatal W-FORMULA per affected column. build.mjs inlines the modules into the single offline Procurement-Dashboard.html. Five test layers (units, imports, edges, build, panels) and a harness Tier 3 adapter verify it: 236 assertions; harness Tiers 1-4 pass (one advisory). P8.6 is complete (workplan 8.15): the search panel carries an attached column picker and the query is scoped to the chosen column. P8.5 is complete (workplan 8.14): the category filter and search controls follow spec 7.1 B1/A5. P8.4 is complete (workplan 8.13): the layout reflows on any width change (panels shrink, the PO chart follows its host, split tables re-sync) and navigation stays reachable below 820 px. P8.3 is complete (workplan 8.12): stacked panels are separated by a 14 px content-column gap (spec 4, assertion 19). P8.2 is complete (workplan 8.11): the notice area is pinned below the menu bar and outside the scrolling body (spec 3.5, assertion 18). P8.1 is complete (workplan 8.10): per-month bands fix the stale PO hover window and a dashed snap line follows the hovered month. P8 is complete (workplan 8.9): chart and KPI hover detail with keyboard and touch, four-page routing, full validation list with fixed-size severity icons, component polish and contrast enforced hard. 263 assertions; Tiers 1-4 pass with no advisories. Documentation (Rev 1.49): the workplan was restructured (Document ID, scope summary, file reference, decision register), all issues moved to the canonical log, and general UI rules left to the spec. Pipeline status: CONFORMING to spec §3.8 (P5 close-out). P6.1 (2026-10-30): shared spec shell in place (title bar, menu bar, nav sidebar, content zones, status bar); search is an S4 filter. P6.2 (2026-11-01): panels 1-7 conform to spec 4-4.5 - title row with Help/Collapse and a DOM-order number, .c-card chart surfaces, split headers with row counts and CSV, drill accordion with a real button, validation count strip / Rules table / Columns toggle. P6.3 (2026-11-01): KPI cards conform to spec 5 (72 px, two lines, status-class strip), component colour literals are tokens, and the CSV actions use the canonical .btn-secondary with data-act. P6.4 (2026-11-01): five themes (light, dark, sky, ocean, presentation) are token-only remaps with a Settings picker and persistence; workplan 8.9 holds the conformance record with 17 spec 8.2 assertions. P7 (2026-11-01) implemented the spec 7.2.15 split-header contract (one .splitcard container, .vheadwrap header port, --ds-sbw gutter, body-derived column widths, ResizeObserver lock-step) through one syncSplitTable() helper, and closed deviations D15-D18; Tier 4 now passes 85/0.",
@@ -499,11 +499,413 @@
       "severity": "High",
       "status": "RESOLVED",
       "details": "build.mjs 1.3 rewrites common/ to shared/ in the delivered HTML, fails if common/ remains, strips either the legacy or rewritten welcome-CSS marker, and trims blank lines before the meta and CSS. Assertion 51 passes; two consecutive builds are byte-identical."
+    },
+    {
+      "id": "I-103",
+      "title": "Welcome page did not follow spec 3.7",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The shared welcome module is inlined, the config drives content, the load handler reports phases, tokens are defined, and Tier 7 and 8 run for PPP. Remaining gaps were closed through I-107 to I-113."
+    },
+    {
+      "id": "I-107",
+      "title": "Welcome guide panel was missing logo, description and checks list",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "build.mjs injects asset/logo.jpg as a data URI; ui_help.json adds the description and three real checks. Harness checks 57 and 59 pass."
+    },
+    {
+      "id": "I-108",
+      "title": "Welcome tokens were undefined and guide-panel colors were wrong",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "All six theme blocks define --surface2 and the four welcome tokens with common values. Tier 8 token pair checks pass in all six themes."
+    },
+    {
+      "id": "I-109",
+      "title": "Theme picker fell back to the browser default font",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "common welcome.css 1.3.3 uses the shared --font-ui stack with explicit size and weight. Harness check 58 passes in PPP and MDL."
+    },
+    {
+      "id": "I-110",
+      "title": "Welcome footer revision was stale",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "ui_help.json footer version is Rev 1.59. Harness check 59 passes."
+    },
+    {
+      "id": "I-111",
+      "title": "Harness did not test welcome content, tokens, colors or picker font",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "harness.mjs 1.54 adds checks 57, 58 and 59 plus welcome text and accent token pairs. New checks found I-113 before close-out."
+    },
+    {
+      "id": "I-112",
+      "title": "Welcome adoption records did not match the delivered code",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "PPP P9 and shared W4 are marked DONE. I-103 is resolved. The issue log records the closed set."
+    },
+    {
+      "id": "I-113",
+      "title": "Welcome accent heading failed AA in sky and contrast",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Sky --welcome-accent is #0A63B2 and contrast is #2F86E8. The schema minimum is 4.5:1. PPP and MDL harness runs pass all six themes."
+    },
+    {
+      "id": "I-102",
+      "title": "KPI density control and grid did not match the general 6 / 3 / 2 rule",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Removed the menu-bar KPI-density toggle, its numeric layout state, applyLayout() and the stale Settings hint. The KPI grid uses 6 / 3 / 2 responsive columns. Harness assertion 27 passes for PPP and MDL."
+    },
+    {
+      "id": "I-114",
+      "title": "PPP font design did not meet the section 6 role contract",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Defined 13 --fs-* role tokens and --font-scale:1. Removed the font alias and project font shorthands. Bound role rules to shared size tokens and theme text tokens. Resolved chart text and the severity icon from tokens. Harness 1.56 checks 14 static and computed font conditions."
+    },
+    {
+      "id": "I-115",
+      "title": "Open now lacked the universal welcome button geometry",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Added --btn-h, --icon-btn-h and the universal .btn base. Open now now resolves the shared 32 px / 7px 14px / 6px / 12px-600 geometry. Harness 1.57 measures it during the success hold. PPP adopted common welcome 1.4.4."
+    },
+    {
+      "id": "I-116",
+      "title": "Dashboard text showed legacy code page corruption",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "src/render.mjs was re-saved through a legacy code page during the I-114 work, corrupting 544 glyph runs that reached validation messages. The repair undid three UTF-8 / Windows-1252 round trips and rebuilt clean HTML. build.mjs 1.5 now fails the build on any corrupted source or output."
+    },
+    {
+      "id": "I-117",
+      "title": "Status bar and bottom statement did not follow the chrome and role contracts",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "The status bar now reads --chrome-bg/fg/border with the meta role size, space-between sb-left (file, counts, filter) and sb-right (as-of, PPP Dashboard v1.59) groups, and the sb-dot state mark. The bottom statement uses the meta role token. Workplan 5.13 records the values. Harness 1.58 adds static chrome checks."
+    },
+    {
+      "id": "I-118",
+      "title": "Owner-directed status bar contract and footer statement removal",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Owner decision 2026-12-02: the AI-generated content statement footer is deleted; the status bar shows only version, page update date and copyright; duplicated counts and filter state are removed. The global filter strip always shows a Global filters summary. Spec 3.6 defers bar values to the workplan, which is why PPP had diverged. Harness 1.59 checks the contract."
+    },
+    {
+      "id": "I-119",
+      "title": "Sidebar toggle, Load Workbook and Export did not work to spec",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "The toggle now parks the resizer's inline width while collapsed and restores it on reopen. Load Workbook destroys the finished welcome and renders a fresh one. Export gains the full one-worksheet-per-table XLSX (99 sheets, Project Title file name) through the MDL ZIP builder. Harness 1.60 checks the menu bar contract including a real download."
+    },
+    {
+      "id": "I-120",
+      "title": "Reload showed the old dashboard behind the welcome",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The Load Workbook reopen path now hides #dash (menu bar, errBanner, content, status bar), closes any open banner and toast, and shows only the welcome; buildDashboard restores the shell after the next validation. Harness 1.61 checks the reload state and the shell return."
+    },
+    {
+      "id": "I-121",
+      "title": "S-curve panel non-compliance with spec 4.2 (umbrella)",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Umbrella for I-122 to I-131. The PO Plan vs Actual panel was rebuilt to the C1 contract. The panel has no attached native table, which 4.2 rev 1.59/1.62 permits for chart-only panels. Harness 1.62 checks the contract."
+    },
+    {
+      "id": "I-122",
+      "title": "Period control replaced with a dual-handle range track",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Two overlaid range inputs on one shared track: 26px zone, 4px --border track, 4px --blue thumb-compensated fill, 14px --blue thumbs with --surface border and 1px ring, to-handle stacked above from-handle, mirroring the Sub reference geometry."
+    },
+    {
+      "id": "I-123",
+      "title": "Preset chips added with stored selection",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "6M/12M/24M/YTD/All as one joined .seg group before the period text with aria-pressed. Selection persists across reloads; a handle move clears it; YTD clamps to the last month at or before the as-of month."
+    },
+    {
+      "id": "I-124",
+      "title": "Two-row chart head",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Right-aligned tool row (Bars, PNG, Copy) above a full-width time bar row (track, chips, period text), per 4.2 rev 1.102."
+    },
+    {
+      "id": "I-125",
+      "title": "Month ticks on the period track",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "One 1x6px --border tick per reporting month with data-c1month; January ticks 1x10px --text2 with a 9px year label; active/near window states use --blue; ticks never take pointer events."
+    },
+    {
+      "id": "I-126",
+      "title": "Period text in Month – Month format",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The caption reads e.g. Mar 2026 – Dec 2027; raw YYYY-MM keys are gone."
+    },
+    {
+      "id": "I-127",
+      "title": "Nice-number Y tick standard",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "niceAxisTicks() implements 4.2 rev 1.64: steps from {1,2,2.5,5}x10^k, at most min(7, floor(H/40)) intervals, at most 8 labels, replacing the fixed 5-interval percentage grid."
+    },
+    {
+      "id": "I-128",
+      "title": "Y-axis caption rotated, bold, --text2",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The caption is rotated -90deg with font-weight 700 and resolves the --text2 token through the CHART muted mapping."
+    },
+    {
+      "id": "I-129",
+      "title": "data-c1period handle contract",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "data-c1period=from/to sit on the two range inputs as the normative attributes."
+    },
+    {
+      "id": "I-130",
+      "title": "Responsive SVG width",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "The SVG uses width:100% with a fixed viewBox height; the ResizeObserver redraw keeps it host-sized."
+    },
+    {
+      "id": "I-131",
+      "title": "Handle aria attributes",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "Both handles carry aria-label; aria-valuetext is updated to the month name on every sync and handle move."
+    },
+    {
+      "id": "I-132",
+      "title": "Segmented chip states follow B2.1",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Active fill --navy with white text, inactive hover --surface2 with --blue text, no colour change on an active hover, focus ring 2px --blue inside at offset -2px. The retired MDL/PPP deviation no longer applies."
+    },
+    {
+      "id": "I-133",
+      "title": "Print keeps the period text",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "A panel-scoped print rule (#scPanel .ctool.c1-ts) re-shows the time bar row with only the track and chips hidden; the tool row stays hidden."
+    },
+    {
+      "id": "I-134",
+      "title": "Drag repaint split: input vs change",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Handle input updates only the track visuals (fill, tick states, period text, aria-valuetext, chip states) via trackOnly(); the change event performs the one full repaint. Crossing handles push, never invert."
+    },
+    {
+      "id": "I-135",
+      "title": "2px time-bar-to-chart gap",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": ".c1-ts carries margin-bottom:2px per the rev 1.102 row-gap pin."
+    },
+    {
+      "id": "I-136",
+      "title": "Segmented token contract",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The B2.1 token group is defined once in :root (--seg-h from --btn-h, typography, active/hover/pressed/focus/disabled pairs, --tool-gap/--tool-pad) with a per-theme --surface3; .seg rules declare no dimensions of their own."
+    },
+    {
+      "id": "I-137",
+      "title": "Help copy names the track handles",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "The Panel 3 help modal says track handles, not From / To sliders."
+    },
+    {
+      "id": "I-138",
+      "title": "Chart-only S-curve standardized to the C1 visual model",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Spec §4.2 rev 1.124 makes area fills, bordered chart board/plot zone, rotated bar labels, the one-extra-month domain and the crosshair column band general for chart-only S-curves. PPP emits tokenised gradients and sc-area paths, vertical bar values and a .08-opacity band with the dashed snap line; the workplan's +3-month wording was corrected. Transient hover state is stripped from PNG/Copy. Harness 1.64 adds six checks."
+    },
+    {
+      "id": "I-139",
+      "title": "Duplicate chart-area borders",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Removed the .chartwrap CSS border and the SVG .chart-board rect added in I-138. The chart keeps one .c-card board border around the whole component and one SVG .plot-zone border. Harness 1.65 enforces no duplicates."
+    },
+    {
+      "id": "I-140",
+      "title": "PPP tables have no shared row/column crosshair",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "Every PPP .ds-table now opts into the §7.2.16 shared crosshair. One delegated binder assigns stable data-col-id values, pairs split headers, scopes nested tables and applies three translucent theme tiers with a 2px intersection ring. Hover, touch, focus and arrow keys activate it; leave, blur, Escape, visibility change, beforeprint and repaint clear it. Harness 1.66 checks the contract on three pages."
+    },
+    {
+      "id": "I-141",
+      "title": "Chart-side crosshair input parity gaps",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The PO chart now activates its month band and snap line from keyboard focus on the chart wrapper. Scroll clears both transient parts; Escape clears chart and table state; hit bands paint behind marks; and Start/Today reference lines are pointer-transparent. Harness 1.66 checks focus, scroll, Escape, ordering and export stripping."
+    },
+    {
+      "id": "I-142",
+      "title": "Body row headers take the column-header crosshair tier",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "The header-tier crosshair is scoped to real thead cells. Body row headers take the faint column tier and stay border-free; only the hovered cell carries the ring. Harness 1.69 adds a config-gated border-free check on row-header columns."
+    },
+    {
+      "id": "I-143",
+      "title": "Benchmark shares the validation page; rules and issues share one panel",
+      "severity": "Low",
+      "status": "RESOLVED",
+      "details": "The benchmark panel keeps Panel 6 and is the only panel on the new Reference page. Data Quality now carries Panel 7 Validation Rules with the code map and Panel 8 Validation Issues with the count strip, Columns control, CSV and issues table. All element IDs are preserved."
+    },
+    {
+      "id": "I-144",
+      "title": "Reference, Rules and Issues panels diverge from the UI spec",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Both validation panels carry one chip subtitle row and one tool row. Rules has CSV and Columns, a split-table border and its code map in Help. Issues has All issues / Shown issues / severity chips, a local code filter, 200-row pagination, pinned leading columns and a full-filtered-set CSV. The benchmark count text is gone and its CSV is right-aligned. CSV names follow PROJECT_purpose_DATE. Panel numbers restart at 1 on each page."
+    },
+    {
+      "id": "I-145",
+      "title": "PPP diverges from the revised §6 typography contract",
+      "severity": "High",
+      "status": "RESOLVED",
+      "details": "The build inlines --font-ui from the shared tokens file; Settings offers Small / Normal / Large and Contrast; PPP text uses §6 role tokens with fixed chart ticks and rotated body-role bar values."
+    },
+    {
+      "id": "I-146",
+      "title": "Shared welcome CSS uses literal font sizes",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "details": "Welcome 1.4.5 maps every text size to a §6 role and --font-scale in both PPP and MDL; font stacks resolve --font-ui / --font-mono directly."
     }
   ],
-  "total_issues_resolved": 21,
+  "total_issues_resolved": 63,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.51.0",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-145/I-146 closed: build-time font token, three-step font-scale Settings control, §6 role tokens, fixed ticks, rotated body-role bar values and shared welcome typography in PPP and MDL. Workplan rev 1.80. Tier 2 31 / 0 / 1; Tier 5 66 / 0 / 9; full PPP harness 365 / 9 / 71; suites 246 / 0."
+    },
+    {
+      "version": "1.50.0",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-144 closed: the three panels adopt §4/§4.5 chips, tool rows, split-table borders, local filter, 200-row pagination and spec CSV names. Panel numbers restart at 1 per page. Workplan rev 1.79. Tier 5 66 passed / 0 failed / 9 skipped; full PPP harness 360 / 8 / 71; suites 242 / 0."
+    },
+    {
+      "version": "1.49.0",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-143 closed: the benchmark panel moves to a new Reference page and Data Quality splits Validation into separate Rules and Issues panels. Workplan rev 1.78. Tier 5 65 passed / 0 failed / 10 skipped; full PPP harness 357 / 8 / 68; suites 235 / 0."
+    },
+    {
+      "version": "1.48.0",
+      "date": "2026-12-03",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-142 closed: body row headers no longer take the column-header crosshair tier. The header tier is scoped to real thead cells; body row headers stay border-free at the faint tier. Harness 1.69 adds the border-free row-header check. Tier 5 50 passed / 0 failed / 7 skipped; full PPP harness 345 / 8 / 61; suites 229 / 0."
+    },
+    {
+      "version": "1.47.0",
+      "date": "2026-12-03",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-140 and I-141 closed: all PPP tables use one shared §7.2.16 crosshair with hover, touch, focus, arrow, Escape, print and clear-on-leave parity; the PO chart gains keyboard focus, scroll cleanup, Escape clearing and correct hit-band/reference-line ordering. Harness 1.66–1.68 reaches the shared Tier 5 tier on PPP and adds touch, print and Escape probes. Tier 5 48 passed / 0 failed / 6 skipped; full PPP harness 343 / 8 / 60; suites 229 / 0."
+    },
+    {
+      "version": "1.46.0",
+      "date": "2026-12-03",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-139 closed: removed duplicate nested chart borders from I-138. Only the .c-card board border and the SVG .plot-zone border remain. Harness 1.65 enforces card=1px, wrap=0px, no SVG chart-board rect and one plot-zone. PPP harness 291 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.45.0",
+      "date": "2026-12-03",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-138 closed: the chart-only S-curve panel now follows the C1 visual standard — tokenised gradients/area fills, bordered chart board and plot zone, rotated bar-value labels, one-extra-month domain record, and the crosshair column band stripped from PNG/Copy. Spec §4.2 rev 1.124 makes these general for chart-only S-curves in both byte-identical copies. Harness 1.64 adds six c1ChartBody checks. PPP harness 291 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.44.0",
+      "date": "2026-12-03",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-132 to I-137 closed: the segmented control follows the §7.5 B2.1 standard (token group in :root, --navy active fill, --surface2/--blue hover, stable active hover, inside focus ring), the print rule keeps the period text, handle input updates only the track visuals while change performs the one full repaint, the 2px row gap is restored and the help copy names the track handles. Harness 1.63 adds 10 checks (seg states, print emulation, repaint probe, gap, copy). PPP harness 285 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.43.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-121 to I-131 closed: the PO Plan vs Actual S-curve panel rebuilt to the C1 contract — dual-handle range track with ticks, preset chips with stored selection, two-row chart head, Month – Month period text, nice-number Y ticks, rotated bold caption, responsive SVG width and handle aria. Harness 1.62 adds 8 C1 checks. PPP harness 275 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.42.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-120 closed: the Load Workbook reload state shows only the welcome page; the dashboard shell hides until the next build. Harness 1.61 checks the reload state and the shell return. PPP harness 267 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.41.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-119 closed: sidebar toggle handles parked inline widths, Load Workbook reopens the welcome, and Export carries the full one-worksheet-per-table XLSX per spec section 4 assertion 31. Harness 1.60 adds the menu bar contract checks including a real download. PPP harness 265 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.40.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-118 closed (owner direction): content statement footer deleted; status bar shows version, page update date and copyright only; global filter strip always shows a summary. Harness 1.59 adds the contract checks. PPP harness 261 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.39.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-117 closed: PPP status bar rebuilt to the section 3.6 chrome contract with left/right groups, file name and version; bottom statement bound to the meta role. Harness 1.58 adds static chrome checks. PPP harness 259 passed / 8 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.38.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-116 closed: repaired legacy code page corruption in src/render.mjs and the delivered HTML, and added the build-time encoding guard in build.mjs 1.5. PPP built twice identically at 277,029 bytes; harness 256 passed / 9 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.37.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-115 closed and common C-14 adopted: PPP has the universal .btn base and --btn-h token, Open now matches the shared welcome geometry, and welcome text controls use --font-ui directly. Harness 1.57 checks the governing base and Open now. PPP harness 256 passed / 9 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.36.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-114 closed: PPP font roles now follow spec section 6. Thirteen size tokens, direct --font-ui use, correct role properties, token-based chart text, and harness assertion 55 checks. PPP harness 253 passed / 9 failed / 56 skipped; suites 229 / 0."
+    },
+    {
+      "version": "1.35.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-102 closed: removed the rejected menu-bar KPI-density toggle and adopted the responsive 6 / 3 / 2 KPI grid. Spec rev 1.123 corrected §3.3. Harness 1.55 added assertion 27. PPP harness 238 passed / 10 failed / 56 skipped; MDL 409 passed / 2 failed / 2 advisory / 31 skipped."
+    },
+    {
+      "version": "1.34.0",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "Welcome fixes closed I-103 and I-107 to I-113: config-driven description/checks/logo/footer, shared welcome tokens in all six themes, shared theme-picker font fix, harness content/font/token checks, and AA-accent token values. Common 1.5.3; PPP harness 235 passed / 10 failed / 56 skipped; PPP suites 229 / 0."
+    },
     {
       "version": "1.33.0",
       "date": "2026-12-01",

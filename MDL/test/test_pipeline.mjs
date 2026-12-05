@@ -1,3 +1,4 @@
+// Revision 1.4 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120 — formula-cache warning and independent submission/approval classifiers.
 // test_pipeline.mjs — Node test harness for the MDL dashboard pipeline.
 // Runs the shipped pipeline against the REAL workbook and asserts:
 //  - contract-driven parsing (column map, lookups, error block read at runtime, not hard-coded)
@@ -5,7 +6,7 @@
 //  - validation severity/message are sourced from Code!AI:AL
 //  - green run produces a non-empty consolidated model
 import { readXlsx } from '../src/xlsx-reader.mjs';
-import { buildModel, parseCodeSheet, buildFieldToCol, findLookupColumns, readLookupMap, isExcelError, approvalCategory } from '../src/pipeline.mjs';
+import { buildModel, parseCodeSheet, buildFieldToCol, findLookupColumns, readLookupMap, isExcelError, approvalCategory, submissionCategory } from '../src/pipeline.mjs';
 import { deriveView, scurveAxisMode } from '../src/render.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -234,7 +235,7 @@ ok('isExcelError rejects real values', isExcelError('APP') === false && isExcelE
 console.log('14) approvalCategory classifier + per-field error flag (I-77)');
 {
   const FIELDS = ['SNo.','Stage','UESH Discipline','P6 Activity ID','BQ Number','System','Project Code','Project Prefix','Doc Type','Discipline','Number','Rev','Document No.','Document Title','Notes','As-Built','Authority','Vendor Data','Planned 1st Issue Date','Forecast 1st Issue Date','Actual 1st Issue Date','Prolog Number','Submission Status','Latest Approval Date','Latest Approval Status'];
-  const dataCol = f => ({ 'Document No.':'A','Stage':'B','UESH Discipline':'C','Latest Approval Status':'D','Latest Approval Date':'E','Actual 1st Issue Date':'Z' }[f] || 'Z');
+  const dataCol = f => ({ 'Document No.':'A','Stage':'B','UESH Discipline':'C','Latest Approval Status':'D','Latest Approval Date':'E','Submission Status':'W','Actual 1st Issue Date':'Z' }[f] || 'Z');
   const codeRows = new Array(41); codeRows[0] = undefined;
   codeRows[1] = { E:'UESH Discipline', F:'Stage Code' };
   codeRows[2] = { E:'Process', F:'NA' };
@@ -246,12 +247,12 @@ console.log('14) approvalCategory classifier + per-field error flag (I-77)');
   codeRows[38] = { A:'Dashboard Title', B:'Test' };
   const codeSheet = { rows: codeRows, maxRow: 40 };
 
-  const mk = (no, act, appr) => { const row = { A:no, B:'Stage 1', C:'Process' }; row['Z'] = act; row['D'] = appr; return row; };
+  const mk = (no, act, appr, sub='') => { const row = { A:no, B:'Stage 1', C:'Process' }; row['Z'] = act; row['D'] = appr; row['W'] = sub; return row; };
   const procRows = new Array(12); procRows[0] = undefined; procRows[1] = {};
-  procRows[2]  = mk('DOC-1',  '2026-05-01', 'APP');
-  procRows[3]  = mk('DOC-2',  '2026-05-01', '');
-  procRows[4]  = mk('DOC-3',  '2026-05-01', '#VALUE!');
-  procRows[5]  = mk('DOC-4',  '2026-05-01', 'FOO');
+  procRows[2]  = mk('DOC-1',  '2026-05-01', 'APP', 'SUR');
+  procRows[3]  = mk('DOC-2',  '2026-05-01', '', 'RTR');
+  procRows[4]  = mk('DOC-3',  '2026-05-01', '#VALUE!', 'SUR');
+  procRows[5]  = mk('DOC-4',  '2026-05-01', 'FOO', 'NFS');
   procRows[6]  = mk('DOC-5',  '', '');
   procRows[7]  = mk('DOC-6',  '', 'APP');
   procRows[8]  = mk('DOC-7',  '', '#REF!');
@@ -259,21 +260,26 @@ console.log('14) approvalCategory classifier + per-field error flag (I-77)');
   procRows[10] = mk('DOC-9',  '#VALUE!', 'APP');
   procRows[11] = mk('DOC-10', '#VALUE!', '');
   const procSheet = { rows: procRows, maxRow: 11 };
-  const m = buildModel({ sheets: { Code: codeSheet, Process: procSheet } }, { workbookName: 'synthetic.xlsx' });
+  const m = buildModel({
+    sheets: { Code: codeSheet, Process: procSheet },
+    formulaCacheEmpty: [{ sheet: 'Process', row: 10, col: 'W', ref: 'W10' }],
+  }, { workbookName: 'synthetic.xlsx' });
   ok('10 records built', m.records.length === 10, 'got ' + m.records.length);
   const byNo = n => m.records.find(r => r.docNo === n);
 
   ok('fieldErrors is a Set', byNo('DOC-1').fieldErrors instanceof Set);
-  ok('DOC-1 -> APP', approvalCategory(byNo('DOC-1')) === 'APP');
-  ok('DOC-2 -> Submitted – Pending Review', approvalCategory(byNo('DOC-2')) === 'Submitted – Pending Review');
-  ok('DOC-3 -> Submitted – Status Unavailable', approvalCategory(byNo('DOC-3')) === 'Submitted – Status Unavailable');
+  ok('DOC-1 approval -> APP (SUR does not override approval)', approvalCategory(byNo('DOC-1')) === 'APP');
+  ok('DOC-1 submission -> Under Review', submissionCategory(byNo('DOC-1')) === 'Under Review');
+  ok('DOC-2 approval -> No Approval', approvalCategory(byNo('DOC-2')) === 'No Approval');
+  ok('DOC-2 submission -> Returned for Revision', submissionCategory(byNo('DOC-2')) === 'Returned for Revision');
+  ok('DOC-3 approval -> Status Unavailable', approvalCategory(byNo('DOC-3')) === 'Status Unavailable');
   ok('DOC-4 -> Record Error (invalid code, submitted)', approvalCategory(byNo('DOC-4')) === 'Record Error');
   ok('DOC-5 -> Not Submitted', approvalCategory(byNo('DOC-5')) === 'Not Submitted');
   ok('DOC-6 -> Record Error (approval w/o submission)', approvalCategory(byNo('DOC-6')) === 'Record Error');
   ok('DOC-7 -> Not Submitted (status error, no submission)', approvalCategory(byNo('DOC-7')) === 'Not Submitted');
   ok('DOC-8 -> Record Error (invalid code, no submission)', approvalCategory(byNo('DOC-8')) === 'Record Error');
   ok('DOC-9 -> APP (date error counts as submitted)', approvalCategory(byNo('DOC-9')) === 'APP');
-  ok('DOC-10 -> Submitted – Pending Review (date error + blank status)', approvalCategory(byNo('DOC-10')) === 'Submitted – Pending Review');
+  ok('DOC-10 -> No Approval (date error + blank status)', approvalCategory(byNo('DOC-10')) === 'No Approval');
 
   ok('DOC-3 fieldErrors has Latest Approval Status', byNo('DOC-3').fieldErrors.has('Latest Approval Status'));
   ok('DOC-9 fieldErrors has Actual 1st Issue Date', byNo('DOC-9').fieldErrors.has('Actual 1st Issue Date'));
@@ -282,6 +288,20 @@ console.log('14) approvalCategory classifier + per-field error flag (I-77)');
 
   const recErrWarn = m.warnings.find(w => w.code === 'W-RECERR');
   ok('W-RECERR notice fired for Record Error docs (DOC-6 + DOC-8)', !!recErrWarn && /2 document/.test(recErrWarn.message), recErrWarn ? recErrWarn.message : 'none');
+
+  // I-119: W10 is a formula cell with an empty cache. It stays unknown, is
+  // attached to the record, and produces one W-FORMULACACHE warning.
+  ok('DOC-9 fieldCacheEmpty has Submission Status', byNo('DOC-9').fieldCacheEmpty.has('Submission Status'));
+  ok('DOC-9 submission -> Status Unavailable (empty cache)', submissionCategory(byNo('DOC-9')) === 'Status Unavailable');
+  const cacheWarn = m.warnings.find(w => w.code === 'W-FORMULACACHE');
+  ok('W-FORMULACACHE fired once for Submission Status', !!cacheWarn && cacheWarn.tab === 'Submission Status' && /1 formula cell/.test(cacheWarn.message), cacheWarn ? cacheWarn.message : 'none');
+  ok('W-FORMULACACHE count is recorded in metadata', m.meta.formulaCacheEmpty === 1, 'got ' + m.meta.formulaCacheEmpty);
+
+  const allDisc = new Set(m.records.map(r => r.discipline).filter(Boolean));
+  const allStg = new Set(m.records.map(r => r.stage).filter(s => s && !['Deleted','Void','Superseded'].includes(s)));
+  const view = deriveView(m, { disciplines: allDisc, stages: allStg, search:'', searchCol:'Document No.', rule:null, sort:{col:null,dir:1} });
+  ok('Pending Review counts SUR (DOC-1 + DOC-3), not approval blanks', view.kpis.pendingReview === 2, 'got ' + view.kpis.pendingReview);
+  ok('APP stays independent and overlaps Under Review (DOC-1 + DOC-9)', view.kpis.approvedAPP === 2, 'got ' + view.kpis.approvedAPP);
 }
 
 console.log('15) I-82: subOverdue gated to approvalCategory (REJ without submission excluded)');

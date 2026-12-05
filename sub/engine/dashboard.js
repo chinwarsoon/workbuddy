@@ -1,3 +1,6 @@
+// Revision 2.20 | 2026-12-05 | Codex | UI spec §6, §8.2 / I158 — use the shared text token for C1 SVG axes and bar values in all six themes.
+// Revision 2.19 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — set the fixed chart tick role and shared SVG font style.
+// Revision 2.18 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — use CommonWelcome for Code-sheet file checks, visible load phases and the theme picker; preserve the shell through the configured success hold; use the shared font token for SVG labels; accept _loadFile inputs by workbook content.
 // Revision 2.17 | 2026-11-17 | CodeBuddy (AI) | §4 rev 1.90 / I146 — `exportAllTablesXlsx()` harvests every table across all data pages through `collectExportTables()`, rendering each page into a detached scratch element so the visible page and its registry snapshot stay untouched. The workbook now carries one worksheet per table dashboard-wide. Handler paths and the standardized name are unchanged.
 // Revision 2.16 | 2026-11-17 | CodeBuddy (AI) | §4 rev 1.89 / I145 amendment — the hardcoded PROJECT_CODE = 'SUB' constant and the local file-name helpers are removed; CSV and XLSX downloads call `exportFileName(purpose, ext, model?.meta)` from render.js, so the name prefix comes from the MDL Code sheet Project Title with the Project Code fallback. Handler paths, registry and hide-empty logic are unchanged.
 // Revision 2.15 | 2026-11-16 | CodeBuddy (AI) | §4.2 rev 1.83 / I139 — with the legend rows INSIDE the bordered donut svg (C1 model), the Pie export returns to ONE clone of the plot svg (the legend travels with it) and the rev 2.14 wrapper-stacking path is removed; the clone now carries explicit width / height from the rendered box so the fixed `--c3-pie-h` height is preserved. The Bar export path is unchanged and adapts to the new grid rows through the live zone rects. No data, state, ARIA or handler path changes.
@@ -36,20 +39,8 @@ let model = null;
 function setStatus(message) { $('#status-message').textContent = message; }
 function updateFiles() {
   const ready = !!(files.mdl && files.log && contract);
-  const welcomeLoad = document.getElementById('welcome-load');
-  if (welcomeLoad) welcomeLoad.disabled = !ready;
-  const pickState = document.getElementById('pick-state');
-  if (pickState) {
-    const describe = kind => {
-      if (!files[kind]) return 'still needed';
-      const info = fileInfo[kind];
-      return info?.dashboardTitle ? `${info.dashboardTitle} — ${files[kind].name}` : files[kind].name;
-    };
-    pickState.textContent = (files.mdl || files.log)
-      ? `MDL: ${describe('mdl')} · Log: ${describe('log')}`
-      : 'No workbooks selected yet.';
-    pickState.classList.toggle('ready', ready);
-  }
+  const load = document.getElementById('load-button-menu');
+  if (load) load.disabled = !ready;
 }
 function updateSidebarWidth(width) {
   // §3.2 — the floor is the width at which the widest menu title still fits (135 px), rounded up.
@@ -58,7 +49,13 @@ function updateSidebarWidth(width) {
   document.documentElement.style.setProperty('--sidebar-w', `${value}px`);
   localStorage.setItem('sub-dashboard-left-sidebar-width', String(value));
 }
-function updateTheme() { document.documentElement.dataset.theme = state.theme; localStorage.setItem('sub-dashboard-theme', state.theme); $('select[data-setting="theme"]') && ($('select[data-setting="theme"]').value = state.theme); }
+function updateTheme() {
+  const themes = ['light', 'dark', 'sky', 'ocean', 'presentation', 'contrast'];
+  if (!themes.includes(state.theme)) state.theme = 'light';
+  document.documentElement.dataset.theme = state.theme;
+  localStorage.setItem('sub-dashboard-theme', state.theme);
+  $('select[data-setting="theme"]') && ($('select[data-setting="theme"]').value = state.theme);
+}
 // I142 — the layout value lives in state and is mirrored to the body and the Settings select.
 function updateLayout() {
   const value = ['one', 'two', 'three'].includes(state.layout) ? state.layout : 'one';
@@ -82,10 +79,10 @@ function chartSvgStyle() {
   const cs = getComputedStyle(document.documentElement);
   const v = n => (cs.getPropertyValue(n) || '').trim();
   const plan = v('--color-plan'), forecast = v('--color-forecast'), actual = v('--color-actual'), resub = v('--color-actualresub') || actual;
-  const border = v('--border'), text = v('--text'), text2 = v('--text2'), text3 = v('--text3'), danger = v('--danger'), slate = v('--slate');
+  const border = v('--border'), text = v('--text'), text2 = v('--text2'), text3 = v('--text3'), danger = v('--danger'), slate = v('--text3');
   // §4.2 rev 1.63 — CSS variables do not resolve inside a serialized standalone SVG, so the four
   // gradient stops receive the resolved token colours here. The area paths keep pointer-events:none.
-  return `<style>.sc-stop-plan{stop-color:${plan}}.sc-stop-forecast{stop-color:${forecast}}.sc-stop-actual{stop-color:${actual}}.sc-stop-resub{stop-color:${resub}}.sc-area{pointer-events:none;stroke:none}.sc-bar-plan{fill:${plan}}.sc-bar-forecast{fill:${forecast}}.sc-bar-actual{fill:${actual}}.sc-bar-actualresub{fill:${resub}}.sc-line-plan{stroke:${plan};stroke-width:2.5;fill:none;stroke-dasharray:6 3}.sc-line-forecast{stroke:${forecast};stroke-width:2.5;fill:none;stroke-dasharray:2 2}.sc-line-actual{stroke:${actual};stroke-width:2.5;fill:none}.sc-line-actualresub{stroke:${resub};stroke-width:2.5;fill:none;stroke-dasharray:3 3;opacity:.85}.sc-dot{stroke:none}.sc-dot-plan{fill:${plan}}.sc-dot-forecast{fill:${forecast}}.sc-dot-actual{fill:${actual}}.sc-dot-actualresub{fill:${resub}}.sc-grid{stroke:${border};stroke-width:1}.sc-yaxis-line{stroke:${border};stroke-width:1}.sc-axis{fill:${text2};font-size:10px}.sc-axis-title{font-weight:700}.sc-x{font-size:10px}.sc-barval{fill:${text2};font-size:9px}.sc-leg-t{fill:${text};font-size:11px}.sc-ref-start{stroke:${danger};stroke-width:1.5;stroke-dasharray:5 3}.sc-ref-today{stroke:${slate};stroke-width:1.5;stroke-dasharray:2 2}.sc-ref-lbl{font-size:9px;font-weight:700}.sc-ref-lbl-start{fill:${danger}}.sc-ref-lbl-today{fill:${slate}}.chart-snap{stroke:${text3};stroke-width:1;stroke-dasharray:3 3}</style>`;
+  return `<style>.sc-stop-plan{stop-color:${plan}}.sc-stop-forecast{stop-color:${forecast}}.sc-stop-actual{stop-color:${actual}}.sc-stop-resub{stop-color:${resub}}.sc-area{pointer-events:none;stroke:none}.sc-bar-plan{fill:${plan}}.sc-bar-forecast{fill:${forecast}}.sc-bar-actual{fill:${actual}}.sc-bar-actualresub{fill:${resub}}.sc-line-plan{stroke:${plan};stroke-width:2.5;fill:none;stroke-dasharray:6 3}.sc-line-forecast{stroke:${forecast};stroke-width:2.5;fill:none;stroke-dasharray:2 2}.sc-line-actual{stroke:${actual};stroke-width:2.5;fill:none}.sc-line-actualresub{stroke:${resub};stroke-width:2.5;fill:none;stroke-dasharray:3 3;opacity:.85}.sc-dot{stroke:none}.sc-dot-plan{fill:${plan}}.sc-dot-forecast{fill:${forecast}}.sc-dot-actual{fill:${actual}}.sc-dot-actualresub{fill:${resub}}.sc-grid{stroke:${border};stroke-width:1}.sc-yaxis-line{stroke:${border};stroke-width:1}.sc-axis{fill:${text};font-size:10px}.sc-axis-title{font-weight:700}.sc-x{font-size:10px}.sc-barval{fill:${text};font-size:9px}.sc-leg-t{fill:${text};font-size:11px}.sc-ref-start{stroke:${danger};stroke-width:1.5;stroke-dasharray:5 3}.sc-ref-today{stroke:${slate};stroke-width:1.5;stroke-dasharray:2 2}.sc-ref-lbl{font-size:9px;font-weight:700}.sc-ref-lbl-start{fill:${danger}}.sc-ref-lbl-today{fill:${slate}}.chart-snap{stroke:${text3};stroke-width:1;stroke-dasharray:3 3}</style>`;
 }
 // §7.2.16 / I129 — remove every transient table-hover class before an exporter reads live styles.
 // §4.2 rev 1.74 / I131 — the scope may be a whole C3 card, so chart bars and table cells are
@@ -143,22 +140,22 @@ function c1BoardToSvg() {
   // §4.2 rev 1.63 — transient hover state must never reach the exported SVG.
   clone.querySelectorAll('.chart-snap, .sc-hover-band').forEach(el => el.remove());
   out += new XMLSerializer().serializeToString(clone);
+  const F = 'style="font-family:var(--font-ui)"';
   const placeText = (el, vertical, label) => {
     const r = box(el), st = getComputedStyle(el);
     const fill = (st.color || text).trim();
-    const fs = parseFloat(st.fontSize) || 11;
+    const fs = el.classList.contains('c1-ytick') ? 'var(--fs-tick)' : `${parseFloat(st.fontSize) || 11}px`;
     const fw = (st.fontWeight === 'bold' || +st.fontWeight >= 600) ? ' font-weight="600"' : '';
-    const fam = (st.fontFamily || 'sans-serif').replace(/"/g, "'");
     const txt = String(label == null ? el.textContent : label).trim();
     if (!txt) return;
     if (vertical) {
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-      out += `<text transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${fam}" font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
+      out += `<text transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" ${F} font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
     } else {
       const ta = st.textAlign;
       const anchor = ta === 'center' ? 'middle' : (ta === 'right' || ta === 'end') ? 'end' : 'start';
       const tx = anchor === 'middle' ? r.x + r.w / 2 : anchor === 'end' ? r.x + r.w - 4 : r.x + 4;
-      out += `<text x="${tx.toFixed(1)}" y="${(r.y + r.h / 2).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" font-family="${fam}" font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
+      out += `<text x="${tx.toFixed(1)}" y="${(r.y + r.h / 2).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" ${F} font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
     }
   };
   table.querySelectorAll('tr').forEach(tr => {
@@ -908,7 +905,6 @@ function paint() {
   $('[data-page-content]').hidden = false;
   const scrollEl = document.querySelector('.content-body');
   const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
-  document.body.classList.add('loaded');
   const view = renderDashboard(document, model, { ...state, uiHelp });
   if (scrollEl) scrollEl.scrollTop = scrollTop;
   wireSplitHeaders(document);
@@ -930,32 +926,31 @@ function paint() {
   updateTheme();
   updateLayout();
 }
-async function readAndBuild() {
-  if (!files.mdl || !files.log) { setStatus('Select both workbooks.'); return; }
-  for (const id of ['welcome-load', 'load-button-menu']) { const button = document.getElementById(id); if (button) button.disabled = true; }
-  setStatus('Reading workbooks…');
-  const welcomeErr = document.getElementById('welcomeErr');
-  if (welcomeErr) welcomeErr.hidden = true;
+async function readAndBuild(report = null) {
+  if (!files.mdl || !files.log) throw new Error('Select both workbooks.');
   try {
+    if (report) await report(0);
     const [mdlBuffer, logBuffer] = await Promise.all([files.mdl.arrayBuffer(), files.log.arrayBuffer()]);
     const [mdlWorkbook, logWorkbook] = await Promise.all([readXlsx(mdlBuffer), readXlsx(logBuffer)]);
+    if (report) await report(1);
     model = buildModel(mdlWorkbook, logWorkbook, { contract, mdlWorkbookName: files.mdl.name, logWorkbookName: files.log.name });
-    // Every dimension starts with its full tick set, so the filter panels and the dashboard data
-    // agree on the first paint (Stage keeps its three excluded values unticked).
     applyDefaultFilters();
     if (state.rememberNames) localStorage.setItem('sub-dashboard-file-names', JSON.stringify({ mdl: files.mdl.name, log: files.log.name }));
     filtersMarkup();
+    if (report) await report(2);
     paint();
     setStatus(uiHelp?.labels?.statusReady || 'Both workbooks loaded.');
+    if (!report) document.body.classList.add('loaded');
+    updateFiles();
+    return () => document.body.classList.add('loaded');
   } catch (error) {
     model = null;
     document.body.classList.remove('loaded');
     $('[data-page-content]').innerHTML = '';
     setStatus('Load failed. Review the message on the welcome screen.');
-    const err = document.getElementById('welcomeErr');
-    err.hidden = false;
-    err.textContent = error.message;
-  } finally { updateFiles(); }
+    updateFiles();
+    throw error;
+  }
 }
 
 async function inspectFile(file) {
@@ -963,59 +958,21 @@ async function inspectFile(file) {
   const workbook = await readXlsx(buffer, { only: [contract.mdl.codeSheet, contract.submittalLog.codeSheet] });
   return inspectWorkbook(workbook, contract);
 }
-function rejectSelection(reason) {
-  setStatus(reason);
-  const err = document.getElementById('welcomeErr');
-  if (err) { err.hidden = false; err.textContent = reason; }
+let welcomeController = null;
+async function loadThroughWelcomeTestHook(picked) {
+  if (!welcomeController) throw new Error('The welcome page is not ready.');
+  await welcomeController.accept(picked);
+  const slots = welcomeController.state().slots;
+  if (!['mdl', 'log'].every(key => slots[key]?.state === 'accepted')) return;
+  document.querySelector('#welcome-screen .cw-load')?.click();
+  const deadline = Date.now() + 25000;
+  while (!document.body.classList.contains('loaded') && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  if (!document.body.classList.contains('loaded')) throw new Error('The dashboard did not open after the welcome load.');
 }
-async function acceptSelection(picked) {
-  if (!picked.length) return;
-  const err = document.getElementById('welcomeErr');
-  if (err) { err.hidden = true; err.textContent = ''; }
-  const pickState = document.getElementById('pick-state');
-  if (pickState) pickState.textContent = 'Checking workbooks…';
-  const inspected = [];
-  for (const file of picked) {
-    try {
-      inspected.push({ file, ...(await inspectFile(file)) });
-    } catch (error) {
-      inspected.push({ file, ok: false, reason: `"${file.name}" could not be read as an Excel workbook. ${error.message}` });
-    }
-  }
-  const failed = inspected.find(item => !item.ok);
-  if (failed) { rejectSelection(failed.reason); updateFiles(); return; }
-  if (inspected.length > 1 && new Set(inspected.map(item => item.kind)).size === 1) {
-    rejectSelection(`Both files are "${inspected[0].dashboardTitle}". Choose one ${contract.mdl.dashboardTitle} and one ${contract.submittalLog.dashboardTitle}.`);
-    updateFiles();
-    return;
-  }
-  const nextFiles = { mdl: files.mdl, log: files.log };
-  const nextInfo = { mdl: fileInfo.mdl, log: fileInfo.log };
-  for (const item of inspected) {
-    nextFiles[item.kind] = item.file;
-    nextInfo[item.kind] = { dashboardTitle: item.dashboardTitle, projectTitle: item.projectTitle };
-  }
-  const mdlProject = nextInfo.mdl?.projectTitle;
-  const logProject = nextInfo.log?.projectTitle;
-  if (mdlProject && logProject && mdlProject !== logProject) {
-    rejectSelection(`Project mismatch: "${mdlProject}" and "${logProject}". Both workbooks must belong to the same project.`);
-    updateFiles();
-    return;
-  }
-  files.mdl = nextFiles.mdl;
-  files.log = nextFiles.log;
-  fileInfo.mdl = nextInfo.mdl;
-  fileInfo.log = nextInfo.log;
-  updateFiles();
-}
-
-window._loadFiles = async (mdlFile, logFile) => { files = { mdl: mdlFile, log: logFile }; fileInfo = { mdl: null, log: null }; updateFiles(); await readAndBuild(); };
-window._loadFile = async file => {
-  if (/master document list/i.test(file.name)) files.mdl = file;
-  else if (/submittal log/i.test(file.name)) files.log = file;
-  updateFiles();
-  if (files.mdl && files.log) await readAndBuild();
-};
+window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
+window._loadFile = async file => loadThroughWelcomeTestHook([file]);
 
 function openModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = false; }
 function closeModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = true; }
@@ -1080,9 +1037,7 @@ document.addEventListener('click', async event => {
   if (target.id === 'settings-button') openModal('settings-modal');
   if (target.id === 'help-button') { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); }
   if (target.dataset.close) closeModal(target.dataset.close);
-  if (target.id === 'load-button-menu') { if (files.mdl && files.log) await readAndBuild(); else $('#file-pair').click(); }
-  if (target.id === 'welcome-load') await readAndBuild();
-  if (target.classList.contains('choose-workbooks')) $('#file-pair').click();
+  if (target.id === 'load-button-menu') { if (files.mdl && files.log) { await readAndBuild(); } else document.querySelector('#welcome-screen .cw-choose')?.click(); }
   // §4.1 — the collapse toggle belongs to the panel; its state is kept in `state` so a re-render
   // restores it rather than snapping the panel back open.
   if (target.dataset.panelToggle) {
@@ -1253,11 +1208,6 @@ document.addEventListener('change', async event => {
   if (setting === 'layout') { state.layout = event.target.value; updateLayout(); }
   if (setting === 'showWarnings') { state.showWarnings = event.target.checked; showWarnings(); }
   if (setting === 'rememberNames') { state.rememberNames = event.target.checked; localStorage.setItem('sub-dashboard-remember-names', String(state.rememberNames)); }
-  if (event.target.id === 'file-pair') {
-    const chosen = [...event.target.files];
-    event.target.value = '';
-    await acceptSelection(chosen);
-  }
 });
 document.addEventListener('input', event => {
   if (event.target.id === 'fSearch') state.search = event.target.value;
@@ -1322,18 +1272,30 @@ document.addEventListener('pointerdown', event => {
   document.addEventListener('pointermove', move);
   document.addEventListener('pointerup', end, { once: true });
 });
-document.addEventListener('dragover', event => { if (event.target.closest('#welcome-screen') || event.target.closest('.app-menu')) event.preventDefault(); });
-document.addEventListener('drop', async event => { if (!event.target.closest('#welcome-screen') && !event.target.closest('.app-menu')) return; event.preventDefault(); await acceptSelection([...event.dataTransfer.files]); });
-
 try {
   contract = JSON.parse(document.getElementById('pipeline-contract').textContent);
   uiHelp = JSON.parse(document.getElementById('ui-help').textContent);
   state.rememberNames = localStorage.getItem('sub-dashboard-remember-names') === 'true';
+  uiHelp.welcome.themePicker.current = state.theme;
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, {
+    inspect: inspectFile,
+    load: async (picked, report) => {
+      files = { mdl: picked.mdl, log: picked.log };
+      fileInfo = { mdl: null, log: null };
+      for (const kind of ['mdl', 'log']) {
+        const info = await inspectFile(files[kind]);
+        fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
+      }
+      return readAndBuild(report);
+    },
+    onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); },
+    onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
+    onStatus: (level, message) => setStatus(message),
+  });
 }
 catch (error) {
   setStatus(error.message);
-  const welcomeErr = document.getElementById('welcomeErr');
-  if (welcomeErr) { welcomeErr.hidden = false; welcomeErr.textContent = `Startup failed: ${error.message}`; }
+  document.getElementById('welcome-screen').textContent = `Startup failed: ${error.message}`;
 }
 document.documentElement.dataset.theme = state.theme;
 updateLayout();

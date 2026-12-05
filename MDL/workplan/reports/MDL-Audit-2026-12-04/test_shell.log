@@ -1,0 +1,139 @@
+PASS - stable shell markers  [zones=8]
+PASS - warning bar is inside content
+PASS - filter area and body are in content
+PASS - shell main fills remaining height
+PASS - content zone is a min-height-zero flex column
+PASS - content body has vertical scroll  [overflowY=auto]
+PASS - app uses a three-row grid
+PASS - html and body hide page scroll
+PASS - status bar is in document flow
+PASS - warning bar is in document flow
+PASS - fixed banner workaround removed
+PASS - matrix panel spans all columns
+PASS - matrix card stays a rounded container
+PASS - matrix scroller has no height cap
+PASS - matrix tool row precedes the table card
+PASS - matrix actions are right aligned
+PASS - month selector is in the left filter group
+PASS - matrix controls are not in the panel head
+PASS - matrix panel keeps the outer border
+PASS - matrix card has a rounded outer border
+PASS - tool-row tokens are defined
+PASS - tool row uses token gaps
+PASS - matrix tool row has token padding
+PASS - overdue tool row precedes its table card
+PASS - overdue panel head keeps only Help and Collapse
+PASS - overdue pager uses a panel-local attribute
+PASS - overdue CSV hides on an empty result
+PASS - overdue tool row uses token padding
+PASS - Documents tool row precedes its table card
+PASS - Documents pager uses a panel-local attribute
+PASS - Documents tool row uses token padding
+PASS - overdue help text matches live sort and export
+PASS - zebra token declared in six themes
+PASS - generic and ds-table rows use the zebra token
+PASS - matrix and C1 tables use the zebra token
+PASS - pinned cells use the theme surface and zebra token
+PASS - row-level overdue fill is removed
+PASS - literal zebra fills are removed
+PASS - shared crosshair binder is present
+PASS - crosshair tokens defined in six themes
+PASS - crosshair tracks use translucent tier tokens
+PASS - intersection uses the strong tier and a 2px ring
+PASS - header highlight keeps bold text and a 2px edge
+PASS - pinned cells keep a base fill under the strong tint
+PASS - crosshair arrow keys are wired
+PASS - crosshair focus parity is wired
+PASS - sidebar toggle and resizer exist
+PASS - collapsed sidebar gives content the full row
+PASS - five approved page links  [Overview,Progress,Overdue,Validation,Documents]
+PASS - Breakdown is absent
+PASS - Settings and Help pinned in sidebar
+PASS - active page label present
+PASS - status bar shows file version and metadata  [File: MDL.xlsxMDL Dashboard v1.9 · Updated 20 Nov 2026 · © UESH 2026]
+PASS - status bar has plain left/right groups
+PASS - status bar chip chrome removed
+PASS - page footer statement removed
+PASS - 16 KPI hover hosts are bound  [hosts=16]
+PASS - KPI hosts have stable keys and help cursor
+PASS - shared KPI tooltip is valid
+PASS - tooltip rows use two-column alignment
+PASS - tooltip text aligns left and numbers right
+PASS - tooltip footer uses the same alignment
+PASS - overdue KPI key is present
+PASS - KPI hover shows tooltip content
+PASS - KPI hover hides and clears tooltip
+PASS - Print / Save PDF removed
+PASS - top menu Export present
+PASS - eight panels  [count=8]
+PASS - panels numbered
+PASS - Overview shows two panels  [active=2]
+PASS - page switch updates label and panels
+PASS - Validation shows two independent panels  [active=2]
+PASS - Validation panels stay full width
+PASS - Settings has layout select one/two/three
+PASS - layout persists to body
+PASS - theme persists to body
+PASS - Settings has font-scale select small/normal/large
+PASS - font scale persists to body
+PASS - I-171 chrome text uses theme tokens
+PASS - I-171 status error uses --error-fg
+PASS - I-171 banners and toasts use matched pairs
+PASS - I-171 filled controls use --btn-bg
+PASS - I-171 SVG text uses theme tokens
+PASS - sidebar collapse toggles
+PASS - XLSX writer returns a spreadsheet blob  [size=3446]
+PASS - download name uses PROJECT_purpose_date  [TWRP-C3B2_all-tables_2026-12-05]
+PASS - I-139 single Y unit caption
+PASS - I-140 no SVG bottom month labels
+PASS - I-137 reference labels use a reserved band
+PASS - I-138 legend band has named insets
+PASS - I-138 Y ticks render in the gutter
+PASS - I-141 preset default is All
+PASS - I-141 time-bar handles carry the spec attributes
+PASS - I-141 tick id, wide nowrap and print text
+PASS - I-144 segmented tokens are shared in :root
+PASS - I-144 chip uses the verified active fill and full B2.1 state set
+PASS - I-144 track and fill use the pinned reference geometry
+PASS - I-145 fill is a zone sibling, aligned with the thumbs
+PASS - I-144 thumbs are solid blue with a ring and grab cursor
+PASS - I-144 ticks sit inside the track with January year labels
+PASS - I-144 tick states follow the selected window
+PASS - I-144 fill and ticks use thumb-compensated positioning
+PASS - I-144 inputs set step="1" explicitly
+PASS - I-144 presets anchor at the current to index
+PASS - I-144 cluster keeps the pinned time-bar composition
+PASS - I-144 period text uses the Month – Month format
+PASS - I-146 chart head has two rows: tools above, time bar below
+PASS - I-146 tool row is right-aligned, gap-tokenised and hidden in print
+PASS - I-146 time bar row is full width, 2 px above the chart
+PASS - I-146 date range text follows the preset chips
+PASS - I-146 project-start explanation caption removed
+PASS - I-146 help text matches the rendered reference lines
+PASS - I-147 plot-table gap token and row-gap
+PASS - I-147 board fits without a horizontal scrollbar
+PASS - I-147 wide tables rotate month headers vertically
+PASS - I-149 attached-table header uses the themed header tokens
+PASS - I-150 chart viewBox uses the real plot width
+PASS - I-147 export keeps the gap and themed header fill
+PASS - I-148 attached table offers CSV before PNG
+PASS - I-148 CSV exports the full window with BOM and compliant name
+PASS - I-148 Y-axis caption centred, rotated and bold
+PASS - I-148 Y tick labels use the fixed tick role
+PASS - I-142 attached table uses the shared binder
+PASS - I-142 plot zone has a token background and I-147 rounded gap corners
+PASS - I-143 chart tap-to-show and ARIA link
+PASS - I-143 tokenised gradients and area paths
+PASS - I-143 export resolves gradient tokens
+PASS - shared binder still highlights generic tables
+PASS - shared binder clears generic table state
+PASS - Issue Progress panel renders without error
+PASS - gutter renders Y ticks in the DOM
+PASS - chart renders gradients and area paths
+PASS - gutter caption appears once and no Docs caption remains
+PASS - attached table participates in the shared binder
+PASS - time-bar handles carry period attributes
+PASS - C1 table hover uses the shared binder and chart-linked column
+PASS - C1 table hover clears through the shared binder
+
+RESULT: 137 passed, 0 failed

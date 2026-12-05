@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "section": "kpi",
+      "viewport": "desktop",
+      "columns": 6,
+      "valueFontSize": "22px",
+      "borderTopWidth": "3px",
+      "childCount": 12,
+      "cardWidth": 193,
+      "cardHeight": 72,
+      "boxShadow": "none"
+    },
+    {
+      "section": "kpi",
+      "viewport": "laptop",
+      "columns": 3,
+      "valueFontSize": "22px",
+      "borderTopWidth": "3px",
+      "childCount": 12,
+      "cardWidth": 250,
+      "cardHeight": 72,
+      "boxShadow": "none"
+    },
+    {
+      "section": "kpi",
+      "viewport": "tablet",
+      "columns": 2,
+      "valueFontSize": "22px",
+      "borderTopWidth": "3px",
+      "childCount": 12,
+      "cardWidth": 320,
+      "cardHeight": 72,
+      "boxShadow": "none"
+    },
+    {
+      "section": "kpi",
+      "viewport": "mobile",
+      "columns": 2,
+      "valueFontSize": "22px",
+      "borderTopWidth": "3px",
+      "childCount": 12,
+      "cardWidth": 185,
+      "cardHeight": 72,
+      "boxShadow": "none"
+    },
+    {
+      "section": "panel-gap",
+      "paddingTop": "14px",
+      "paddingLeft": "20px",
+      "gap": "normal"
+    },
+    {
+      "section": "filter-dimensions",
+      "labels": [
+        "Discipline",
+        "Stage"
+      ],
+      "unique": true
+    }
+  ],
+  "errors": []
+}

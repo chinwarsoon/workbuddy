@@ -1,4 +1,5 @@
 // common/test/welcome.test.mjs
+// Revision 1.4.4 | 2026-12-02 | CodeBuddy (AI) | C-14 — assert that Help, Details and remove controls use --font-ui directly and that no welcome control falls back through font:inherit.
 // Revision 1.4.3 | 2026-12-01 | CodeBuddy (AI) | C-11 — assert that report(i) paints a phase and holds it for the full phaseMinMs before load continues.
 // Revision 1.4.2 | 2026-12-01 | CodeBuddy (AI) | C-10 — assert verified theme text/fill pairs for welcome text, chips, primary buttons, and overlay.
 // Revision 1.3.1 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.113 — doneDwellMs accepts 3000 / 10000 and rejects 10001.
@@ -117,6 +118,10 @@ ok('Choose button is styled by the module (visible on every project)', /\.cw-cho
 ok('guide colors come from shared theme tokens', !css.includes('--welcome-left-bg:') && !css.includes('--welcome-left-fg:') && /\.cw-left\{[^}]*background:var\(--welcome-left-bg\);color:var\(--welcome-left-fg\)/.test(css));
 ok('welcome text and chips use theme text tokens', /\.cw-brand-t b\{[^}]*color:var\(--text\)/.test(css) && /\.cw-count\{[^}]*background:var\(--soft\);color:var\(--text\)/.test(css) && /\.cw-sum\{[^}]*background:var\(--soft\);color:var\(--text\)/.test(css) && /\.cw-checks li::before\{[^}]*color:var\(--welcome-left-fg\)/.test(css));
 ok('welcome primary buttons use --btn-bg', /\.cw-choose\.btn-primary\{[^}]*background:var\(--btn-bg\);color:var\(--on-fill\)/.test(css) && /\.cw-load\.btn-primary\{[^}]*background:var\(--btn-bg\);border-color:var\(--btn-bg\);color:var\(--on-fill\)/.test(css));
+ok('welcome text controls use --font-ui directly', !/font:inherit/.test(css)
+  && /\.cw-help\{[^}]*font-family:var\(--font-ui\)/.test(css)
+  && /\.cw-sum-d\{[^}]*font-family:var\(--font-ui\)/.test(css)
+  && /\.cw-remove\{[^}]*font-family:var\(--font-ui\)/.test(css));
 ok('welcome overlay uses the verified guide pair', /\.cw-overlay\{[^}]*background:var\(--welcome-left-bg\)/.test(css) && /\.cw-overlay-box\{[^}]*color:var\(--welcome-left-fg\)/.test(css));
 ok('short-viewport exception releases the card height', /@media \(max-height:699px\)\{\.cw-card\{grid-template-rows:auto auto\}\}/.test(css));
 

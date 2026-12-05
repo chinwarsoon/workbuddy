@@ -2,13 +2,13 @@
   "project_metadata": {
     "name": "TWRP C3B2 — Document Submittal Log Interactive Dashboard",
     "abbreviation": "SUB",
-    "version": "2.52.0",
-    "date": "2026-11-18",
+    "version": "2.53.0",
+    "date": "2026-12-05",
     "description": "Browser dashboard for planned documents and submission history.",
     "purpose": "Show document scope, submission status, review delay, approval outcomes, and coverage from the project MDL and Document Submittal Log workbooks."
   },
   "architecture_overview": {
-    "status": "Wave 9 welcome hardening complete: MDL full-screen welcome overlay (no dashboard parts until load); golden-ratio (1:1.618) drop area holding the Choose/Load buttons; no hardcoded project title (title renders from model after load); spec Dashboard-UI-Design-Spec.md §3.7 and AGENTS.md §18.2 hardened. Wave 8 Option B shell (MDL two-row header + navy left nav, light default) remains. Wave 5 regression and Wave 6 owner review remain. Data engine unchanged. Wave 10 aligned the KPI cards to spec §5 and aligned the harness shell checks to spec §3.1. Data engine unchanged. Tier 2 now reveals the shell by loading the workbook first. Wave 11 consolidated the Documents Logged KPI to distinct document numbers and normalised the submission-to-plan join. Wave 18 completed the Submittals panel and closed two defects. I069: the drill-cell rule now out-specifies the base cell rule (`.ds-table .drill-cell`), so it clips instead of painting an ellipsis. I070: one shared `columnChooser` builds the B7 control for every table, and the global filters follow D42 — all five dimensions start fully ticked from the data, blanks read `(blank)`, an empty tick set filters every row out, and the master is tri-state.",
+    "status": "Wave 9 welcome hardening complete: MDL full-screen welcome overlay (no dashboard parts until load); golden-ratio (1:1.618) drop area holding the Choose/Load buttons; no hardcoded project title (title renders from model after load); spec Dashboard-UI-Design-Spec.md §3.7 and AGENTS.md §18.2 hardened. Wave 8 Option B shell (MDL two-row header + navy left nav, light default) remains. Wave 5 regression and Wave 6 owner review remain. Data engine unchanged. Wave 10 aligned the KPI cards to spec §5 and aligned the harness shell checks to spec §3.1. Data engine unchanged. Tier 2 now reveals the shell by loading the workbook first. Wave 11 consolidated the Documents Logged KPI to distinct document numbers and normalised the submission-to-plan join. Wave 18 completed the Submittals panel and closed two defects. I069: the drill-cell rule now out-specifies the base cell rule (`.ds-table .drill-cell`), so it clips instead of painting an ellipsis. I070: one shared `columnChooser` builds the B7 control for every table, and the global filters follow D42 — all five dimensions start fully ticked from the data, blanks read `(blank)`, an empty tick set filters every row out, and the master is tri-state. Sub UI update 2026-12-05: CommonWelcome and shared theme tokens 1.5.5 are inlined at build time. The welcome classifies the two required workbooks by Code-sheet Dashboard Title, displays three load phases, and provides the six-theme picker and success hold. The shell uses six shared themes, thirteen spec font roles, shared --font-ui in SVG, and theme-scoped chart colors. Data pipeline unchanged.",
     "modules": [
       {
         "name": "Dashboard page",
@@ -18,7 +18,7 @@
       {
         "name": "Dashboard UI shell",
         "path": "engine/dashboard.css; engine/dashboard.js",
-        "status": "Rebuilt in Wave 8 to Option B: MDL two-row header (navy title bar + white menu bar) + navy left navigation sidebar; no icon bar, no right sidebar; Settings/Help are modal dialogs; global filters live in the menu bar. Light default; five themes. Matches the updated spec (AGENTS.md §18.2 / Dashboard-UI-Design-Spec.md §3.1). Logo from asset/logo.jpg. Full-screen welcome overlay (#welcome-screen) shows with NO dashboard parts (header, menu, sidebar, status all hidden) until data loads; body.loaded reveals the .app shell; Load errors show on the welcome screen. Wave 9: the welcome drop area is a golden-ratio (1:1.618) box containing the Choose and Load buttons; the welcome shows no hardcoded project title (generic app label only); the shell title bar renders model.meta.dashboardTitle after load. Spec §3.7 and AGENTS.md §18.2 hardened. Load controls: the welcome and sidebar Choose workbooks buttons are native label-wrapped file inputs (no programmatic click; accept .xlsx,.xlsm); the menu-bar Load Data button has id load-button-menu and calls readAndBuild (I005 fix). The generic welcome title (Document Submittal Dashboard) is restored; the project title is still not hardcoded (I006 fix). Data engine unchanged."
+        "status": "Complete; CommonWelcome from common/welcome and shared tokens 1.5.5 are inlined at build time. Six themes (light, dark, sky, ocean, presentation, contrast) use shared chrome, nav, header, semantic, chart, and welcome tokens. Typography uses the shared --font-ui stack and thirteen §6 roles; SVG text uses theme tokens. Welcome uses Code-sheet identity, visible load phases, a theme picker, and configured success hold."
       },
       {
         "name": "Brand logo asset",
@@ -43,7 +43,7 @@
       {
         "name": "UI help and labels",
         "path": "config/ui_help.json",
-        "status": "Complete; loaded from config/ui_help.json at runtime."
+        "status": "Complete; config/ui_help.json provides the CommonWelcome file types, copy, checks, progress phases, theme picker, and hold times."
       },
       {
         "name": "Pipeline contract",
@@ -215,8 +215,8 @@
     {
       "id": "I020",
       "title": "Dark themes carry the light-theme --line token",
-      "status": "Deferred",
-      "details": "--line and --muted are declared once in :root only. The 4 dark themes override --text2 but not these 2 tokens, so the .icon-btn border and the muted labels keep a light-theme grey. --muted was added to the 4 themes during KPI-1 because the KPI label needs it. --line stays open."
+      "status": "Resolved",
+      "details": "Each theme supplies its own --line token through common/tokens/tokens.css; Sub no longer has project-local theme blocks."
     },
     {
       "id": "I021",
@@ -253,9 +253,21 @@
       "title": "Column chooser ignored §7.1 B7 and the filter state disagreed with the data",
       "status": "Resolved",
       "details": "The chooser had no master, note, divider or footer, omitted the pinned columns instead of disabling them, used a 320 px panel, had no `aria-expanded`, never closed on an outside click and closed after every tick. Only two of five filter dimensions were initialised, so the panel showed nothing ticked while the dashboard filtered nothing, and the master had no indeterminate state. Fixed on one shared `columnChooser` builder plus `syncColumnControls`, `applyDefaultFilters`, a document-level outside-click listener and Escape handling; the panel now stays open across a tick. Filter semantics recorded as D42 (spec §7.1 revision 1.42, checklist row 17): full initial tick set, `(blank)` selectable, an empty set filters every row out, and `hasSubmissionFilter` narrows only when a set leaves out a data value (an always-active reading had dropped 7,513 plans to 116). Task T18.7."
+    },
+    {
+      "id": "I156",
+      "title": "C4 implementation has no phase report",
+      "status": "Open",
+      "details": "C4 implementation tests exist, but the phase report required by AGENTS.md §16 is still outstanding. See sub/workplan/Sub-Dashboard-Workplan.md DOC-01."
     }
   ],
   "revisionHistory": [
+    {
+      "revision": "2.53",
+      "date": "2026-12-05",
+      "author": "Codex",
+      "summary": "Completed Sub welcome, six-theme, and typography adoption. Inlined CommonWelcome and shared token module 1.5.5; added six themes, thirteen type roles, and computed contrast compliance. Closed I154, I155, I157, I158. I156 remains open for the earlier C4 phase report."
+    },
     {
       "revision": "2.52",
       "date": "2026-11-18",

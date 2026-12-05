@@ -2,6 +2,10 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.50 | 2026-12-04 | CodeBuddy (AI) | **TL052 added for I-119, I-120 and I-172.** Rebuilt twice identically at **457,517 bytes**, SHA-256 `3964D7A75A1BD2DAB7106DA260146115A7D93E30622F08BD48817A11D0CDED8F`. Shell **137 / 0**. Pipeline **104 / 7** pre-existing (5 contract counts + 2 filter baselines). Render **225 / 237** with 12 pre-existing failures; all **10** new I-172 export assertions pass. Grid **44 / 45** with the pre-existing I-71 geometry failure. Tokens **179 / 0** and welcome **79 / 0**. Pipeline harness **18 / 0 / 2 manual**. MDL layout harness **433 passed, 2 failed, 2 advisory, 41 skipped**; the two failures are the pre-existing shell-zone baseline. I-119 synthetic cache test passes. I-120 `SUR + APP` and `SUR + AWC` overlap tests pass; real 38 → 53 reconciliation is blocked by 5,123 active `#VALUE!` W cells, so Pending Review shows 0 until the workbook is recalculated. |
+| 1.49 | 2026-12-04 | CodeBuddy (AI) | **TL051 added for the shared welcome 1.4.6 adoption and documentation alignment.** MDL was rebuilt twice at **452,590 bytes** with common 1.5.5 and welcome 1.4.6. Harness **431 passed, 2 failed, 2 advisory, 43 skipped**; the two failures are the pre-existing shell-zone baseline. Common welcome **79 / 0** and tokens **179 / 0**. MDL shell, render and pipeline were not rerun in this documentation-only pass. |
+| 1.48 | 2026-12-04 | CodeBuddy (AI) | **TL050 added for I-176.** Built MDL twice identically at **451,291 bytes**. New harness checks pass on Documents, Validation Issues and Overdue: 200-row cap, full count with `Page n / total`, no windowing on paginated tables, tool row inside the card below the title with filters left and actions right. Suites: shell **137 / 0**, render **215 / 227** with 12 pre-existing failures, pipeline **96 / 7** pre-existing. Harness **431 passed, 2 failed, 2 advisory, 43 skipped**; the two failures are the pre-existing shell-zone baseline. MDL Tier 5 **71 / 0 / 9**. PPP regression **364 / 10 / 71**, all failures in the known baseline categories. |
+| 1.47 | 2026-12-02 | CodeBuddy (AI) | **TL049 added for I-175 / common C-14.** Built MDL twice identically at 447,580 bytes with common 1.5.4. Common welcome 79 / 0 and tokens 179 / 0. Harness **412 passed, 2 failed, 2 advisory, 31 skipped**. New checks pass: welcome text controls use `--font-ui`; the `.btn` base is governing; and computed `Open now` is 32 px high, 7 / 14 px padded, 6 px radius, 12 px / 600 with the shared stack. The two failures are the pre-existing shell-zone baseline. |
 | 1.46 | 2026-12-01 | CodeBuddy (AI) | **TL048 added for I-174 / common C-11.** Validated after the phase-hold fix: welcome 78 / 0, render 210 / 222 with 12 pre-existing failures, harness 383 / 2 pre-existing Tier 1 baseline / 2 advisory / 31 skipped. Rebuilt HTML is 446,733 bytes. Visual check with `TWRP C3B2 - Master Document List.xlsx`: Reading 301 ms, Checking 365 ms, Building 303 ms, then the 10-second success hold. No new failure; build and welcome passed. |
 | 1.45 | 2026-12-01 | CodeBuddy (AI) | **TL047 added for I-171 / common C-10.** Validated: common tokens 179 / 0, welcome 77 / 0, shell 134 / 0, grid 45 / 45, pipeline 96 / 7 pre-existing, render 210 / 222 with 12 pre-existing failures, harness 383 / 2 pre-existing Tier 1 baseline / 2 advisory / 31 skipped. Assertion 56 static checks and all six computed-theme contrast checks pass. Built HTML has no literal `common/`, carries common-version 1.5.1, and is 445,667 bytes. Spec copies hash `7FB90E960DD9AA52E9AA619EE853B073F21EECBA4F1AFBF1807D75C774559389`. |
 | 1.44 | 2026-11-30 | CodeBuddy (AI) | **TL046 added for I-169 / I-170 / common C-09.** Validated: common tokens 179 / 0, welcome 73 / 0, MDL build 443,889 bytes, shell 129 / 0, grid 45 / 45, pipeline 96 / 7 pre-existing, render 205 / 217 with 12 pre-existing failures, harness 374 / 2 pre-existing Tier 1 baseline / 2 advisory / 31 skipped. New assertions 51 and 55 pass. No literal `common/` text in the delivered HTML. |
@@ -49,6 +53,30 @@
 | 1.2 | 2026-11-20 | CodeBuddy | **TL005** added for U003 shell geometry and warning bar verification. TL004 note corrected. |
 | 1.1 | 2026-11-20 | CodeBuddy | **TL004** added for I-122 vertical-scroll verification. |
 | 1.0 | 2026-11-20 | CodeBuddy | Initial canonical test log. Records TL001–TL003 for the rev 1.96 shell increment. |
+
+## TL051 — Shared welcome 1.4.6 adoption and documentation alignment
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-04 |
+| Commands | `node common/test/welcome.test.mjs`; `node common/test/tokens.test.mjs`; `node MDL/build.mjs`; `node harness-layout/harness.mjs --dashboard mdl` |
+| Result | MDL built twice identically at **452,590 file bytes**. Delivered metadata is common 1.5.5 and welcome 1.4.6. Common welcome **79 / 0** and tokens **179 / 0**. MDL harness **431 passed, 2 failed, 2 advisory, 43 skipped**. |
+| Failure baseline | The two failures are the pre-existing Tier 1 shell-zone string checks. No new failure came from welcome 1.4.6. |
+| Coverage note | MDL shell, render and pipeline suites were not rerun in this documentation-only pass. Their last recorded results remain in TL050. |
+| Finding | Shared welcome 1.4.6 uses `--font-ui` for every font family. The delivered MDL HTML carries the current common and welcome versions. |
+
+## TL052 — I-119, I-120 and I-172
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-04 |
+| Commands | `node build.mjs` twice; `node test/test_shell.mjs`; `node test/test_pipeline.mjs`; `node test/test_render.mjs`; `node test/test_grid.mjs`; `node common/test/tokens.test.mjs`; `node common/test/welcome.test.mjs`; `node harness-pipeline/harness.mjs --subproject mdl`; `node harness-layout/harness.mjs --dashboard mdl` |
+| Result | Built twice identically at **457,517 file bytes**, SHA-256 `3964D7A75A1BD2DAB7106DA260146115A7D93E30622F08BD48817A11D0CDED8F`. Shell **137 / 0**. Pipeline **104 / 7** pre-existing. Render **225 / 237** with 12 pre-existing failures. Grid **44 / 45** with 1 pre-existing failure. Tokens **179 / 0**. Welcome **79 / 0**. Pipeline harness **18 / 0 / 2 manual**. MDL layout harness **433 passed, 2 failed, 2 advisory, 41 skipped**. |
+| I-119 checks | A synthetic formula cell with an empty cache is attached to the record and produces one `W-FORMULACACHE` warning. The value is `Status Unavailable`, not a valid blank. The current workbook reports 93 empty `Submission Status` caches, none in an active record. |
+| I-120 checks | Synthetic `SUR + APP` and `SUR + AWC` cases count in both dimensions. `Pending Review` counts `SUR` and does not use approval blanks. Approval `APP` count stays independent. The real 38 → 53 reconciliation is blocked by 5,123 active `#VALUE!` W cells, so Pending Review shows 0 until the workbook is recalculated. |
+| I-172 checks | Ten new assertions pass: export theme reads the active header pair, S-curve header fill/text and muted ticks use it, matrix header fill/text and warning tint use it, and the generated markup contains no legacy `#0F2D52`, `#FFF9C4` or `#7a5b12`. |
+| Failure baseline | The pipeline 7 are the 5 contract counts plus 2 filter-count checks. Render 12 are the known shell/help/curve/overdue baseline. Grid 1 is the I-71 geometry check. The two layout-harness failures are the pre-existing Tier 1 shell-zone strings. No new failure came from this batch. |
+| Finding | I-119, I-120 and I-172 are code-complete. The remaining I-120 data gap is a workbook formula error, already surfaced by `W-FORMULA`, not a classifier regression. |
 
 ## TL045 — Crosshair contract verification
 

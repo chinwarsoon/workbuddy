@@ -1,0 +1,30 @@
+
+==============================================================================
+TIER 1 — MDL Document Submittal Dashboard — pipeline + design (Tier 1)
+  workplan : MDL/MDL-Dashboard-Workplan.md | spec: §3.8, §3.8.4, §4.2, §3.5, §8
+==============================================================================
+  PASS    A1 records consolidated from 2 tabs  (records=2)
+  PASS    A1 contract.lookups present  (has lookups=true)
+  PASS    A2 lookups.disciplineCode.codes includes the sheet value Foo  (Foo,Bar)
+  PASS    A2 lookups.disciplineCode.codes excludes unlisted value  (Foo,Bar)
+  PASS    A3 records tagged with source tabs Civil & Mechanical  (Civil,Mechanical)
+  PASS    A4 Deleted-stage record flagged inactive  (isActive=false)
+  PASS    A5 isExcelError("#VALUE!") === true
+  PASS    A5 isExcelError("Civil") === false
+  PASS    A6 V-04 fires for discipline code not in list  (codes=V-04,V-05,V-07,V-08,V-19,V-18,V-11,V-20,V-22,V-25)
+  PASS    A6 V-04 message sourced from workbook Error block  (CUSTOM DISCIPLINE MSG)
+  PASS    A7 all 2000 records consolidated  (records=2000)
+  PASS    A7 consolidate < 5s  (63ms)
+  PASS    A7 no spurious Error-severity issues  (errs=0)
+  PASS    A8 empty → 0 records  (records=0)
+  PASS    C1 isExcelError("#REF!")
+  PASS    C1 isExcelError("#N/A")
+  PASS    C1 isExcelError("#DIV/0!")
+  MANUAL  C2 scurveAxisMode  (chart guardrail — Layer-2 design check (harness-layout))
+  MANUAL  C3 errBanner id  (warning-area placement — Layer-2 design check (harness-layout))
+  PASS    B1 deriveView returns an object  (object)
+  → mdl: 18 pass, 0 fail, 2 manual
+
+==============================================================================
+TIER 1 TOTAL: 18 pass, 0 fail, 2 manual
+==============================================================================

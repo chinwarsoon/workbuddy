@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 0.5 | 2026-12-05 | Codex | **Sub theme adoption complete.** W6 closed after Sub adopted shared tokens and six themes. See Sub workplan 3.41, issue log 1.68, and test log TEST-058. |
 | 0.4 | 2026-11-28 | CodeBuddy (AI) | **Crosshair regression validated.** CSS specificity fixes, test-probe closure, MDL rebuild at 436,311 bytes and a full suite rerun. Tokens 178 / 0, shell 127 / 0, harness 366 / 2 baseline, no crosshair failure. MDL version stays 1.9. See MDL TL045. |
 | 0.3 | 2026-11-28 | CodeBuddy (AI) | **Crosshair regression closed for spec rev 1.116.** Arrow-key navigation, pinned-cell tint, strong-tier ranges, token test resolver and harness checks complete. MDL version stays 1.9. Validated in rev 0.4 — see MDL TL045. |
 | 0.2 | 2026-11-28 | CodeBuddy (AI) | **W4 and W5 DONE.** Node tests run after the MDL rebuild; MDL theme close in render 1.6 and config 1.9.4. W6 (PPP and Sub adoption) stays PLANNED. Validated in MDL TL044 — tokens 160 / 0, welcome 73 / 0, grid 45 / 45, shell 125 / 0, render 190 / 13 pre-existing, harness 343 / 2 baseline. |
@@ -19,10 +20,10 @@ to it (see `AGENTS.md` §3, and `Welcome-Page-Workplan.md` D9/D10 for the preced
 
 | Field | Value |
 |---|---|
-| Plan status | **MDL adoption DONE** — W1 to W5 complete. W6 (PPP and Sub adoption) stays PLANNED. |
+| Plan status | **Dashboard adoption complete** — W1 to W5 and W6 (PPP and Sub) complete. |
 | Issue | common `C-08` (chrome-token / six-theme rework) |
 | Related sources | `common/log/issue_log.md` (C-08) · `common/log/update_log.md` (U016+) · `AGENTS.md` §18.4 rev 2026-11-28 · `Dashboard-UI-Design-Spec.md` §6 / §8.2 rev 1.114 · `harness-layout/harness.mjs` rev 1.47 (Tier 8) |
-| Each dashboard's own workplan | MDL: own workplan section tracks adoption; PPP and Sub: not yet started |
+| Each dashboard's own workplan | MDL, PPP, and Sub workplans track completed adoption and verification. |
 
 ## 2. Problem found (owner review, 2026-11-27/28)
 
@@ -51,7 +52,7 @@ to it (see `AGENTS.md` §3, and `Welcome-Page-Workplan.md` D9/D10 for the preced
 | W3 | Harness Tier 8 `lintThemes()` in `harness.mjs` (config-gated by `cfg.themes`, same SKIP pattern as Tier 7); `SKILL.md` and `update_log.md` sync rows. | harness-layout | **DONE** | W2 |
 | W4 | Node test run of `common/test/tokens.test.mjs` and the full common suite against the new module. | common | **DONE** | W2 |
 | W5 | MDL adoption: call `applyShellPrefs()` before `CommonWelcome.render()` (fixes T1); wire `WELCOME_CONFIG.themePicker`; delete the local hard-coded `:root`/`[data-theme]` CSS blocks for the inlined `common/tokens/tokens.css`; replace `COLORS`/`PALETTE` JS arrays with a `CHART()` function reading `--chart-1..6` at paint time; rename MDL's theme keys `navy`/`sepia` → `sky`/`ocean`/`presentation` (old saved values fall back to `light`, the existing fallback — not a crash). `MDL/build.mjs` tokens inlining. MDL's own issue-log row and workplan section. | MDL | **DONE** | W3 |
-| W6 | PPP and Sub theme adoption. | PPP, Sub | PLANNED | W4–W5 |
+| W6 | PPP and Sub theme adoption. | PPP, Sub | DONE 2026-12-05 | W4–W5 |
 
 ## 4. Decisions captured
 

@@ -1,0 +1,650 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 1: universal structure ─────────────────────────────────
+  PASS HTML document declares viewport sizing
+  PASS HTML does not depend on repository common assets
+  FAIL dashboard defines stable shell zone markers 
+  FAIL content declares filter-area and body zones 
+  PASS dashboard CSS is project-local
+  PASS dashboard ships a project-local module, linked or inlined
+  PASS dashboard refers to local or root-relative assets
+  PASS actions do not use div or td role=button
+  PASS configured source directory exists
+  PASS 51 common-version meta present
+  PASS 51 common-version equals manifest (or pin)
+  PASS 51 no literal common/ text in the delivered HTML
+  PASS 55 shared --font-ui stack is inlined
+  PASS 55 all 13 role-size tokens exist
+  PASS 55 scaled role sizes reference --font-scale
+  PASS 55 tick sizes stay fixed
+  PASS 55 line heights are not rescaled
+  PASS 55 SVG text resolves --font-ui
+  PASS 55 MDL font-scale control exists
+  PASS 55 font scale applies on load and repaint
+
+── Tier 2: dashboard shell ─────────────────────────────────────
+  INFO: shell visible = true (workbook loaded)
+  PASS shell zone titlebar exists
+  PASS shell zone titlebar is visible
+  PASS shell zone menubar exists
+  PASS shell zone menubar is visible
+  PASS shell zone left-sidebar exists
+  PASS shell zone left-sidebar is visible
+  PASS shell zone content exists
+  PASS shell zone content is visible
+  PASS shell zone statusbar exists
+  PASS shell zone statusbar is visible
+  PASS title bar sits at the viewport top, spans the width, and has a positive height
+  PASS menu bar sits directly below the title bar, spans the width, and has a positive height
+  PASS status bar is full-width and anchored to the viewport bottom, with a positive height
+  PASS left sidebar and content share one row below the menu bar
+  PASS left sidebar width is between 140 and 320 px
+  PASS content area has flexible positive width
+  PASS left sidebar and content end at the status bar
+  PASS HTML and body fill viewport with page scrolling disabled
+  PASS content zones filter-area and body exist
+  PASS content zones appear filter-area → body
+  PASS warning area stays inside content width
+  PASS sidebar collapse controls are present
+  PASS sidebar resize handles are present
+  PASS sidebar toggle hides the sidebar
+  PASS collapsed sidebar keeps the content full width
+  PASS collapsed sidebar keeps panels visible
+  PASS collapsed sidebar updates the toggle label
+
+── Tier 2: content vertical scroll ────────────────────────────
+  PASS content vertical scroll — Overview: body overflow-y allows scrolling
+  PASS content vertical scroll — Overview: tall probe makes body scrollable
+  PASS content vertical scroll — Overview: scrollTop probe moves
+  PASS content vertical scroll — Overview: warning and filter strips stay outside body
+  PASS content vertical scroll — Overview: body stays inside content width
+  PASS content vertical scroll — Progress: body overflow-y allows scrolling
+  PASS content vertical scroll — Progress: tall probe makes body scrollable
+  PASS content vertical scroll — Progress: scrollTop probe moves
+  PASS content vertical scroll — Progress: warning and filter strips stay outside body
+  PASS content vertical scroll — Progress: body stays inside content width
+  PASS content vertical scroll — Overdue: body overflow-y allows scrolling
+  PASS content vertical scroll — Overdue: tall probe makes body scrollable
+  PASS content vertical scroll — Overdue: scrollTop probe moves
+  PASS content vertical scroll — Overdue: warning and filter strips stay outside body
+  PASS content vertical scroll — Overdue: body stays inside content width
+  PASS content vertical scroll — Validation: body overflow-y allows scrolling
+  PASS content vertical scroll — Validation: tall probe makes body scrollable
+  PASS content vertical scroll — Validation: scrollTop probe moves
+  PASS content vertical scroll — Validation: warning and filter strips stay outside body
+  PASS content vertical scroll — Validation: body stays inside content width
+  PASS content vertical scroll — Documents: body overflow-y allows scrolling
+  PASS content vertical scroll — Documents: tall probe makes body scrollable
+  PASS content vertical scroll — Documents: scrollTop probe moves
+  PASS content vertical scroll — Documents: warning and filter strips stay outside body
+  PASS content vertical scroll — Documents: body stays inside content width
+
+── Tier 3: data + filter verification ──────────────────────────
+  PASS KPI totalPlanned: DOM 5127 = pipeline 5127
+  SKIP C1 planned series (no S-curve series in this dashboard)
+  SKIP C3 All-months Total Plan (no as-of month or no C3 view)
+  PASS KPI submitted: DOM 242 = pipeline 242
+  PASS KPI overdueFirst: DOM 359 = pipeline 359
+  PASS filter "BS": DOM 441 = pipeline 441
+  PASS validation issue count: DOM 13102 = pipeline 13102
+  PASS errBanner visible when W-FORMULA warnings present (§3.5)
+  PASS fatal banner strips = W-FORMULA count (5)
+  PASS status bar shows selected file and version
+
+── Tier 4: layout geometry (I-90 / I-89) ──────────────────
+  INFO: I-89 sample — 6 visible table(s) — advisory only (archived review artefact)
+  PASS I-89 sample table#0 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#0 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#0 [ds-table]: header height = 40px
+  PASS I-89 sample table#0 [ds-table]: row heights uniform (5/5 rows, 0 collapsed)
+  PASS I-89 sample table#0 [ds-table]: every row = 40px
+  PASS I-89 sample table#0 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#0 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#1 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#1 [ds-table]: header height = 40px
+  PASS I-89 sample table#1 [ds-table]: row heights uniform (10/10 rows, 0 collapsed)
+  PASS I-89 sample table#1 [ds-table]: every row = 40px
+  PASS I-89 sample table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#2 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#2 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#2 [ds-table]: header height = 40px
+  PASS I-89 sample table#2 [ds-table]: row heights uniform (3/3 rows, 0 collapsed)
+  PASS I-89 sample table#2 [ds-table]: every row = 40px
+  PASS I-89 sample table#2 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#2 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#3 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#3 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#3 [ds-table]: header height = 40px
+  PASS I-89 sample table#3 [ds-table]: row heights uniform (12/12 rows, 0 collapsed)
+  PASS I-89 sample table#3 [ds-table]: every row = 40px
+  PASS I-89 sample table#3 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#3 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#4 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#4 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#4 [ds-table]: header height = 40px
+  PASS I-89 sample table#4 [ds-table]: row heights uniform (12/20 rows, 1 collapsed)
+  PASS I-89 sample table#4 [ds-table]: every row = 40px
+  PASS I-89 sample table#4 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#4 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-89 sample table#5 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-89 sample table#5 [ds-table]: <colgroup> cols = rendered columns
+  PASS I-89 sample table#5 [ds-table]: header height = 40px
+  PASS I-89 sample table#5 [ds-table]: row heights uniform (1/1 rows, 0 collapsed)
+  WARN I-89 sample table#5 [ds-table]: every row = 40px offending heights: 56.5
+  PASS I-89 sample table#5 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-89 sample table#5 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  WARN I-89 sample: ONE row metric across all tables (I-90 core) spread=16.50px across 43 rows
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  PASS search popover: controls on one row with elongated search field (≥200px)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  PASS Discipline Summary Matrix: every header cell paints its column dividing line
+  INFO: I-90 live (default) — 2 visible table(s) of 11 in DOM
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live  table#0 [matrix ds-table vheadtab]: header height = 40px
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live  table#0 [matrix ds-table vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live  table#1 [matrix ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live  table#1 [matrix ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live  table#1 [matrix ds-table]: header height (body half of a split pair)
+  PASS I-90 live  table#1 [matrix ds-table]: row heights uniform (10/10 rows, 0 collapsed)
+  PASS I-90 live  table#1 [matrix ds-table]: every row = 40px
+  PASS I-90 live  table#1 [matrix ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live  table#1 [matrix ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live : ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  PASS I-95: issue chooser opens and offers columns (6 selectable)
+  PASS I-95: issue chooser has a master and keeps every pinned column checked
+  PASS I-95: issue chooser hides one column — colgroup, header and body all shrink together
+  PASS I-95: issue chooser persists the choice (D40)
+  PASS I-95: overdue — dragging a grip widens the column
+  PASS I-163: overdue — header and body columns stay aligned after resize
+  PASS I-95: overdue — the width reaches the body half too (one write, both colgroups)
+  PASS I-95: the new width is persisted (D40)
+  SKIP I-95: overdue — width restore measurement (table-layout:fixed redistributes col widths; style 110→110px, rendered 110→110px)
+  PASS I-163: validation_rules — every header label stays visible at its minimum width
+  PASS I-95: validation_rules — dragging a grip widens the column
+  PASS I-163: validation_rules — header and body columns stay aligned after resize
+  PASS I-95: validation_rules — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: validation_rules — width restore measurement (table-layout:fixed redistributes col widths; style 141→141px, rendered 141→141px)
+  PASS I-95: issue — dragging a grip widens the column
+  PASS I-163: issue — header and body columns stay aligned after resize
+  PASS I-95: issue — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: issue — width restore measurement (table-layout:fixed redistributes col widths; style 84.0781→84.125px, rendered 84→84px)
+  PASS I-95: detail — dragging a grip widens the column
+  PASS I-163: detail — header and body columns stay aligned after resize
+  PASS I-95: detail — the width reaches the body half too (one write, both colgroups)
+  SKIP I-95: detail — width restore measurement (table-layout:fixed redistributes col widths; style 120→120px, rendered 120→120px)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  PASS Documents: at most 200 rows materialised
+  PASS Documents: full count and Page n / total reported
+  PASS Documents: paginated table does not also window
+  PASS Documents: Previous and Next reachable
+  SKIP Validation: pagination (page not active)
+  SKIP Overdue: pagination (page not active)
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  PASS Documents: tool row is inside the card, below the title and above the table
+  PASS Documents: filters left, actions right
+  SKIP Validation: tool-row placement (page not active)
+  SKIP Overdue: tool-row placement (page not active)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  SKIP Documents: pagination (page not active)
+  PASS Validation: at most 200 rows materialised
+  PASS Validation: full count and Page n / total reported
+  PASS Validation: paginated table does not also window
+  PASS Validation: Previous and Next reachable
+  SKIP Overdue: pagination (page not active)
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  SKIP Documents: tool-row placement (page not active)
+  PASS Validation: tool row is inside the card, below the title and above the table
+  PASS Validation: filters left, actions right
+  SKIP Overdue: tool-row placement (page not active)
+
+── Tier 4e: §4.3 pagination ──────────────────────────────────
+  SKIP Documents: pagination (page not active)
+  SKIP Validation: pagination (page not active)
+  PASS Overdue: at most 200 rows materialised
+  PASS Overdue: full count and Page n / total reported
+  PASS Overdue: paginated table does not also window
+  PASS Overdue: Previous and Next reachable
+
+── Tier 4f: §4 tool-row placement ───────────────────────────
+  SKIP Documents: tool-row placement (page not active)
+  SKIP Validation: tool-row placement (page not active)
+  PASS Overdue: tool row is inside the card, below the title and above the table
+  PASS Overdue: filters left, actions right
+
+── Tier 4c: table chrome (compulsory) ───────────────────────
+  INFO: 2 panel title(s) via ".panel-head h2", 1 table(s) with a header
+  PASS table title colour: all 2 titles resolve to ONE colour
+  PASS table title colour: the shared colour is opaque (not transparent)
+  PASS table title metrics: all 2 titles share one font size and weight
+  PASS I-161: every body table uses the shared --ds-zebra colour
+  PASS sticky headers #0: declared header fragment is not sticky (pinned cells excepted), has no scroller, pairs with a body
+  SKIP sticky headers: scroll proof (no scrollable table scroller)
+  PASS split-header #0 [matrixHead]: header sits flush against its body (no gap)
+  PASS split-header #0 [matrixHead]: one rounded container — card has radius, inner scroller none
+  PASS split-header #0 [matrixHead]: one visible outer border on the table wrapper
+  PASS split-header #0 [matrixHead]: outer corners are rounded, not right-angled
+  PASS split-header #0 [matrixHead]: column rule paints in place (cell is a containing block, ::after is a 1px absolute rule)
+  PASS split-header #0 [matrixHead]: header alignment matches its data column (paired by position)
+  PASS split-header #0 [matrixHead]: header columns align with body columns
+  PASS split-header #0 [matrixHead]: header width equals its body's width plus the scrollbar gutter
+  PASS split-header #0 [matrixHead]: columns fit the display area (no horizontal overflow)
+  PASS split-header #0: header follows the body's horizontal scroll (overflow forced — the pair fitted at this width)
+  SKIP Tier 5 C1 chart (no c1 config)
+  SKIP Tier 5 C3 chart (no c3 config)
+
+── Tier 5: §7.2.16 table hover crosshair (I129) ──
+  PASS Overview: every visible table opts into the shared crosshair
+  PASS Overview: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS Overview: split headers and bodies share logical column ids
+  PASS Overview: one row and one intersection cell are highlighted
+  PASS Overview: the logical column and its header are highlighted
+  PASS Overview: column pairing uses ONE shared data-col-id
+  PASS Overview: the intersection cell has a stronger ring and structural CSS survives
+  PASS Overview: the intersection ring is 2px, not 1px
+  PASS Overview: the active column header has bold text (rev 1.98)
+  SKIP Overview: row-head check (no th[scope="row"] in the active row)
+  PASS Overview: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS Overview: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP Overview: pinned-cell tint check (no visible pinned data cell)
+  PASS Overview: leaving the table clears every transient class
+  PASS Progress: every visible table opts into the shared crosshair
+  PASS Progress: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS Progress: split headers and bodies share logical column ids
+  PASS Progress: one row and one intersection cell are highlighted
+  PASS Progress: C1 keeps its chart-linked column and adds NO competing .col-hover
+  PASS Progress: the intersection cell has a stronger ring and structural CSS survives
+  PASS Progress: the intersection ring is 2px, not 1px
+  PASS Progress: the active column header has bold text (rev 1.98)
+  PASS Progress: a sticky row header is highlighted with bold text and the medium tier (rev 1.98)
+  PASS Progress: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS Progress: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP Progress: pinned-cell tint check (no visible pinned data cell)
+  PASS Progress: leaving the table clears every transient class
+  PASS Overdue: every visible table opts into the shared crosshair
+  PASS Overdue: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS Overdue: split headers and bodies share logical column ids
+  PASS Overdue: one row and one intersection cell are highlighted
+  PASS Overdue: the logical column and its header are highlighted
+  PASS Overdue: column pairing uses ONE shared data-col-id
+  PASS Overdue: the intersection cell has a stronger ring and structural CSS survives
+  PASS Overdue: the intersection ring is 2px, not 1px
+  PASS Overdue: the active column header has bold text (rev 1.98)
+  SKIP Overdue: row-head check (no th[scope="row"] in the active row)
+  PASS Overdue: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS Overdue: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP Overdue: pinned-cell tint check (no visible pinned data cell)
+  PASS Overdue: leaving the table clears every transient class
+  PASS Validation: every visible table opts into the shared crosshair
+  PASS Validation: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS Validation: split headers and bodies share logical column ids
+  PASS Validation: one row and one intersection cell are highlighted
+  PASS Validation: the logical column and its header are highlighted
+  PASS Validation: column pairing uses ONE shared data-col-id
+  PASS Validation: the intersection cell has a stronger ring and structural CSS survives
+  PASS Validation: the intersection ring is 2px, not 1px
+  PASS Validation: the active column header has bold text (rev 1.98)
+  SKIP Validation: row-head check (no th[scope="row"] in the active row)
+  PASS Validation: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS Validation: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  PASS Validation: a pinned cell layers the strong tint over its own fill (rev 1.116)
+  PASS Validation: leaving the table clears every transient class
+  PASS Documents: every visible table opts into the shared crosshair
+  PASS Documents: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS Documents: split headers and bodies share logical column ids
+  PASS Documents: one row and one intersection cell are highlighted
+  PASS Documents: the logical column and its header are highlighted
+  PASS Documents: column pairing uses ONE shared data-col-id
+  PASS Documents: the intersection cell has a stronger ring and structural CSS survives
+  PASS Documents: the intersection ring is 2px, not 1px
+  PASS Documents: the active column header has bold text (rev 1.98)
+  SKIP Documents: row-head check (no th[scope="row"] in the active row)
+  PASS Documents: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS Documents: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  PASS Documents: a pinned cell layers the strong tint over its own fill (rev 1.116)
+  PASS Documents: leaving the table clears every transient class
+  PASS The crosshair is measured on multiple pages and table families
+
+── Tier 5: attached-table board contract (§4.2 rev 1.103) ──
+  PASS Progress: plot-table gap equals --c1-plot-table-gap (10px)
+  PASS Progress: chart board has no horizontal scrollbar
+  PASS Progress: alignment grid re-fits with min-width:0
+  PASS Progress: wide month headers rotate to a taller vertical band
+  PASS Progress: attached-table header uses the themed header tokens
+  PASS Progress: chart column centers match table header centers (<=2px)
+  PASS Progress: separated plot and table keep rounded non-shared corners
+  PASS Progress: attached table offers CSV before image actions
+  Tier 6: workbook already loaded; reuse current dashboard state.
+
+── Tier 6: §4.6 hover floating window ────────────────────────
+
+  Side-bar page: Overview
+  PASS Overview · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Overview: 17 host(s) gathered
+  PASS Overview · KPI card: host carries aria-describedby
+  PASS Overview · KPI card: tooltip element exists
+  PASS Overview · KPI card: window carries role="tooltip"
+  PASS Overview · KPI card: host is focusable (tabindex)
+  PASS Overview · KPI card: cursor affordance present (got help)
+  PASS Overview · KPI card: hidden window starts aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · KPI card: window reveals on hover/tap
+  PASS Overview · KPI card: window has content
+  PASS Overview · KPI card: window hides on pointer-leave
+  PASS Overview · KPI card: shown window removes aria-hidden (§4.6 rev 1.63)
+  PASS Overview · KPI card: hidden window is aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · hover host: host carries aria-describedby
+  PASS Overview · hover host: tooltip element exists
+  PASS Overview · hover host: window carries role="tooltip"
+  PASS Overview · hover host: host is focusable (tabindex)
+  PASS Overview · hover host: cursor affordance present (got crosshair)
+  PASS Overview · hover host: hidden window starts aria-hidden and empty (§4.6 rev 1.63)
+  PASS Overview · hover host: window reveals on hover/tap
+  PASS Overview · hover host: window has content
+  PASS Overview · hover host: window hides on pointer-leave
+  PASS Overview · hover host: shown window removes aria-hidden (§4.6 rev 1.63)
+  PASS Overview · hover host: hidden window is aria-hidden and empty (§4.6 rev 1.63)
+  DEBUG Overview: 1 switch(es) collected
+  DEBUG click switch: Overview · 7 Warnings
+  DEBUG switch clicked: Overview · 7 Warnings
+  PASS Overview · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Overview · 7 Warnings
+  DEBUG hosts gathered: Overview · 7 Warnings (17)
+  DEBUG hosts checked: Overview · 7 Warnings
+  DEBUG switch restored: Overview · 7 Warnings
+
+  Side-bar page: Progress
+  PASS Progress · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Progress: 17 host(s) gathered
+  DEBUG Progress: 11 switch(es) collected
+  DEBUG click switch: Progress · 7 Warnings
+  DEBUG switch clicked: Progress · 7 Warnings
+  PASS Progress · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 7 Warnings
+  DEBUG hosts gathered: Progress · 7 Warnings (17)
+  DEBUG hosts checked: Progress · 7 Warnings
+  DEBUG switch restored: Progress · 7 Warnings
+  DEBUG click switch: Progress · Bar
+  DEBUG switch clicked: Progress · Bar
+  PASS Progress · Bar · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bar
+  DEBUG hosts gathered: Progress · Bar (17)
+  DEBUG hosts checked: Progress · Bar
+  DEBUG switch restored: Progress · Bar
+  DEBUG click switch: Progress · Pie
+  DEBUG switch clicked: Progress · Pie
+  PASS Progress · Pie · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Pie
+  DEBUG hosts gathered: Progress · Pie (17)
+  DEBUG hosts checked: Progress · Pie
+  DEBUG switch restored: Progress · Pie
+  DEBUG click switch: Progress · Bar
+  DEBUG switch clicked: Progress · Bar
+  PASS Progress · Bar · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bar
+  DEBUG hosts gathered: Progress · Bar (17)
+  DEBUG hosts checked: Progress · Bar
+  DEBUG switch restored: Progress · Bar
+  DEBUG click switch: Progress · Pie
+  DEBUG switch clicked: Progress · Pie
+  PASS Progress · Pie · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Pie
+  DEBUG hosts gathered: Progress · Pie (17)
+  DEBUG hosts checked: Progress · Pie
+  DEBUG switch restored: Progress · Pie
+  DEBUG click switch: Progress · Bars
+  DEBUG switch clicked: Progress · Bars
+  PASS Progress · Bars · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · Bars
+  DEBUG hosts gathered: Progress · Bars (17)
+  DEBUG hosts checked: Progress · Bars
+  DEBUG switch restored: Progress · Bars
+  DEBUG click switch: Progress · 6M
+  DEBUG switch clicked: Progress · 6M
+  PASS Progress · 6M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 6M
+  DEBUG hosts gathered: Progress · 6M (17)
+  DEBUG hosts checked: Progress · 6M
+  DEBUG switch restored: Progress · 6M
+  DEBUG click switch: Progress · 12M
+  DEBUG switch clicked: Progress · 12M
+  PASS Progress · 12M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 12M
+  DEBUG hosts gathered: Progress · 12M (17)
+  DEBUG hosts checked: Progress · 12M
+  DEBUG switch restored: Progress · 12M
+  DEBUG click switch: Progress · 24M
+  DEBUG switch clicked: Progress · 24M
+  PASS Progress · 24M · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · 24M
+  DEBUG hosts gathered: Progress · 24M (17)
+  DEBUG hosts checked: Progress · 24M
+  DEBUG switch restored: Progress · 24M
+  DEBUG click switch: Progress · YTD
+  DEBUG switch clicked: Progress · YTD
+  PASS Progress · YTD · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · YTD
+  DEBUG hosts gathered: Progress · YTD (17)
+  DEBUG hosts checked: Progress · YTD
+  DEBUG switch restored: Progress · YTD
+  DEBUG click switch: Progress · All
+  DEBUG switch clicked: Progress · All
+  PASS Progress · All · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Progress · All
+  DEBUG hosts gathered: Progress · All (17)
+  DEBUG hosts checked: Progress · All
+  DEBUG switch restored: Progress · All
+
+  Side-bar page: Overdue
+  PASS Overdue · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Overdue: 17 host(s) gathered
+  DEBUG Overdue: 1 switch(es) collected
+  DEBUG click switch: Overdue · 7 Warnings
+  DEBUG switch clicked: Overdue · 7 Warnings
+  PASS Overdue · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Overdue · 7 Warnings
+  DEBUG hosts gathered: Overdue · 7 Warnings (17)
+  DEBUG hosts checked: Overdue · 7 Warnings
+  DEBUG switch restored: Overdue · 7 Warnings
+
+  Side-bar page: Validation
+  PASS Validation · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Validation: 17 host(s) gathered
+  DEBUG Validation: 1 switch(es) collected
+  DEBUG click switch: Validation · 7 Warnings
+  DEBUG switch clicked: Validation · 7 Warnings
+  PASS Validation · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Validation · 7 Warnings
+  DEBUG hosts gathered: Validation · 7 Warnings (17)
+  DEBUG hosts checked: Validation · 7 Warnings
+  DEBUG switch restored: Validation · 7 Warnings
+
+  Side-bar page: Documents
+  PASS Documents · KPI card: every host carries a bound window (16 of 16)
+  DEBUG Documents: 17 host(s) gathered
+  DEBUG Documents: 1 switch(es) collected
+  DEBUG click switch: Documents · 7 Warnings
+  DEBUG switch clicked: Documents · 7 Warnings
+  PASS Documents · 7 Warnings · KPI card: every host carries a bound window (16 of 16)
+  DEBUG coverage done: Documents · 7 Warnings
+  DEBUG hosts gathered: Documents · 7 Warnings (17)
+  DEBUG hosts checked: Documents · 7 Warnings
+  DEBUG switch restored: Documents · 7 Warnings
+  PASS §4.6 coverage: "KPI card" (.kpi-card) is present on at least one view
+
+── Tier 7: §3.7 welcome page (rev 1.113, assertions 43–53) ──────
+  PASS 43 one slot per configured file
+  PASS 43 no project text on the welcome
+  PASS 44 one heading and one instruction
+  PASS 44 no lead-in label
+  PASS 44 footer inside the task panel with the current year
+  PASS 44 Help button in the top bar
+  PASS 44 guide panel shows three steps, one current
+  PASS 45 Choose control inside the drop area
+  PASS 45 Choose control is a native button
+  PASS 45 drop area is a named group, not focusable
+  PASS 45 columns split 1 : 1.618 ± 2 %
+  PASS 45 card has no fixed aspect ratio
+  PASS 45 Choose button has its own visible border
+  PASS 45 drop box hides overflow (fixed size)
+  PASS 46 welcome screen fixed with overflow:auto
+  PASS 46 page does not scroll
+  PASS 46 full-page drag shows the overlay
+  PASS 47 auto mode has no Open button
+  PASS 47 at most one primary button
+  PASS 47 Choose is primary while a file is not ready
+  PASS 53 file count 1–6
+  PASS 53 two-column slots exactly for 4–6 files
+  PASS 53 check list holds at most 5 lines
+  PASS 53 doneDwellMs 0–10000
+  PASS 48 set-error area is role="alert"
+  PASS 48 slot list is aria-live
+  PASS 49 reduced-motion rule present
+  PASS 57 welcome logo renders
+  PASS 57 welcome description renders
+  PASS 57 welcome check list renders
+  PASS 59 welcome footer version matches
+  PASS 58 theme button uses the shared font stack
+  PASS 58 theme menu uses the shared font stack
+  PASS 48 unrequired file changes no slot
+  PASS 52 card height unchanged after a failed pick
+  PASS 49 load phases render on the welcome (aria-busy)
+  PASS 49 buttons disabled while loading
+  PASS 49 success hold shows the ready status
+  PASS 49 Open now is enabled and focused during the hold
+  PASS 49 Open now uses the shared button geometry
+  PASS 52 card height constant through load and hold
+  PASS 50 inlined welcome CSS found
+  PASS 50 welcome CSS has no literal colour
+  PASS 50 welcome CSS has no min-height override
+  PASS 50 welcome text controls use the shared font stack
+  PASS 50 welcome typography uses the §6 role scale
+  PASS 50 welcome button base is governing
+  PASS 50 test hook does not classify by file name
+
+── Tier 8: §18.4 theme system — AA contrast per theme ──────────────
+  PASS 56 no near-white literal text on chrome
+  PASS 56 semantic banner and toast pairs are matched
+  PASS 56 no fixed SVG text fills
+  PASS light: Body text (--text on --surface) >= 4.5:1
+  PASS light: Link (--link on --surface) >= 4.5:1
+  PASS light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS light: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS light: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS light: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS light: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS light: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS light: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS light: 56 computed text contrast >= 4.5:1
+  PASS dark: Body text (--text on --surface) >= 4.5:1
+  PASS dark: Link (--link on --surface) >= 4.5:1
+  PASS dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS dark: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS dark: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS dark: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS dark: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS dark: 56 computed text contrast >= 4.5:1
+  PASS sky: Body text (--text on --surface) >= 4.5:1
+  PASS sky: Link (--link on --surface) >= 4.5:1
+  PASS sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS sky: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS sky: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS sky: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS sky: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS sky: 56 computed text contrast >= 4.5:1
+  PASS ocean: Body text (--text on --surface) >= 4.5:1
+  PASS ocean: Link (--link on --surface) >= 4.5:1
+  PASS ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS ocean: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS ocean: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS ocean: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS ocean: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS ocean: 56 computed text contrast >= 4.5:1
+  PASS presentation: Body text (--text on --surface) >= 4.5:1
+  PASS presentation: Link (--link on --surface) >= 4.5:1
+  PASS presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS presentation: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS presentation: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS presentation: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS presentation: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS presentation: 56 computed text contrast >= 4.5:1
+  PASS contrast: Body text (--text on --surface) >= 4.5:1
+  PASS contrast: Link (--link on --surface) >= 4.5:1
+  PASS contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS contrast: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS contrast: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS contrast: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS contrast: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS contrast: 56 computed text contrast >= 4.5:1
+  PASS 54 welcome top bar exposes a theme picker
+
+── Assertion 27: Settings layout control ───────────────
+  PASS 27 no layout control in menu bar
+  PASS 27 no layout control in content area
+  PASS 27 Settings layout select exists
+  PASS 27 select is labelled and has data-setting
+  PASS 27 select has named values and labels
+  PASS 27 value saved in localStorage
+  PASS 27 applied to body dataset
+  PASS 27 applied on load
+
+════════════════════════════════════════════════════════════
+RESULT: 433 passed, 2 failed, 2 advisory warnings, 41 skipped
+════════════════════════════════════════════════════════════

@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "fixture": "TWRP C3B2 - Master Document List.xlsx",
+      "beforeHeight": 663,
+      "cardHeight": 663,
+      "openEnabled": true,
+      "alert": null,
+      "slots": [
+        "✓ Master Document List✓ TWRP C3B2 - Master Document List.xlsx · Master Document List ✕"
+      ],
+      "errors": []
+    },
+    {
+      "fixture": "TWRP C3B2 - Document Submittal Log.xlsx",
+      "beforeHeight": 663,
+      "cardHeight": 663,
+      "openEnabled": false,
+      "alert": {
+        "text": "",
+        "hidden": false
+      },
+      "slots": [
+        "! Master Document List✗ The Dashboard Title is \"Document Submittal Log\". Expected \"Master Document List\". ✕"
+      ],
+      "errors": []
+    },
+    {
+      "fixture": "variant-wrong-title.xlsx",
+      "beforeHeight": 663,
+      "cardHeight": 663,
+      "openEnabled": false,
+      "alert": {
+        "text": "",
+        "hidden": false
+      },
+      "slots": [
+        "! Master Document List✗ The Dashboard Title is \"blank\". Expected \"Master Document List\". ✕"
+      ],
+      "errors": []
+    },
+    {
+      "fixture": "variant-corrupt.xlsx",
+      "beforeHeight": 663,
+      "cardHeight": 663,
+      "openEnabled": false,
+      "alert": {
+        "text": "",
+        "hidden": false
+      },
+      "slots": [
+        "! Master Document List✗ \"variant-corrupt.xlsx\" could not be read as an Excel workbook. Not a valid ZIP/XLSX (EOCD not fo"
+      ],
+      "errors": []
+    }
+  ]
+}

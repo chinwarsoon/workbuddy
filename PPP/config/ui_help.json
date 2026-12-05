@@ -16,9 +16,15 @@
       "Building the dashboard"
     ],
     "help": "What file do I need?",
+    "description": "Load your Procurement Package Plan workbook to explore package status and progress.",
+    "checks": [
+      "The file is a readable Excel workbook (.xlsx / .xlsm)",
+      "Its Code sheet has the Dashboard Title \"Procurement Package Plan\"",
+      "CSV exports are rejected because they carry no Code sheet"
+    ],
     "footer": {
       "privacy": "Works fully offline — your data never leaves this browser",
-      "version": "Rev 1.58",
+      "version": "Rev 1.59",
       "owner": "UESH"
     },
     "successHoldMs": 1500,

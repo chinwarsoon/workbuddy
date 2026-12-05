@@ -1,0 +1,13 @@
+{
+  "probe": {
+    "tableIds": [
+      "dHead"
+    ],
+    "splitboxes": 1,
+    "bodyRows": 200,
+    "pagerButtons": 13,
+    "csvButton": true,
+    "chooser": true
+  },
+  "errors": []
+}

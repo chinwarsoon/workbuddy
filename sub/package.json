@@ -1,10 +1,16 @@
 {
   "name": "twrp-c3b2-submittal-dashboard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Native browser modules and Node tests for the Sub dashboard.",
   "revisionHistory": [
+    {
+      "revision": "0.3.0",
+      "date": "2026-12-04",
+      "author": "Codex",
+      "summary": "Add regression checks for shared welcome configuration, six-theme and font-token adoption, and standalone embedding."
+    },
     {
       "revision": "0.1.0",
       "date": "2026-10-24",
@@ -19,6 +25,6 @@
     }
   ],
   "scripts": {
-    "test": "node test/pipeline.test.mjs && node test/render.test.mjs"
+    "test": "node test/pipeline.test.mjs && node test/render.test.mjs && node --test test/welcome_theme_font.test.mjs"
   }
 }

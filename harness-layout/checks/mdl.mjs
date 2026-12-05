@@ -1,3 +1,5 @@
+// Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | MDL Documents — add layoutPages plus pagination and toolRow config so harness 1.71 checks all three paginated tables and their tool rows.
+// Revision 1.8 | 2026-12-02 | CodeBuddy (AI) | Spec rev 1.123 — settingsLayout block enables assertion 27 for the MDL Settings select.
 // Revision 1.7 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 — enable harness assertion 56 for computed text contrast on real selectors in all six themes.
 // Revision 1.6 | 2026-11-30 | CodeBuddy (AI) | Spec rev 1.120 — enable harness assertion 55 for the shared font token, role sizes, fixed ticks, and MDL font-scale control.
 // Revision 1.5 | 2026-11-28 | CodeBuddy (AI) | I-166 close — the S-curve header probe reads --thead-bg / --thead-fg instead of the old navy / white pair.
@@ -25,6 +27,7 @@ export default {
 
   // Tier 3 — exercise the left sidebar toggle and verify the content still fills the row.
   sidebarToggle: true,
+  settingsLayout: { offered: true, settingsButton: '#settingsBtn' },
 
   // Tier 3 — DOM selectors for KPI values.
   // The MDL dashboard renders KPI cards in document order; selectors use data-kpi
@@ -67,6 +70,26 @@ export default {
     minGridTables:  2,
     scrollProbe:   240,               // px scrolled to prove the header sticks
     tolerance:     2,                 // px
+  },
+
+  // Tier 4 — spec §4.3: paginate at 200 rows with the full count always reported.
+  pagination: {
+    rowsPerPage: 200,
+    pagePattern: 'Page (\\d+) / (\\d+)',
+    tables: [
+      { page: 'Documents', table: '#detailPanel .tableScroll table.ds-table', pager: '#detailPanel [data-dpage]', count: '#detailPanel #dCnt' },
+      { page: 'Validation', table: '#validationIssuesPanel .tableScroll table.ds-table', pager: '#validationIssuesPanel [data-vpage]', count: '#validationIssuesPanel #vCnt' },
+      { page: 'Overdue',   table: '#overduePanel .tableScroll table.ds-table',   pager: '#overduePanel [data-ov-page]',   count: '#overduePanel #ovCnt' },
+    ],
+  },
+
+  // Tier 4 — spec §4 / §4.3: tool row inside the card, below the title, filters left / actions right.
+  toolRow: {
+    tables: [
+      { page: 'Documents', title: '#detailPanel .panel-head h2', card: '#detailPanel .c-card', tools: '#detailPanel .toolbar.document-tools', table: '#detailPanel .splitbox' },
+      { page: 'Validation', title: '#validationIssuesPanel .panel-head h2', card: '#validationIssuesPanel .validation-issues-card', tools: '#validationIssuesPanel .toolbar.validation-tools', table: '#validationIssuesPanel .splitbox' },
+      { page: 'Overdue',   title: '#overduePanel .panel-head h2',   card: '#overduePanel .c-card',   tools: '#overduePanel .toolbar.overdue-tools',   table: '#overduePanel .splitbox' },
+    ],
   },
 
   // Tier 2 — spec §3.1 / §3.5: every page must keep its warning and filter strips
@@ -126,6 +149,13 @@ export default {
     doneDwellMs: 3000,
     forbiddenText: ['TWRP C3B2'],
     loadCheck: true,
+    expect: {
+      logo: true,
+      description: true,
+      checks: 2,
+      footerVersion: 'Rev 1.9',
+      themePickerFont: true,
+    },
     // I-165 / spec §3.7.5 rev 1.110 — a non-required workbook for the 48 / 52 extra-file pick.
     extraFile: resolve(mdlRoot, 'TWRP C3B2 - Document Submittal Log.xlsx'),
   },

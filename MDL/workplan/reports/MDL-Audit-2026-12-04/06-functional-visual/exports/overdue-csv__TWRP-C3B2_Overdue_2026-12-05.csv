@@ -1,0 +1,360 @@
+﻿Prolog Number,Document No.,Document Title,Number,UESH Discipline,Overdue Type,Planned 1st Issue Date,Forecast 1st Issue Date,Actual 1st Issue Date,Latest Approval Date,Latest Approval Status,Submission Status,Delay (days)
+,131273-WSW46-MS-I-XXXX,"MSRA For Installation, Testing & Commissioning of ICA Works",XXXX,ICA,Overdue — Submission,2026-11-15,2026-01-15,,,,,232
+,131273-WSW46-MS-I-XXXX,"MSRA For Installation of cable raceways and cables, panels and instruments for ICA Works",XXXX,ICA,Overdue — Submission,2026-11-15,2026-01-15,,,,,232
+,131273-WSW46-MS-I-XXXX,MSRA For Loading and Unloading the Cable Raceway Materials from Container,XXXX,ICA,Overdue — Submission,2026-11-15,2026-01-15,,,,,232
+,131273-WSW46-MS-I-XXXX,"MSRA For Erection, Modification and Dismantling of Scaffold",XXXX,ICA,Overdue — Submission,2026-11-15,2026-01-15,,,,,232
+,131273-WSW46-MS-I-XXXX,"MSRA For Installation, Testing & Commissioning Of ICA Panel Works",XXXX,ICA,Overdue — Submission,2026-11-15,2026-01-15,,,,,232
+,131236-WIL21-QA-M,NDT For Screen And Grit Hopper,,Mech,Overdue — Submission,2026-01-15,2026-01-15,,,,,232
+,131236-WIL21-QA-M,Factory Acceptance Test Procedure For Screening And Grit Hoppers,,Mech,Overdue — Submission,2026-01-15,2026-01-15,,,,,232
+,131236-WSW46-VI-I-XXXX,Vendor Information For - RIO Panels & Racks,XXXX,ICA,Overdue — Submission,2026-12-15,2026-01-30,,,,,221
+,131236-WNS03-VI-I-XXXX,Vendor Information For  Surge Protection Device (for Outdoor Instrument),XXXX,ICA,Overdue — Submission,2026-11-01,2026-02-15,,,,,210
+,131236-WIL06-SH-I-XXXX,I/O List For RIO Panel WIL06-RIO-0102A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL06-RIO-0102B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0101A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0101B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0301A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0301B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0302A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0302B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0303A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0303B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0001A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL21-SH-I-XXXX,I/O List For RIO Panel WIL21-RIO-0001B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0102A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0102B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0103A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0103B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0104A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0104B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0001A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL22-SH-I-XXXX,I/O List For RIO Panel WIL22-RIO-0001B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0101A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0101B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0102A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0102B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX, I/O List For RIO Panel WIL23-RIO-0201,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0202,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0203,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0204A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0204B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0401,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0402,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0403,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0404,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0405,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0406,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0407,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0408,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0409,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0410,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0001B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0301,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0302,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0303,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0304A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0304B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0002A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0002B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0501,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0502,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0503,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0504,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0505,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0506,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0507,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0508,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0002A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0002B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0601A,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL23-SH-I-XXXX,I/O List For RIO Panel WIL23-RIO-0601B,XXXX,ICA,Overdue — Submission,2026-12-15,2026-02-15,,,,,210
+,131236-WIL06-DR-S-xxxx,WIL06 Dosing Cabinet,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL06-DR-S-xxxx,WIL06 Dosing Cabinet,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL06-DR-S-xxxx,WIL06 Unloading Coupling Box,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL06-DR-S-xxxx,WIL06 Unloading Coupling Box,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL21-DR-S-xxxx,WIL21 Floor 1 Misc Support - Below 2m,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL21-DR-S-xxxx,WIL21 Mezzanine Level Misc Support - Below 2m,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL21-DR-S-xxxx,WIL21 Floor 2 Misc Support - Below 2m,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL21-DR-S-xxxx,WIL21 Floor 3 Misc Support - Below 2m,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL21-DR-S-xxxx,WIL22 Floor 3 Misc Support - Below 2m,xxxx,CSA,Overdue — Submission,2026-03-15,,,,,,190
+,131236-WIL23-CL-M-XXXX,Study Report - Anoxic Tank Mixing CFD Modelling,XXXX,Process,Overdue — Submission,2026-06-26,2026-06-26,,,,,116
+,131236-WIL21-DS-M,Datasheet - ILM2 Fine Screen Loadout Conveyor,,Mech,Overdue — Submission,2026-10-21,2026-10-21,,,,,33
+,131236-WIL23-QA-M-0003,ITP - Air Diffuser – Bioreactors,3,Process,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-VI-M,Vendor Information - Slide Gates (for Screenings and Grits Hoppers) ,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-VI-M,Vendor Information - Screenings and Grits Hoppers,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-DR-M,GA Drawing - ILM2 Screening and Grit Hopper 1 of 4,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-DR-M,GA Drawing - ILM2 Screening and Grit Hopper 2 of 4,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-DR-M,GA Drawing - ILM2 Screening and Grit Hopper 3 of 4,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-DR-M,GA Drawing - ILM2 Screening and Grit Hopper 4 of 4,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WIL21-DR-M,GA Drawing - Hopper  Baseplate And Details,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WNS03-QA-M,ITP -  Surge Vessel Including Instrument and Structure Support,,Mech,Overdue — Submission,2026-10-23,2026-10-23,,,,,31
+,131236-WSW46-CL-PI-0001,SS16 Pipe Thickness Calculation PN10,1,Piping,Overdue — Submission,2026-10-23,,,,,,31
+,131236-WSW46-CL-PI-0002,SS16 Pipe Thickness Calculation PN16,2,Piping,Overdue — Submission,2026-10-23,,,,,,31
+,131236-WSW46-CL-PI-0003,CSPL Pipe Thickness Calculation ,3,Piping,Overdue — Submission,2026-10-23,,,,,,31
+,131236-WSW46-CL-PI-0004,SS16 Flange Thickness Calculation PN10,4,Piping,Overdue — Submission,2026-10-23,,,,,,31
+,131236-WSW46-CL-PI-0005,SS16 Flange Thickness Calculation PN16,5,Piping,Overdue — Submission,2026-10-23,,,,,,31
+,131236-WSW46-VI-BH,Vendor Information for Mechanical Ventilation System - Fire Stop Material ,,BS,Overdue — Submission,2026-11-20,2026-10-27,,,,,29
+,131236-WSW46-VI-BF,Vendor Information for Sprinkler Pipe System - Stainless steel Sch 10 pipe & fittings,,BS,Overdue — Submission,2026-11-20,2026-10-27,,,,,29
+,131236-WSW46-VI-M,"Vendor Approval - Lifting Equipment(EOTC, Monorail, Travelling Jib Crane and Davit Cranes)",,Mech,Overdue — Submission,2026-10-27,2026-10-27,,,,,29
+,131236-WSW46-VI-BH,Vendor Information for Auto Lubrication System,,BS,Overdue — Submission,2027-02-12,2026-10-28,,,,,28
+,131236-WIL21-VI-M,"Vendor Information - Grit Tank Launder, Scum Cover Plate, Picket Fence And Removable Panel ",,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL23-VI-M,Vendor Approval - Stainless Steel (SS316L) Plates,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-VI-M,Vendor Information for Supply and Delivery of SS Grit Tank Inlet and Outlet Removable Panel,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-CL-M,Calculation For Grit Tank Weir And Launder Sizing,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-CL-M,Design Calculation For SS316L Removable Panels For Future Grit Tank,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-CL-M,Design Calculation For Grit Picket Fence Report,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-CL-M,Design Calculation for Grit Launder and Scum Cover Plate Report ,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER AND PICKET FENCE PLAN VIEW ,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER AND PICKET FENCE SECTION VIEW SHEET 1 OF 2,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER AND PICKET FENCE SECTION VIEW SHEET 2 OF 2,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER  DETAILS,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER PLAN AND SECTION  SHEET 1 OF 2,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK LAUNDER  DETAILS  SHEET 2 OF 2,,Mech,Overdue — Submission,2026-10-28,2026-10-28,,,,,28
+,131236-WIL21-QA-M,"ITP - Grit Tank Launder, Scum Cover Plate, Picket Fence And Removable Panel ",,Mech,Overdue — Submission,2026-10-29,2026-10-29,,,,,27
+,131236-WIL21-QA-M,FAT Procedure for Grit Tank Launder ,,Mech,Overdue — Submission,2026-10-29,2026-10-29,,,,,27
+,131236-WIL23-QA-M,ITP - Stainless Steel (SS316L) Plates,,Mech,Overdue — Submission,2026-10-29,2026-10-29,,,,,27
+,131236-WIL21-QA-M,ITP - SS Grit Tank Inlet and Outlet Removable Panel,,Mech,Overdue — Submission,2026-10-29,2026-10-29,,,,,27
+,131236-WSW46-VI-BH,Vendor Information For Chilled Water System - MCC Panel (Chiller Plant Room),,BS,Overdue — Submission,2027-02-12,2026-10-30,,,,,26
+,131236-WSW46-VI-BF,Vendor Information for Hosereel System - Valves & its accessories,,BS,Overdue — Submission,,2026-10-30,,,,,26
+,131236-WIL21-DS-M,Datasheet - ILM2 Submerged Grit Screw Conveyor,,Mech,Overdue — Submission,2026-10-30,2026-10-30,,,,,26
+,131236-WIL21-DS-M,Datasheet - ILM2 Grit Loadout Conveyor,,Mech,Overdue — Submission,2026-10-30,2026-10-30,,,,,26
+,131236-WIL21-VI-M-XXXX,Vendor Approval - High Speed Turbo Blower (Grit Aeration Blower)  ,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-VI-M-XXXX,Vendor Approval-Integrally Single Stage Centrifugal Geared Air Blower Sub System Works IGV Blower,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL21-DS-M-XXXX,"Datasheet - ILM2 Coarse Bubble Diffusers (Common Grit Tank Inlet Channel, Aeration Grit Tanks, Common Grit Tank Effluent Channel)",XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DS-M-XXXX,Datasheet - ILM2 Bioreactor Tank Fine Bubble Diffuser,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DS-M-XXXX,Datasheet -  MFS (Membrane),XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL00-CL-M-XXXX,Pump Head Calculation - ILM2 Plant Water High Pressure Pump,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL23-CL-M-XXXX,Pump Head Calculation - ILM2 Membrane Cleaning Pump,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL23-CL-M-XXXX,Study Report - Membrane Filtrate Pumping System Surge Analysis,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL23-CL-M-XXXX,Pump Head Calculation - ILM2 G2I Pump,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL23-CL-M-XXXX,Study Report - RAS Pumping System Surge Analysis,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL23-CL-M-XXXX,Pump Head Calculation - ILM2 Mixed Liquor Return Pump,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL21-CL-M-XXXX,Pump Head Calculation - ILM2 Grit Tanks Inlet Sampling Point Pump,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-CL-M-XXXX,Pump Head Calculation - ILM2 Bioreactor Sampling Pump,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-CL-M-XXXX,Pump Head Calculation - ILM2 MBR Filtrate Tank Membrane Filtrate Sampling Pump,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL21-CL-M-XXXX,Blower Head Calculation - ILM2 Grit Air Blower,XXXX,Process,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WIL21-DR-M-XXXX,"GA Drawing - ILM2 Coarse Bubble Diffusers (Common Grit Tank Inlet Channel, Aeration Grit Tanks, Common Grit Tank Effluent Channel)",XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - ILM2 Bioreactor Tank Fine Bubble Diffuser,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,FINE BUBBLE DIFFUSERS LIQUID CLEANING SYSTEM,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,DIFFUSER PRESSURE MONITORING INSTALLATION,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,DIFFUSER BAND DETAILS,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing – Membrane Tank Cover Layout Plan View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing – Membrane Tank Cover Layout Sectional View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,Detailed Drawing – Grating Cover Supports & Mounting Brackets ,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,Detailed Drawing – Grating Cover,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - Membrane Tank Section View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - Support Brackets & Mounting Layout Plan View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - Support Brackets & Mounting Layout Section View ,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - Membrane Tank Section View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WIL23-DR-M-XXXX,GA Drawing - Membrane Tank Elevation View,XXXX,Process,Overdue — Submission,2026-10-31,2026-10-31,,,,,25
+,131236-WNS03-DS-M,Datasheet - Surge Vessel,,Mech,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WNS03-CL-M,Portable Compressure for Surge Tank Sizing Calculation,,Mech,Overdue — Submission,2026-11-02,2026-11-02,,,,,25
+,131236-WIL21-CL-M,Calculation Report For Grit And Screening Hopper,,Mech,Overdue — Submission,2026-11-02,2026-11-02,,,,,25
+,131236-WNS03-DR-M,GA Drawing - Surge Vessel,,Mech,Overdue — Submission,2026-11-01,2026-11-01,,,,,25
+,131236-WSW46-VI-BH,Vendor Information For ACMV System - Cable (Control),,BS,Overdue — Submission,2027-02-12,2026-11-03,,,,,24
+,131236-WIL21-QA-M,ITP & FAT Procedure- Slide Gates (for Screenings and Grits Hoppers) ,,Mech,Overdue — Submission,2026-11-03,2026-11-03,,,,,24
+,131236-WIL21-QA-M,ITP - Grit Tank Grease And Scum Removal Equipment,,Mech,Overdue — Submission,2026-11-03,2026-11-03,,,,,24
+,131236-WSW46-VI-BF,Vendor Information for Sprinkler Pipe System - Anchor rod & Accessories,,BS,Overdue — Submission,,2026-11-05,,,,,22
+,131236-WIL23-VI-M,Vendor Approval - Penstock,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DS-M,Datasheet - ILM2 Grit Classifiers,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DS-M,Datasheet - ILM2 Intermediate Screen Loadout Conveyor,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screens and Dewatering Presses 1 of 3,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screens and Dewatering Presses 2 of 3,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screens and Dewatering Presses 3 of 3,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screens and Dewatering Presses Nameplate Drawing,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Grit Classifiers,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screen Loadout Conveyor,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screen Cross Conveyor Sheet 1 of 2,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screen Cross Conveyor Sheet 2 of 2,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Intermediate Screen Cross Conveyor Nameplate Drawing,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Submerged Grit Screw Conveyor,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WIL21-DR-M,GA Drawing - ILM2 Grit Loadout Conveyor,,Mech,Overdue — Submission,2026-11-05,2026-11-05,,,,,22
+,131236-WSW46-VI-BF,Vendor Information for Addressable Fire Alarm System - Fire Alarm Panel & Devices,,BS,Overdue — Submission,,2026-11-07,,,,,20
+,131236-VI-E,"Vendor Approval - Electrical System Analysis Consultant & PE/LEW For The 22kV, 6.6kV And 415V Electrical System",,Electrical,Overdue — Submission,2026-11-11,2026-11-09,,,,,20
+,131236-VI-E,Vendor Approval - Earthing & Lightning Consultant ,,Electrical,Overdue — Submission,2026-11-11,2026-11-09,,,,,20
+,131236-VI-E,Vendor Approval - LPS & Earthing System Accessories ,,Electrical,Overdue — Submission,2026-11-11,2026-11-09,,,,,20
+,131236-VI-E,Vendor Approval - Electrical Works Sub-Contractor,,Electrical,Overdue — Submission,2026-11-11,2026-11-09,,,,,20
+,131236-VI-E,Vendor Approval - Low Voltage System Busways  ,,Electrical,Overdue — Submission,2026-11-11,2026-11-10,,,,,19
+,131236-VI-E,Vendor Approval - Earthing & Lightning Protection System,,Electrical,Overdue — Submission,2026-11-11,2026-11-10,,,,,19
+,131236-VI-E,"Vendor Approval -  Supply Switch, S.S.O, And Isolator",,Electrical,Overdue — Submission,2026-11-30,2026-11-11,,,,,18
+,131236-VI-E,Vendor Approval -   Supply Light Fittings   ,,Electrical,Overdue — Submission,2026-11-30,2026-11-11,,,,,18
+,131236-VI-E,Vendor Approval -  Electrical Works Sub-Contractor,,Electrical,Overdue — Submission,2026-11-30,2026-11-11,,,,,18
+,131236-VI-E,Vendor Information for MCT ,,Electrical,Overdue — Submission,2026-11-30,2026-11-12,,,,,17
+,131236-VI-E,Vendor Information for Cable Tester and Jointer ,,Electrical,Overdue — Submission,2026-11-30,2026-11-12,,,,,17
+,131236-VI-E,Vendor Information for Rubber & Plastic,,Electrical,Overdue — Submission,2026-11-30,2026-11-12,,,,,17
+,131236-VI-E,Vendor Information for Electrical Cable Gland ,,Electrical,Overdue — Submission,2026-11-30,2026-11-12,,,,,17
+,131236-WSW46-VI-BH,Vendor Information For Chilled Water System - Closed Cell Insulation,,BS,Overdue — Submission,2026-12-03,2026-11-13,,,,,16
+,131236-WSW46-DS-BH,Data Sheet For MV fans,,BS,Overdue — Submission,2026-10-02,2026-11-13,,,,,16
+,131236-SH-E,Electrical Equipment Schedule,,Electrical,Overdue — Submission,2026-11-03,2026-11-13,,,,,16
+,131236-SH-E,C3B2 Load List,,Electrical,Overdue — Submission,2026-11-06,2026-11-13,,,,,16
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL21-LVSG-0001B,,Electrical,Overdue — Submission,2026-11-20,2026-11-13,,,,,16
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL22-LVSG-0001B,,Electrical,Overdue — Submission,2026-11-20,2026-11-13,,,,,16
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL22-MDB-0003A,,Electrical,Overdue — Submission,2026-11-20,2026-11-13,,,,,16
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL23-LVSG-0002B,,Electrical,Overdue — Submission,2026-11-20,2026-11-13,,,,,16
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL23-MDB-0001A,,Electrical,Overdue — Submission,2026-11-20,2026-11-13,,,,,16
+,131236-WNS03-DR-S-xxxx,WNS03 High Head Surge Vessel Platforms,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WNS03-DR-S-xxxx,WNS03 High Head Surge Vessel Platform Railings,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WNS03-DR-S-xxxx,WNS03 Low Head Surge Vessel Platforms,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WNS03-DR-S-xxxx,WNS03 Low Head Surge Vessel Platform Railings,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WNS03-DR-C-xxxx,WNS03 Plinth Layout and Details for Surge Vessel,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WIL21-DR-S-xxxx,WIL21 Floor 2 Grit Tank Lauder and Support,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WIL21-DR-S-xxxx,WIL21 Floor 2 Grit Tank Picket Fence,xxxx,CSA,Overdue — Submission,2026-11-15,,,,,,15
+,131236-WSW46-VI-M-0003,Vendor Approval - Air Flow Control Valve ,3,Process,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-CL-M-XXXX,Grit Blower Intake Lourve Size Calculation,XXXX,Process,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL23-CL-M-XXXX,Blower Head Calculation - ILM2 Bioreactor Process Aeration Blowers,XXXX,Process,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL23-CL-M-XXXX,Blower Head Calculation - ILM2 Membrane Air Scour Blowers,XXXX,Process,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WSW46-VI-M,"Preliminary Design Submission for Design, Supply, Manufacturing, FAT, Delivery, Supervision of Installation and T&C for Spray Nozzle",,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL23-CL-M,Design Calculation for Membrane Scum Wet Well Sizing,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WNS03-DR-M,GA Drawing - Portable Compressure for Surge Tank,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL23-DR-M,ILM2 MBR TANK INLET BAFFLE WALL DETAIL DESIGN,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-DR-M,GRIT TANK INLET AND OUTLET REMOVABLE PANEL PLAN ,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-DR-M,GRIT TANK INLET AND OUTLET REMOVABLE PANEL SECTION,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK OUTLET REMOVABLE PANEL,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-DR-M,DOMESTIC LM2 HEADWORKS GRIT TANK INLET REMOVABLE PANEL,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-WIL21-QA-M,FAT Procedure - Grit Classifier,,Mech,Overdue — Submission,2026-11-15,2026-11-15,,,,,15
+,131236-DS-E,Data Sheet: 22kV Switchgear - WIL00-HVSG-0002B,,Electrical,Overdue — Submission,2026-11-21,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL21-MCC-0003B,,Electrical,Overdue — Submission,2026-11-21,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL22-MCC-0002B,,Electrical,Overdue — Submission,2026-11-21,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL22-TRF-0002A,,Electrical,Overdue — Submission,2026-11-21,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0002B,,Electrical,Overdue — Submission,2026-11-21,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: 75kW LV VFD,,Electrical,Overdue — Submission,2026-11-20,2026-11-16,,,,,15
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL21-LVSG-0001A,,Electrical,Overdue — Submission,2026-11-22,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL22-LVSG-0001A,,Electrical,Overdue — Submission,2026-11-22,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL22-MDB-0002B,,Electrical,Overdue — Submission,2026-11-22,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL23-LVSG-0002A,,Electrical,Overdue — Submission,2026-11-22,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL23-MDB-0004A,,Electrical,Overdue — Submission,2026-11-21,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL23-TRF-0003B,,Electrical,Overdue — Submission,2026-11-21,2026-11-17,,,,,14
+,131236-DS-E,Data Sheet: 22kV Switchgear - WIL00-HVSG-0002A,,Electrical,Overdue — Submission,2026-11-25,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL21-MCC-0003A,,Electrical,Overdue — Submission,2026-11-25,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL22-MCC-0002A,,Electrical,Overdue — Submission,2026-11-25,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL22-TRF-0001B,,Electrical,Overdue — Submission,2026-11-25,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0005B,,Electrical,Overdue — Submission,2026-11-22,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: 160kW LV VFD,,Electrical,Overdue — Submission,2026-11-22,2026-11-18,,,,,13
+,131236-DR-E,WIL23-MCC-0002B Bill of Material - 1,,Electrical,Overdue — Submission,2026-11-22,2026-11-18,,,,,13
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL13-MCC-0007,,Electrical,Overdue — Submission,2026-11-26,2026-11-19,,,,,12
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL21-TRF-0001B,,Electrical,Overdue — Submission,2026-11-26,2026-11-19,,,,,12
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0002A,,Electrical,Overdue — Submission,2026-11-25,2026-11-19,,,,,12
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL23-MDB-0003B,,Electrical,Overdue — Submission,2026-11-25,2026-11-19,,,,,12
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL23-TRF-0003A,,Electrical,Overdue — Submission,2026-11-25,2026-11-19,,,,,12
+,131236-DR-E,Panel GA - 6.6kV DOL Starter - Process Air Blower 1205kW- General Arrangement (Sheet 01 of 02),,Electrical,Overdue — Submission,2026-11-25,2026-11-19,,,,,12
+,131236-WSW46-VI-BH,Vendor Information For Chilled Water System - Temperature Guage ,,BS,Overdue — Submission,2026-12-03,2026-11-20,,,,,11
+,131236-WSW46-VI-PI-0002,Vendor Information For CS lined PL Pipes and Fittigngs,2,Piping,Overdue — Submission,2026-11-20,,,,,,11
+,131236-WSW46-SP-PI-0001,Piping Meterial Specification,1,Piping,Overdue — Submission,2026-11-20,,,,,,11
+,131236-WSW46-SP-PI-0002,Standard Piping Support,2,Piping,Overdue — Submission,2026-11-20,,,,,,11
+,131236-WSW46-SP-PI-0003,Piping Insulation Specification,3,Piping,Overdue — Submission,2026-11-20,,,,,,11
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL22-MDB-0002A,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL23-LVSG-0001B,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0005A,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DS-E,Data Sheet: 225kW LV VFD,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DR-E,General Arrangement: 22/0.415kV Transformer (2MVA) - WIL23-TRF-0003A & WIL23-TRF-0003B,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DR-E,WIL21-MCC-0002A Bill of Material - 4,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-DR-E,WIL22-LVSG-0002A Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-26,2026-11-20,,,,,11
+,131236-WIL21-DS-M,Datasheet - ILM2 Intermediate Screens and Dewatering Presses,,Mech,Overdue — Submission,2026-11-23,2026-11-23,,,,,10
+,131236-WIL21-DS-M,Datasheet - Slide Gates (for Screenings and Grits Hoppers) ,,Mech,Overdue — Submission,2026-11-23,2026-11-23,,,,,10
+,131236-DR-E,WIL22-MCC-0002B Single Line Diagram - 2,,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-DR-E,WIL23-MCC-0004A Bill of Material - 2,,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-DR-E,WIL23-MDB-0003A SLD Legend,,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-DR-E,WIL23-MDB-0003A Single Line Diagram - 2,,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-DR-E,"Panel Schematics - 22kV Switchgear WIL00-HVSG-0002A LV DOOR LAYOUT = JZ04, JZ04a",,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-SD-E,Shop Drawings - HV System Equipment - 22kV Switchgears Remote Control Panels,,Electrical,Overdue — Submission,2026-11-26,2026-11-23,,,,,10
+,131236-WSW47-DS-BH,Data Sheet For H2 Sensors,,BS,Overdue — Submission,2026-09-18,2026-11-24,,,,,9
+,131236-WSW48-DS-BH,Data Sheet For Air Handling Unit,,BS,Overdue — Submission,2026-09-18,2026-11-24,,,,,9
+,131236-WSW49-DS-BH,Data Sheet For Chiller,,BS,Overdue — Submission,2026-09-18,2026-11-24,,,,,9
+,131236-WSW50-DS-BH,Data Sheet For Chilled Water Pump,,BS,Overdue — Submission,2026-09-18,2026-11-24,,,,,9
+,131236-WSW51-DS-BH,Data Sheet For Valves,,BS,Overdue — Submission,2026-09-18,2026-11-24,,,,,9
+,131236-WSW52-DS-BH,Data Sheet For MCC Panels ,,BS,Overdue — Submission,2026-09-30,2026-11-24,,,,,9
+,131236-WSW53-DS-BH,Data Sheet For Chilled Water FCU,,BS,Overdue — Submission,2026-10-08,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1101,Flow switch Valves & its Accessories,1101,BS,Overdue — Submission,2026-10-08,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1102,Sprinkler Heads & its accessories,1102,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1103,Fire Alarm Panel & Devices,1103,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1104,Cables for FAS,1104,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1105,Hose reel,1105,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1106,"Panel, handset, Modules and its accessories",1106,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1107,"Panels, Amplifiers,Recorders,Rack, Microphone , Speakers and its accessories",1107,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-WSW46-DS-BF-1108,"Gas cylinders (IG100), Pressure relief dampers, Cylinder brackets and accessories",1108,BS,Overdue — Submission,2026-10-12,2026-11-24,,,,,9
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL21-MCC-0002B,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL22-MCC-0001B,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL22-TRF-0001A,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0001B,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL23-MDB-0003A,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-E-0002,Datasheet For WIL23 Distribution Transformer (TECO ELECTRIC & MACHINERY PTE LTD),2,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DR-E,Panel GA - 6.6kV Switchgear - WIL23-HVSG-0001B - Constructional Data,,Electrical,Overdue — Submission,2026-11-27,2026-11-24,,,,,9
+,131236-DS-B,,,BS,Overdue — Submission,2026-11-25,2026-11-25,,,,,8
+,131236-WSW46-VI-PI-0003,Vendor Information For cPVC Pipes and Fittigngs,3,Piping,Overdue — Submission,2026-11-25,,,,,,8
+,131236-WSW46-VI-PI-0004,Vendor Information For HDPE Pipes and Fittigngs,4,Piping,Overdue — Submission,2026-11-25,,,,,,8
+,131236-WSW46-VI-PI-0005,Vendor Information For Flange Coupling,5,Piping,Overdue — Submission,2026-11-25,,,,,,8
+,131236-WSW46-VI-PI-0006,Vendor Information For Hose Reel,6,Piping,Overdue — Submission,2026-11-25,,,,,,8
+,131236-DR-E,WIL21-MCC-0002A Bill of Material - 2,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DR-E,WIL22-LVSG-0001A Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DR-E,WIL22-MCC-0002A Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DR-E,WIL23-MCC-0002A Bill of Material - 1,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DR-E,WIL23-MCC-0005B Bill of Material - 3,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DR-E,WIL23-MDB-0002A SLD Legend,,Electrical,Overdue — Submission,2026-11-27,2026-11-25,,,,,8
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL13-MCC-0006,,Electrical,Overdue — Submission,2026-11-28,2026-11-26,,,,,7
+,131236-DS-E,Data Sheet: 22/0.415kV Transformer - WIL21-TRF-0001A,,Electrical,Overdue — Submission,2026-11-28,2026-11-26,,,,,7
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MDB - WIL22-MDB-0001B,,Electrical,Overdue — Submission,2026-11-28,2026-11-26,,,,,7
+,131236-DR-E,WIL23-MDB-0002A Single Line Diagram - 2,,Electrical,Overdue — Submission,2026-11-27,2026-11-26,,,,,7
+,131236-DR-E,Panel Schematics - 22kV Switchgear WIL00-HVSG-0002B LV LAYOUT = JZ01,,Electrical,Overdue — Submission,2026-11-27,2026-11-26,,,,,7
+,131236-DR-E,Panel Schematics - 22kV Switchgear WIL00-HVSG-0002B LV DOOR LAYOUT = JZ02,,Electrical,Overdue — Submission,2026-11-27,2026-11-26,,,,,7
+,131236-WSW46-VI-BH,Vendor Information For Chilled Water System - Electrical Trunking/Tray/Conduit,,BS,Overdue — Submission,2027-02-12,2026-11-27,,,,,6
+,131236-WSW46-VI-BH,Vendor Information For ACMV System - Cable (Power),,BS,Overdue — Submission,2027-02-12,2026-11-27,,,,,6
+,131236-WIL21-DS-M-XXXX,Datasheet - ILM2 Grit Air Blower,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DS-M-XXXX,Datasheet - ILM2 Bioreactor Process Aeration Blowers,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DS-M-XXXX,Datasheet - ILM2 Membrane Air Scour Blowers,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-CL-M-XXXX,Calculation Report For Membrane Cassettes (Polymeric Membrane) Steel Structure,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-CL-M-XXXX,MBR Tank Grating Cover Design Calculation,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL21-DR-M-XXXX,GA Drawing - ILM2 Grit Air Blower,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL21-DR-M-XXXX,GA Drawing - ILM2 Grit Air Blower Nameplate Drawing,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DR-M-XXXX,GA Drawing - ILM2 Bioreactor Process Aeration Blowers,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DR-M-XXXX,GA Drawing - ILM2 Bioreactor Process Aeration Blowers Nameplate Drawing,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DR-M-XXXX,GA Drawing - ILM2 Membrane Air Scour Blowers,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-DR-M-XXXX,GA Drawing - ILM2 Membrane Air Scour Blowers Nameplate Drawing,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-6000,P&ID PLANT WATER NETWORK INDUSTRIAL LIQUID MODULE 1,6000,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-6003,P&ID PLANT WATER NETWORK INDUSTRIAL LIQUID MODULE 1,6003,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-6005,P&ID PLANT WATER NETWORK INDUSTRIAL LIQUID MODULE 2,6005,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-6008,P&ID PLANT WATER NETWORK INDUSTRIAL LIQUID MODULE 2,6008,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-7001,PFD-INDUSTRIAL USED WATER TREATMENT PHASE 1,7001,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL00-DR-P-7010,HYDRAULIC PROFILE INDUSTRIAL LM,7010,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL21-QA-M-XXXX,ITP - High Speed Turbo Blower (Grit Aeration Blower)  ,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL21-QA-M-XXXX,FAT Procedure - High Speed Turbo Blower (Grit Aeration Blower)  ,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WIL23-QA-M-XXXX,ITP-Integrally Single Stage Centrifugal Geared Air Blower Sub System Works IGV Blower,XXXX,Process,Overdue — Submission,2026-11-30,2026-11-30,,,,,5
+,131236-WSW46-CL-PI-0006,FRP Pipe Thickness Calculation,6,Piping,Overdue — Submission,2026-11-30,,,,,,5
+,131236-WIL23-VI-M,Vendor Approval - Static Mixer,,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL22-DR-M,"Domestic LM2 Secondary Treatment - Surface Scum Scapper For PST 1, 2, and 3",,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL22-DR-M,Domestic LM2 Secondary Treatment Rotating Bottom Scaper,,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL22-DR-M,"Domestic LM2 Secondary Treatment - Scum Beach With Trough, 1 pcsFor PST 1, 2, and 3",,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL22-DR-M,"Domestic LM2 Secondary Treatment - Details Scum Beach With Trough, 1 pcs Z6900 For PST 1, 2, and 3",,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WSW46-QA-M,"ITP & FAT Procedure- Lifting Equipment(EOTC, Monorail, Travelling Jib Crane and Davit Cranes)",,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL21-QA-M,ITP - Screenings and Grits Hoppers,,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL21-QA-M,Welding Procedure Specification (WPS) For Screen And Grit Hopper ,,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WIL21-QA-M,Welder Qualification For Screen And Grit Hopper,,Mech,Overdue — Submission,2026-12-01,2026-12-01,,,,,4
+,131236-WSW46-CL-PI-0007,CPVC Pipe & Fitting Catalogue,7,Piping,Overdue — Submission,2026-12-01,,,,,,4
+,131236-WSW46-VI-BF,Vendor Information for Water monitoring system,,BS,Overdue — Submission,,2026-12-02,,,,,3
+,131236-WSW46-VI-M,Vendor Information - Odour Containment Covers for Grit Tank and PST Tank ,,Mech,Overdue — Submission,2026-12-02,2026-12-02,,,,,3
+,131236-WIL21-RT-M,FAT Report for Grit Tank Launder ,,Mech,Overdue — Submission,2026-12-02,2026-12-02,,,,,3
+,131238-WSW48-CL-PI-0008,HDPE Pipe & Fitting Catalogue,8,Piping,Overdue — Submission,2026-12-02,,,,,,3
+,131236-DS-E,Data Sheet: Low Voltage System Equipment LVSG - WIL23-LVSG-0001A,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0004B,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DS-E,Data Sheet: 400kW LV VFD,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DR-E,Remote Control Panel WIL00-HVSG-0002B Bill Of Materials,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DR-E,WIL21-MDB-0001B SINGLE LINE DIAGRAM - 2,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DR-E,WIL22-MCC-0001B Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DR-E,WIL22-MDB-0003B SLD Legend,,Electrical,Overdue — Submission,2026-11-28,2026-12-02,,,,,3
+,131236-DR-E,WIL23-LVSG-0002B Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,WIL23-MCC-0002A Single Line Diagram - 3,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,WIL23-MCC-0005B Bill of Material - 1,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,WIL23-MDB-0001A SLD Legend,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,WIL23-MDB-0001A Single Line Diagram - 2,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,WIL23-MDB-0004B Single Line Diagram - 1,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-DR-E,Panel Schematics - 22kV Switchgear WIL00-HVSG-0002A LV LAYOUT = JZ05,,Electrical,Overdue — Submission,2026-11-28,2026-12-03,,,,,2
+,131236-WSW46-VI-BH,Vendor Information for ACMV System - Dampers (Modulating & Motorized) ,,BS,Overdue — Submission,2026-11-20,2026-12-04,,,,,1
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL21-MCC-0002A,,Electrical,Overdue — Submission,2026-11-29,2026-12-04,,,,,1
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL22-MCC-0001A,,Electrical,Overdue — Submission,2026-11-29,2026-12-04,,,,,1
+,131236-DS-E,Data Sheet: 250kW LV Soft Starter,,Electrical,Overdue — Submission,2026-11-29,2026-12-04,,,,,1
+,131236-DS-E,Data Sheet: Low Voltage System Equipment MCC - WIL23-MCC-0001A,,Electrical,Overdue — Submission,2026-11-29,2026-12-04,,,,,1
+,131236-DR-E,"Panel Schematics - 22kV Switchgear WIL00-HVSG-0002B LV DOOR LAYOUT = JZ03a, JZ03",,Electrical,Overdue — Submission,2026-11-28,2026-12-04,,,,,1
+,131236-SD-E,Shop Drawings - HV System Equipment - 22/6.6kV Transformers OLTC & Marshalling Panel,,Electrical,Overdue — Submission,2026-11-28,2026-12-04,,,,,1

@@ -570,5 +570,5 @@ export function validate(pkgs, ctx){
     warnings.push({ level:'fatal', code:'W-FORMULA', tab:f,
       message:'"'+x.label+'" (col '+x.col+'): '+x.n+' of '+x.total+' cells hold a formula-error token. Fix the source cells in Excel, then reload.' });
   });
-  return {counts, issues, total:issues.length, packages:T, warnings};
+  return {counts, issues, total:issues.length, packages:T, warnings, ruleCount:RULES.length};
 }

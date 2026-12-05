@@ -2086,14 +2086,11 @@ test('§4 rev 1.93 / I149 — Submittals chips: filter states T01–T10', () => 
   assert.ok(cleared.every(x => !x.marked), 'T10 clearing filters removes every funnel mark');
 
   const css = fs.readFileSync(path.join(root, 'engine/dashboard.css'), 'utf8');
-  for (const theme of [':root{', '[data-theme="dark"]{', '[data-theme="sky"]{', '[data-theme="ocean"]{', '[data-theme="presentation"]{']) {
-    const start = css.indexOf(theme);
-    assert.ok(start >= 0, `${theme} theme block exists`);
-    const block = css.slice(start, css.indexOf('\n}', start));
-    for (const family of ['blue', 'violet', 'green', 'neutral']) {
-      for (const part of ['bg', 'border', 'ink']) {
-        assert.match(block, new RegExp(`--pchip-${family}-${part}:`), `${theme} defines --pchip-${family}-${part}`);
-      }
+  const sharedTokens = fs.readFileSync(path.join(root, '../common/tokens/tokens.css'), 'utf8');
+  for (const family of ['blue', 'violet', 'green', 'neutral']) {
+    for (const part of ['bg', 'border', 'ink']) {
+      assert.match(sharedTokens, new RegExp(`--pchip-${family}-${part}:`), `common tokens define --pchip-${family}-${part}`);
+      assert.doesNotMatch(css, new RegExp(`--pchip-${family}-${part}\\s*:`), `Sub does not redeclare --pchip-${family}-${part}`);
     }
   }
   assert.match(css, /\.pchip\{[^}]*padding:2px 10px[^}]*font-size:11px;font-weight:700;line-height:1\.4/, 'chip size uses the standardized metrics');
@@ -2101,7 +2098,7 @@ test('§4 rev 1.93 / I149 — Submittals chips: filter states T01–T10', () => 
   const chipBlock = css.slice(css.indexOf('.pchip{'), css.indexOf('.pchip b'));
   assert.doesNotMatch(chipBlock, /vchip|danger|warning|tag-bg/, 'the chip component shares no selector or token with severity chips');
   const built = fs.readFileSync(path.join(root, 'TWRP C3B2 - Document Submittal Dashboard.html'), 'utf8');
-  assert.match(built, /--pchip-blue-bg:#EAF2FB/, 'the built standalone carries the chip tokens');
+  assert.match(built, /--pchip-blue-bg:[^;]+;/, 'the built standalone carries the shared chip tokens');
   assert.match(fs.readFileSync(path.join(root, '../Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.93 \|/, 'the root spec copy carries rev 1.93');
   assert.match(fs.readFileSync(path.join(root, '../harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.93 \|/, 'the harness spec copy carries rev 1.93');
 });
@@ -2149,3 +2146,4 @@ test('§4 rev 1.88 / I145 — XLSX writer produces one worksheet per table', asy
   assert.equal(book.sheets.Issues.rows[3].B, 'say "hi & bye"');
   assert.equal(book.sheets.Rules.rows[2].A, 1);
 });
+// Revision 0.42 | 2026-12-05 | Codex | I157 — align the pchip token test with shared token inlining and the standalone build.

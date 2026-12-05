@@ -1,0 +1,68 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: MDL  |  C:\Users\qinghua.song\DSAI\workbuddy\MDL\MDL-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 2: dashboard shell ─────────────────────────────────────
+  INFO: shell visible = true (workbook loaded)
+  PASS shell zone titlebar exists
+  PASS shell zone titlebar is visible
+  PASS shell zone menubar exists
+  PASS shell zone menubar is visible
+  PASS shell zone left-sidebar exists
+  PASS shell zone left-sidebar is visible
+  PASS shell zone content exists
+  PASS shell zone content is visible
+  PASS shell zone statusbar exists
+  PASS shell zone statusbar is visible
+  PASS title bar sits at the viewport top, spans the width, and has a positive height
+  PASS menu bar sits directly below the title bar, spans the width, and has a positive height
+  PASS status bar is full-width and anchored to the viewport bottom, with a positive height
+  PASS left sidebar and content share one row below the menu bar
+  PASS left sidebar width is between 140 and 320 px
+  PASS content area has flexible positive width
+  PASS left sidebar and content end at the status bar
+  PASS HTML and body fill viewport with page scrolling disabled
+  PASS content zones filter-area and body exist
+  PASS content zones appear filter-area → body
+  PASS warning area stays inside content width
+  PASS sidebar collapse controls are present
+  PASS sidebar resize handles are present
+  PASS sidebar toggle hides the sidebar
+  PASS collapsed sidebar keeps the content full width
+  PASS collapsed sidebar keeps panels visible
+  PASS collapsed sidebar updates the toggle label
+
+── Tier 2: content vertical scroll ────────────────────────────
+  PASS content vertical scroll — Overview: body overflow-y allows scrolling
+  PASS content vertical scroll — Overview: tall probe makes body scrollable
+  PASS content vertical scroll — Overview: scrollTop probe moves
+  PASS content vertical scroll — Overview: warning and filter strips stay outside body
+  PASS content vertical scroll — Overview: body stays inside content width
+  PASS content vertical scroll — Progress: body overflow-y allows scrolling
+  PASS content vertical scroll — Progress: tall probe makes body scrollable
+  PASS content vertical scroll — Progress: scrollTop probe moves
+  PASS content vertical scroll — Progress: warning and filter strips stay outside body
+  PASS content vertical scroll — Progress: body stays inside content width
+  PASS content vertical scroll — Overdue: body overflow-y allows scrolling
+  PASS content vertical scroll — Overdue: tall probe makes body scrollable
+  PASS content vertical scroll — Overdue: scrollTop probe moves
+  PASS content vertical scroll — Overdue: warning and filter strips stay outside body
+  PASS content vertical scroll — Overdue: body stays inside content width
+  PASS content vertical scroll — Validation: body overflow-y allows scrolling
+  PASS content vertical scroll — Validation: tall probe makes body scrollable
+  PASS content vertical scroll — Validation: scrollTop probe moves
+  PASS content vertical scroll — Validation: warning and filter strips stay outside body
+  PASS content vertical scroll — Validation: body stays inside content width
+  PASS content vertical scroll — Documents: body overflow-y allows scrolling
+  PASS content vertical scroll — Documents: tall probe makes body scrollable
+  PASS content vertical scroll — Documents: scrollTop probe moves
+  PASS content vertical scroll — Documents: warning and filter strips stay outside body
+  PASS content vertical scroll — Documents: body stays inside content width
+
+════════════════════════════════════════════════════════════
+RESULT: 52 passed, 0 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

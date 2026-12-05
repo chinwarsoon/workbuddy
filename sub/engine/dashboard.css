@@ -1,3 +1,6 @@
+/* Revision 2.31 | 2026-12-05 | Codex | UI spec §6 / I158 — use shared text color for C1 chart axis labels and fix the theme contrast pairing. */
+/* Revision 2.30 | 2026-12-04 | Codex | UI spec §§3.1, 3.7, 6, 8.2 / I155, I157, I158 — use chrome, nav and table-header tokens; use shared role sizes; remove duplicate shared pchip tokens; scale body and controls; keep chart ticks fixed. */
+/* Revision 2.29 | 2026-12-04 | Codex | UI spec §§3.7, 6 / I155, I157, I158 — use shared welcome and six-theme token modules; remove the local welcome layout, shared theme-token duplicates and local font stack; keep the welcome scrollable on short viewports; map chart series to shared chart tokens. */
 /* Revision 2.28 | 2026-11-19 | CodeBuddy (AI) | §4.6 rev 1.96 / I153 — the C4 Scatter header aligns one tokenized swatch with the document number. Body rows have no swatch. No token or placement rule changes. */
 /* Revision 2.27 | 2026-11-19 | CodeBuddy (AI) | §4.9 / §4.11 / I152 — C4 hover windows gain a scoped 360 px maximum width and a tokenised overdue swatch. The age-bucket list separates each document with a border and clamps long titles to two lines. No chart, KPI, filter or export layout changes. */
 /* Revision 2.26 | 2026-11-18 | CodeBuddy (AI) | §4.5 rev 1.95 / I151 — the Validation page becomes two top-level panels. Each panel carries one chip row with `.v-chip-row` adding a 12 px bottom gap before its card. No token changed; all `.pchip` rules stay dedicated. */
@@ -65,29 +68,32 @@
 /* Revision 2.3 | 2026-10-25 | CodeBuddy (AI) | C3 Breakdown: submission and approval colour tokens, the chart-component board, bar/arc classes and the summary-table spacing. */
 /* Revision 2.2 | 2026-10-24 | CodeBuddy (AI) | Option B shell: MDL two-row header + navy left nav sidebar; light default. */
 :root{
-  color-scheme:light;
-  --navy:#15314f; --blue:#2b6cf6; --green:#17a67a; --amber:#F9A825; --red:#d23b3b; --slate:#64748B;
-  --bg:#eef2f8; --surface:#FFFFFF; --surface2:#F1F5F9; --surface3:#E8EDF3;
-  --border:#D9E1E8; --text:#1F2A37; --text2:#526171; --text3:#6b7785;
-  --accent:#2b6cf6; --accent-alt:#17a67a; --success:#17a67a; --warning:#F9A825; --danger:#d23b3b; --info:#2b6cf6; --danger-bg:#fde2e2; --warning-bg:#fff3cd; --warning-ink:#8a6d00;
-  --tag-bg:#EAF2FB; --tag-border:#CBDDEF; --row-stripe:#F7F9FB; --row-hover:#EAF2FB; --th-bg:#E8EDF3; --th-hover:#DAE3ED;
+  
+  --fs-display:34px; --fs-title:17px; --fs-title-sub:12px; --fs-help-heading:16px; --fs-section-heading:13px;
+  --fs-card-title:13px; --fs-body:13px; --fs-control:12px; --fs-caption:11px; --fs-chip:11px;
+  --fs-chip-count:13px; --fs-tick:10px; --fs-meta:11px; --font-scale:1;
+  --th-bg:var(--thead-bg); --tag-bg:var(--status-neutral-bg); --tag-border:var(--border); --row-hover:var(--surface2); --th-hover:var(--surface3);
+     
+     
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
   /* §4 rev 1.92 — panel count chips: monthly / total-month / accumulated / filtered */
-  --pchip-blue-bg:#EAF2FB; --pchip-blue-border:#CBDDEF; --pchip-blue-ink:#2B6CF6;
-  --pchip-violet-bg:#F1EEFB; --pchip-violet-border:#D9D0F2; --pchip-violet-ink:#6E52C9;
-  --pchip-green-bg:#E4F5ED; --pchip-green-border:#BFE6D6; --pchip-green-ink:#17A67A;
-  --pchip-neutral-bg:#F6F8FA; --pchip-neutral-border:#E2E5EA; --pchip-neutral-ink:#0F1722;
-  --shadow:0 1px 2px rgba(16,32,64,.04),0 8px 24px rgba(16,32,64,.05);
+    
+    
+    
+    
+  
   /* §3.2 — the left panel is sized to its menu titles: the widest, "Forward and Overdue", is ≈135 px at
      14 px / 400, which with the button's 12 px horizontal padding and the panel's 10 px padding
      needs 135 px, and 25 px of slack is left on top. */
   --titlebar-h:56px; --menubar-h:48px; --sidebar-w:160px; --statusbar-h:30px;
   /* §3.2 rev 1.85 — left-menu state tokens, one semantic set shared with every dashboard. The hover
      is a translucent white veil over the default fill, so it follows `--navy` in every theme. */
-  --nav-bg:var(--navy); --nav-bg-hover:rgba(255,255,255,.1); --nav-bg-active:#354F6E;
-  --nav-fg:#E8EDF3;
+   --nav-bg-hover:rgba(255,255,255,.1); 
+  
   --radius:12px; --radius-sm:6px; --radius-lg:14px;
-  --line:#D9E1E8; --muted:#526171; --soft:#EAF2FB; --accent-ink:#2b6cf6;
-  --font-ui:'Segoe UI',system-ui,-apple-system,'Inter','Source Sans Pro',Roboto,Helvetica,Arial,sans-serif; --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+     --accent-ink:#2b6cf6;
+   --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   /* §7.5 B2.1 rev 1.69 — ONE shared segmented-control token set. Colour values reference theme
      tokens, so all five themes resolve them at use time. No generator declares its own sizes. */
   /* §7.1 rev 1.71 / I128 — ONE text-button height and ONE icon-only square size. Segmented
@@ -106,100 +112,98 @@
   --table-crosshair-ring:var(--accent);
 }
 [data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0f1722; --surface:#16202e; --surface2:#1d2a3b; --surface3:#243446;
-  --border:#2c3c52; --text:#e6edf5; --text2:#aebccd; --text3:#7e8ea2;
-  --muted:#aebccd;
+  
+     
+     
+  
   /* I020 — --line and --soft were declared in :root only, so .icon-btn and every soft surface kept
      the light-theme colour in the dark themes. Each theme now sets its own. */
-  --line:#2c3c52; --soft:#1d2a3b;
-  --accent:#2b6cf6; --accent-alt:#17a67a; --success:#17a67a; --warning:#F9A825; --danger:#d23b3b; --info:#2b6cf6; --danger-bg:#3a1f24; --warning-bg:#3a3119; --warning-ink:#f0bd52;
-  --tag-bg:#1d2a3b; --tag-border:#34507a; --row-stripe:#121b27; --row-hover:#1d2a3b; --th-bg:#1b2838; --th-hover:#243648;
-  --pchip-blue-bg:#1D2A3B; --pchip-blue-border:#34507A; --pchip-blue-ink:#69B7FF;
-  --pchip-violet-bg:#252038; --pchip-violet-border:#4A3E73; --pchip-violet-ink:#B29EF0;
-  --pchip-green-bg:#16302A; --pchip-green-border:#2E5A44; --pchip-green-ink:#4FC58B;
-  --pchip-neutral-bg:#1A2533; --pchip-neutral-border:#34507A; --pchip-neutral-ink:#E6EDF5;
-  --shadow:0 1px 2px rgba(15,45,82,.18);
+   
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="sky"]{
-  color-scheme:dark;
-  --bg:#0b1a2e; --surface:#10233b; --surface2:#172e4b; --surface3:#203b5b;
-  --border:#2b4968; --text:#ecf5ff; --text2:#bfd0e2; --text3:#91a8bf;
-  --muted:#bfd0e2; --line:#2b4968; --soft:#172e4b;
-  --accent:#69b7ff; --accent-alt:#74d2d0; --success:#4fc58b; --warning:#f0bd52; --danger:#ff8278; --info:#69b7ff; --danger-bg:#3a2228; --warning-bg:#3a3119; --warning-ink:#f0bd52;
-  --tag-bg:#173858; --tag-border:#31597d; --row-stripe:#102037; --row-hover:#1b3858; --th-bg:#18324f; --th-hover:#244363;
-  --pchip-blue-bg:#173858; --pchip-blue-border:#31597D; --pchip-blue-ink:#69B7FF;
-  --pchip-violet-bg:#252038; --pchip-violet-border:#4A3E73; --pchip-violet-ink:#B29EF0;
-  --pchip-green-bg:#16302A; --pchip-green-border:#2E5A44; --pchip-green-ink:#4FC58B;
-  --pchip-neutral-bg:#172E4B; --pchip-neutral-border:#2B4968; --pchip-neutral-ink:#ECF5FF;
-  --shadow:0 1px 4px #0004;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="ocean"]{
-  color-scheme:dark;
-  --bg:#0a1929; --surface:#10263a; --surface2:#17324a; --surface3:#20415d;
-  --border:#2b4b65; --text:#e8f6f8; --text2:#b5cdd3; --text3:#88a9b3;
-  --muted:#b5cdd3; --line:#2b4b65; --soft:#17324a;
-  --accent:#43c6c8; --accent-alt:#71a9f7; --success:#59c69b; --warning:#e4b958; --danger:#fb7e7e; --info:#43c6c8; --danger-bg:#3a2222; --warning-bg:#3a3320; --warning-ink:#e4b958;
-  --tag-bg:#14394a; --tag-border:#2c5966; --row-stripe:#0f2234; --row-hover:#19384e; --th-bg:#173349; --th-hover:#24465d;
-  --pchip-blue-bg:#14394A; --pchip-blue-border:#2C5966; --pchip-blue-ink:#43C6C8;
-  --pchip-violet-bg:#242A4A; --pchip-violet-border:#404B7A; --pchip-violet-ink:#A99BF0;
-  --pchip-green-bg:#143A31; --pchip-green-border:#2B5A4A; --pchip-green-ink:#59C69B;
-  --pchip-neutral-bg:#17324A; --pchip-neutral-border:#2B4B65; --pchip-neutral-ink:#E8F6F8;
-  --shadow:0 1px 4px #0004;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="presentation"]{
-  color-scheme:dark;
-  --bg:#0c0c0c; --surface:#171717; --surface2:#202020; --surface3:#2a2a2a;
-  --border:#3a3a3a; --text:#ffffff; --text2:#d8d8d8; --text3:#9a9a9a;
-  --muted:#d8d8d8; --line:#3a3a3a; --soft:#202020;
-  --accent:#55aaff; --accent-alt:#c69bff; --success:#55d68b; --warning:#ffd166; --danger:#ff6b6b; --info:#55aaff; --danger-bg:#3a1f1f; --warning-bg:#3a3320; --warning-ink:#ffd166;
-  --tag-bg:#202020; --tag-border:#505050; --row-stripe:#141414; --row-hover:#252525; --th-bg:#202020; --th-hover:#303030;
-  --pchip-blue-bg:#202020; --pchip-blue-border:#505050; --pchip-blue-ink:#55AAFF;
-  --pchip-violet-bg:#2A2233; --pchip-violet-border:#55486B; --pchip-violet-ink:#C69BFF;
-  --pchip-green-bg:#1F2E23; --pchip-green-border:#3D5A44; --pchip-green-ink:#55D68B;
-  --pchip-neutral-bg:#202020; --pchip-neutral-border:#3A3A3A; --pchip-neutral-ink:#FFFFFF;
-  --shadow:0 1px 4px #0006;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
-*{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px/1.45 var(--font-ui);transition:background .25s,color .25s}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:var(--fs-body)/1.45 var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale));transition:background .25s,color .25s}button,input,select{font:var(--fs-control)/1.2 var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));color:inherit}button{cursor:pointer}
+.chip{font-size:calc(var(--fs-chip) * var(--font-scale))}
 /* ===== Welcome screen (MDL full-screen; no dashboard parts until data loads) ===== */
-.welcome-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);z-index:5}
+.welcome-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;background:var(--bg);z-index:5}
 body.loaded .welcome-screen{display:none}
 .app{display:none}
 body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden}
-.welcome-err{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #f3b4b4;color:#a4262c;font-size:13px;text-align:left}
-.welcome-err[hidden]{display:none}
-#welcome-load{margin:2px 0 0}
 /* ===== Two-row header (MDL) ===== */
 .app-bar{flex:none;display:flex;flex-direction:column;z-index:20}
-.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:10px 20px;min-height:var(--titlebar-h)}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--chrome-bg);color:var(--chrome-fg);padding:10px 20px;min-height:var(--titlebar-h)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 /* MDL: the logo is 36 px tall and never shrinks. */
 .logo{height:36px;padding:3px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);flex-shrink:0}
 /* MDL: the three rows stack with a 2 px gap; the title is 17 px / 600 at line-height 1.2. */
 .ttl-stack{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ttl{font-size:17px;font-weight:600;margin:0;line-height:1.2}
-.ttl-stack .sub{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font-size:11px;opacity:.85}
-.app-menu{display:flex;align-items:center;gap:12px;background:#fff;color:var(--text);padding:8px 20px;min-height:var(--menubar-h);border-bottom:1px solid var(--border);flex-wrap:nowrap}
+.ttl{font-size:var(--fs-title);font-weight:600;margin:0;line-height:1.2}
+.ttl-stack .sub{font-size:var(--fs-title-sub);font-weight:500;color:var(--chrome-fg);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:var(--fs-meta);opacity:.85}
+.app-menu{display:flex;align-items:center;gap:12px;background:var(--chrome-bg);color:var(--chrome-fg);padding:8px 20px;min-height:var(--menubar-h);border-bottom:1px solid var(--chrome-border);flex-wrap:nowrap}
 .app-menu .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 /* MDL: the filter group is not a scroll container — `overflow` here clips the floating panels. */
 /* MDL: the actions group is left-aligned and the filter group is pushed to the right. */
 .app-menu .filter-group{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap;flex-shrink:0}
 .app-menu .tf-filters{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 /* MDL: every control in the menu bar is 12 px / 600. */
-.app-menu .btn{border:0;background:transparent;color:var(--navy);cursor:pointer;font-size:12px;font-weight:600;line-height:1.2;min-height:var(--btn-h);padding:7px 14px;border-radius:6px}
+.app-menu .btn{border:0;background:transparent;color:var(--chrome-fg);cursor:pointer;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;min-height:var(--btn-h);padding:7px 14px;border-radius:6px}
 .app-menu .btn:hover{background:var(--surface2)}
-.app-menu .btn-primary{background:var(--blue);color:#fff}
+.app-menu .btn-primary{background:var(--btn-bg);color:var(--on-fill)}
 /* §3.1 — the sidebar toggle is compact. It is one glyph, so it drops the 14 px horizontal padding of
    a text control for 8 px, and the gap after it is 8 px rather than the bar's 12 px. */
 .app-menu .btn[data-shell-toggle]{padding:7px 8px;margin-right:-4px}
-.app-menu .btn-primary:hover{background:#1f5fcc}
-.app-menu .choose-workbooks{background:var(--blue);color:#fff}
-.app-menu .choose-workbooks:hover{background:#1f5fcc}
+.app-menu .btn-primary:hover{background:var(--accent)}
+.app-menu .choose-workbooks{background:var(--blue);color:var(--on-fill)}
+.app-menu .choose-workbooks:hover{background:var(--accent)}
 /* MDL: the Warnings toggle carries a further 6 px left margin inside the filter group. */
 .app-menu .warn-toggle{display:flex;align-items:center;gap:6px;margin-left:6px}
 .app-menu .warn-toggle .badge{background:var(--amber);color:#1b2a41;border-radius:10px;padding:1px 7px;font-weight:700;font-size:11px}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-btn-h);height:var(--icon-btn-h);min-height:var(--icon-btn-h);padding:0;font:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-btn-h);height:var(--icon-btn-h);min-height:var(--icon-btn-h);padding:0;font:var(--fs-control)/1 var(--font-ui);font-size:13px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
 .icon-btn:hover{background:var(--surface2)}
 /* Theme switching is deferred (I009). The .icon-btn geometry below stays, per spec §7.1 A4. */
 /* Global filters — spec §7.1 B1 trigger + B3 rows, sized as MDL */
@@ -225,7 +229,7 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .tf-panel .tf-item input{accent-color:var(--blue);width:14px;height:14px;flex-shrink:0}
 /* ===== Shell row + sidebars ===== */
 .shell-row{flex:1;min-height:0;display:flex}
-.left-sidebar{position:relative;flex:none;width:var(--sidebar-w);min-width:0;background:var(--navy);color:#E8EDF3;overflow:auto;transition:width .2s ease;z-index:15;display:flex;flex-direction:column;padding:10px;border-right:1px solid rgba(255,255,255,.18)}
+.left-sidebar{position:relative;flex:none;width:var(--sidebar-w);min-width:0;background:var(--nav-bg);color:var(--nav-fg);overflow:auto;transition:width .2s ease;z-index:15;display:flex;flex-direction:column;padding:10px;border-right:1px solid var(--nav-border)}
 .closed-left-sidebar .left-sidebar{width:0!important;border:0;padding-left:0;padding-right:0;overflow:hidden}
 .closed-left-sidebar .left-sidebar>*{display:none}
 /* §3.2 — the panel holds menus only: the page links at the top, then Settings and Help pinned to the
@@ -240,14 +244,12 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .file-item{display:flex;gap:8px;align-items:baseline;font-size:12px;color:rgba(255,255,255,.75)}
 .file-item span{color:#bfe0ff;font-weight:700;min-width:34px}
 .file-item b{font-weight:500;word-break:break-word}
-.drop{margin:4px 0;padding:16px;border:1.5px dashed rgba(255,255,255,.4);border-radius:10px;text-align:center;color:rgba(255,255,255,.85);cursor:pointer;transition:.15s;font-size:13px}
-.drop:hover,.drop:focus{border-color:var(--blue);background:rgba(255,255,255,.08);outline:none}
 .resize-handle{position:absolute;top:0;right:0;width:5px;height:100%;cursor:col-resize}
 .resize-handle:hover{background:rgba(255,255,255,.25)}
 .content{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
 /* §3.1 / §3.3 — there is no content toolbar. The active page is shown at the right of the title bar.
    I142 — the layout control is a select in the Settings panel, not a menu-bar icon control. */
-.app-top .page-title{font-size:16px;font-weight:600;line-height:1.2;color:#fff;white-space:nowrap;flex-shrink:0}
+.app-top .page-title{font-size:var(--fs-section-heading);font-weight:600;line-height:1.2;color:var(--chrome-fg);white-space:nowrap;flex-shrink:0}
 .spacer{flex:1}
 .filter-area{padding:0 16px}
 /* Search popover — MDL design: .tf-panel.search-panel > .search-row > .search + Find / Reset */
@@ -257,41 +259,22 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 /* MDL: the border, radius and surface belong to the .search box; both children are borderless. */
 .search{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:6px;min-height:28px;padding:0;flex:1 1 auto;width:auto;min-width:240px;max-width:none}
 .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px var(--soft)}
-.search .inter-sel{border:0;background:var(--bg);color:var(--navy);font:inherit;font-weight:600;font-size:12px;border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer;max-width:260px}
+.search .inter-sel{border:0;background:var(--bg);color:var(--navy);font:var(--fs-control)/normal var(--font-ui);font-weight:600;font-size:calc(var(--fs-control) * var(--font-scale));border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer;max-width:260px}
 .search .inter-sel.is-attached{border-right:1px solid var(--border)}
-.search .search-input{border:0;background:transparent;color:var(--text);font:inherit;font-size:12px;flex:1 1 220px;min-width:0;height:26px;padding:0 8px;outline:none}
+.search .search-input{border:0;background:transparent;color:var(--text);font:var(--fs-control)/normal var(--font-ui);flex:1 1 220px;min-width:0;height:26px;padding:0 8px;outline:none}
 .search .search-input::placeholder{color:var(--muted)}
-.btn-primary{background:var(--blue);color:#fff;border:0;padding:7px 14px;min-height:var(--btn-h);border-radius:6px;cursor:pointer;font-size:13px}
-.btn-primary:hover{background:#1f5fcc}
+.btn-primary{background:var(--btn-bg);color:var(--on-fill);border:0;padding:7px 14px;min-height:var(--btn-h);border-radius:6px;cursor:pointer;font-size:13px}
+.btn-primary:hover{background:var(--accent)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed}
 .btn-secondary{background:var(--surface2);border:1px solid var(--border);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px}
 .btn-secondary:hover{background:var(--surface3)}
 .warning-area{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border)}
 .warning-area.collapsed{display:none}
-.sys-banner-item{font-size:12px;padding:3px 0;color:var(--text)}
-.sys-banner-item.fatal b,.sys-banner-item.error b{color:var(--danger)}
-.sys-banner-item.warning b{color:var(--warning)}
+.sys-banner-item{font-size:12px;padding:3px 0;color:var(--text)}.sys-banner-item.warn{background:var(--warn-bg);color:var(--warn-fg)}.sys-banner-item.warning{background:var(--warn-bg);color:var(--warn-fg)}.sys-banner-item.fatal{background:var(--error-bg);color:var(--error-fg)}.sys-banner-item.error{background:var(--error-bg);color:var(--error-fg)}.toast-success{background:var(--ok-bg);color:var(--ok-fg)}.toast-info{background:var(--soft);color:var(--text2)}.toast-warning{background:var(--warn-bg);color:var(--warn-fg)}.toast-error{background:var(--error-bg);color:var(--error-fg)}
+.sys-banner-item.fatal b,.sys-banner-item.error b{color:var(--error-fg)}
+.sys-banner-item.warning b{color:var(--warn-fg)}
 .sys-banner-item.info b{color:var(--info)}
 .content-body{flex:1;overflow:auto;padding:16px}
-/* ===== Welcome card (MDL) ===== */
-.onboarding{max-width:480px;width:100%;margin:0;padding:40px;text-align:center;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
-.onboarding .wlogo{height:56px;width:auto;margin:0 auto 18px;display:block;border-radius:6px}
-.onboarding h2{font-size:24px;margin:0 0 8px;color:var(--text)}
-
-.onboarding .sub{color:var(--text2);font-size:14px;margin:0 0 18px}
-.onboarding .expect{margin:0 0 18px;padding:12px 14px;text-align:left;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:8px;color:var(--text2);font-size:13px;line-height:1.5}
-.onboarding .expect b{color:var(--text)}
-.onboarding .drop{width:100%;aspect-ratio:1.618;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;margin:0 0 18px;padding:22px;border:1.5px dashed var(--text3);border-radius:12px;text-align:center;color:var(--text2);cursor:pointer;transition:.15s;background:var(--surface)}
-.onboarding .drop:hover,.onboarding .drop:focus{border-color:var(--blue);background:var(--surface2);outline:none}
-.onboarding .drop .d-title{font-size:15px;font-weight:600;color:var(--text)}
-.onboarding .drop .d-sub{font-size:12px;color:var(--text3);margin-top:4px}
-.onboarding .drop .drop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.onboarding .drop .drop-actions .btn{margin:0}
-.onboarding .pick-state{font-size:12px;color:var(--text3);margin:0 0 12px;min-height:16px;word-break:break-word}
-.onboarding .pick-state.ready{color:var(--blue)}
-.onboarding .privacy{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--text3);font-size:12px;margin-top:14px}
-.onboarding .privacy svg{width:14px;height:14px;fill:var(--text3)}
-.onboarding .copyright{color:var(--text3);font-size:11px;margin-top:10px}
 /* ===== Panels / KPI ===== */
 /* §4 — panel surface: 10 px radius on a relative box, with 26 px of bottom padding so the corner
    number never overlaps the last line. The header (title + Help + toggle) sits INSIDE this edge. */
@@ -301,7 +284,7 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .panel-body{min-width:0}
 /* §4 — title row: title left, action cluster right. The 10 px gap belongs to the row, not the heading. */
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 var(--panel-title-gap)}
-.panel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);line-height:1.4;min-width:0}
+.panel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text);line-height:1.4;min-width:0}
 .panel-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 /* §4 — the corner panel number, anchored bottom-right and never clickable. */
 .panel[data-panel]::after{content:"Panel " attr(data-panel);position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.04em;color:var(--text3);pointer-events:none}
@@ -338,20 +321,20 @@ body[data-layout="three"] .panel-grid{grid-template-columns:repeat(3,minmax(0,1f
 @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:880px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi-card{box-sizing:border-box;height:72px;padding:10px;border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:8px;background:var(--surface);box-shadow:none}
-.kpi-card .v{font-size:22px;font-weight:700;color:var(--navy)}
+.kpi-card .v{font-size:22px;font-weight:700;color:var(--text)}
 .kpi-card .l{font-size:10px;color:var(--muted);text-transform:uppercase;margin-top:2px}
 /* §5 — strip colour carries the card's status; --blue is the default above. */
 .kpi-card.ok{border-top-color:var(--green)}
 .kpi-card.amb{border-top-color:var(--amber)}
 .kpi-card.warn{border-top-color:var(--red)}
-.kpi-card.muted{border-top-color:var(--slate)}
+.kpi-card.muted{border-top-color:var(--text3)}
 .kpi-card.err{border-top-color:#8E24AA}
 /* ===== Tables ===== */
 .table-scroll{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 table.ds{width:100%;border-collapse:collapse;font-size:13px}
 table.ds th,table.ds td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
 table.ds th{background:var(--th-bg);color:var(--text2);font-weight:600;position:sticky;top:0;z-index:1}
-table.ds tbody tr:nth-child(even){background:var(--row-stripe)}
+table.ds tbody tr:nth-child(even){background:var(--ds-zebra)}
 table.ds tbody tr:hover{background:var(--row-hover)}
 table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;padding:24px}
 .win-pad{height:0;padding:0!important}
@@ -387,7 +370,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .pchip.green b,.pchip.green .pchip-filter{color:var(--pchip-green-ink)}
 .pchip.neutral{background:var(--pchip-neutral-bg);border-color:var(--pchip-neutral-border)}
 .pchip.neutral b,.pchip.neutral .pchip-filter{color:var(--pchip-neutral-ink)}
-.status-bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--navy);color:var(--surface3);font-size:12px;padding:6px 14px;overflow:hidden;border-top:1px solid rgba(255,255,255,.14)}
+.status-bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--chrome-bg);color:var(--chrome-fg);font-size:calc(var(--fs-control) * var(--font-scale));padding:6px 14px;overflow:hidden;border-top:1px solid var(--chrome-border)}
 .status-bar #status-right{margin-left:auto;opacity:.85}
 /* ===== Modals ===== */
 .modal{position:fixed;inset:0;background:rgba(15,45,82,.4);display:flex;align-items:center;justify-content:center;z-index:50}
@@ -405,17 +388,17 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 /* ===== C1 Schedule Performance S-Curve (workplan D35) ===== */
 :root{
   /* Series colours — shared by bars and their cumulative lines so the hue is consistent. */
-  --color-plan:#2b6cf6; --color-forecast:#F9A825; --color-actual:#17a67a;
+  --color-plan:var(--chart-1); --color-forecast:var(--chart-2); --color-actual:var(--chart-3);
   /* I102 — Actual Resub is its own series, not a faded Actual First: §4.6 forbids shared hues, and
      names Resubmission in the example. Magenta is unused by any other series token. */
-  --color-actualresub:#c026d3;
+  --color-actualresub:var(--chart-4);
   /* I103 — the C2 Delay line/dots keep their hue but become a token, so the hover-window swatch
      can reference the on-chart series colour (§4.6: never a hard-coded hex). */
-  --color-c2delay:#ff8c42;
+  --color-c2delay:var(--chart-5);
 }
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .btn:hover{background:var(--surface2)}
-.btn-secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.btn-secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .btn-secondary:hover{background:var(--surface2)}
 .btn-secondary.on{background:var(--surface3);border-color:var(--blue);color:var(--blue)}
 .c1-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
@@ -497,7 +480,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .sc-board{border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff}
 .sc-ref-lbl{font-size:9px;font-weight:700}
 .sc-ref-lbl-start{fill:var(--danger)}
-.sc-ref-lbl-today{fill:var(--slate)}
+.sc-ref-lbl-today{fill:var(--text3)}
 .sc-line-plan{stroke:var(--color-plan);stroke-width:2.5;fill:none;stroke-dasharray:6 3}
 .sc-line-forecast{stroke:var(--color-forecast);stroke-width:2.5;fill:none;stroke-dasharray:2 2}
 .sc-line-actual{stroke:var(--color-actual);stroke-width:2.5;fill:none}
@@ -514,13 +497,13 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .sc-hover-band{fill:var(--blue);fill-opacity:.08;pointer-events:none}
 .sc-grid{stroke:var(--border);stroke-width:1}
 .sc-yaxis-line{stroke:var(--border);stroke-width:1}
-.sc-axis{fill:var(--text2);font-size:10px}
+.sc-axis{fill:var(--text);font-size:10px}
 .sc-axis-title{font-weight:700}
 .sc-barval{fill:var(--text2);font-size:9px}
 .sc-x{font-size:10px}
 .sc-leg-t{fill:var(--text);font-size:11px}
 .sc-ref-start{stroke:var(--danger);stroke-width:1.5;stroke-dasharray:5 3}
-.sc-ref-today{stroke:var(--slate);stroke-width:1.5;stroke-dasharray:2 2}
+.sc-ref-today{stroke:var(--text3);stroke-width:1.5;stroke-dasharray:2 2}
 .chart-snap{stroke:var(--text3);stroke-width:1;stroke-dasharray:3 3}
 /* ===== C1 attached data table (spec §4.2 rev 1.59 / T19.1 / I116) =====
    One CSS grid is the alignment container. Column 1 holds the Y caption, the Y ticks and the
@@ -534,7 +517,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .c1-yaxis{grid-column:1;grid-row:1;position:relative;min-width:0;border:1px solid var(--border);border-radius:10px 0 0 0;background:var(--surface);pointer-events:none}
 /* §4.2 — the unit caption runs along the side of the Y axis, reading bottom-to-top. */
 .c1-yaxis .c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--text2);white-space:nowrap}
-.c1-yaxis .c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;line-height:1;color:var(--text2);text-align:right;padding-right:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c1-yaxis .c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-size:var(--fs-tick);line-height:1;color:var(--text2);text-align:right;padding-right:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .c1-plot{grid-column:2/-1;grid-row:1;min-width:0;border:1px solid var(--border);border-radius:0 10px 0 0;background:var(--surface);overflow:hidden}
 .c1-plot svg.scurve-svg{display:block;width:100%;height:auto;max-width:100%}
 .c1-table{grid-column:1/-1;grid-row:2;width:100%;min-width:0;table-layout:fixed;border:1px solid var(--border);border-radius:0 0 10px 10px;border-collapse:separate;border-spacing:0;background:var(--surface);overflow:hidden}
@@ -720,7 +703,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .ds-table th,.ds-table td{border-bottom:1px solid var(--border);padding:0 10px;text-align:left;
   vertical-align:middle;height:var(--ds-row-h);line-height:var(--ds-cell-lh);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;position:relative}
-.ds-table thead th{background:var(--navy);color:#fff;font-weight:600;height:var(--ds-head-h)}
+.ds-table thead th{background:var(--navy);color:var(--on-fill);font-weight:600;height:var(--ds-head-h)}
 .ds-table th[scope="row"]{font-weight:400}
 .ds-table .num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table tbody tr:nth-child(even){background:var(--surface2)}
@@ -728,7 +711,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .ds-table .over{background:var(--warn-bg)}
 .ds-table .empty{color:var(--text3);text-align:center}
 .ds-table tfoot td{background:var(--surface2);font-weight:700;border-top:1px solid var(--border)}
-.ds-table code{font:inherit}
+.ds-table code{font:var(--fs-body)/1.45 var(--font-ui)}
 /* §7.2.16 / I129 — ONE global table hover crosshair. The state classes live on cells / rows and
    only paint background, weight and an inset ring: position:relative, the ::after column rules,
    pinned-cell backgrounds, table-layout:fixed and split-header width pins are untouched. */
@@ -839,7 +822,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .c-card:has(.ds-split){border:0}
 .c-card:has(.ds-split) .ds-split{margin-top:0}
 /* §7.1 B7 — column-visibility control: own class, floating panel, no filter badge */
-.cc-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.cc-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .cc-btn:hover{background:var(--surface2)}
 /* §7.1 B7 — column-visibility chooser. Its own floating-panel shape (no filter badge, no
    active-filter emphasis). Contents follow the normative order: master → note → divider → list →

@@ -1,3 +1,4 @@
+<!-- Revision 2.21 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — rebuild with inlined shared welcome and theme tokens, six themes, shared font stack and Code-sheet file checks. -->
 <!-- Revision 2.20 | 2026-10-24 | CodeBuddy (AI) | Chart panels now meet spec §4: titles are 13 px / 700 uppercase navy in a real .panel-head flex row, a .panel-actions cluster holds Help first and a new Collapse − toggle rightmost, every top-level panel carries a sequential corner number assigned in DOM order after render, and the surface is 14px 14px 26px padding at 10 px radius on a relative box. The title-bar page label is now 16 px / 600 plain text with no background, padding or border, replacing the 12 px translucent pill, so it sits on the bar's 20 px edge and steps just below the 17 px project title. The content toolbar is removed; the active page shows at the right of the title bar and updates on every left-panel selection change, and the layout toggle moved to the right end of the menu bar. The left panel is now sized to its menu titles: 160 px instead of 240, being the 135 px the widest title needs plus 25 px of slack, and the resize floor dropped from 180 px to 140 px so the new width survives a resize or a saved width. The left panel now holds menus only: the five page links at the top, then Settings and Help pinned to the bottom by margin-top:auto. The in-panel collapse toggle is gone, because the menu bar already carries that control; both section titles and the section dividers are gone; the resizer is kept, since the panel stays resizable. The sidebar toggle is now compact: 8 px horizontal padding on each side of the glyph instead of 14 px, so it is 27 px wide instead of 39, and an 8 px gap after it instead of 12 px; its left edge stays on the bar's 20 px padding, aligned with the logo. Title-bar logo and menu-bar control metrics now match MDL: the logo is 36 px tall and non-shrinking in a 12 px brand group, and every menu-bar button is 32 px tall at 12 px / 600 with 14 px padding and a 1.2 line height, so the controls land pixel-identically (Search x=1212, Warnings x=1301, last control ending at x=1420). Title-bar and menu-bar spacing now match MDL: the title-bar rows stack with a 2 px gap and MDL's line heights (17 px / 600 at 1.2, 12 px / 500 and 11 px / 400 at the body line height), so the title bar is 78 px as MDL's is; the menu-bar gap is 12 px with 8 px inside each group and a 6 px left margin on the Warnings toggle. Menu-bar typography and alignment now match MDL: every menu-bar control is bold at 12 px / 600, and the left-panel toggle, Load Workbook and Export are left-aligned while the filter triggers, Search and Warnings are pushed to the right. Filter chrome now matches MDL exactly: the trigger is borderless, with a count badge and no caret, and the popup is MDL's .tf-all master, hint, divider and .tf-item rows; the search popup puts its border and radius on the .search box and leaves both children borderless; Help joined Settings in the left side panel and the menu-bar right group is gone; the filter group is no longer a scroll container, which had clipped the panels. Menu bar matches MDL: one non-wrapping row with the filter triggers in a flex row; theme button removed and the theme design deferred; Load Workbook is the highlighted primary action and opens the picker when no workbooks are chosen; the Search popover follows MDL's .tf-panel.search-panel; Settings moved to the left side panel; the side panel's workbook-loading section is removed. Global filters are multi-select: each of the five dimensions is a .tf-btn trigger with a count badge opening a .tf-panel led by an All <dimension> master above a hint, a divider and .tf-item rows; Search, its panel and Warnings now sit inside .filter-group as in MDL. Fonts follow the shared spec type scale (body 13/1.45, KPI 22, icon button 13/600 in a 26 px square, trigger 12/600, menu row 12, count badge 10/700). Workbooks are identified by the Dashboard Title in their Code sheet, not by file name; a selection is inspected in full and committed only when every check passes (unreadable file, no Code sheet, no dashboard title, unmatched title, duplicate type, or differing Project Title all reject the whole selection with no partial update). Title bar shows three rows: project title, dashboard title(s), project start and as of. STANDALONE: one self-contained file that runs from file:// with no web server (mirrors MDL). The stylesheet, both config JSONs, the whole engine and the logo are inlined — no external refs, no ES-module imports, no fetch. Rebuild with `node sub/build/standalone.mjs` after editing engine/ or config/. Option B shell: MDL two-row header (navy title + white menu) + navy left navigation sidebar; no icon bar / right sidebar; light default. Full-screen welcome (no dashboard parts until data loads), golden-ratio drop holding the load buttons, no hardcoded project title. I005: menu-bar Load Data uses id load-button-menu. I006: generic welcome title restored. I007: workbook picks are merged by name. Expect card has no label prefix; all control labels are title case. UI spec §4.2 rev 1.63 (2026-11-06): the reviewed Option B attached-table interaction is in the production build (four tokenised gradients, one hidden month band, data-c1col, two-way chart / table column sync and a chart-only hover window). The standalone build is idempotent, and the I-96 windowing check was fixed in harness.mjs rev 1.19. -->
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -10,7 +11,283 @@
   <meta name="description" content="Document submittal dashboard for the TWRP C3B2 project.">
   <title>TWRP C3B2 · Document Submittal Dashboard</title>
   <!-- STANDALONE:BEGIN -->
+  <meta name="common-version" content="1.5.5">
   <style>
+/* ===== shared/tokens/tokens.css (tokens 1.4.1) ===== */
+/* shared/tokens/tokens.css
+ * Revision 1.4.1 | 2026-12-02 | CodeBuddy (AI) | C-13 — sky and contrast --welcome-accent values now pass 4.5:1 on --welcome-left-bg. Schema minimum raised from 3:1 for this heading colour.
+ * Revision 1.4.0 | 2026-11-30 | CodeBuddy (AI) | C-09 — add the shared --font-ui stack. Build-time source only;
+ * every dashboard build inlines this module into its standalone HTML. The delivered HTML has no runtime
+ * reference to shared/. Spec rev 1.120 makes the token the one source for all dashboard font declarations.
+ * Revision 1.0.0 | 2026-11-28 | AWS Quick (AI) | C-08 — six-theme chrome-family token set. Build-time only
+ * (AGENTS.md §3). Pure CSS module: no JS, no project data, no literal class names beyond :root / [data-theme].
+ * Values are the owner-approved sample (theme-sample.html rev 0.3, 2026-11-28). light is genuinely light —
+ * chrome surfaces (title bar / status bar / table header / nav rail) are light-neutral, not navy; navy
+ * becomes --accent (active nav text, KPI border, chart line 1), not a fill painted over every surface.
+ * sky / ocean / presentation are distinct hue families (pale cool blue daytime / deep teal-green / near-black
+ * with warm amber), not hue-shifted copies of one dark theme. contrast is kept for maximum legibility.
+ *
+ *
+ * Revision 1.3.1 | 2026-11-28 | CodeBuddy (AI) | Spec rev 1.116 — strong tier set to 14% light / 22% dark so all three tiers stay inside the owner's stated ranges.
+ * Revision 1.3.0 | 2026-11-28 | AWS Quick (AI) | User-reported crosshair regression + 20-point contract — added
+ * --crosshair-faint/-medium/-strong: a true 3-tier color-mix(..., transparent) ladder (NOT mixed toward
+ * a surface token, which produced an opaque fill). light/sky/contrast use 7/13/17%; dark/ocean/presentation
+ * use 12/20/26% (darker themes need a higher percentage for the same visual strength). All 18 values
+ * verified >= 4.5:1 text contrast against both --surface and --ds-zebra before writing.
+ * Revision 1.2.0 | 2026-11-28 | AWS Quick (AI) | C-08 — added --pchip-* (4 families x 3 roles, migrated
+ * from MDL's per-theme overrides) and --ds-zebra (alternating-row tint). pchip-blue/green/neutral are
+ * var() references onto existing tokens; pchip-violet reuses --status-purple-* for one violet identity.
+ * Revision 1.1.0 | 2026-11-28 | AWS Quick (AI) | C-08 — added 6 status-family tokens per theme for MDL's
+ * document-status chips and accents that had no token home: --accent-purple, --badge-bg,
+ * --status-amber2-bg/-fg, --status-neutral-bg/-fg, --status-neutral2-bg/-fg, --status-purple-bg/-fg.
+ * All 36 new fg/bg pairs verified >= 4.5:1 (or >= 3:1 for the border-only accent) before writing.
+ */
+:root,[data-theme="light"]{color-scheme:light;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#F3F5F8;--surface:#FFFFFF;--surface2:#EEF1F5;--surface3:#E3E8EE;--border:#DCE2E9;--line:#E6EAF0;
+ --text:#1E2733;--text2:#48525F;--text3:#5B6571;--muted:#5B6571;--ink:#15202B;
+ --chrome-bg:#F7F9FB;--chrome-fg:#1E2733;--chrome-border:#E1E6EC;
+ --nav-bg:#F7F9FB;--nav-fg:#33414F;--nav-bg-active:#E7EEF7;--nav-fg-active:#1B4A8C;--nav-border:#E1E6EC;
+ --thead-bg:#EEF2F7;--thead-fg:#33414F;
+ --navy:#1B4A8C;--accent:#1B6FD6;--blue:#1B6FD6;--link:#0F5FC2;--soft:#EAF2FD;
+ --btn-bg:#1B6FD6;--on-fill:#FFFFFF;
+ --green:#1E8E3E;--amber:#B9790A;--red:#C62828;
+ --ok-bg:#E7F5EA;--ok-fg:#1B6B2E;--warn-bg:#FBF0DC;--warn-fg:#7A5600;--error-bg:#FBEAEA;--error-fg:#A91E1E;
+ --chart-1:#1B6FD6;--chart-2:#1E8E3E;--chart-3:#C58A1D;--chart-4:#C62828;--chart-5:#7A52C7;--chart-6:#1E9E8E;
+ --shadow:0 1px 2px rgba(20,30,45,.04),0 6px 18px rgba(20,30,45,.05);
+ --welcome-left-bg:#F7F9FB;--welcome-left-fg:#1E2733;--welcome-left-border:#E1E6EC;--welcome-accent:#1B4A8C;--accent-purple:#6A3FA0;--badge-bg:#C0392B;--status-amber2-bg:#FBE7D6;--status-amber2-fg:#8A4B12;--status-neutral-bg:#E7EBEF;--status-neutral-fg:#44505C;--status-neutral2-bg:#E2E8ED;--status-neutral2-fg:#33414F;--status-purple-bg:#F1E6F7;--status-purple-fg:#6A3FA0;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F9FBFD;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
+
+[data-theme="dark"]{color-scheme:dark;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#0F1722;--surface:#16202E;--surface2:#1D2A3B;--surface3:#243446;--border:#2C3C52;--line:#2C3C52;
+ --text:#E6EDF5;--text2:#AEBCCD;--text3:#8D9DB0;--muted:#AEBCCD;--ink:#E6EDF5;
+ --chrome-bg:#0B2036;--chrome-fg:#E8EDF3;--chrome-border:#1C3350;
+ --nav-bg:#0B2036;--nav-fg:#C7D5E6;--nav-bg-active:#2B4B6A;--nav-fg-active:#FFFFFF;--nav-border:#1C3350;
+ --thead-bg:#0B2036;--thead-fg:#E8EDF3;
+ --navy:#0B2036;--accent:#5AA9F5;--blue:#5AA9F5;--link:#8CC4FA;--soft:#20354A;
+ --btn-bg:#2563C9;--on-fill:#FFFFFF;
+ --green:#4FC58B;--amber:#F0BD52;--red:#FF8278;
+ --ok-bg:#1E3A2B;--ok-fg:#9FE0B0;--warn-bg:#3A3119;--warn-fg:#F0BD52;--error-bg:#3A1F24;--error-fg:#FF9A91;
+ --chart-1:#5AA9F5;--chart-2:#4FC58B;--chart-3:#F0BD52;--chart-4:#FF8278;--chart-5:#B39DDB;--chart-6:#4DD0C4;
+ --shadow:0 1px 2px rgba(0,0,0,.35);
+ --welcome-left-bg:#0B2036;--welcome-left-fg:#E8EDF3;--welcome-left-border:#1C3350;--welcome-accent:#5AA9F5;--accent-purple:#C9A6E8;--badge-bg:#C83A2C;--status-amber2-bg:#3A2A18;--status-amber2-fg:#F0B784;--status-neutral-bg:#243446;--status-neutral-fg:#C7D5E6;--status-neutral2-bg:#1D2A3B;--status-neutral2-fg:#AEBCCD;--status-purple-bg:#2E2440;--status-purple-fg:#C9A6E8;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#1D2B3A;--crosshair-faint:color-mix(in srgb, var(--accent) 12%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 20%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 22%, transparent)}
+
+[data-theme="sky"]{color-scheme:light;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#EAF4FC;--surface:#FFFFFF;--surface2:#DEF0FB;--surface3:#CDE7F8;--border:#B9DCF2;--line:#CDE7F8;
+ --text:#17324A;--text2:#355773;--text3:#4C7190;--muted:#355773;--ink:#0E2338;
+ --chrome-bg:#D8ECFB;--chrome-fg:#0E2338;--chrome-border:#B9DCF2;
+ --nav-bg:#D8ECFB;--nav-fg:#1A4566;--nav-bg-active:#FFFFFF;--nav-fg-active:#0B6CC4;--nav-border:#B9DCF2;
+ --thead-bg:#BFE1F8;--thead-fg:#0E2338;
+ --navy:#0B6CC4;--accent:#0B6CC4;--blue:#0B6CC4;--link:#0864B8;--soft:#D8ECFB;
+ --btn-bg:#0B6CC4;--on-fill:#FFFFFF;
+ --green:#1C8E5B;--amber:#AD7A12;--red:#C23B3B;
+ --ok-bg:#E1F5EA;--ok-fg:#16744B;--warn-bg:#FBF0D9;--warn-fg:#815A0C;--error-bg:#FBE7E7;--error-fg:#9E2E2E;
+ --chart-1:#0B6CC4;--chart-2:#1C8E5B;--chart-3:#C58A1D;--chart-4:#C23B3B;--chart-5:#6E5BC9;--chart-6:#1AA7A0;
+ --shadow:0 1px 3px rgba(20,60,90,.08);
+ --welcome-left-bg:#D8ECFB;--welcome-left-fg:#0E2338;--welcome-left-border:#B9DCF2;--welcome-accent:#0A63B2;--accent-purple:#6E5BC9;--badge-bg:#C23B3B;--status-amber2-bg:#FBE9D6;--status-amber2-fg:#814A14;--status-neutral-bg:#DCE9F3;--status-neutral-fg:#2B4A63;--status-neutral2-bg:#D4E5F0;--status-neutral2-fg:#1F3C53;--status-purple-bg:#E8E3F7;--status-purple-fg:#5A4AAE;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#EAF5FC;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
+
+[data-theme="ocean"]{color-scheme:dark;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#07211F;--surface:#0D2E2B;--surface2:#133C38;--surface3:#1C4C46;--border:#215A53;--line:#1C4C46;
+ --text:#E3F7F1;--text2:#A9D6CB;--text3:#7FB3A6;--muted:#A9D6CB;--ink:#E3F7F1;
+ --chrome-bg:#052320;--chrome-fg:#D7F3EC;--chrome-border:#13433D;
+ --nav-bg:#052320;--nav-fg:#B9E3D8;--nav-bg-active:#1B4F47;--nav-fg-active:#FFFFFF;--nav-border:#13433D;
+ --thead-bg:#052320;--thead-fg:#D7F3EC;
+ --navy:#052320;--accent:#2FD7B6;--blue:#2FD7B6;--link:#6FE9D2;--soft:#133C38;
+ --btn-bg:#179E86;--on-fill:#04120F;
+ --green:#49D18F;--amber:#E9C25B;--red:#F08A7E;
+ --ok-bg:#123A2C;--ok-fg:#86E3B4;--warn-bg:#3A3015;--warn-fg:#E9C25B;--error-bg:#3A1F1C;--error-fg:#F6AFA5;
+ --chart-1:#2FD7B6;--chart-2:#49D18F;--chart-3:#E9C25B;--chart-4:#F08A7E;--chart-5:#8FA6F0;--chart-6:#4FC2E8;
+ --shadow:0 1px 4px rgba(0,0,0,.4);
+ --welcome-left-bg:#052320;--welcome-left-fg:#D7F3EC;--welcome-left-border:#13433D;--welcome-accent:#2FD7B6;--accent-purple:#B49AF0;--badge-bg:#F6816F;--status-amber2-bg:#3A2E15;--status-amber2-fg:#E9B978;--status-neutral-bg:#15423C;--status-neutral-fg:#A9D6CB;--status-neutral2-bg:#133C38;--status-neutral2-fg:#9FCCC0;--status-purple-bg:#241A3A;--status-purple-fg:#B49AF0;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#103631;--crosshair-faint:color-mix(in srgb, var(--accent) 12%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 20%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 22%, transparent)}
+
+[data-theme="presentation"]{color-scheme:dark;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#0A0A0A;--surface:#161412;--surface2:#201C18;--surface3:#2B2620;--border:#3A332A;--line:#2B2620;
+ --text:#FBF3E9;--text2:#D9C9B4;--text3:#AD9D87;--muted:#D9C9B4;--ink:#FFFFFF;
+ --chrome-bg:#000000;--chrome-fg:#FBF3E9;--chrome-border:#2B2620;
+ --nav-bg:#000000;--nav-fg:#D9C9B4;--nav-bg-active:#3A2A12;--nav-fg-active:#FFB454;--nav-border:#2B2620;
+ --thead-bg:#000000;--thead-fg:#FBF3E9;
+ --navy:#000000;--accent:#FFB454;--blue:#FFB454;--link:#FFCB82;--soft:#2B2012;
+ --btn-bg:#E08B1F;--on-fill:#120900;
+ --green:#6FD98B;--amber:#FFCB5C;--red:#FF7A6E;
+ --ok-bg:#1F2E1A;--ok-fg:#9FE6AE;--warn-bg:#352708;--warn-fg:#FFCB5C;--error-bg:#351715;--error-fg:#FF9F94;
+ --chart-1:#FFB454;--chart-2:#6FD98B;--chart-3:#FFCB5C;--chart-4:#FF7A6E;--chart-5:#C79CFF;--chart-6:#5CD8D0;
+ --shadow:0 1px 4px rgba(0,0,0,.6);
+ --welcome-left-bg:#000000;--welcome-left-fg:#FBF3E9;--welcome-left-border:#2B2620;--welcome-accent:#FFB454;--accent-purple:#C79CFF;--badge-bg:#FF9478;--status-amber2-bg:#2E2210;--status-amber2-fg:#E3AE68;--status-neutral-bg:#262016;--status-neutral-fg:#D9C9B4;--status-neutral2-bg:#201C18;--status-neutral2-fg:#C7B79F;--status-purple-bg:#241A33;--status-purple-fg:#C79CFF;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#1C1813;--crosshair-faint:color-mix(in srgb, var(--accent) 12%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 20%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 22%, transparent)}
+
+[data-theme="contrast"]{color-scheme:light;--font-ui:'Segoe UI', system-ui, -apple-system, 'Inter', 'Source Sans Pro', Roboto, Helvetica, Arial, sans-serif;
+ --bg:#FFFFFF;--surface:#FFFFFF;--surface2:#F1F5F9;--surface3:#E2E8F0;--border:#000000;--line:#555555;
+ --text:#000000;--text2:#1F2A37;--text3:#253746;--muted:#253746;--ink:#000000;
+ --chrome-bg:#FFFFFF;--chrome-fg:#000000;--chrome-border:#000000;
+ --nav-bg:#001526;--nav-fg:#FFFFFF;--nav-bg-active:#004275;--nav-fg-active:#FFFFFF;--nav-border:#000000;
+ --thead-bg:#001526;--thead-fg:#FFFFFF;
+ --navy:#001526;--accent:#005FCC;--blue:#005FCC;--link:#003D85;--soft:#EAF1F8;
+ --btn-bg:#004C9E;--on-fill:#FFFFFF;
+ --green:#1B5E20;--amber:#8A5A00;--red:#A30000;
+ --ok-bg:#E7F4EA;--ok-fg:#0F4214;--warn-bg:#FFF4D6;--warn-fg:#5C3C00;--error-bg:#FDE8E8;--error-fg:#8A0000;
+ --chart-1:#004C9E;--chart-2:#1B5E20;--chart-3:#8A5A00;--chart-4:#A30000;--chart-5:#4B2477;--chart-6:#00635A;
+ --shadow:none;
+ --welcome-left-bg:#001526;--welcome-left-fg:#FFFFFF;--welcome-left-border:#000000;--welcome-accent:#2F86E8;--accent-purple:#4B2477;--badge-bg:#A30000;--status-amber2-bg:#F3E3CF;--status-amber2-fg:#4A2C00;--status-neutral-bg:#E2E8F0;--status-neutral-fg:#1F2A37;--status-neutral2-bg:#DCE3EC;--status-neutral2-fg:#000000;--status-purple-bg:#EDE0F5;--status-purple-fg:#3A1A5C;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F1F5F9;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
+
+/* ===== shared/welcome/welcome.css (welcome 1.4.6) ===== */
+/* shared/welcome/welcome.css
+ * Revision 1.4.6 | 2026-12-04 | CodeBuddy (AI) | PPP I-153 — the last shared welcome font-family
+ *   declarations resolve var(--font-ui) directly; the monospace exception is removed under the
+ *   strict §6 rev 1.120 font rule.
+ * Revision 1.4.5 | 2026-12-04 | CodeBuddy (AI) | I-146 — welcome typography now uses the §6 role tokens
+ *   and --font-scale in every adopter (PPP and MDL). Font-family declarations resolve --font-ui / --font-mono
+ *   directly; ticks are unaffected because the welcome has no chart ticks.
+ * Revision 1.3.4 | 2026-12-02 | CodeBuddy (AI) | C-14 — Help, ignored-file Details and slot remove controls use the shared --font-ui stack directly. The remaining `font:inherit` shorthands inherited project-specific fonts and could drift between adopters.
+ * Revision 1.3.3 | 2026-12-02 | CodeBuddy (AI) | C-12 — theme-picker font declarations now use the shared --font-ui stack. The former `font: ... inherit` shorthand was invalid and fell back to browser defaults.
+ * Revision 1.3.2 | 2026-12-01 | CodeBuddy (AI) | C-10 — use verified theme text/fill pairs for welcome text, chips, primary buttons, and overlay.
+ * Revision 1.3.1 | 2026-11-28 | AWS Quick (AI) | Test fixes: dropped the literal rgba() border on .cw-theme-dot for
+ * var(--border); renamed .is-active -> .cw-is-active to satisfy the .cw- class-prefix test.
+ * Revision 1.3.0 | 2026-11-28 | AWS Quick (AI) | C-08 — theme-picker styles for welcome.mjs 1.4.0: .cw-topbar-actions,
+ * .cw-theme (button, dot, dropdown menu). See AGENTS.md §18.4 rev 2026-11-28.
+ * Revision 1.2.0 | 2026-11-27 | AWS Quick (AI) | C-06 — spec §3.7 rev 1.111: two-column card. Top bar (logo, Help);
+ * navy guide panel left (title, description, three steps, check list) and task panel right (heading, instruction,
+ * fixed-height drop box, file list, action row, footer), split 1 : 1.618. The card height is fixed by the columns
+ * (--welcome-card-h, 600 px: the card is about 709 px high and fits a 1280 × 720 screen), so it does not change
+ * between states. Columns stack below 900 px wide; below 700 px high the row height is released; the screen then scrolls.
+ * Revision 1.1.0 | 2026-11-27 | AWS Quick (AI) | C-05 — fixed-height single column (superseded by 1.2.0).
+ * Build-time only (AGENTS.md §3). Classes use the .cw- prefix. Theme tokens with fallbacks to tokens that all three
+ * dashboards define. No literal colour and no min-height in component rules (§3.7.9).
+ */
+:root{
+  --welcome-card-w:clamp(880px,72vw,1040px);
+  --welcome-card-h:600px;
+  --welcome-card-radius:16px;
+  --welcome-logo-h:36px;
+  --welcome-drop-h:228px;
+  --welcome-gap:12px;
+  --welcome-slot-h:36px;
+  --welcome-left-line:var(--slate,var(--muted));
+  --cw-ok-bg:var(--success-bg,var(--ok-bg,var(--soft)));
+  --cw-ok-fg:var(--success,var(--ok-fg,var(--green)));
+  --cw-err-bg:var(--danger-bg,var(--error-bg,var(--soft)));
+  --cw-err-fg:var(--danger,var(--error-fg,var(--red)));
+  --cw-wait-fg:var(--warning,var(--amber,var(--blue)));
+}
+.cw-screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;overflow:auto;background:var(--bg);color:var(--text);font-family:var(--font-ui)}
+.cw-screen[hidden]{display:none}
+.cw-center{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.cw-card{width:var(--welcome-card-w);max-width:100%;display:grid;grid-template-rows:auto var(--welcome-card-h);background:var(--surface);border:1px solid var(--border);border-radius:var(--welcome-card-radius);box-shadow:var(--shadow);overflow:hidden}
+/* top bar */
+.cw-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px;border-bottom:1px solid var(--border)}
+.cw-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.cw-logo{height:var(--welcome-logo-h);width:auto;flex:none;border-radius:6px}
+.cw-brand-t b{display:block;font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;color:var(--text)}
+.cw-brand-t small{display:block;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;letter-spacing:.03em;text-transform:uppercase;color:var(--text3,var(--muted))}
+.cw-help{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;color:var(--blue);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer}
+.cw-help:hover{text-decoration:underline}
+.cw-help:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.cw-help-ic{width:18px;height:18px;border:1.5px solid var(--blue);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
+/* two columns 1 : 1.618 */
+.cw-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);height:100%;overflow:hidden}
+/* left: guide panel */
+.cw-left{display:flex;flex-direction:column;overflow:hidden;padding:36px 32px 28px;background:var(--welcome-left-bg);color:var(--welcome-left-fg)}
+.cw-title{margin:0;font-size:calc(var(--fs-display) * var(--font-scale));line-height:1.1;font-weight:700;color:inherit}
+.cw-desc{margin:12px 0 0;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;opacity:.78}
+.cw-steps{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.cw-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;opacity:.72}
+.cw-step b{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45}
+.cw-step-d{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;opacity:.82}
+.cw-step-n{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:calc(var(--fs-chip) * var(--font-scale));line-height:1.4;font-weight:700}
+.cw-step.is-now{opacity:1}.cw-step.is-now .cw-step-n{background:var(--welcome-left-fg);color:var(--welcome-left-bg);border-color:var(--welcome-left-fg)}
+.cw-step.is-done{opacity:1}.cw-step.is-done .cw-step-n{background:var(--cw-ok-fg);border-color:var(--cw-ok-fg);color:var(--surface)}
+.cw-checks{margin-top:auto;padding-top:16px;border-top:1px solid var(--welcome-left-line)}
+.cw-checks-h{margin:0 0 10px;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;font-weight:400;letter-spacing:.03em;text-transform:uppercase;opacity:.78}
+.cw-checks ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45}
+.cw-checks li{display:flex;gap:10px}.cw-checks li::before{content:'✓';font-weight:700;color:var(--welcome-left-fg)}
+/* right: task panel */
+.cw-right{display:grid;grid-template-rows:auto var(--welcome-drop-h) auto minmax(0,1fr) auto auto;overflow:hidden;min-width:0;padding:30px 36px 18px}
+.cw-h{margin:0;font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;font-weight:600;color:var(--text)}
+.cw-instr{margin:6px 0 16px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text2,var(--muted))}
+/* ONE fixed-height box for the drop area and the load stage (§3.7.1 rev 1.111) */
+.cw-box{position:relative;overflow:hidden;border-radius:12px;background:var(--surface)}
+.cw-drop{display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--border);cursor:pointer;transition:border-color .15s,background .15s}
+.cw-drop:hover{border-color:var(--blue);background:var(--soft)}
+.cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--text);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale))}
+.cw-top{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;min-width:0;text-align:center}
+.cw-drop-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;margin-bottom:10px;background:var(--soft);color:var(--blue);font-size:calc(var(--fs-display) * var(--font-scale));line-height:1.1}
+.cw-drop-t{font-size:calc(var(--fs-card-title) * var(--font-scale));line-height:1.2;font-weight:700;color:var(--text)}
+.cw-or{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted));margin:4px 0 8px}
+.cw-choose{padding-left:22px;padding-right:22px;background:var(--surface);border:1px solid var(--blue);color:var(--blue)}
+.cw-choose.btn-primary{background:var(--btn-bg);color:var(--on-fill)}
+.cw-choose:focus-visible,.cw-load:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cw-prog{width:60%;height:4px;margin-top:12px;border-radius:2px;background:var(--border);overflow:hidden}
+.cw-prog>i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.cw-types{margin-top:10px;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
+.cw-alert{display:none}
+.cw-top.is-err .cw-alert{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:420px;margin-bottom:4px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;font-weight:400;color:var(--cw-err-fg)}
+.cw-top.is-err .cw-drop-t{display:none}
+.cw-top.is-err .cw-drop-ic{background:var(--cw-err-bg);color:var(--cw-err-fg)}
+/* file list below the box */
+.cw-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:calc(var(--fs-caption) * var(--font-scale));line-height:1.3;font-weight:400;letter-spacing:.03em;text-transform:uppercase;color:var(--text3,var(--muted))}
+.cw-lh-n{font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;letter-spacing:0;text-transform:none}
+.cw-sum{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--text);font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;letter-spacing:0;text-transform:none}
+.cw-sum-d{border:0;background:none;padding:0;color:var(--blue);font-family:var(--font-ui);font-size:calc(var(--fs-meta) * var(--font-scale));font-weight:400;text-decoration:underline;cursor:pointer}
+.cw-slots{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-width:0;overflow:auto}
+.cw-slots.is-cols{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:6px}
+.cw-slot{position:relative;display:grid;grid-template-columns:22px auto minmax(0,1fr) auto;gap:10px;align-items:center;height:var(--welcome-slot-h);padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:0}
+.cw-slots.is-cols .cw-slot{grid-template-columns:22px minmax(0,1fr) auto auto}
+.cw-slot-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--fs-chip) * var(--font-scale));line-height:1.4;font-weight:700;background:var(--soft);color:var(--cw-wait-fg)}
+.cw-slot-name{font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-slot-st{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted));text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cw-slot.is-checking .cw-slot-st,.cw-slot.is-checking .cw-slot-n{color:var(--blue)}
+.cw-slot.is-accepted{border-color:var(--cw-ok-fg);background:var(--cw-ok-bg)}
+.cw-slot.is-accepted .cw-slot-n{background:var(--cw-ok-fg);color:var(--surface)}.cw-slot.is-accepted .cw-slot-st{color:var(--cw-ok-fg)}
+.cw-slot.is-rejected{border-color:var(--cw-err-fg);background:var(--cw-err-bg)}
+.cw-slot.is-rejected .cw-slot-n{background:var(--cw-err-fg);color:var(--surface)}.cw-slot.is-rejected .cw-slot-st{color:var(--cw-err-fg)}
+.cw-remove{border:0;background:none;padding:0 2px;color:var(--text3,var(--muted));font-family:var(--font-ui);cursor:pointer}
+.cw-pop-host{position:relative}
+.cw-pop{position:absolute;left:0;right:0;bottom:100%;z-index:2;max-height:180px;overflow:auto;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:var(--shadow);font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
+.cw-pop[hidden]{display:none}.cw-pop ul{margin:4px 0 0;padding-left:16px}.cw-pop li{margin:2px 0}
+/* load stage and success hold: same box */
+.cw-stage{display:flex;flex-direction:column;justify-content:center;gap:var(--welcome-gap);padding:20px 28px;border:1.5px solid var(--border)}
+.cw-phases{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.cw-phase{display:flex;align-items:center;gap:12px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text3,var(--muted))}
+.cw-phase-d{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4}
+.cw-phase.is-done{color:var(--text)}.cw-phase.is-done .cw-phase-d{background:var(--cw-ok-fg);border-color:var(--cw-ok-fg);color:var(--surface)}
+.cw-phase.is-running{color:var(--text);font-weight:600}.cw-phase.is-running .cw-phase-d{border-color:var(--blue);border-top-color:transparent;animation:cw-spin .8s linear infinite}
+.cw-phase.is-failed{color:var(--cw-err-fg)}.cw-phase.is-failed .cw-phase-d{background:var(--cw-err-fg);border-color:var(--cw-err-fg);color:var(--surface)}
+.cw-ready{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--cw-ok-fg);border-radius:8px;background:var(--cw-ok-bg)}
+.cw-ready-ic{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--cw-ok-fg);color:var(--surface)}
+.cw-ready b{color:var(--cw-ok-fg)}.cw-ready-s{font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
+.cw-open{margin-left:auto;background:var(--surface);border:1px solid var(--cw-ok-fg);color:var(--cw-ok-fg)}
+.cw-open:focus-visible{outline:2px solid var(--cw-ok-fg);outline-offset:2px}
+.cw-bar{height:4px;border-radius:2px;background:var(--border);overflow:hidden}
+.cw-bar>i{display:block;height:100%;background:var(--blue);transition:width .4s linear}
+.cw-stage.is-ready .cw-bar>i{background:var(--cw-ok-fg)}
+@keyframes cw-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cw-phase.is-running .cw-phase-d{animation:none;border-top-color:var(--blue)}.cw-bar>i,.cw-prog>i{transition:none}}
+/* action row and footer */
+.cw-actions{display:flex;align-items:center;gap:14px;margin-top:var(--welcome-gap)}
+.cw-act:empty{display:none}
+.cw-load{padding-left:20px;padding-right:20px;background:var(--surface);border:1px solid var(--border);color:var(--text3,var(--muted))}
+.cw-load.btn-primary{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--on-fill)}
+.cw-act-t{margin:0;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
+.cw-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:calc(var(--fs-meta) * var(--font-scale));line-height:1.4;color:var(--text3,var(--muted))}
+/* narrow viewport: the columns stack, the card height follows the content, the screen scrolls (§3.7.1 rev 1.111) */
+@media (max-width:900px){.cw-card{grid-template-rows:auto auto}.cw-cols{grid-template-columns:minmax(0,1fr)}.cw-left{padding:24px}.cw-checks{margin-top:20px}}
+@media (max-height:699px){.cw-card{grid-template-rows:auto auto}}
+.cw-overlay{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:var(--welcome-left-bg)}
+.cw-overlay.is-on{display:flex}
+.cw-overlay-box{border:2px dashed var(--welcome-left-fg);border-radius:16px;padding:40px 60px;color:var(--welcome-left-fg);font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;font-weight:600;text-align:center}
+.cw-overlay-box small{display:block;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;font-weight:400;margin-top:6px}
+.cw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== theme picker (C-08, welcome.mjs 1.4.0) ===== */
+.cw-topbar-actions{display:flex;align-items:center;gap:10px}
+.cw-theme{position:relative}
+.cw-theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:5px 10px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer}
+.cw-theme-btn:focus-visible{outline:2px solid var(--accent,var(--blue));outline-offset:2px}
+.cw-theme-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--border);display:inline-block}
+.cw-theme-menu{position:absolute;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:4px;min-width:150px;z-index:5}
+.cw-theme-menu[hidden]{display:none}
+.cw-theme-menu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--text);padding:6px 8px;border-radius:5px;font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));line-height:1.2;font-weight:600;cursor:pointer;text-align:left}
+.cw-theme-menu button:hover{background:var(--surface2,var(--soft))}
+.cw-theme-menu button.cw-is-active{font-weight:700}
+  /* ===== sub/engine/dashboard.css ===== */
+/* Revision 2.30 | 2026-12-04 | Codex | UI spec §§3.1, 3.7, 6, 8.2 / I155, I157, I158 — use chrome, nav and table-header tokens; use shared role sizes; remove duplicate shared pchip tokens; scale body and controls; keep chart ticks fixed. */
+/* Revision 2.29 | 2026-12-04 | Codex | UI spec §§3.7, 6 / I155, I157, I158 — use shared welcome and six-theme token modules; remove the local welcome layout, shared theme-token duplicates and local font stack; keep the welcome scrollable on short viewports; map chart series to shared chart tokens. */
 /* Revision 2.28 | 2026-11-19 | CodeBuddy (AI) | §4.6 rev 1.96 / I153 — the C4 Scatter header aligns one tokenized swatch with the document number. Body rows have no swatch. No token or placement rule changes. */
 /* Revision 2.27 | 2026-11-19 | CodeBuddy (AI) | §4.9 / §4.11 / I152 — C4 hover windows gain a scoped 360 px maximum width and a tokenised overdue swatch. The age-bucket list separates each document with a border and clamps long titles to two lines. No chart, KPI, filter or export layout changes. */
 /* Revision 2.26 | 2026-11-18 | CodeBuddy (AI) | §4.5 rev 1.95 / I151 — the Validation page becomes two top-level panels. Each panel carries one chip row with `.v-chip-row` adding a 12 px bottom gap before its card. No token changed; all `.pchip` rules stay dedicated. */
@@ -78,29 +355,32 @@
 /* Revision 2.3 | 2026-10-25 | CodeBuddy (AI) | C3 Breakdown: submission and approval colour tokens, the chart-component board, bar/arc classes and the summary-table spacing. */
 /* Revision 2.2 | 2026-10-24 | CodeBuddy (AI) | Option B shell: MDL two-row header + navy left nav sidebar; light default. */
 :root{
-  color-scheme:light;
-  --navy:#15314f; --blue:#2b6cf6; --green:#17a67a; --amber:#F9A825; --red:#d23b3b; --slate:#64748B;
-  --bg:#eef2f8; --surface:#FFFFFF; --surface2:#F1F5F9; --surface3:#E8EDF3;
-  --border:#D9E1E8; --text:#1F2A37; --text2:#526171; --text3:#6b7785;
-  --accent:#2b6cf6; --accent-alt:#17a67a; --success:#17a67a; --warning:#F9A825; --danger:#d23b3b; --info:#2b6cf6; --danger-bg:#fde2e2; --warning-bg:#fff3cd; --warning-ink:#8a6d00;
-  --tag-bg:#EAF2FB; --tag-border:#CBDDEF; --row-stripe:#F7F9FB; --row-hover:#EAF2FB; --th-bg:#E8EDF3; --th-hover:#DAE3ED;
+  
+  --fs-display:34px; --fs-title:17px; --fs-title-sub:12px; --fs-help-heading:16px; --fs-section-heading:13px;
+  --fs-card-title:13px; --fs-body:13px; --fs-control:12px; --fs-caption:11px; --fs-chip:11px;
+  --fs-chip-count:13px; --fs-tick:10px; --fs-meta:11px; --font-scale:1;
+  --th-bg:var(--thead-bg); --tag-bg:var(--status-neutral-bg); --tag-border:var(--border); --row-hover:var(--surface2); --th-hover:var(--surface3);
+     
+     
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
   /* §4 rev 1.92 — panel count chips: monthly / total-month / accumulated / filtered */
-  --pchip-blue-bg:#EAF2FB; --pchip-blue-border:#CBDDEF; --pchip-blue-ink:#2B6CF6;
-  --pchip-violet-bg:#F1EEFB; --pchip-violet-border:#D9D0F2; --pchip-violet-ink:#6E52C9;
-  --pchip-green-bg:#E4F5ED; --pchip-green-border:#BFE6D6; --pchip-green-ink:#17A67A;
-  --pchip-neutral-bg:#F6F8FA; --pchip-neutral-border:#E2E5EA; --pchip-neutral-ink:#0F1722;
-  --shadow:0 1px 2px rgba(16,32,64,.04),0 8px 24px rgba(16,32,64,.05);
+    
+    
+    
+    
+  
   /* §3.2 — the left panel is sized to its menu titles: the widest, "Forward and Overdue", is ≈135 px at
      14 px / 400, which with the button's 12 px horizontal padding and the panel's 10 px padding
      needs 135 px, and 25 px of slack is left on top. */
   --titlebar-h:56px; --menubar-h:48px; --sidebar-w:160px; --statusbar-h:30px;
   /* §3.2 rev 1.85 — left-menu state tokens, one semantic set shared with every dashboard. The hover
      is a translucent white veil over the default fill, so it follows `--navy` in every theme. */
-  --nav-bg:var(--navy); --nav-bg-hover:rgba(255,255,255,.1); --nav-bg-active:#354F6E;
-  --nav-fg:#E8EDF3;
+   --nav-bg-hover:rgba(255,255,255,.1); 
+  
   --radius:12px; --radius-sm:6px; --radius-lg:14px;
-  --line:#D9E1E8; --muted:#526171; --soft:#EAF2FB; --accent-ink:#2b6cf6;
-  --font-ui:'Segoe UI',system-ui,-apple-system,'Inter','Source Sans Pro',Roboto,Helvetica,Arial,sans-serif; --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+     --accent-ink:#2b6cf6;
+   --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
   /* §7.5 B2.1 rev 1.69 — ONE shared segmented-control token set. Colour values reference theme
      tokens, so all five themes resolve them at use time. No generator declares its own sizes. */
   /* §7.1 rev 1.71 / I128 — ONE text-button height and ONE icon-only square size. Segmented
@@ -119,100 +399,98 @@
   --table-crosshair-ring:var(--accent);
 }
 [data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0f1722; --surface:#16202e; --surface2:#1d2a3b; --surface3:#243446;
-  --border:#2c3c52; --text:#e6edf5; --text2:#aebccd; --text3:#7e8ea2;
-  --muted:#aebccd;
+  
+     
+     
+  
   /* I020 — --line and --soft were declared in :root only, so .icon-btn and every soft surface kept
      the light-theme colour in the dark themes. Each theme now sets its own. */
-  --line:#2c3c52; --soft:#1d2a3b;
-  --accent:#2b6cf6; --accent-alt:#17a67a; --success:#17a67a; --warning:#F9A825; --danger:#d23b3b; --info:#2b6cf6; --danger-bg:#3a1f24; --warning-bg:#3a3119; --warning-ink:#f0bd52;
-  --tag-bg:#1d2a3b; --tag-border:#34507a; --row-stripe:#121b27; --row-hover:#1d2a3b; --th-bg:#1b2838; --th-hover:#243648;
-  --pchip-blue-bg:#1D2A3B; --pchip-blue-border:#34507A; --pchip-blue-ink:#69B7FF;
-  --pchip-violet-bg:#252038; --pchip-violet-border:#4A3E73; --pchip-violet-ink:#B29EF0;
-  --pchip-green-bg:#16302A; --pchip-green-border:#2E5A44; --pchip-green-ink:#4FC58B;
-  --pchip-neutral-bg:#1A2533; --pchip-neutral-border:#34507A; --pchip-neutral-ink:#E6EDF5;
-  --shadow:0 1px 2px rgba(15,45,82,.18);
+   
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="sky"]{
-  color-scheme:dark;
-  --bg:#0b1a2e; --surface:#10233b; --surface2:#172e4b; --surface3:#203b5b;
-  --border:#2b4968; --text:#ecf5ff; --text2:#bfd0e2; --text3:#91a8bf;
-  --muted:#bfd0e2; --line:#2b4968; --soft:#172e4b;
-  --accent:#69b7ff; --accent-alt:#74d2d0; --success:#4fc58b; --warning:#f0bd52; --danger:#ff8278; --info:#69b7ff; --danger-bg:#3a2228; --warning-bg:#3a3119; --warning-ink:#f0bd52;
-  --tag-bg:#173858; --tag-border:#31597d; --row-stripe:#102037; --row-hover:#1b3858; --th-bg:#18324f; --th-hover:#244363;
-  --pchip-blue-bg:#173858; --pchip-blue-border:#31597D; --pchip-blue-ink:#69B7FF;
-  --pchip-violet-bg:#252038; --pchip-violet-border:#4A3E73; --pchip-violet-ink:#B29EF0;
-  --pchip-green-bg:#16302A; --pchip-green-border:#2E5A44; --pchip-green-ink:#4FC58B;
-  --pchip-neutral-bg:#172E4B; --pchip-neutral-border:#2B4968; --pchip-neutral-ink:#ECF5FF;
-  --shadow:0 1px 4px #0004;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="ocean"]{
-  color-scheme:dark;
-  --bg:#0a1929; --surface:#10263a; --surface2:#17324a; --surface3:#20415d;
-  --border:#2b4b65; --text:#e8f6f8; --text2:#b5cdd3; --text3:#88a9b3;
-  --muted:#b5cdd3; --line:#2b4b65; --soft:#17324a;
-  --accent:#43c6c8; --accent-alt:#71a9f7; --success:#59c69b; --warning:#e4b958; --danger:#fb7e7e; --info:#43c6c8; --danger-bg:#3a2222; --warning-bg:#3a3320; --warning-ink:#e4b958;
-  --tag-bg:#14394a; --tag-border:#2c5966; --row-stripe:#0f2234; --row-hover:#19384e; --th-bg:#173349; --th-hover:#24465d;
-  --pchip-blue-bg:#14394A; --pchip-blue-border:#2C5966; --pchip-blue-ink:#43C6C8;
-  --pchip-violet-bg:#242A4A; --pchip-violet-border:#404B7A; --pchip-violet-ink:#A99BF0;
-  --pchip-green-bg:#143A31; --pchip-green-border:#2B5A4A; --pchip-green-ink:#59C69B;
-  --pchip-neutral-bg:#17324A; --pchip-neutral-border:#2B4B65; --pchip-neutral-ink:#E8F6F8;
-  --shadow:0 1px 4px #0004;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
 [data-theme="presentation"]{
-  color-scheme:dark;
-  --bg:#0c0c0c; --surface:#171717; --surface2:#202020; --surface3:#2a2a2a;
-  --border:#3a3a3a; --text:#ffffff; --text2:#d8d8d8; --text3:#9a9a9a;
-  --muted:#d8d8d8; --line:#3a3a3a; --soft:#202020;
-  --accent:#55aaff; --accent-alt:#c69bff; --success:#55d68b; --warning:#ffd166; --danger:#ff6b6b; --info:#55aaff; --danger-bg:#3a1f1f; --warning-bg:#3a3320; --warning-ink:#ffd166;
-  --tag-bg:#202020; --tag-border:#505050; --row-stripe:#141414; --row-hover:#252525; --th-bg:#202020; --th-hover:#303030;
-  --pchip-blue-bg:#202020; --pchip-blue-border:#505050; --pchip-blue-ink:#55AAFF;
-  --pchip-violet-bg:#2A2233; --pchip-violet-border:#55486B; --pchip-violet-ink:#C69BFF;
-  --pchip-green-bg:#1F2E23; --pchip-green-border:#3D5A44; --pchip-green-ink:#55D68B;
-  --pchip-neutral-bg:#202020; --pchip-neutral-border:#3A3A3A; --pchip-neutral-ink:#FFFFFF;
-  --shadow:0 1px 4px #0006;
+  
+     
+     
+    
+   --accent-alt:var(--chart-6); --success:var(--green); --warning:var(--amber); --danger:var(--red); --info:var(--blue); --danger-bg:var(--error-bg); --warning-bg:var(--warn-bg); --warning-ink:var(--warn-fg);
+       
+    
+    
+    
+    
+  
 }
-*{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px/1.45 var(--font-ui);transition:background .25s,color .25s}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+*{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:var(--fs-body)/1.45 var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale));transition:background .25s,color .25s}button,input,select{font:var(--fs-control)/1.2 var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale));color:inherit}button{cursor:pointer}
+.chip{font-size:calc(var(--fs-chip) * var(--font-scale))}
 /* ===== Welcome screen (MDL full-screen; no dashboard parts until data loads) ===== */
-.welcome-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);z-index:5}
+.welcome-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;background:var(--bg);z-index:5}
 body.loaded .welcome-screen{display:none}
 .app{display:none}
 body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;overflow:hidden}
-.welcome-err{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #f3b4b4;color:#a4262c;font-size:13px;text-align:left}
-.welcome-err[hidden]{display:none}
-#welcome-load{margin:2px 0 0}
 /* ===== Two-row header (MDL) ===== */
 .app-bar{flex:none;display:flex;flex-direction:column;z-index:20}
-.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:10px 20px;min-height:var(--titlebar-h)}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--chrome-bg);color:var(--chrome-fg);padding:10px 20px;min-height:var(--titlebar-h)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 /* MDL: the logo is 36 px tall and never shrinks. */
 .logo{height:36px;padding:3px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);flex-shrink:0}
 /* MDL: the three rows stack with a 2 px gap; the title is 17 px / 600 at line-height 1.2. */
 .ttl-stack{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ttl{font-size:17px;font-weight:600;margin:0;line-height:1.2}
-.ttl-stack .sub{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font-size:11px;opacity:.85}
-.app-menu{display:flex;align-items:center;gap:12px;background:#fff;color:var(--text);padding:8px 20px;min-height:var(--menubar-h);border-bottom:1px solid var(--border);flex-wrap:nowrap}
+.ttl{font-size:var(--fs-title);font-weight:600;margin:0;line-height:1.2}
+.ttl-stack .sub{font-size:var(--fs-title-sub);font-weight:500;color:var(--chrome-fg);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:var(--fs-meta);opacity:.85}
+.app-menu{display:flex;align-items:center;gap:12px;background:var(--chrome-bg);color:var(--chrome-fg);padding:8px 20px;min-height:var(--menubar-h);border-bottom:1px solid var(--chrome-border);flex-wrap:nowrap}
 .app-menu .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 /* MDL: the filter group is not a scroll container — `overflow` here clips the floating panels. */
 /* MDL: the actions group is left-aligned and the filter group is pushed to the right. */
 .app-menu .filter-group{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap;flex-shrink:0}
 .app-menu .tf-filters{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 /* MDL: every control in the menu bar is 12 px / 600. */
-.app-menu .btn{border:0;background:transparent;color:var(--navy);cursor:pointer;font-size:12px;font-weight:600;line-height:1.2;min-height:var(--btn-h);padding:7px 14px;border-radius:6px}
+.app-menu .btn{border:0;background:transparent;color:var(--chrome-fg);cursor:pointer;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;line-height:1.2;min-height:var(--btn-h);padding:7px 14px;border-radius:6px}
 .app-menu .btn:hover{background:var(--surface2)}
-.app-menu .btn-primary{background:var(--blue);color:#fff}
+.app-menu .btn-primary{background:var(--btn-bg);color:var(--on-fill)}
 /* §3.1 — the sidebar toggle is compact. It is one glyph, so it drops the 14 px horizontal padding of
    a text control for 8 px, and the gap after it is 8 px rather than the bar's 12 px. */
 .app-menu .btn[data-shell-toggle]{padding:7px 8px;margin-right:-4px}
-.app-menu .btn-primary:hover{background:#1f5fcc}
-.app-menu .choose-workbooks{background:var(--blue);color:#fff}
-.app-menu .choose-workbooks:hover{background:#1f5fcc}
+.app-menu .btn-primary:hover{background:var(--accent)}
+.app-menu .choose-workbooks{background:var(--blue);color:var(--on-fill)}
+.app-menu .choose-workbooks:hover{background:var(--accent)}
 /* MDL: the Warnings toggle carries a further 6 px left margin inside the filter group. */
 .app-menu .warn-toggle{display:flex;align-items:center;gap:6px;margin-left:6px}
 .app-menu .warn-toggle .badge{background:var(--amber);color:#1b2a41;border-radius:10px;padding:1px 7px;font-weight:700;font-size:11px}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-btn-h);height:var(--icon-btn-h);min-height:var(--icon-btn-h);padding:0;font:inherit;font-size:13px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--icon-btn-h);height:var(--icon-btn-h);min-height:var(--icon-btn-h);padding:0;font:var(--fs-control)/1 var(--font-ui);font-size:13px;font-weight:600;line-height:1;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
 .icon-btn:hover{background:var(--surface2)}
 /* Theme switching is deferred (I009). The .icon-btn geometry below stays, per spec §7.1 A4. */
 /* Global filters — spec §7.1 B1 trigger + B3 rows, sized as MDL */
@@ -238,7 +516,7 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .tf-panel .tf-item input{accent-color:var(--blue);width:14px;height:14px;flex-shrink:0}
 /* ===== Shell row + sidebars ===== */
 .shell-row{flex:1;min-height:0;display:flex}
-.left-sidebar{position:relative;flex:none;width:var(--sidebar-w);min-width:0;background:var(--navy);color:#E8EDF3;overflow:auto;transition:width .2s ease;z-index:15;display:flex;flex-direction:column;padding:10px;border-right:1px solid rgba(255,255,255,.18)}
+.left-sidebar{position:relative;flex:none;width:var(--sidebar-w);min-width:0;background:var(--nav-bg);color:var(--nav-fg);overflow:auto;transition:width .2s ease;z-index:15;display:flex;flex-direction:column;padding:10px;border-right:1px solid var(--nav-border)}
 .closed-left-sidebar .left-sidebar{width:0!important;border:0;padding-left:0;padding-right:0;overflow:hidden}
 .closed-left-sidebar .left-sidebar>*{display:none}
 /* §3.2 — the panel holds menus only: the page links at the top, then Settings and Help pinned to the
@@ -253,14 +531,12 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .file-item{display:flex;gap:8px;align-items:baseline;font-size:12px;color:rgba(255,255,255,.75)}
 .file-item span{color:#bfe0ff;font-weight:700;min-width:34px}
 .file-item b{font-weight:500;word-break:break-word}
-.drop{margin:4px 0;padding:16px;border:1.5px dashed rgba(255,255,255,.4);border-radius:10px;text-align:center;color:rgba(255,255,255,.85);cursor:pointer;transition:.15s;font-size:13px}
-.drop:hover,.drop:focus{border-color:var(--blue);background:rgba(255,255,255,.08);outline:none}
 .resize-handle{position:absolute;top:0;right:0;width:5px;height:100%;cursor:col-resize}
 .resize-handle:hover{background:rgba(255,255,255,.25)}
 .content{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
 /* §3.1 / §3.3 — there is no content toolbar. The active page is shown at the right of the title bar.
    I142 — the layout control is a select in the Settings panel, not a menu-bar icon control. */
-.app-top .page-title{font-size:16px;font-weight:600;line-height:1.2;color:#fff;white-space:nowrap;flex-shrink:0}
+.app-top .page-title{font-size:var(--fs-section-heading);font-weight:600;line-height:1.2;color:var(--chrome-fg);white-space:nowrap;flex-shrink:0}
 .spacer{flex:1}
 .filter-area{padding:0 16px}
 /* Search popover — MDL design: .tf-panel.search-panel > .search-row > .search + Find / Reset */
@@ -270,41 +546,22 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 /* MDL: the border, radius and surface belong to the .search box; both children are borderless. */
 .search{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:6px;min-height:28px;padding:0;flex:1 1 auto;width:auto;min-width:240px;max-width:none}
 .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px var(--soft)}
-.search .inter-sel{border:0;background:var(--bg);color:var(--navy);font:inherit;font-weight:600;font-size:12px;border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer;max-width:260px}
+.search .inter-sel{border:0;background:var(--bg);color:var(--navy);font:var(--fs-control)/normal var(--font-ui);font-weight:600;font-size:calc(var(--fs-control) * var(--font-scale));border-radius:6px 0 0 6px;height:26px;padding:0 8px;cursor:pointer;max-width:260px}
 .search .inter-sel.is-attached{border-right:1px solid var(--border)}
-.search .search-input{border:0;background:transparent;color:var(--text);font:inherit;font-size:12px;flex:1 1 220px;min-width:0;height:26px;padding:0 8px;outline:none}
+.search .search-input{border:0;background:transparent;color:var(--text);font:var(--fs-control)/normal var(--font-ui);flex:1 1 220px;min-width:0;height:26px;padding:0 8px;outline:none}
 .search .search-input::placeholder{color:var(--muted)}
-.btn-primary{background:var(--blue);color:#fff;border:0;padding:7px 14px;min-height:var(--btn-h);border-radius:6px;cursor:pointer;font-size:13px}
-.btn-primary:hover{background:#1f5fcc}
+.btn-primary{background:var(--btn-bg);color:var(--on-fill);border:0;padding:7px 14px;min-height:var(--btn-h);border-radius:6px;cursor:pointer;font-size:13px}
+.btn-primary:hover{background:var(--accent)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed}
 .btn-secondary{background:var(--surface2);border:1px solid var(--border);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px}
 .btn-secondary:hover{background:var(--surface3)}
 .warning-area{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border)}
 .warning-area.collapsed{display:none}
-.sys-banner-item{font-size:12px;padding:3px 0;color:var(--text)}
-.sys-banner-item.fatal b,.sys-banner-item.error b{color:var(--danger)}
-.sys-banner-item.warning b{color:var(--warning)}
+.sys-banner-item{font-size:12px;padding:3px 0;color:var(--text)}.sys-banner-item.warn{background:var(--warn-bg);color:var(--warn-fg)}.sys-banner-item.warning{background:var(--warn-bg);color:var(--warn-fg)}.sys-banner-item.fatal{background:var(--error-bg);color:var(--error-fg)}.sys-banner-item.error{background:var(--error-bg);color:var(--error-fg)}.toast-success{background:var(--ok-bg);color:var(--ok-fg)}.toast-info{background:var(--soft);color:var(--text2)}.toast-warning{background:var(--warn-bg);color:var(--warn-fg)}.toast-error{background:var(--error-bg);color:var(--error-fg)}
+.sys-banner-item.fatal b,.sys-banner-item.error b{color:var(--error-fg)}
+.sys-banner-item.warning b{color:var(--warn-fg)}
 .sys-banner-item.info b{color:var(--info)}
 .content-body{flex:1;overflow:auto;padding:16px}
-/* ===== Welcome card (MDL) ===== */
-.onboarding{max-width:480px;width:100%;margin:0;padding:40px;text-align:center;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
-.onboarding .wlogo{height:56px;width:auto;margin:0 auto 18px;display:block;border-radius:6px}
-.onboarding h2{font-size:24px;margin:0 0 8px;color:var(--text)}
-
-.onboarding .sub{color:var(--text2);font-size:14px;margin:0 0 18px}
-.onboarding .expect{margin:0 0 18px;padding:12px 14px;text-align:left;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:8px;color:var(--text2);font-size:13px;line-height:1.5}
-.onboarding .expect b{color:var(--text)}
-.onboarding .drop{width:100%;aspect-ratio:1.618;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;margin:0 0 18px;padding:22px;border:1.5px dashed var(--text3);border-radius:12px;text-align:center;color:var(--text2);cursor:pointer;transition:.15s;background:var(--surface)}
-.onboarding .drop:hover,.onboarding .drop:focus{border-color:var(--blue);background:var(--surface2);outline:none}
-.onboarding .drop .d-title{font-size:15px;font-weight:600;color:var(--text)}
-.onboarding .drop .d-sub{font-size:12px;color:var(--text3);margin-top:4px}
-.onboarding .drop .drop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
-.onboarding .drop .drop-actions .btn{margin:0}
-.onboarding .pick-state{font-size:12px;color:var(--text3);margin:0 0 12px;min-height:16px;word-break:break-word}
-.onboarding .pick-state.ready{color:var(--blue)}
-.onboarding .privacy{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--text3);font-size:12px;margin-top:14px}
-.onboarding .privacy svg{width:14px;height:14px;fill:var(--text3)}
-.onboarding .copyright{color:var(--text3);font-size:11px;margin-top:10px}
 /* ===== Panels / KPI ===== */
 /* §4 — panel surface: 10 px radius on a relative box, with 26 px of bottom padding so the corner
    number never overlaps the last line. The header (title + Help + toggle) sits INSIDE this edge. */
@@ -314,7 +571,7 @@ body.loaded .app{display:flex;flex-direction:column;height:100vh;min-height:0;ov
 .panel-body{min-width:0}
 /* §4 — title row: title left, action cluster right. The 10 px gap belongs to the row, not the heading. */
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 var(--panel-title-gap)}
-.panel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);line-height:1.4;min-width:0}
+.panel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text);line-height:1.4;min-width:0}
 .panel-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 /* §4 — the corner panel number, anchored bottom-right and never clickable. */
 .panel[data-panel]::after{content:"Panel " attr(data-panel);position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:.04em;color:var(--text3);pointer-events:none}
@@ -351,20 +608,20 @@ body[data-layout="three"] .panel-grid{grid-template-columns:repeat(3,minmax(0,1f
 @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:880px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi-card{box-sizing:border-box;height:72px;padding:10px;border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:8px;background:var(--surface);box-shadow:none}
-.kpi-card .v{font-size:22px;font-weight:700;color:var(--navy)}
+.kpi-card .v{font-size:22px;font-weight:700;color:var(--text)}
 .kpi-card .l{font-size:10px;color:var(--muted);text-transform:uppercase;margin-top:2px}
 /* §5 — strip colour carries the card's status; --blue is the default above. */
 .kpi-card.ok{border-top-color:var(--green)}
 .kpi-card.amb{border-top-color:var(--amber)}
 .kpi-card.warn{border-top-color:var(--red)}
-.kpi-card.muted{border-top-color:var(--slate)}
+.kpi-card.muted{border-top-color:var(--text3)}
 .kpi-card.err{border-top-color:#8E24AA}
 /* ===== Tables ===== */
 .table-scroll{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
 table.ds{width:100%;border-collapse:collapse;font-size:13px}
 table.ds th,table.ds td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
 table.ds th{background:var(--th-bg);color:var(--text2);font-weight:600;position:sticky;top:0;z-index:1}
-table.ds tbody tr:nth-child(even){background:var(--row-stripe)}
+table.ds tbody tr:nth-child(even){background:var(--ds-zebra)}
 table.ds tbody tr:hover{background:var(--row-hover)}
 table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;padding:24px}
 .win-pad{height:0;padding:0!important}
@@ -400,7 +657,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .pchip.green b,.pchip.green .pchip-filter{color:var(--pchip-green-ink)}
 .pchip.neutral{background:var(--pchip-neutral-bg);border-color:var(--pchip-neutral-border)}
 .pchip.neutral b,.pchip.neutral .pchip-filter{color:var(--pchip-neutral-ink)}
-.status-bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--navy);color:var(--surface3);font-size:12px;padding:6px 14px;overflow:hidden;border-top:1px solid rgba(255,255,255,.14)}
+.status-bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--chrome-bg);color:var(--chrome-fg);font-size:calc(var(--fs-control) * var(--font-scale));padding:6px 14px;overflow:hidden;border-top:1px solid var(--chrome-border)}
 .status-bar #status-right{margin-left:auto;opacity:.85}
 /* ===== Modals ===== */
 .modal{position:fixed;inset:0;background:rgba(15,45,82,.4);display:flex;align-items:center;justify-content:center;z-index:50}
@@ -418,17 +675,17 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 /* ===== C1 Schedule Performance S-Curve (workplan D35) ===== */
 :root{
   /* Series colours — shared by bars and their cumulative lines so the hue is consistent. */
-  --color-plan:#2b6cf6; --color-forecast:#F9A825; --color-actual:#17a67a;
+  --color-plan:var(--chart-1); --color-forecast:var(--chart-2); --color-actual:var(--chart-3);
   /* I102 — Actual Resub is its own series, not a faded Actual First: §4.6 forbids shared hues, and
      names Resubmission in the example. Magenta is unused by any other series token. */
-  --color-actualresub:#c026d3;
+  --color-actualresub:var(--chart-4);
   /* I103 — the C2 Delay line/dots keep their hue but become a token, so the hover-window swatch
      can reference the on-chart series colour (§4.6: never a hard-coded hex). */
-  --color-c2delay:#ff8c42;
+  --color-c2delay:var(--chart-5);
 }
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .btn:hover{background:var(--surface2)}
-.btn-secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.btn-secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .btn-secondary:hover{background:var(--surface2)}
 .btn-secondary.on{background:var(--surface3);border-color:var(--blue);color:var(--blue)}
 .c1-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
@@ -510,7 +767,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .sc-board{border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff}
 .sc-ref-lbl{font-size:9px;font-weight:700}
 .sc-ref-lbl-start{fill:var(--danger)}
-.sc-ref-lbl-today{fill:var(--slate)}
+.sc-ref-lbl-today{fill:var(--text3)}
 .sc-line-plan{stroke:var(--color-plan);stroke-width:2.5;fill:none;stroke-dasharray:6 3}
 .sc-line-forecast{stroke:var(--color-forecast);stroke-width:2.5;fill:none;stroke-dasharray:2 2}
 .sc-line-actual{stroke:var(--color-actual);stroke-width:2.5;fill:none}
@@ -527,13 +784,13 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .sc-hover-band{fill:var(--blue);fill-opacity:.08;pointer-events:none}
 .sc-grid{stroke:var(--border);stroke-width:1}
 .sc-yaxis-line{stroke:var(--border);stroke-width:1}
-.sc-axis{fill:var(--text2);font-size:10px}
+.sc-axis{fill:var(--text);font-size:10px}
 .sc-axis-title{font-weight:700}
 .sc-barval{fill:var(--text2);font-size:9px}
 .sc-x{font-size:10px}
 .sc-leg-t{fill:var(--text);font-size:11px}
 .sc-ref-start{stroke:var(--danger);stroke-width:1.5;stroke-dasharray:5 3}
-.sc-ref-today{stroke:var(--slate);stroke-width:1.5;stroke-dasharray:2 2}
+.sc-ref-today{stroke:var(--text3);stroke-width:1.5;stroke-dasharray:2 2}
 .chart-snap{stroke:var(--text3);stroke-width:1;stroke-dasharray:3 3}
 /* ===== C1 attached data table (spec §4.2 rev 1.59 / T19.1 / I116) =====
    One CSS grid is the alignment container. Column 1 holds the Y caption, the Y ticks and the
@@ -547,7 +804,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .c1-yaxis{grid-column:1;grid-row:1;position:relative;min-width:0;border:1px solid var(--border);border-radius:10px 0 0 0;background:var(--surface);pointer-events:none}
 /* §4.2 — the unit caption runs along the side of the Y axis, reading bottom-to-top. */
 .c1-yaxis .c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--text2);white-space:nowrap}
-.c1-yaxis .c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;line-height:1;color:var(--text2);text-align:right;padding-right:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c1-yaxis .c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-size:var(--fs-tick);line-height:1;color:var(--text2);text-align:right;padding-right:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .c1-plot{grid-column:2/-1;grid-row:1;min-width:0;border:1px solid var(--border);border-radius:0 10px 0 0;background:var(--surface);overflow:hidden}
 .c1-plot svg.scurve-svg{display:block;width:100%;height:auto;max-width:100%}
 .c1-table{grid-column:1/-1;grid-row:2;width:100%;min-width:0;table-layout:fixed;border:1px solid var(--border);border-radius:0 0 10px 10px;border-collapse:separate;border-spacing:0;background:var(--surface);overflow:hidden}
@@ -733,7 +990,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .ds-table th,.ds-table td{border-bottom:1px solid var(--border);padding:0 10px;text-align:left;
   vertical-align:middle;height:var(--ds-row-h);line-height:var(--ds-cell-lh);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;position:relative}
-.ds-table thead th{background:var(--navy);color:#fff;font-weight:600;height:var(--ds-head-h)}
+.ds-table thead th{background:var(--navy);color:var(--on-fill);font-weight:600;height:var(--ds-head-h)}
 .ds-table th[scope="row"]{font-weight:400}
 .ds-table .num{text-align:right;font-variant-numeric:tabular-nums}
 .ds-table tbody tr:nth-child(even){background:var(--surface2)}
@@ -741,7 +998,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .ds-table .over{background:var(--warn-bg)}
 .ds-table .empty{color:var(--text3);text-align:center}
 .ds-table tfoot td{background:var(--surface2);font-weight:700;border-top:1px solid var(--border)}
-.ds-table code{font:inherit}
+.ds-table code{font:var(--fs-body)/1.45 var(--font-ui)}
 /* §7.2.16 / I129 — ONE global table hover crosshair. The state classes live on cells / rows and
    only paint background, weight and an inset ring: position:relative, the ::after column rules,
    pinned-cell backgrounds, table-layout:fixed and split-header width pins are untouched. */
@@ -852,7 +1109,7 @@ table.ds td.empty,table.ds td .empty{color:var(--text3);text-align:center;paddin
 .c-card:has(.ds-split){border:0}
 .c-card:has(.ds-split) .ds-split{margin-top:0}
 /* §7.1 B7 — column-visibility control: own class, floating panel, no filter badge */
-.cc-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:7px 12px;min-height:var(--btn-h);font-size:12px;font-weight:600;cursor:pointer;line-height:1.2}
+.cc-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;min-height:var(--btn-h);padding:7px 14px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;cursor:pointer;line-height:1.2}
 .cc-btn:hover{background:var(--surface2)}
 /* §7.1 B7 — column-visibility chooser. Its own floating-panel shape (no filter badge, no
    active-filter emphasis). Contents follow the normative order: master → note → divider → list →
@@ -1037,93 +1294,450 @@ body .breakdown-grid > .panel:nth-child(3){grid-column:1 / -1}
 }
   </script>
   <script type="application/json" id="ui-help">
-{
-  "version": "0.4",
-  "title": "Submittal Dashboard UI help",
-  "description": "Labels and user help for the project-local dashboard.",
-  "revisionHistory": [
-    {
-      "revision": "0.4",
-      "date": "2026-11-18",
-      "author": "CodeBuddy (AI)",
-      "summary": "I151 — Validation page help now describes two independent panels and the panel-local error-code filter."
-    },
-    {
-      "revision": "0.3",
-      "date": "2026-11-14",
-      "author": "CodeBuddy (AI)",
-      "summary": "I133 — added the Breakdown page help entry and the Others dimension definition. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook (V-29 orphan)."
-    },
-    {
-      "revision": "0.2",
-      "date": "2026-10-24",
-      "author": "Codex",
-      "summary": "Completed Wave 4 dashboard labels and help content."
-    },
-    {
-      "revision": "0.1",
-      "date": "2026-10-24",
-      "author": "Codex",
-      "summary": "Added dashboard page labels, file instructions, and status glossary."
-    }
-  ],
-  "filePanel": {
-    "title": "Workbook files",
-    "instructions": "Select the Master Document List and the Document Submittal Log for each load.",
-    "requiredFiles": [
-      {
-        "id": "mdl",
-        "label": "Master Document List",
-        "match": "Master Document List"
-      },
-      {
-        "id": "log",
-        "label": "Document Submittal Log",
-        "match": "Submittal Log"
-      }
-    ],
-    "selectionOrder": [
-      "mdl",
-      "log"
-    ],
-    "validation": "Both files are required. The dashboard checks each workbook before it shows data."
-  },
-  "labels": {
-    "warningToggle": "Warnings",
-    "search": "Search",
-    "loadData": "Load Data",
-    "chooseFiles": "Choose workbooks",
-    "statusReady": "Both workbooks loaded.",
-    "statusSelectFiles": "Select both workbooks to begin."
-  },
-  "pages": {
-    "Overview": "Submission totals, plan coverage, status, approval, and delay measures.",
-    "Breakdown": "Three independent panels: Submissions, Approval Status and Breakdown Summary. Each panel owns its Month, Break-down-by and, for charts, Bar/Pie view. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook.",
-    "Submittals": "All submission rows and calculated turnaround and delay values.",
-    "Validation": "Two independent panels: Validation Rules shows the loaded and fired rule counts with one row per fired code; Validation Issues shows the issue counts with severity totals and an error-code filter that narrows only the Issues panel.",
-    "Forward and Overdue": "Look-ahead (next 1–4 weeks), Overdue (past due), and Coverage (not-yet-submitted MDL rows).",
-    "Analytical": "Open overdue records, review aging, and the forward queue.",
-    "Help": "Load both workbooks, use global filters, and select a page.",
-    "Settings": "Theme and warning area preferences."
-  },
-  "statusGlossary": {
-    "submission": {
-      "SUR": "Submitted under review",
-      "RTR": "Returned",
-      "NTS": "Not submitted",
-      "NFS": "Not for submission"
-    },
-    "approval": {
-      "APP": "Approved",
-      "AWC": "Approved with comments",
-      "NAP": "Not approved",
-      "REJ": "Rejected",
-      "INF": "For information"
-    }
-  }
-}
+{"version":"0.4","title":"Submittal Dashboard UI help","description":"Labels and user help for the project-local dashboard.","revisionHistory":[{"revision":"0.5","date":"2026-12-04","author":"Codex","summary":"Add the two-file shared welcome configuration, Code-sheet titles, load phases, Help copy, footer, checks, success hold, theme picker, and build-inlined logo."},{"revision":"0.4","date":"2026-11-18","author":"CodeBuddy (AI)","summary":"I151 — Validation page help now describes two independent panels and the panel-local error-code filter."},{"revision":"0.3","date":"2026-11-14","author":"CodeBuddy (AI)","summary":"I133 — added the Breakdown page help entry and the Others dimension definition. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook (V-29 orphan)."},{"revision":"0.2","date":"2026-10-24","author":"Codex","summary":"Completed Wave 4 dashboard labels and help content."},{"revision":"0.1","date":"2026-10-24","author":"Codex","summary":"Added dashboard page labels, file instructions, and status glossary."}],"filePanel":{"title":"Workbook files","instructions":"Select the Master Document List and the Document Submittal Log for each load.","requiredFiles":[{"id":"mdl","label":"Master Document List","match":"Master Document List"},{"id":"log","label":"Document Submittal Log","match":"Submittal Log"}],"selectionOrder":["mdl","log"],"validation":"Both files are required. The dashboard checks each workbook before it shows data."},"labels":{"warningToggle":"Warnings","search":"Search","loadData":"Load Data","chooseFiles":"Choose workbooks","statusReady":"Both workbooks loaded.","statusSelectFiles":"Select both workbooks to begin."},"pages":{"Overview":"Submission totals, plan coverage, status, approval, and delay measures.","Breakdown":"Three independent panels: Submissions, Approval Status and Breakdown Summary. Each panel owns its Month, Break-down-by and, for charts, Bar/Pie view. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook.","Submittals":"All submission rows and calculated turnaround and delay values.","Validation":"Two independent panels: Validation Rules shows the loaded and fired rule counts with one row per fired code; Validation Issues shows the issue counts with severity totals and an error-code filter that narrows only the Issues panel.","Forward and Overdue":"Look-ahead (next 1–4 weeks), Overdue (past due), and Coverage (not-yet-submitted MDL rows).","Analytical":"Open overdue records, review aging, and the forward queue.","Help":"Load both workbooks, use global filters, and select a page.","Settings":"Theme and warning area preferences."},"statusGlossary":{"submission":{"SUR":"Submitted under review","RTR":"Returned","NTS":"Not submitted","NFS":"Not for submission"},"approval":{"APP":"Approved","AWC":"Approved with comments","NAP":"Not approved","REJ":"Rejected","INF":"For information"}},"welcome":{"title":"Document Submittal Dashboard","instruction":"Choose the Master Document List and Document Submittal Log. The dashboard checks both workbooks before it loads.","mode":"confirm","files":[{"key":"mdl","name":"Master Document List","dashboardTitle":"Master Document List"},{"key":"log","name":"Document Submittal Log","dashboardTitle":"Document Submittal Log"}],"phases":["Reading the workbooks","Checking the data","Building the dashboard"],"phaseMinMs":300,"successHoldMs":1500,"doneDwellMs":0,"help":"Choose the two required workbooks. Each workbook must contain a Code sheet with its Dashboard Title and both files must have the same Project Title.","description":"Load the two project workbooks to review planned documents, submissions, approvals, and review delays.","checks":["Code sheet dashboard title","Project title matches in both files","Workbook data and required fields"],"brand":{"name":"UESH","tagline":"Document control"},"footer":{"privacy":"Works offline. Your data stays in this browser.","version":"Sub Dashboard","owner":"UESH"},"themePicker":{"current":"light","themes":[{"key":"light","label":"Light","dot":"var(--chart-1)"},{"key":"dark","label":"Dark","dot":"var(--chart-1)"},{"key":"sky","label":"Sky","dot":"var(--chart-1)"},{"key":"ocean","label":"Ocean","dot":"var(--chart-1)"},{"key":"presentation","label":"Presentation","dot":"var(--chart-1)"},{"key":"contrast","label":"Contrast","dot":"var(--chart-1)"}]},"logo":{"src":"data:image/jpeg;base64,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","alt":"UESH logo"}}}
   </script>
   <script type="module">
+
+/* ===== shared/welcome/welcome.mjs (welcome 1.4.6) ===== */
+// shared/welcome/welcome.mjs
+// Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
+// phaseMinMs before it resolves, so each load phase gets its own visible hold instead of sharing the
+// time elapsed since the previous phase began.
+// Revision 1.3.1 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.113 — doneDwellMs holds the painted done step before the opener; label `Step 3 complete — opening…`.
+// Revision 1.4.0 | 2026-11-28 | AWS Quick (AI) | C-08 / AGENTS.md §18.4 rev 2026-11-28 — optional themePicker config: a top-bar theme button (colour dot + label) beside Help, for the pre-load theme switch. The module renders the menu and calls h.onThemeChange(key); it does NOT touch localStorage or document.documentElement itself (no project data / no global side effect — the project's own handler, the same one Settings already uses, applies the theme and persists <project>-theme).
+// Revision 1.4.3 | 2026-12-01 | AWS Quick (AI) | §3.7.7 rev 1.122 — report() now returns a Promise enforcing a
+// phaseMinMs floor (default 300ms) between phase changes, so a project whose load resolves within one
+// tick no longer flashes Reading/Checking/Building invisibly; a project MUST now `await report(i)`
+// instead of calling it fire-and-forget. New phaseMinMs config key (0-2000ms), validated.
+// Revision 1.4.1 | 2026-11-28 | AWS Quick (AI) | Test fixes from a user-run test report: precomputed themePickerHtml so the Help button
+// stays within the Tier-7-style proximity check of the topbar; renamed menu item class is-active -> cw-is-active
+// (the .cw- prefix test); the theme dot's border now reads var(--border) instead of a literal rgba().
+// Revision 1.3.0 | 2026-11-27 | CodeBuddy (AI) | Spec rev 1.112 — hold limit 10000 ms; auto mode keeps step 2 current until load starts; done step paints before the dashboard opener.
+// Revision 1.2.1 | 2026-11-27 | CodeBuddy (AI) | C-07 — remove the duplicate actAuto text; keep one instruction under the task heading.
+// Revision 1.2.0 | 2026-11-27 | AWS Quick (AI) | C-06 — spec §3.7 rev 1.111: two-column card (navy guide panel left, task panel right, 1 : 1.618); top bar with logo and Help; three progress steps in the left panel for every mode; drop box of fixed height above the file list; file list below the drop box with a count and the ignored-file chip; Choose is primary until every file is ready, then Open dashboard; footer inside the task panel; config gains description, checks and brand.
+// Revision 1.1.0 | 2026-11-27 | AWS Quick (AI) | C-04 / C-05 — spec §3.7 rev 1.110: one fixed-ratio box for the drop area and the load stage (card height does not change between states); file list pinned to the bottom of the drop area; 1–3 one-line slots, 4–6 two-column compact slots (files[] max 6); a file goes only to the slot of its own type, other files go to one ignored-file summary (C-04); set error in the top zone; success hold with Open now; visible Choose button.
+// Revision 1.0.2 | 2026-11-26 | CodeBuddy (AI) | C-03 — named role=group drop area; Choose file is the keyboard path.
+// Build-time only (AGENTS.md §3). ONE top-level export (module contract rule 2): CommonWelcome.
+// The module holds no project data: the project passes the §3.7.2 configuration and the handlers.
+// The module does not read files. The project's inspect() handler reads the Code sheet (§3.7.5).
+
+const CommonWelcome = (() => {
+  const MAX_FILES = 6, HOLD_DEFAULT = 1500, HOLD_MAX = 10000, DWELL_DEFAULT = 0, DWELL_MAX = 10000, PHASE_MIN_DEFAULT = 300, PHASE_MIN_MAX = 2000;
+  const DEFAULT_LABELS = {
+    still: 'Still needed', checking: 'Checking the Code sheet…', remove: 'Remove',
+    chooseOne: 'Choose file', chooseMany: 'Choose files',
+    dropTitleOne: 'Drop your workbook here', dropTitleMany: 'Drop your workbooks here', or: 'or',
+    hintAuto: 'The dashboard opens as soon as the file passes the check.',
+    load: 'Open dashboard', loadAgain: 'Open again', loading: 'Loading…', opening: 'Opening…',
+    heading: 'Start with your workbook', headingMany: 'Start with your workbooks',
+    stepA: 'Choose your workbook', stepAMany: 'Choose the {n} workbooks',
+    stepAText: 'Drop the Code-sheet .xlsx file here, or browse for it.', stepATextMany: 'Drop all {n} files at once, or one at a time.',
+    stepB: 'Automatic check', stepBText: 'Each workbook is checked as it is added, before anything opens.',
+    stepC: 'Open the dashboard', stepCText: 'It opens as soon as the file passes the check.', stepCTextMany: 'Open it when every file is ready.',
+    checksHead: 'What the check looks for', filesHead: 'Your files', readyCount: '{n} of {N} ready',
+    countChip: '{n} of {N} file', countChipMany: '{n} of {N} files', fileTypes: '.xlsx / .xlsm only',
+    actAuto: '', actMany: 'Add all {N} workbooks and let them pass the check to open the dashboard.',
+    actReady: 'All files passed the check. Open the dashboard.', actBusy: 'Loading — please wait.',
+    overlayOne: 'Release to load the workbook', overlayMany: 'Release to add the files',
+    overlaySub: 'Drop anywhere on the page',
+    dropName: 'Drop the workbooks here, or use Choose files',
+    dropNameOne: 'Drop the workbook here, or use Choose file',
+    duplicate: 'Two files are the same workbook type: {title}. Choose one of each.',
+    projectMismatch: 'The Project Title values do not match: {a} and {b}. Choose files from the same project. The previous selection is unchanged.',
+    noMatch: 'Dashboard Title "{title}" is not a required workbook.',
+    unreadable: 'Not a readable Excel workbook.',
+    onlyOne: 'Only one workbook is needed.',
+    ignored: '{used} of {total} files used · {count} ignored', details: 'Details', ignoredHead: 'Ignored files',
+    ready: 'Dashboard ready', openingIn: 'Opening in {s} s', openNow: 'Open now',
+    theme: 'Theme',
+    doneNote: 'Step 3 complete — opening…',
+  };
+
+  /** Escape text for HTML. @param {*} v @returns {string} */
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /** Fill {name} placeholders with RAW text. Escape once, at output. @param {string} s @param {object} p @returns {string} */
+  const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ''));
+
+  /**
+   * Check a welcome configuration against the §3.7.2 rules (schema subset, no dependency).
+   * @param {object} cfg welcome configuration
+   * @returns {string[]} problems; empty when valid
+   */
+  function validateConfig(cfg) {
+    const e = [];
+    if (!cfg || typeof cfg !== 'object') return ['config is not an object'];
+    for (const k of ['title', 'instruction', 'help']) if (!cfg[k] || typeof cfg[k] !== 'string') e.push(`${k} is required`);
+    if (!Array.isArray(cfg.files) || !cfg.files.length) e.push('files[] needs at least one entry');
+    else {
+      if (cfg.files.length > MAX_FILES) e.push(`files[] allows at most ${MAX_FILES} entries (spec §3.7.2 rev 1.110)`);
+      cfg.files.forEach((f, i) => { if (!f.key || !f.name || !f.dashboardTitle) e.push(`files[${i}] needs key, name and dashboardTitle`); });
+      if (new Set(cfg.files.map(f => f.key)).size !== cfg.files.length) e.push('files[].key must be unique');
+      if (new Set(cfg.files.map(f => f.dashboardTitle)).size !== cfg.files.length) e.push('files[].dashboardTitle must be unique');
+      const want = cfg.files.length === 1 ? 'auto' : 'confirm';
+      if (cfg.mode !== want) e.push(`mode must be "${want}" for ${cfg.files.length} file(s)`);
+    }
+    if (cfg.successHoldMs !== undefined && !(Number.isInteger(cfg.successHoldMs) && cfg.successHoldMs >= 0 && cfg.successHoldMs <= HOLD_MAX)) e.push(`successHoldMs must be an integer 0–${HOLD_MAX}`);
+    if (cfg.doneDwellMs !== undefined && !(Number.isInteger(cfg.doneDwellMs) && cfg.doneDwellMs >= 0 && cfg.doneDwellMs <= DWELL_MAX)) e.push(`doneDwellMs must be an integer 0–${DWELL_MAX}`);
+    if (cfg.phaseMinMs !== undefined && !(Number.isInteger(cfg.phaseMinMs) && cfg.phaseMinMs >= 0 && cfg.phaseMinMs <= PHASE_MIN_MAX)) e.push(`phaseMinMs must be an integer 0–${PHASE_MIN_MAX}`);
+    if (cfg.logo?.src && !/^data:/.test(cfg.logo.src)) e.push('logo.src must be a data: URI (spec §3.9)');
+    if (cfg.checks !== undefined && !(Array.isArray(cfg.checks) && cfg.checks.length <= 5 && cfg.checks.every(x => typeof x === 'string' && x))) e.push('checks[] must hold 0–5 non-empty strings (spec §3.7.3 rev 1.111)');
+    if (cfg.description !== undefined && typeof cfg.description !== 'string') e.push('description must be a string');
+    if (cfg.themePicker !== undefined) {
+      const tp = cfg.themePicker;
+      if (!Array.isArray(tp.themes) || !tp.themes.length) e.push('themePicker.themes[] must hold at least one entry');
+      else if (tp.themes.some(x => !x.key || !x.label || !x.dot)) e.push('themePicker.themes[] entries need key, label and dot');
+      if (tp.current && !(tp.themes || []).some(x => x.key === tp.current)) e.push('themePicker.current must match a themes[].key');
+    }
+    return e;
+  }
+
+  /**
+   * Pure state reducer for the welcome. Exported for Node tests.
+   * @param {object} s current state
+   * @param {object} a action {type, ...}
+   * @returns {object} next state
+   */
+  function reduce(s, a) {
+    const slots = { ...s.slots };
+    switch (a.type) {
+      case 'checking': for (const k of a.keys) slots[k] = { state: 'checking' }; return { ...s, slots, alert: '' };
+      case 'accept': slots[a.key] = { state: 'accepted', fileName: a.fileName, dashboardTitle: a.dashboardTitle, projectTitle: a.projectTitle }; return { ...s, slots };
+      case 'reject': slots[a.key] = { state: 'rejected', fileName: a.fileName, reason: a.reason }; return { ...s, slots };
+      case 'remove': slots[a.key] = { state: 'needed' }; return { ...s, slots, alert: '', ignored: [], picked: 0, used: 0 };
+      case 'restore': return { ...s, slots: { ...a.slots }, alert: a.alert || '', ignored: a.ignored || [], picked: a.picked || 0, used: a.used || 0 };
+      case 'phase': return { ...s, view: 'loading', phase: a.index, failed: null, alert: '', ignored: [] };
+      case 'fail': return { ...s, view: 'slots', phase: a.index, failed: a.index, alert: a.reason, retry: true };
+      case 'ready': return { ...s, view: 'ready', phase: a.phases };
+      case 'done': return { ...s, view: 'done' };
+      default: return s;
+    }
+  }
+
+  /**
+   * Decide what a picked set of files does to the slots (§3.7.5 rev 1.110, C-04). Pure; exported for tests.
+   * A file goes only to the slot of its own type (by Dashboard Title). A failed file marks a slot only
+   * when its type is known and that slot is not already accepted (in auto mode: the one slot). Every
+   * other failed or unrequired file is ignored and listed in the summary; it never changes a slot.
+   * @param {object} cfg welcome configuration
+   * @param {{file:{name:string}, r:{ok:boolean, dashboardTitle?:string, projectTitle?:string, reason?:string}}[]} results
+   * @param {object} beforeSlots slots before this pick
+   * @param {object} [L] labels
+   * @returns {{setError:string}|{slots:object, accepted:object, ignored:{file:string,reason:string}[], used:number, picked:number}}
+   */
+  function plan(cfg, results, beforeSlots, L = DEFAULT_LABELS) {
+    const multi = cfg.files.length > 1;
+    const typed = results.map(x => {
+      const f = x.r.dashboardTitle ? cfg.files.find(c => c.dashboardTitle === x.r.dashboardTitle) || null : null;
+      const r = x.r.ok && !f ? { ...x.r, ok: false, reason: fill(L.noMatch, { title: x.r.dashboardTitle }) } : x.r;
+      return { file: x.file, r, f };
+    });
+    const ok = typed.filter(x => x.r.ok);
+    const keys = ok.map(x => x.f.key);
+    const dup = keys.findIndex((k, i) => keys.indexOf(k) !== i);
+    if (dup >= 0) return { setError: fill(L.duplicate, { title: ok[dup].r.dashboardTitle }) };
+    const slots = { ...beforeSlots }, accepted = {};
+    for (const x of ok) { slots[x.f.key] = { state: 'accepted', fileName: x.file.name, dashboardTitle: x.r.dashboardTitle, projectTitle: x.r.projectTitle }; accepted[x.f.key] = x.file; }
+    const projects = [...new Set(Object.values(slots).filter(v => v.state === 'accepted').map(v => v.projectTitle).filter(Boolean))];
+    if (projects.length > 1) return { setError: fill(L.projectMismatch, { a: projects[0], b: projects[1] }) };
+    const ignored = [], rejectedNow = new Set();
+    for (const x of typed.filter(y => !y.r.ok)) {
+      const target = multi ? x.f : cfg.files[0];
+      const reason = x.r.reason || L.unreadable;
+      if (target && slots[target.key].state !== 'accepted' && !rejectedNow.has(target.key)) {
+        slots[target.key] = { state: 'rejected', fileName: x.file.name, reason }; rejectedNow.add(target.key);
+      } else ignored.push({ file: x.file.name, reason });
+    }
+    return { slots, accepted, ignored, used: ok.length, picked: typed.length };
+  }
+
+  /** Count accepted slots. @param {object} s @returns {number} */
+  const acceptedCount = s => Object.values(s.slots).filter(x => x.state === 'accepted').length;
+
+  /**
+   * Render the welcome and wire its behaviour.
+   * @param {HTMLElement} root element that receives the welcome screen
+   * @param {object} cfg §3.7.2 welcome configuration
+   * @param {object} h handlers:
+   *   inspect(file) → Promise<{ok, dashboardTitle, projectTitle, reason}> reads the Code sheet only;
+   *   load(filesByKey, report) → Promise<opener|void>; report(i) marks phase i running; throw {phase, message} to fail.
+   *     Return a function that reveals the dashboard; the module calls it after the success hold (§3.7.7 rev 1.110).
+   *     A load that returns nothing opens the dashboard itself and gets no hold (1.0.x behaviour).
+   *   onHelp(); onStatus(level, message) for §11 messaging.
+   * @returns {{ destroy():void, state():object, accept(files:File[]):Promise<void> }}
+   */
+  function render(root, cfg, h = {}) {
+    const problems = validateConfig(cfg);
+    const status = (lvl, msg) => { try { h.onStatus?.(lvl, 'CommonWelcome: ' + msg); } catch { /* never block */ } };
+    if (problems.length) { status('error', 'invalid config — ' + problems.join('; ')); throw new Error('CommonWelcome config: ' + problems.join('; ')); }
+    const L = { ...DEFAULT_LABELS, ...(cfg.labels || {}) };
+    const N = cfg.files.length, multi = N > 1;
+    const phases = cfg.phases?.length ? cfg.phases : ['Reading the workbook', 'Checking the data', 'Building the dashboard'];
+    const hold = cfg.successHoldMs ?? HOLD_DEFAULT;
+    const dwell = cfg.doneDwellMs ?? DWELL_DEFAULT;
+    const phaseMin = cfg.phaseMinMs ?? PHASE_MIN_DEFAULT;
+    const cols = N >= 4 ? ' is-cols' : '';
+    const files = {};
+    let s = { slots: Object.fromEntries(cfg.files.map(f => [f.key, { state: 'needed' }])), alert: '', ignored: [], picked: 0, used: 0, view: 'slots', phase: -1, failed: null, retry: false };
+    let opener = null, holdTimer = null, dwellTimer = null, tick = null, popOpen = false;
+    const set = a => { s = reduce(s, a); paint(); };
+    const doc = root.ownerDocument;
+    const year = new Date().getFullYear();
+
+    const many = (one, more) => multi ? more : one;
+    const themePickerHtml = cfg.themePicker ? `<div class="cw-theme"><button type="button" class="cw-theme-btn" aria-haspopup="true" aria-expanded="false"><span class="cw-theme-dot" aria-hidden="true"></span><span class="cw-theme-label">${esc(L.theme)}</span></button><div class="cw-theme-menu" role="menu" hidden></div></div>` : '';
+    root.innerHTML = `<div class="cw-screen" role="main">
+      <div class="cw-center"><section class="cw-card ${multi ? 'is-confirm' : 'is-auto'}" aria-labelledby="cw-title">
+        <header class="cw-topbar">
+          <div class="cw-brand">${cfg.logo?.src ? `<img class="cw-logo" src="${esc(cfg.logo.src)}" alt="${esc(cfg.logo.alt || '')}">` : ''}
+            ${cfg.brand?.name ? `<span class="cw-brand-t"><b>${esc(cfg.brand.name)}</b>${cfg.brand.tagline ? `<small>${esc(cfg.brand.tagline)}</small>` : ''}</span>` : ''}</div>
+          <div class="cw-topbar-actions">${themePickerHtml}<button type="button" class="cw-help"><span class="cw-help-ic" aria-hidden="true">?</span>${esc(cfg.help)}</button></div>
+        </header>
+        <div class="cw-cols">
+          <aside class="cw-left">
+            <h1 class="cw-title" id="cw-title">${esc(cfg.title)}</h1>
+            ${cfg.description ? `<p class="cw-desc">${esc(cfg.description)}</p>` : ''}
+            <ol class="cw-steps" aria-label="Progress"></ol>
+            ${cfg.checks?.length ? `<div class="cw-checks"><h2 class="cw-checks-h">${esc(L.checksHead)}</h2><ul>${cfg.checks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+          </aside>
+          <div class="cw-right">
+            <div class="cw-intro"><h2 class="cw-h">${esc(many(L.heading, L.headingMany))}</h2><p class="cw-instr">${esc(cfg.instruction)}</p></div>
+            <div class="cw-body"></div>
+            <div class="cw-lh"><span class="cw-lh-t">${esc(L.filesHead)}<span class="cw-sum-host"></span></span><span class="cw-lh-n"></span></div>
+            <ul class="cw-slots${cols}" aria-live="polite"></ul>
+            <div class="cw-pop-host"></div>
+            <div class="cw-actions"><span class="cw-act"></span><p class="cw-act-t"></p></div>
+            <footer class="cw-foot"><span>${esc(cfg.footer?.privacy || '')}</span><span>${esc(cfg.footer?.version || '')}${cfg.footer?.version ? ' · ' : ''}© ${year} ${esc(cfg.footer?.owner || '')}</span></footer>
+          </div>
+        </div>
+      </section></div>
+      <input type="file" class="cw-input" accept=".xlsx,.xlsm" ${multi ? 'multiple' : ''} hidden>
+    </div>
+    <div class="cw-overlay" aria-hidden="true"><div class="cw-overlay-box">${esc(multi ? L.overlayMany : L.overlayOne)}<small>${esc(L.overlaySub)}</small></div></div>`;
+    const $ = sel => root.querySelector(sel);
+    const input = $('.cw-input');
+
+    /** Repaint steps, drop box, file list, summary and actions from state. */
+    function paint() {
+      const n = acceptedCount(s), busy = s.view === 'loading', after = s.view === 'ready' || s.view === 'done';
+      // left panel: three steps, the same in every mode (§3.7.6 rev 1.111)
+      const checking = Object.values(s.slots).some(x => x.state === 'checking');
+      const step = after || busy ? 3 : multi ? (n === N ? 3 : (n > 0 || checking ? 2 : 1)) : (checking || n > 0 ? 2 : 1);
+      const steps = [[many(L.stepA, fill(L.stepAMany, { n: N })), many(L.stepAText, fill(L.stepATextMany, { n: N }))],
+        [L.stepB, L.stepBText], [L.stepC, many(L.stepCText, L.stepCTextMany)]];
+      $('.cw-steps').innerHTML = steps.map(([t, d], i) => {
+        const k = i + 1, c = (k < step || (k === 3 && s.view === 'done')) ? 'is-done' : k === step ? 'is-now' : '';
+        return `<li class="cw-step ${c}"${c === 'is-now' ? ' aria-current="step"' : ''}><span class="cw-step-n" aria-hidden="true">${c === 'is-done' ? '✓' : k}</span><span><b>${esc(t)}</b><span class="cw-step-d">${esc(d)}</span></span></li>`;
+      }).join('');
+      // drop box or load stage — one fixed-height box (§3.7.1 rev 1.111)
+      if (busy || after) {
+        const at = after ? phases.length : s.phase;
+        $('.cw-body').innerHTML = `<div class="cw-box cw-stage${after ? ' is-ready' : ''}">
+          <ol class="cw-phases" aria-live="polite"${busy ? ' aria-busy="true"' : ''}>${phases.map((p, i) => {
+            const c = i < at ? 'is-done' : i === at ? 'is-running' : '';
+            return `<li class="cw-phase ${c}"><span class="cw-phase-d" aria-hidden="true">${c === 'is-done' ? '✓' : ''}</span>${esc(p)}${c === 'is-running' ? '…' : ''}</li>`;
+          }).join('')}</ol>
+          ${after ? `<div class="cw-ready" role="status"><span class="cw-ready-ic" aria-hidden="true">✓</span><div><b>${esc(L.ready)}</b><div class="cw-ready-s">${s.view === 'done' ? esc(L.doneNote) : esc(fill(L.openingIn, { s: (hold / 1000).toFixed(1) }))}</div></div>
+            <button type="button" class="btn cw-open"${s.view === 'done' ? ' disabled' : ''}>${esc(L.openNow)}</button></div>` : ''}
+          <div class="cw-bar"><i style="width:${after ? 100 : Math.round(Math.max(0, at) / phases.length * 100)}%"></i></div></div>`;
+      } else {
+        const err = !!s.alert;
+        $('.cw-body').innerHTML = `<div class="cw-box cw-drop" role="group" aria-label="${esc(multi ? L.dropName : L.dropNameOne)}">
+          <span class="cw-count">${esc(fill(many(L.countChip, L.countChipMany), { n, N }))}</span>
+          <div class="cw-top${err ? ' is-err' : ''}">
+            <span class="cw-drop-ic" aria-hidden="true">${err ? '!' : '⇪'}</span>
+            <div class="cw-alert" role="alert">${esc(s.alert)}</div>
+            <div class="cw-drop-t">${esc(multi ? L.dropTitleMany : L.dropTitleOne)}</div>
+            <div class="cw-or">${esc(L.or)}</div>
+            <button type="button" class="btn cw-choose${n < N ? ' btn-primary' : ''}">${esc(multi ? L.chooseMany : L.chooseOne)}</button>
+            <div class="cw-prog" aria-hidden="true"><i style="width:${Math.round(n / N * 100)}%"></i></div>
+            <div class="cw-types">${esc(L.fileTypes)}</div>
+          </div></div>`;
+      }
+      // file list below the box: states only, rows never added or removed (§3.7.4 rev 1.111)
+      $('.cw-slots').innerHTML = cfg.files.map((f, i) => slotHtml(f, i)).join('');
+      $('.cw-lh-n').textContent = fill(L.readyCount, { n, N });
+      const k = s.ignored.length;
+      $('.cw-sum-host').innerHTML = k ? `<span class="cw-sum" role="status" data-ignored="${k}">${esc(fill(L.ignored, { used: s.used, total: s.picked, count: k }))}
+          <button type="button" class="cw-sum-d" aria-expanded="${popOpen}" aria-controls="cw-pop">${esc(L.details)}</button></span>` : '';
+      $('.cw-pop-host').innerHTML = k ? `<div class="cw-pop" id="cw-pop" role="region" aria-label="${esc(L.ignoredHead)}"${popOpen ? '' : ' hidden'}><b>${esc(L.ignoredHead)}</b>
+          <ul>${s.ignored.map(x => `<li><b>${esc(x.file)}</b> — ${esc(x.reason)}</li>`).join('')}</ul></div>` : '';
+      // action row: Open dashboard (confirm mode) becomes primary only when every file is ready (§3.7.6 rev 1.111)
+      const canOpen = n === N && !(s.alert && !s.retry) && !busy && !after;
+      $('.cw-act').innerHTML = multi
+        ? `<button type="button" class="btn cw-load${canOpen ? ' btn-primary' : ''}" ${canOpen ? '' : 'disabled'}>${esc(busy ? L.loading : after ? L.opening : s.retry ? L.loadAgain : n < N ? `${L.load} (${n} of ${N})` : L.load)} <span aria-hidden="true">→</span></button>`
+        : '';
+      $('.cw-act-t').textContent = busy || after ? L.actBusy : n === N ? L.actReady : many(L.actAuto, fill(L.actMany, { N }));
+      if (busy) root.querySelectorAll('button').forEach(b => { if (!b.classList.contains('cw-help')) b.disabled = true; });
+    }
+
+    /** Render the theme menu options and keep the button's dot/label in sync with cfg.themePicker.current. */
+    function paintTheme() {
+      const tp = cfg.themePicker; if (!tp) return;
+      const cur = tp.themes.find(x => x.key === tp.current) || tp.themes[0];
+      $('.cw-theme-dot').style.background = cur.dot;
+      $('.cw-theme-label').textContent = cur.label;
+      $('.cw-theme-menu').innerHTML = tp.themes.map(x => `<button type="button" role="menuitem" class="${x.key === cur.key ? 'cw-is-active' : ''}" data-theme-key="${esc(x.key)}">
+        <span class="cw-theme-dot" aria-hidden="true" style="background:${esc(x.dot)}"></span>${esc(x.label)}</button>`).join('');
+    }
+
+    /** One slot. One line for 1–3 files; compact (icon status) for 4–6. @param {object} f @param {number} i @returns {string} */
+    function slotHtml(f, i) {
+      const x = s.slots[f.key], st = x.state;
+      const mark = st === 'accepted' ? '✓' : st === 'rejected' ? '!' : i + 1;
+      const full = st === 'accepted' ? `${x.fileName} · ${x.dashboardTitle}` : st === 'rejected' ? x.reason : st === 'checking' ? L.checking : L.still;
+      const icon = { accepted: '✓', rejected: '✗', checking: '⟳', needed: '○' }[st];
+      const text = cols ? icon : `${st === 'checking' ? '' : icon + ' '}${full}`;
+      const rm = st === 'accepted' || st === 'rejected';
+      return `<li class="cw-slot is-${st}" data-key="${esc(f.key)}" title="${esc(f.name + ' — ' + full)}"><span class="cw-slot-n" aria-hidden="true">${mark}</span>
+        <span class="cw-slot-name"><b>${esc(f.name)}</b></span><span class="cw-slot-st"${cols ? ' aria-hidden="true"' : ''}>${esc(text)}</span>
+        ${rm ? `<button type="button" class="cw-remove" data-remove="${esc(f.key)}" aria-label="${esc(L.remove + ' ' + f.name)}">✕</button>` : '<span></span>'}${cols ? `<span class="cw-sr">${esc(full)}</span>` : ''}</li>`;
+    }
+
+    /**
+     * Check the picked files, then commit them (§3.7.5 rev 1.110). File errors go to the slot of their
+     * own type; unrequired or untyped files go to the ignored summary; set errors go to the alert.
+     * @param {File[]} picked
+     */
+    async function accept(picked) {
+      if (!picked.length || s.view !== 'slots') return;
+      let extra = [];
+      if (!multi && picked.length > 1) { extra = picked.slice(1).map(f => ({ file: f.name, reason: L.onlyOne })); picked = picked.slice(0, 1); }
+      const beforeSlots = { ...s.slots }, beforeFiles = { ...files };
+      if (!multi) set({ type: 'checking', keys: [cfg.files[0].key] });
+      const results = [];
+      for (const file of picked) {
+        let r;
+        try { r = await h.inspect(file); } catch (e) { r = { ok: false, reason: L.unreadable + (e?.message ? ' ' + e.message : '') }; }
+        results.push({ file, r: r || { ok: false, reason: L.unreadable } });
+      }
+      const p = plan(cfg, results, beforeSlots, L);
+      popOpen = false;
+      if (p.setError) { set({ type: 'restore', slots: beforeSlots, alert: p.setError }); status('warning', 'set error: ' + p.setError); return; }
+      for (const k of Object.keys(files)) delete files[k];
+      Object.assign(files, beforeFiles, p.accepted);
+      for (const k of Object.keys(p.slots)) if (p.slots[k].state !== 'accepted') delete files[k];
+      const ignored = [...p.ignored, ...extra];
+      set({ type: 'restore', slots: p.slots, alert: '', ignored, picked: p.picked + extra.length, used: p.used });
+      ignored.forEach(x => status('warning', `ignored: ${x.file} — ${x.reason}`));
+      if (!multi && p.slots[cfg.files[0].key].state === 'accepted') {
+        await new Promise(r => (typeof requestAnimationFrame === 'function'
+          ? requestAnimationFrame(() => requestAnimationFrame(r))
+          : setTimeout(r, 0)));
+        await load();
+      }
+    }
+
+    /** Run the load phases, then the success hold (§3.7.7 rev 1.110). */
+    async function load() {
+      popOpen = false;
+      set({ type: 'phase', index: 0 });
+      let out;
+      // phaseMinMs (§3.7.7 rev 1.122) — every reported phase MUST stay ON SCREEN for its own
+      // phaseMinMs. report() paints the phase, then waits that full duration before it resolves.
+      // The project MUST await the returned Promise, so fast work cannot replace "Reading",
+      // "Checking" or "Building" before the hold ends. Defaults to 300ms; 0 opts out for tests.
+      const report = i => {
+        set({ type: 'phase', index: i });
+        return phaseMin > 0 ? new Promise(r => setTimeout(r, phaseMin)) : Promise.resolve();
+      };
+      try {
+        out = await h.load({ ...files }, report);
+      } catch (e) {
+        const i = Number.isInteger(e?.phase) ? e.phase : Math.max(0, s.phase);
+        set({ type: 'fail', index: i, reason: e?.message || String(e) });
+        status('error', 'load failed at phase ' + i + ': ' + (e?.message || e));
+        return;
+      }
+      opener = typeof out === 'function' ? out : null;
+      if (!opener || hold <= 0) { finish(); return; }
+      const end = Date.now() + hold;
+      set({ type: 'ready', phases: phases.length });
+      const bar = $('.cw-stage .cw-bar > i');
+      if (bar) {
+        bar.style.transitionDuration = '0ms'; bar.style.width = '100%';
+        const go = () => { bar.style.transitionDuration = hold + 'ms'; bar.style.width = '0%'; };
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(go)); else go();
+      }
+      $('.cw-open')?.focus();
+      tick = setInterval(() => { const el = $('.cw-ready-s'); if (el) el.textContent = fill(L.openingIn, { s: (Math.max(0, end - Date.now()) / 1000).toFixed(1) }); }, 100);
+      holdTimer = setTimeout(finish, hold);
+      status('info', `load complete; success hold ${hold} ms`);
+    }
+
+    /** End the hold and reveal the dashboard. Safe to call twice. */
+    function finish() {
+      clearTimeout(holdTimer); clearTimeout(dwellTimer); clearInterval(tick); holdTimer = dwellTimer = tick = null;
+      if (s.view === 'done') return;
+      set({ type: 'done' });
+      const o = opener; opener = null;
+      const reveal = () => {
+        try { o?.(); } catch (e) { status('error', 'open failed: ' + (e?.message || e)); }
+        status('info', 'opened');
+      };
+      if (dwell > 0) { dwellTimer = setTimeout(reveal, dwell); status('info', `done-step dwell ${dwell} ms`); }
+      else if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(reveal));
+      else setTimeout(reveal, 0);
+    }
+
+    // ----- events -----
+    const onClick = ev => {
+      const t = ev.target;
+      if (t.closest('.cw-remove')) { const k = t.closest('.cw-remove').dataset.remove; delete files[k]; set({ type: 'remove', key: k }); return; }
+      if (t.closest('.cw-help')) { h.onHelp?.(); return; }
+      if (t.closest('.cw-theme-btn')) {
+        const open = $('.cw-theme-menu').hidden; $('.cw-theme-menu').hidden = !open;
+        $('.cw-theme-btn').setAttribute('aria-expanded', String(open)); return;
+      }
+      if (t.closest('[data-theme-key]')) {
+        const key = t.closest('[data-theme-key]').dataset.themeKey;
+        cfg.themePicker.current = key; paintTheme(); $('.cw-theme-menu').hidden = true;
+        $('.cw-theme-btn').setAttribute('aria-expanded', 'false'); h.onThemeChange?.(key); return;
+      }
+      if (t.closest('.cw-load')) { load(); return; }
+      if (t.closest('.cw-open')) { finish(); return; }
+      if (t.closest('.cw-sum-d')) {
+        popOpen = !popOpen; const pop = $('#cw-pop'); if (pop) pop.hidden = !popOpen;
+        t.closest('.cw-sum-d').setAttribute('aria-expanded', String(popOpen)); return;
+      }
+      if (t.closest('.cw-pop') || t.closest('.cw-sum')) return;
+      if (!t.closest('.cw-theme')) { const m = $('.cw-theme-menu'); if (m && !m.hidden) { m.hidden = true; $('.cw-theme-btn')?.setAttribute('aria-expanded', 'false'); } }
+      if (s.view === 'slots' && (t.closest('.cw-choose') || t.closest('.cw-drop'))) input.click();
+    };
+    const onKey = ev => {
+      if (s.view === 'ready' && (ev.key === 'Enter' || ev.key === 'Escape')) { ev.preventDefault(); finish(); return; }
+      if (popOpen && ev.key === 'Escape') { popOpen = false; const pop = $('#cw-pop'); if (pop) pop.hidden = true; $('.cw-sum-d')?.setAttribute('aria-expanded', 'false'); $('.cw-sum-d')?.focus(); }
+    };
+    const onChange = () => { accept([...input.files]); input.value = ''; };
+    const ov = root.querySelector('.cw-overlay');
+    let depth = 0;
+    const onDragEnter = ev => { if (s.view !== 'slots') return; ev.preventDefault(); depth++; ov.classList.add('is-on'); };
+    const onDragOver = ev => { ev.preventDefault(); };
+    const onDragLeave = () => { depth = Math.max(0, depth - 1); if (!depth) ov.classList.remove('is-on'); };
+    const onDrop = ev => { ev.preventDefault(); depth = 0; ov.classList.remove('is-on'); accept([...(ev.dataTransfer?.files || [])]); };
+    root.addEventListener('click', onClick); input.addEventListener('change', onChange);
+    doc.addEventListener('keydown', onKey);
+    doc.addEventListener('dragenter', onDragEnter); doc.addEventListener('dragover', onDragOver);
+    doc.addEventListener('dragleave', onDragLeave); doc.addEventListener('drop', onDrop);
+    paint(); status('info', `rendered (${cfg.mode}, ${N} file(s), hold ${hold} ms)`);
+    paintTheme();
+
+    return {
+      state: () => JSON.parse(JSON.stringify(s)),
+      /** Test hook: same path as a user drop (§3.7.5 — classify by Dashboard Title). */
+      accept,
+      destroy() {
+        clearTimeout(holdTimer); clearTimeout(dwellTimer); clearInterval(tick);
+        root.removeEventListener('click', onClick); doc.removeEventListener('keydown', onKey);
+        doc.removeEventListener('dragenter', onDragEnter); doc.removeEventListener('dragover', onDragOver);
+        doc.removeEventListener('dragleave', onDragLeave); doc.removeEventListener('drop', onDrop);
+        root.innerHTML = '';
+      },
+    };
+  }
+
+  return Object.freeze({ version: '1.4.3', MAX_FILES, DEFAULT_LABELS, validateConfig, reduce, plan, render });
+})();
+
 /* ===== engine/xlsx-reader.js ===== */
 // Revision 0.1 | 2026-10-24 | Codex | Adapted from MDL/src/xlsx-reader.mjs for the Sub dashboard.
 // xlsx-reader.js — zero-dependency .xlsx reader (ZIP + XML).
@@ -2285,6 +2899,7 @@ function buildModel(mdlWorkbook, logWorkbook, options = {}) {
 }
 
 /* ===== engine/render.js ===== */
+// Revision 0.39 | 2026-12-04 | Codex | UI spec §6 / I157 — expose the six shared themes in Settings, with Light as the default.
 // Revision 0.38 | 2026-11-19 | CodeBuddy (AI) | §4.6 rev 1.96 / I153 — the C4 Scatter hover window shows one tokenized swatch beside the document number in the header. The seven body rows use `label · value` with no repeated swatch. `c4BucketTipHtml()` stays unchanged. Data, state, filters, counts and exports are unchanged.
 // Revision 0.37 | 2026-11-19 | CodeBuddy (AI) | §4.9 / §4.11 / I152 — the C4 scatter and age-bucket hover windows now carry document detail. Each scatter point shows document number, title, submitter, submission date, latest approval status, target return date, turnaround, review delay and overdue state. Each age-bucket row shows a list of up to three documents, sorted by days past target, with the same detail fields. `deriveView()` adds `c4Scatter` detail fields and `c4AgingDocs`; `c4TipHtml()` / `c4BucketTipHtml()` own the markup; CSS is scoped to `.c4-chart`. KPI counts, filters, exports and other charts are unchanged.
 // Revision 0.36 | 2026-11-18 | CodeBuddy (AI) | §4.4 / I150 — the Submittals table renders the pinned 40px drill column only when at least one document has more than one submission in the current view. A month view where every document has a single submission now starts at Document No., with no redundant white expander column, no one-row detail rows, no row shortcut and no locked "Row" item in the Columns chooser. All-months and months with multi-submission documents keep the standardized drill-down unchanged; CSV export and all other panels are untouched.
@@ -4206,7 +4821,7 @@ function renderDashboard(doc, model, state = {}) {
     return `${activePanel('Bottleneck KPIs', `<div class="kpi-grid">${card('Long-due SUR <30d', view.kpis.longDue.lt30)}${card('Long-due SUR 30–60d', view.kpis.longDue.b30_60)}${card('Long-due SUR 60–90d', view.kpis.longDue.b60_90)}${card('Long-due SUR >90d', view.kpis.longDue.gt90)}${card('Rework Rate', `${view.kpis.reworkRate.toFixed(1)}%`)}${card('Avg Review Cycle', `${view.kpis.avgReviewCycle.toFixed(1)} days`)}${card('Avg Approval Cycle', `${view.kpis.avgApprovalCycle.toFixed(1)} days`)}${card('Avg Review Delay', `${view.kpis.averageDelay.toFixed(1)} days`, view.kpis.averageDelay > 0 ? 'warn' : 'ok')}</div>`)}<div class="panel-grid">${c4}</div>`;
   };
   const help = (state) => { const copy = state.uiHelp?.pages || {}; const glossary = state.uiHelp?.statusGlossary || {}; return activePanel('Help', `<p>${esc(copy.Help || 'Load both workbooks and use the shared filters.')}</p><p>${esc(state.uiHelp?.filePanel?.instructions || '')}</p><p>Source files: ${esc(model.meta.mdlWorkbookName)} and ${esc(model.meta.logWorkbookName)}.</p><h3>Status glossary</h3>${Object.entries(glossary).flatMap(([group, items]) => Object.entries(items).map(([code, label]) => `<p><b>${esc(group)} · ${esc(code)}</b> — ${esc(label)}</p>`)).join('')}`); };
-  const settings = (state) => activePanel('Settings', `<label>Theme <select data-setting="theme">${['dark','light','sky','ocean','presentation'].map(theme => `<option value="${theme}"${(state.theme || 'dark') === theme ? ' selected' : ''}>${theme}</option>`).join('')}</select></label><label><input type="checkbox" data-setting="showWarnings"${state.showWarnings === false ? '' : ' checked'}> Show warnings</label><label><input type="checkbox" data-setting="rememberNames"${state.rememberNames ? ' checked' : ''}> Remember workbook names</label>`);
+  const settings = (state) => activePanel('Settings', `<label>Theme <select data-setting="theme">${['light','dark','sky','ocean','presentation','contrast'].map(theme => `<option value="${theme}"${(state.theme || 'light') === theme ? ' selected' : ''}>${theme}</option>`).join('')}</select></label><label><input type="checkbox" data-setting="showWarnings"${state.showWarnings === false ? '' : ' checked'}> Show warnings</label><label><input type="checkbox" data-setting="rememberNames"${state.rememberNames ? ' checked' : ''}> Remember workbook names</label>`);
   const views = { Overview: overview, Breakdown: breakdown, Submittals: submissions, Validation: validation, 'Forward and Overdue': forwardAndOverdue, Analytical: analytics, Help: help, Settings: settings };
   root.innerHTML = (views[page] || overview)(state);
   // §4.6 — shared delegated hover binder (one function for every chart board + KPI card)
@@ -4540,6 +5155,8 @@ function buildIssueCsv() {
 }
 
 /* ===== engine/dashboard.js ===== */
+// Revision 2.19 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — set the fixed chart tick role and shared SVG font style.
+// Revision 2.18 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — use CommonWelcome for Code-sheet file checks, visible load phases and the theme picker; preserve the shell through the configured success hold; use the shared font token for SVG labels; accept _loadFile inputs by workbook content.
 // Revision 2.17 | 2026-11-17 | CodeBuddy (AI) | §4 rev 1.90 / I146 — `exportAllTablesXlsx()` harvests every table across all data pages through `collectExportTables()`, rendering each page into a detached scratch element so the visible page and its registry snapshot stay untouched. The workbook now carries one worksheet per table dashboard-wide. Handler paths and the standardized name are unchanged.
 // Revision 2.16 | 2026-11-17 | CodeBuddy (AI) | §4 rev 1.89 / I145 amendment — the hardcoded PROJECT_CODE = 'SUB' constant and the local file-name helpers are removed; CSV and XLSX downloads call `exportFileName(purpose, ext, model?.meta)` from render.js, so the name prefix comes from the MDL Code sheet Project Title with the Project Code fallback. Handler paths, registry and hide-empty logic are unchanged.
 // Revision 2.15 | 2026-11-16 | CodeBuddy (AI) | §4.2 rev 1.83 / I139 — with the legend rows INSIDE the bordered donut svg (C1 model), the Pie export returns to ONE clone of the plot svg (the legend travels with it) and the rev 2.14 wrapper-stacking path is removed; the clone now carries explicit width / height from the rendered box so the fixed `--c3-pie-h` height is preserved. The Bar export path is unchanged and adapts to the new grid rows through the live zone rects. No data, state, ARIA or handler path changes.
@@ -4574,20 +5191,8 @@ let model = null;
 function setStatus(message) { $('#status-message').textContent = message; }
 function updateFiles() {
   const ready = !!(files.mdl && files.log && contract);
-  const welcomeLoad = document.getElementById('welcome-load');
-  if (welcomeLoad) welcomeLoad.disabled = !ready;
-  const pickState = document.getElementById('pick-state');
-  if (pickState) {
-    const describe = kind => {
-      if (!files[kind]) return 'still needed';
-      const info = fileInfo[kind];
-      return info?.dashboardTitle ? `${info.dashboardTitle} — ${files[kind].name}` : files[kind].name;
-    };
-    pickState.textContent = (files.mdl || files.log)
-      ? `MDL: ${describe('mdl')} · Log: ${describe('log')}`
-      : 'No workbooks selected yet.';
-    pickState.classList.toggle('ready', ready);
-  }
+  const load = document.getElementById('load-button-menu');
+  if (load) load.disabled = !ready;
 }
 function updateSidebarWidth(width) {
   // §3.2 — the floor is the width at which the widest menu title still fits (135 px), rounded up.
@@ -4596,7 +5201,13 @@ function updateSidebarWidth(width) {
   document.documentElement.style.setProperty('--sidebar-w', `${value}px`);
   localStorage.setItem('sub-dashboard-left-sidebar-width', String(value));
 }
-function updateTheme() { document.documentElement.dataset.theme = state.theme; localStorage.setItem('sub-dashboard-theme', state.theme); $('select[data-setting="theme"]') && ($('select[data-setting="theme"]').value = state.theme); }
+function updateTheme() {
+  const themes = ['light', 'dark', 'sky', 'ocean', 'presentation', 'contrast'];
+  if (!themes.includes(state.theme)) state.theme = 'light';
+  document.documentElement.dataset.theme = state.theme;
+  localStorage.setItem('sub-dashboard-theme', state.theme);
+  $('select[data-setting="theme"]') && ($('select[data-setting="theme"]').value = state.theme);
+}
 // I142 — the layout value lives in state and is mirrored to the body and the Settings select.
 function updateLayout() {
   const value = ['one', 'two', 'three'].includes(state.layout) ? state.layout : 'one';
@@ -4620,10 +5231,10 @@ function chartSvgStyle() {
   const cs = getComputedStyle(document.documentElement);
   const v = n => (cs.getPropertyValue(n) || '').trim();
   const plan = v('--color-plan'), forecast = v('--color-forecast'), actual = v('--color-actual'), resub = v('--color-actualresub') || actual;
-  const border = v('--border'), text = v('--text'), text2 = v('--text2'), text3 = v('--text3'), danger = v('--danger'), slate = v('--slate');
+  const border = v('--border'), text = v('--text'), text2 = v('--text2'), text3 = v('--text3'), danger = v('--danger'), slate = v('--text3');
   // §4.2 rev 1.63 — CSS variables do not resolve inside a serialized standalone SVG, so the four
   // gradient stops receive the resolved token colours here. The area paths keep pointer-events:none.
-  return `<style>.sc-stop-plan{stop-color:${plan}}.sc-stop-forecast{stop-color:${forecast}}.sc-stop-actual{stop-color:${actual}}.sc-stop-resub{stop-color:${resub}}.sc-area{pointer-events:none;stroke:none}.sc-bar-plan{fill:${plan}}.sc-bar-forecast{fill:${forecast}}.sc-bar-actual{fill:${actual}}.sc-bar-actualresub{fill:${resub}}.sc-line-plan{stroke:${plan};stroke-width:2.5;fill:none;stroke-dasharray:6 3}.sc-line-forecast{stroke:${forecast};stroke-width:2.5;fill:none;stroke-dasharray:2 2}.sc-line-actual{stroke:${actual};stroke-width:2.5;fill:none}.sc-line-actualresub{stroke:${resub};stroke-width:2.5;fill:none;stroke-dasharray:3 3;opacity:.85}.sc-dot{stroke:none}.sc-dot-plan{fill:${plan}}.sc-dot-forecast{fill:${forecast}}.sc-dot-actual{fill:${actual}}.sc-dot-actualresub{fill:${resub}}.sc-grid{stroke:${border};stroke-width:1}.sc-yaxis-line{stroke:${border};stroke-width:1}.sc-axis{fill:${text2};font-size:10px}.sc-axis-title{font-weight:700}.sc-x{font-size:10px}.sc-barval{fill:${text2};font-size:9px}.sc-leg-t{fill:${text};font-size:11px}.sc-ref-start{stroke:${danger};stroke-width:1.5;stroke-dasharray:5 3}.sc-ref-today{stroke:${slate};stroke-width:1.5;stroke-dasharray:2 2}.sc-ref-lbl{font-size:9px;font-weight:700}.sc-ref-lbl-start{fill:${danger}}.sc-ref-lbl-today{fill:${slate}}.chart-snap{stroke:${text3};stroke-width:1;stroke-dasharray:3 3}</style>`;
+  return `<style>.sc-stop-plan{stop-color:${plan}}.sc-stop-forecast{stop-color:${forecast}}.sc-stop-actual{stop-color:${actual}}.sc-stop-resub{stop-color:${resub}}.sc-area{pointer-events:none;stroke:none}.sc-bar-plan{fill:${plan}}.sc-bar-forecast{fill:${forecast}}.sc-bar-actual{fill:${actual}}.sc-bar-actualresub{fill:${resub}}.sc-line-plan{stroke:${plan};stroke-width:2.5;fill:none;stroke-dasharray:6 3}.sc-line-forecast{stroke:${forecast};stroke-width:2.5;fill:none;stroke-dasharray:2 2}.sc-line-actual{stroke:${actual};stroke-width:2.5;fill:none}.sc-line-actualresub{stroke:${resub};stroke-width:2.5;fill:none;stroke-dasharray:3 3;opacity:.85}.sc-dot{stroke:none}.sc-dot-plan{fill:${plan}}.sc-dot-forecast{fill:${forecast}}.sc-dot-actual{fill:${actual}}.sc-dot-actualresub{fill:${resub}}.sc-grid{stroke:${border};stroke-width:1}.sc-yaxis-line{stroke:${border};stroke-width:1}.sc-axis{fill:${text};font-size:10px}.sc-axis-title{font-weight:700}.sc-x{font-size:10px}.sc-barval{fill:${text};font-size:9px}.sc-leg-t{fill:${text};font-size:11px}.sc-ref-start{stroke:${danger};stroke-width:1.5;stroke-dasharray:5 3}.sc-ref-today{stroke:${slate};stroke-width:1.5;stroke-dasharray:2 2}.sc-ref-lbl{font-size:9px;font-weight:700}.sc-ref-lbl-start{fill:${danger}}.sc-ref-lbl-today{fill:${slate}}.chart-snap{stroke:${text3};stroke-width:1;stroke-dasharray:3 3}</style>`;
 }
 // §7.2.16 / I129 — remove every transient table-hover class before an exporter reads live styles.
 // §4.2 rev 1.74 / I131 — the scope may be a whole C3 card, so chart bars and table cells are
@@ -4681,22 +5292,22 @@ function c1BoardToSvg() {
   // §4.2 rev 1.63 — transient hover state must never reach the exported SVG.
   clone.querySelectorAll('.chart-snap, .sc-hover-band').forEach(el => el.remove());
   out += new XMLSerializer().serializeToString(clone);
+  const F = 'style="font-family:var(--font-ui)"';
   const placeText = (el, vertical, label) => {
     const r = box(el), st = getComputedStyle(el);
     const fill = (st.color || text).trim();
-    const fs = parseFloat(st.fontSize) || 11;
+    const fs = el.classList.contains('c1-ytick') ? 'var(--fs-tick)' : `${parseFloat(st.fontSize) || 11}px`;
     const fw = (st.fontWeight === 'bold' || +st.fontWeight >= 600) ? ' font-weight="600"' : '';
-    const fam = (st.fontFamily || 'sans-serif').replace(/"/g, "'");
     const txt = String(label == null ? el.textContent : label).trim();
     if (!txt) return;
     if (vertical) {
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-      out += `<text transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="${fam}" font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
+      out += `<text transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" ${F} font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
     } else {
       const ta = st.textAlign;
       const anchor = ta === 'center' ? 'middle' : (ta === 'right' || ta === 'end') ? 'end' : 'start';
       const tx = anchor === 'middle' ? r.x + r.w / 2 : anchor === 'end' ? r.x + r.w - 4 : r.x + 4;
-      out += `<text x="${tx.toFixed(1)}" y="${(r.y + r.h / 2).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" font-family="${fam}" font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
+      out += `<text x="${tx.toFixed(1)}" y="${(r.y + r.h / 2).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" ${F} font-size="${fs}"${fw} fill="${fill}">${escSvg(txt)}</text>`;
     }
   };
   table.querySelectorAll('tr').forEach(tr => {
@@ -5446,7 +6057,6 @@ function paint() {
   $('[data-page-content]').hidden = false;
   const scrollEl = document.querySelector('.content-body');
   const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
-  document.body.classList.add('loaded');
   const view = renderDashboard(document, model, { ...state, uiHelp });
   if (scrollEl) scrollEl.scrollTop = scrollTop;
   wireSplitHeaders(document);
@@ -5468,32 +6078,31 @@ function paint() {
   updateTheme();
   updateLayout();
 }
-async function readAndBuild() {
-  if (!files.mdl || !files.log) { setStatus('Select both workbooks.'); return; }
-  for (const id of ['welcome-load', 'load-button-menu']) { const button = document.getElementById(id); if (button) button.disabled = true; }
-  setStatus('Reading workbooks…');
-  const welcomeErr = document.getElementById('welcomeErr');
-  if (welcomeErr) welcomeErr.hidden = true;
+async function readAndBuild(report = null) {
+  if (!files.mdl || !files.log) throw new Error('Select both workbooks.');
   try {
+    if (report) await report(0);
     const [mdlBuffer, logBuffer] = await Promise.all([files.mdl.arrayBuffer(), files.log.arrayBuffer()]);
     const [mdlWorkbook, logWorkbook] = await Promise.all([readXlsx(mdlBuffer), readXlsx(logBuffer)]);
+    if (report) await report(1);
     model = buildModel(mdlWorkbook, logWorkbook, { contract, mdlWorkbookName: files.mdl.name, logWorkbookName: files.log.name });
-    // Every dimension starts with its full tick set, so the filter panels and the dashboard data
-    // agree on the first paint (Stage keeps its three excluded values unticked).
     applyDefaultFilters();
     if (state.rememberNames) localStorage.setItem('sub-dashboard-file-names', JSON.stringify({ mdl: files.mdl.name, log: files.log.name }));
     filtersMarkup();
+    if (report) await report(2);
     paint();
     setStatus(uiHelp?.labels?.statusReady || 'Both workbooks loaded.');
+    if (!report) document.body.classList.add('loaded');
+    updateFiles();
+    return () => document.body.classList.add('loaded');
   } catch (error) {
     model = null;
     document.body.classList.remove('loaded');
     $('[data-page-content]').innerHTML = '';
     setStatus('Load failed. Review the message on the welcome screen.');
-    const err = document.getElementById('welcomeErr');
-    err.hidden = false;
-    err.textContent = error.message;
-  } finally { updateFiles(); }
+    updateFiles();
+    throw error;
+  }
 }
 
 async function inspectFile(file) {
@@ -5501,59 +6110,21 @@ async function inspectFile(file) {
   const workbook = await readXlsx(buffer, { only: [contract.mdl.codeSheet, contract.submittalLog.codeSheet] });
   return inspectWorkbook(workbook, contract);
 }
-function rejectSelection(reason) {
-  setStatus(reason);
-  const err = document.getElementById('welcomeErr');
-  if (err) { err.hidden = false; err.textContent = reason; }
+let welcomeController = null;
+async function loadThroughWelcomeTestHook(picked) {
+  if (!welcomeController) throw new Error('The welcome page is not ready.');
+  await welcomeController.accept(picked);
+  const slots = welcomeController.state().slots;
+  if (!['mdl', 'log'].every(key => slots[key]?.state === 'accepted')) return;
+  document.querySelector('#welcome-screen .cw-load')?.click();
+  const deadline = Date.now() + 25000;
+  while (!document.body.classList.contains('loaded') && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  if (!document.body.classList.contains('loaded')) throw new Error('The dashboard did not open after the welcome load.');
 }
-async function acceptSelection(picked) {
-  if (!picked.length) return;
-  const err = document.getElementById('welcomeErr');
-  if (err) { err.hidden = true; err.textContent = ''; }
-  const pickState = document.getElementById('pick-state');
-  if (pickState) pickState.textContent = 'Checking workbooks…';
-  const inspected = [];
-  for (const file of picked) {
-    try {
-      inspected.push({ file, ...(await inspectFile(file)) });
-    } catch (error) {
-      inspected.push({ file, ok: false, reason: `"${file.name}" could not be read as an Excel workbook. ${error.message}` });
-    }
-  }
-  const failed = inspected.find(item => !item.ok);
-  if (failed) { rejectSelection(failed.reason); updateFiles(); return; }
-  if (inspected.length > 1 && new Set(inspected.map(item => item.kind)).size === 1) {
-    rejectSelection(`Both files are "${inspected[0].dashboardTitle}". Choose one ${contract.mdl.dashboardTitle} and one ${contract.submittalLog.dashboardTitle}.`);
-    updateFiles();
-    return;
-  }
-  const nextFiles = { mdl: files.mdl, log: files.log };
-  const nextInfo = { mdl: fileInfo.mdl, log: fileInfo.log };
-  for (const item of inspected) {
-    nextFiles[item.kind] = item.file;
-    nextInfo[item.kind] = { dashboardTitle: item.dashboardTitle, projectTitle: item.projectTitle };
-  }
-  const mdlProject = nextInfo.mdl?.projectTitle;
-  const logProject = nextInfo.log?.projectTitle;
-  if (mdlProject && logProject && mdlProject !== logProject) {
-    rejectSelection(`Project mismatch: "${mdlProject}" and "${logProject}". Both workbooks must belong to the same project.`);
-    updateFiles();
-    return;
-  }
-  files.mdl = nextFiles.mdl;
-  files.log = nextFiles.log;
-  fileInfo.mdl = nextInfo.mdl;
-  fileInfo.log = nextInfo.log;
-  updateFiles();
-}
-
-window._loadFiles = async (mdlFile, logFile) => { files = { mdl: mdlFile, log: logFile }; fileInfo = { mdl: null, log: null }; updateFiles(); await readAndBuild(); };
-window._loadFile = async file => {
-  if (/master document list/i.test(file.name)) files.mdl = file;
-  else if (/submittal log/i.test(file.name)) files.log = file;
-  updateFiles();
-  if (files.mdl && files.log) await readAndBuild();
-};
+window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
+window._loadFile = async file => loadThroughWelcomeTestHook([file]);
 
 function openModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = false; }
 function closeModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = true; }
@@ -5618,9 +6189,7 @@ document.addEventListener('click', async event => {
   if (target.id === 'settings-button') openModal('settings-modal');
   if (target.id === 'help-button') { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); }
   if (target.dataset.close) closeModal(target.dataset.close);
-  if (target.id === 'load-button-menu') { if (files.mdl && files.log) await readAndBuild(); else $('#file-pair').click(); }
-  if (target.id === 'welcome-load') await readAndBuild();
-  if (target.classList.contains('choose-workbooks')) $('#file-pair').click();
+  if (target.id === 'load-button-menu') { if (files.mdl && files.log) { await readAndBuild(); } else document.querySelector('#welcome-screen .cw-choose')?.click(); }
   // §4.1 — the collapse toggle belongs to the panel; its state is kept in `state` so a re-render
   // restores it rather than snapping the panel back open.
   if (target.dataset.panelToggle) {
@@ -5791,11 +6360,6 @@ document.addEventListener('change', async event => {
   if (setting === 'layout') { state.layout = event.target.value; updateLayout(); }
   if (setting === 'showWarnings') { state.showWarnings = event.target.checked; showWarnings(); }
   if (setting === 'rememberNames') { state.rememberNames = event.target.checked; localStorage.setItem('sub-dashboard-remember-names', String(state.rememberNames)); }
-  if (event.target.id === 'file-pair') {
-    const chosen = [...event.target.files];
-    event.target.value = '';
-    await acceptSelection(chosen);
-  }
 });
 document.addEventListener('input', event => {
   if (event.target.id === 'fSearch') state.search = event.target.value;
@@ -5860,18 +6424,30 @@ document.addEventListener('pointerdown', event => {
   document.addEventListener('pointermove', move);
   document.addEventListener('pointerup', end, { once: true });
 });
-document.addEventListener('dragover', event => { if (event.target.closest('#welcome-screen') || event.target.closest('.app-menu')) event.preventDefault(); });
-document.addEventListener('drop', async event => { if (!event.target.closest('#welcome-screen') && !event.target.closest('.app-menu')) return; event.preventDefault(); await acceptSelection([...event.dataTransfer.files]); });
-
 try {
   contract = JSON.parse(document.getElementById('pipeline-contract').textContent);
   uiHelp = JSON.parse(document.getElementById('ui-help').textContent);
   state.rememberNames = localStorage.getItem('sub-dashboard-remember-names') === 'true';
+  uiHelp.welcome.themePicker.current = state.theme;
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, {
+    inspect: inspectFile,
+    load: async (picked, report) => {
+      files = { mdl: picked.mdl, log: picked.log };
+      fileInfo = { mdl: null, log: null };
+      for (const kind of ['mdl', 'log']) {
+        const info = await inspectFile(files[kind]);
+        fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
+      }
+      return readAndBuild(report);
+    },
+    onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); },
+    onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
+    onStatus: (level, message) => setStatus(message),
+  });
 }
 catch (error) {
   setStatus(error.message);
-  const welcomeErr = document.getElementById('welcomeErr');
-  if (welcomeErr) { welcomeErr.hidden = false; welcomeErr.textContent = `Startup failed: ${error.message}`; }
+  document.getElementById('welcome-screen').textContent = `Startup failed: ${error.message}`;
 }
 document.documentElement.dataset.theme = state.theme;
 updateLayout();
@@ -5883,28 +6459,7 @@ bindTableCrosshair(document);
   <!-- STANDALONE:END -->
 </head>
 <body data-layout="one">
-  <div id="welcome-screen" class="welcome-screen">
-    <div class="onboarding">
-      <img class="wlogo" src="data:image/jpeg;base64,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" alt="logo">
-      <h2>Document Submittal Dashboard</h2>
-      <p class="sub">Interactive dashboard. Load the workbooks to validate data, explore status, and review details.</p>
-      <div class="expect">Select your <b>Master Document List</b> and <b>Document Submittal Log</b> (.xlsx). Drop them below or click to browse. Both files are required.</div>
-      <div class="drop choose-workbooks" tabindex="0" aria-label="Drop both workbooks here, or click to browse">
-        <div class="d-title">Drop both workbooks here</div>
-        <div class="d-sub">or click to browse</div>
-        <div class="drop-actions">
-          <label class="btn btn-primary choose-workbooks">Choose Workbooks
-            <input id="file-pair" type="file" accept=".xlsx,.xlsm" multiple style="display:none">
-          </label>
-          <button type="button" class="btn btn-primary" id="welcome-load" disabled>Load Data</button>
-        </div>
-      </div>
-      <div class="pick-state" id="pick-state">No workbooks selected yet.</div>
-      <div class="welcome-err" id="welcomeErr" hidden></div>
-      <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5 3.4 9.7 9 11 5.6-1.3 9-6 9-11V5l-9-4zm0 10.9h7c-.5 4-3 7.3-7 8.3V12H5V6.3l7-3.1V12z"/></svg> Works fully offline — your data never leaves this browser</div>
-      <div class="copyright">© 2026 UESH</div>
-    </div>
-  </div>
+  <div id="welcome-screen" class="welcome-screen" aria-live="polite"></div>
   <div class="app">
     <header class="app-bar">
       <div class="app-top" data-shell="titlebar">
@@ -5959,7 +6514,7 @@ bindTableCrosshair(document);
         </div>
       </section>
     </main>
-    <footer class="status-bar" data-shell="statusbar"><span id="status-left"><span id="status-files">No workbooks loaded</span> · <span id="status-message">Select both workbooks to begin.</span></span><span id="status-right">SUB v2.2.0</span></footer>
+    <footer class="status-bar" data-shell="statusbar"><span id="status-left"><span id="status-files">No workbooks loaded</span> · <span id="status-message">Select both workbooks to begin.</span></span><span id="status-right">Dashboard v2.53.0</span></footer>
   </div>
 
   <div class="modal" id="settings-modal" hidden>

@@ -63,33 +63,53 @@ export function isExcelError(v){
 // the Panel 8 table pills. Record Error stays a single umbrella (approval without submission,
 // or any unrecognized status code) — the user must correct the record first.
 const APPROVAL_CODES = new Set(['APP', 'AWC', 'REJ', 'NAP']);
+const CACHE_WARN_FIELDS = new Set(['Submission Status']);
 
 function fieldHasError(r, f){ return !!(r.fieldErrors && r.fieldErrors.has(f)); }
+function fieldCacheEmpty(r, f){ return !!(r.fieldCacheEmpty && r.fieldCacheEmpty.has(f)); }
 function fieldPresent(r, f){
   const v = r.fields[f];
   return (v !== undefined && v !== null && String(v).trim() !== '') || fieldHasError(r, f);
 }
 
+// I-120: Submission Status and Approval Status are independent dimensions.
+// A SUR row is Under Review even when an approval outcome (APP/AWC/REJ/NAP) is
+// also present. The two classifiers must not collapse into one another.
+export function submissionCategory(r){
+  const f = 'Submission Status';
+  if(fieldCacheEmpty(r, f)) return 'Status Unavailable';
+  if(fieldHasError(r, f)) return 'Status Unavailable';
+  const raw = r.fields[f];
+  if(raw === undefined || raw === null || String(raw).trim() === '') return 'No Status';
+  const code = String(raw).trim().toUpperCase();
+  if(code === 'SUR') return 'Under Review';
+  if(code === 'RTR') return 'Returned for Revision';
+  if(code === 'NFS') return 'Not for Submission';
+  return code;
+}
+
+// Approval only. Submission Status does not participate. The Actual 1st Issue
+// Date gate remains because an approval code without a submission date is a
+// Record Error, not an approval result.
 export function approvalCategory(r){
   const u = fieldPresent(r, 'Actual 1st Issue Date');
   const f = 'Latest Approval Status';
   const aRaw = r.fields[f];
   let a;
-  if(fieldHasError(r, f)) a = 'error';
+  if(fieldCacheEmpty(r, f) || fieldHasError(r, f)) a = 'unavailable';
   else if(aRaw === undefined || aRaw === null || String(aRaw).trim() === '') a = 'blank';
   else if(APPROVAL_CODES.has(aRaw)) a = aRaw;   // APP / AWC / REJ / NAP
   else a = 'invalid';                           // unrecognized present value
 
-  if(u){
-    if(a === 'error') return 'Submitted – Status Unavailable';
-    if(a === 'blank') return 'Submitted – Pending Review';
-    if(a === 'invalid') return 'Record Error';
-    return a;                                   // APP / AWC / REJ / NAP
+  if(!u){
+    if(a === 'invalid') return 'Record Error';   // bad status code, no submission
+    if(a === 'unavailable' || a === 'blank') return 'Not Submitted';
+    return 'Record Error';                       // known approval code but no submission (Case 4a)
   }
-  // not submitted
-  if(a === 'invalid') return 'Record Error';     // bad status code, no submission
-  if(a === 'error' || a === 'blank') return 'Not Submitted';
-  return 'Record Error';                         // known approval code but no submission (Case 4a)
+  if(a === 'unavailable') return 'Status Unavailable';
+  if(a === 'blank') return 'No Approval';
+  if(a === 'invalid') return 'Record Error';
+  return a;                                      // APP / AWC / REJ / NAP
 }
 
 // ============================================================================
@@ -331,6 +351,13 @@ const todayISO = options.today
   // --- consolidate ---
   const records = [];
   const errorCounts = {};   // I-74: per-field count of spreadsheet formula-error cells
+  const cacheEmptyCells = new Set((workbook.formulaCacheEmpty || []).map(c => `${c.sheet}!${c.row}:${c.col}`));
+  const cacheEmptyCounts = {}; // I-119: per-field count of formula cells with an empty cache
+  const cacheFieldByCol = new Map(fieldOrder.map(f => [letterOf(f), f]));
+  for(const c of (workbook.formulaCacheEmpty || [])){
+    const f = cacheFieldByCol.get(c.col);
+    if(f) cacheEmptyCounts[f] = (cacheEmptyCounts[f] || 0) + 1;
+  }
   const blankDocIssues = [];
   for(const tab of available){
     const sheet = workbook.sheets[tab]; if(!sheet) continue;
@@ -341,7 +368,10 @@ const todayISO = options.today
       if(hasContent && r > tabMaxDataRow) tabMaxDataRow = r;
       const fields = {};
       const fieldErrors = new Set();   // I-77: per-record set of fields whose raw cell was a formula-error token
+      const fieldCacheEmpty = new Set(); // I-119: formula cell exists, cached result is empty
       fieldOrder.forEach(f => {
+        const cacheKey = `${tab}!${r}:${letterOf(f)}`;
+        if(cacheEmptyCells.has(cacheKey)) fieldCacheEmpty.add(f);
         let v = row[letterOf(f)];
         if(v == null || v === '') return;                       // blank -> absent (undefined)
         if(typeof v === 'string' && isExcelError(v)){           // formula error -> absent + counted
@@ -363,7 +393,7 @@ const todayISO = options.today
       }
       const stage = fields['Stage'] || '';
       const isActive = !EXCLUDE_STAGES.includes(stage);
-      records.push({ sourceTab: tab, rownum: r, fields, fieldErrors, discipline: fields['UESH Discipline'] || '', stage, isActive, docNo });
+      records.push({ sourceTab: tab, rownum: r, fields, fieldErrors, fieldCacheEmpty, discipline: fields['UESH Discipline'] || '', stage, isActive, docNo });
     }
     if(tabMaxDataRow > listEndRow){
       warnings.push({ level:'warn', code:'W-ENDROW', tab, actual: tabMaxDataRow, limit: listEndRow,
@@ -380,6 +410,20 @@ const todayISO = options.today
     warnings.push({
       level: 'fatal', code: 'W-FORMULA', tab: f,
       message: `${f} (column ${letterOf(f)}) contains ${n} spreadsheet formula-error cell${n === 1 ? '' : 's'} (e.g. #VALUE!). These are not valid values and silently corrupt counts, so the affected KPIs / metrics are untrustworthy. In Excel, fix the formula errors (e.g. a referenced sheet such as SubmittalLog may be missing or broken), then force a full recalculation (Ctrl+Alt+F9) and save the file so values are stored; re-open here.`
+    });
+  }
+
+  // --- I-119: formula cells with an empty cache are unknown, not intentional blanks ---
+  // The reader retains the formula/cache distinction; the dashboard must not turn a
+  // missing cached result into a valid blank value. One warning per field keeps the
+  // 136-cell case readable while still exposing the exact count.
+  for(const f of fieldOrder){
+    if(!CACHE_WARN_FIELDS.has(f)) continue;
+    const n = cacheEmptyCounts[f];
+    if(!n) continue;
+    warnings.push({
+      level: 'warn', code: 'W-FORMULACACHE', tab: f,
+      message: `${f} (column ${letterOf(f)}) has ${n} formula cell${n === 1 ? '' : 's'} with an empty cached result. The dashboard leaves those cells unknown instead of treating them as blank. Open the workbook in Excel, force a full recalculation (Ctrl+Alt+F9), save it so the calculated values are stored, then reopen it here.`
     });
   }
 
@@ -501,7 +545,7 @@ const todayISO = options.today
   const completenessGroup = new Set(['V-17','V-18','V-19','V-20','V-21','V-22','V-23','V-24','V-25','V-26','V-27']);
 
   return {
-    meta: { generatedAt: new Date().toISOString(), workbookName: options.workbookName || '', today: todayISO, projectStartDate, listEndRow, projectTitle, dashboardTitle },
+    meta: { generatedAt: new Date().toISOString(), workbookName: options.workbookName || '', today: todayISO, projectStartDate, listEndRow, projectTitle, dashboardTitle, formulaCacheEmpty: (workbook.formulaCacheEmpty || []).length },
     contract: { columnMap, fieldOrder, reviewRules, errorBlock, noListYetDisciplines, lookups },
     tabs: { available, noListYet, excluded },
     records, issues, warnings, completenessGroup: [...completenessGroup],

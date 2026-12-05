@@ -1,21 +1,21 @@
 {
   "$schema": "https://github.com/chinwarsoon/workbuddy/schemas/knowledge_base_schema/1.0.0",
   "$id": "https://github.com/chinwarsoon/workbuddy/MDL/knowledge/1.0.0",
-  "version": "1.0.10",
+  "version": "1.0.13",
   "title": "TWRP C3B2 Master Document List Dashboard — Knowledge Base",
   "description": "Machine-readable blueprint of the MDL dashboard: a standalone offline HTML file that reads the Master Document List workbook through the Code sheet contract and renders the register, validation and Issue Progress views.",
   "project_metadata": {
     "name": "TWRP C3B2 — Master Document List Interactive Dashboard",
     "abbreviation": "MDL",
     "version": "1.9",
-    "date": "2026-11-26",
+    "date": "2026-12-04",
     "description": "Single-file, offline dashboard generated from ES modules in src/ and shared source in common/.",
     "purpose": "Show the active document register, submission and approval status, overdue work, validation findings and Issue Progress from one Master Document List workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-12-01"
+    "last_updated": "2026-12-04"
   },
   "architecture_overview": {
-    "status": "Modular pipeline with a configuration-driven welcome page. build.mjs inlines xlsx-reader.mjs, pipeline.mjs, render.mjs, CommonWelcome 1.4.2 and tokens 1.4.0 into MDL-Dashboard.html. The delivered HTML has no literal common/ text. Typography follows spec rev 1.120: shared --font-ui, 13 role-size tokens, fixed ticks, and a mandatory MDL font-scale control. Text contrast follows spec rev 1.121: chrome text uses --chrome-fg, banners and toasts use matched semantic pairs, filled controls use --btn-bg with --on-fill, and SVG text resolves theme tokens. The welcome renders from config/ui_help.json in auto mode, checks the Code sheet before the full read, and reports three load phases. Each phase now holds for phaseMinMs after it paints, so a fast workbook cannot skip Reading, Checking or Building. Issues I-164, I-169, I-170, I-171, I-173 and I-174 are resolved; harness Tier 7, checks 51, 55 and 56 pass for MDL.",
+    "status": "Modular pipeline with a configuration-driven welcome page. build.mjs inlines xlsx-reader.mjs, pipeline.mjs, render.mjs, CommonWelcome 1.4.6 and tokens 1.4.1 into MDL-Dashboard.html. The delivered HTML has no literal common/ text. Typography follows spec rev 1.120: shared --font-ui, 13 role-size tokens, fixed ticks, and a mandatory MDL font-scale control. Text contrast follows spec rev 1.121: chrome text uses --chrome-fg, banners and toasts use matched semantic pairs, filled controls use --btn-bg with --on-fill, and SVG text resolves theme tokens. The universal .btn base uses --btn-h and --font-ui, so Open now matches the shared welcome geometry. The welcome renders from config/ui_help.json in auto mode, checks the Code sheet before the full read, and reports three load phases. Each phase now holds for phaseMinMs after it paints, so a fast workbook cannot skip Reading, Checking or Building. Issues I-119, I-120, I-164, I-169, I-170, I-171, I-172, I-173, I-174, I-175 and I-176 are resolved; harness Tier 7, checks 51, 55 and 56 pass for MDL. The delivered common manifest is 1.5.5.",
     "modules": [
       {
         "name": "Dashboard page",
@@ -25,12 +25,12 @@
       {
         "name": "Shared welcome module",
         "path": "../common/welcome/welcome.mjs; ../common/welcome/welcome.css",
-        "status": "Common 1.4.2 (theme picker, verified text/fill pairs, common `tokens` 1.4.0 with the shared --font-ui stack). Inlined at build time. Namespace CommonWelcome. Source in common/; no literal common/ reference remains in the delivered HTML."
+        "status": "Common 1.5.5 with welcome 1.4.6 and tokens 1.4.1. The welcome has the theme picker, verified text/fill pairs and the shared --font-ui stack. Inlined at build time. Namespace CommonWelcome. Source in common/; no literal common/ reference remains in the delivered HTML."
       },
       {
         "name": "Workbook reader",
         "path": "src/xlsx-reader.mjs",
-        "status": "Complete; ZIP and sheet-XML reader. readXlsx returns sheet grids and shared strings."
+        "status": "Complete; ZIP and sheet-XML reader. readXlsx returns sheet grids, shared strings and formula-cache gaps."
       },
       {
         "name": "Code sheet contract parser",
@@ -132,7 +132,7 @@
       "status": "Active",
       "steps": [
         "Read common/manifest.json and config/ui_help.json.",
-        "Inline CommonWelcome 1.4.2 and write the common-version meta tag.",
+        "Inline CommonWelcome 1.4.6 and write the common-version meta tag.",
         "Concatenate xlsx-reader.mjs, pipeline.mjs and render.mjs.",
         "Parse the bundle and write MDL-Dashboard.html."
       ]
@@ -166,7 +166,10 @@
     "readXlsx(buffer)",
     "parseCodeSheet(codeSheet)",
     "buildModel(workbook, options)",
+    "submissionCategory(record)",
+    "approvalCategory(record)",
     "deriveView(model, state)",
+    "exportTheme()",
     "renderDashboard(root, model)",
     "boot(root)",
     "CommonWelcome.render(root, config, handlers)",
@@ -182,7 +185,9 @@
   "data_quality_checks": [
     "V-01 … V-28 validation rules from the Code sheet",
     "One fatal W-FORMULA warning per column with spreadsheet formula errors",
-    "Blank and formula-error tokens normalized to undefined",
+    "One W-FORMULACACHE warning for Submission Status formula cells with an empty cache",
+    "Blank and formula-error tokens normalized to undefined; formula-cache gaps remain unknown",
+    "Submission Status (SUR) and Latest Approval Status are independent dimensions",
     "Code-sheet Dashboard Title check before the full workbook read"
   ],
   "dependencies": {
@@ -198,23 +203,23 @@
     {
       "id": "I-119",
       "title": "Formula cells are read from the cache only",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "severity": "Medium",
-      "details": "src/xlsx-reader.mjs parses cached values and ignores formulas. 136 Submission Status cells have an empty cache. Owner decision is needed: evaluate formulas or keep the cache and warn."
+      "details": "src/xlsx-reader.mjs now records formula cells with an empty cache. The pipeline attaches fieldCacheEmpty and emits one W-FORMULACACHE warning for Submission Status; the value stays unknown. No formula evaluator. The current workbook reports 93 empty W caches, none in an active record."
     },
     {
       "id": "I-120",
       "title": "Submission Status and Approval Status are independent dimensions",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "severity": "Medium",
-      "details": "approvalCategory unifies SUR and approval codes. Owner confirmation is needed before the classifier changes."
+      "details": "submissionCategory() drives Under Review from SUR. approvalCategory() is approval-only. A SUR + APP record can count in both dimensions. The current workbook has 5,123 active #VALUE! W cells, so real 38 to 53 reconciliation is data-blocked."
     },
     {
-      "id": "I-121",
-      "title": "Remaining rev 1.96 dashboard gaps",
-      "status": "OPEN",
+      "id": "I-172",
+      "title": "PNG/PDF export generators bypass the theme system",
+      "status": "RESOLVED",
       "severity": "Medium",
-      "details": "Two-panel Validation, pagination above 200 rows, chart hover windows, table crosshair states and a full token inventory. See MDL/log/issue_log.md."
+      "details": "exportTheme() supplies the active header pair, surface, line, text, muted and warning tokens to curveExportMarkup(), matrixReportHTML() and both canvas backfills. Ten render assertions pass and no legacy color literal remains in generated export markup."
     },
     {
       "id": "C-03",
@@ -224,9 +229,27 @@
       "details": "The shared welcome drop area is a focusable div with no role. Review the ARIA name and the duplicate keyboard stop before PPP W4. A change needs spec §3.7 and harness assertion 45."
     }
   ],
-  "total_issues_resolved": 163,
+  "total_issues_resolved": 170,
   "total_issues_deferred": 1,
   "revisionHistory": [
+    {
+      "revision": "1.0.13",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-119, I-120 and I-172 resolved — formula-cache metadata with one W-FORMULACACHE warning, independent submission and approval classifiers, and one exportTheme() resolver for S-curve, matrix and canvas exports. Build 457,517 bytes; shell 137 / 0; pipeline 104 / 7 pre-existing; render 225 / 237 with 12 pre-existing; MDL harness 433 / 2 baseline / 2 advisory / 41. See U064 and TL052."
+    },
+    {
+      "revision": "1.0.12",
+      "date": "2026-12-04",
+      "author": "CodeBuddy (AI)",
+      "summary": "Documentation alignment — MDL records shared welcome 1.4.6 and common manifest 1.5.5. I-116 and I-121 are resolved, and I-172 is the remaining open export issue. The issue-log total is 171, with OPEN 3, IN_PROGRESS 0, RESOLVED 167 and ALIGNED 1. MDL harness 431 / 2 / 2 advisory / 43. See MDL U062 and TL051."
+    },
+    {
+      "revision": "1.0.11",
+      "date": "2026-12-02",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-175 / common C-14 validated — .btn uses --btn-h and --font-ui, and MDL adopts common welcome 1.4.4. Harness 1.57 checks welcome text fonts, the governing .btn base and computed Open now geometry. Harness 412 passed / 2 failed / 2 advisory / 31 skipped."
+    },
     {
       "revision": "1.0.10",
       "date": "2026-12-01",
