@@ -1,3 +1,4 @@
+// Revision 1.15 | 2026-12-07 | CodeBuddy (AI) | I-178 — clamp SVG rectangle widths to valid non-negative values. A narrow mobile plot now uses the fallback width instead of a negative plot width.
 // Revision 1.14 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120/I-172 — cache-empty status is shown as unavailable; Pending Review reads SUR; approval is a separate dimension; exportTheme() drives S-curve, matrix and canvas colors.
 // Revision 1.13 | 2026-12-01 | AWS Quick (AI) | I-173 - the welcome load() phases (Reading/Checking/Building) could
 // resolve within one tick for a small/already-parsed workbook, so the phase list flashed by invisibly before
@@ -218,7 +219,7 @@ header.app .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .panel.panel-flat{border:0;background:transparent;box-shadow:none}
 .panel h2{font-size:calc(var(--fs-section-heading) * var(--font-scale));margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
 
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:8px;padding:10px}
 .kpi .v{font-size:calc(var(--fs-display) * var(--font-scale));font-weight:700;color:var(--accent)} .kpi .l{font-size:calc(var(--fs-caption) * var(--font-scale));color:var(--muted);text-transform:uppercase;margin-top:2px}
 .kpi.warn{border-top-color:var(--red)} .kpi.ok{border-top-color:var(--green)} .kpi.amb{border-top-color:var(--amber)}
@@ -350,7 +351,8 @@ select.inter-sel.is-attached{border:0;border-right:1px solid var(--border);backg
 .sc-win .rng{font-size:calc(var(--fs-meta) * var(--font-scale));font-weight:400;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
 select.inter-sel{font-family:var(--font-ui);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:calc(var(--fs-control) * var(--font-scale));font-weight:600;color:var(--ink);cursor:pointer;max-width:260px}
 select.inter-sel:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.subkpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1559px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.subkpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}.subkpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.curve-grid{grid-template-columns:1fr}}
 .chart{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column}
 .chart h3{font-size:calc(var(--fs-card-title) * var(--font-scale));font-weight:700;margin:0 0 8px;color:var(--accent)}
@@ -408,6 +410,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pchip.violet{background:var(--pchip-violet-bg);border-color:var(--pchip-violet-border);color:var(--pchip-violet-ink)}
 .pchip.green{background:var(--pchip-green-bg);border-color:var(--pchip-green-border);color:var(--pchip-green-ink)}
 .pchip.neutral{background:var(--pchip-neutral-bg);border-color:var(--pchip-neutral-border);color:var(--pchip-neutral-ink)}
+.pchip-funnel{width:9px;height:9px;flex:0 0 9px}
 /* Validation severity chips — one row with the count chips; no emoji in the table cells */
 .vchips{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .vchip{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 8px;font-size:calc(var(--fs-chip) * var(--font-scale));font-weight:700;text-transform:capitalize;line-height:1.4;white-space:nowrap}
@@ -661,8 +664,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .curve-card .curve-c1-grid{--c1-gutter:104px;--c1-right-w:52px;display:grid;grid-template-columns:var(--c1-gutter) repeat(var(--c1-cols),minmax(0,1fr));column-gap:0;row-gap:var(--c1-plot-table-gap);align-items:stretch;min-width:0;width:100%}
 .curve-card .curve-c1-gutter{grid-column:1;grid-row:1;position:relative;border:1px solid var(--border);border-right:0;border-radius:10px 0 0 10px;background:var(--surface)}
 .curve-card .curve-c1-yticks{position:absolute;inset:0;pointer-events:none}
-.curve-card .curve-c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap}
-.curve-card .curve-c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:600;line-height:1;color:var(--text2);white-space:nowrap}
+.curve-card .curve-c1-ytick{position:absolute;right:6px;transform:translateY(-50%);font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap}
+.curve-card .curve-c1-ycap{position:absolute;left:2px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--font-ui);font-size:var(--fs-tick);font-weight:700;line-height:1;color:var(--text2);white-space:nowrap}
 .curve-card .curve-c1-plot{grid-column:2/-1;grid-row:1;position:relative;min-width:0;cursor:crosshair;border:1px solid var(--border);border-radius:0 10px 10px 0;background:var(--surface);overflow:visible}
 .curve-card .curve-c1-plot:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .curve-card .curve-c1-plot svg{display:block;width:100%;height:auto;overflow:visible}
@@ -711,7 +714,7 @@ function barSVG(title, data){
   data.forEach((d,i)=>{ const y=top+i*rowH, by=y+(rowH-bh)/2, c=d.color||CHART('blue');
     s+=`<text x="0" y="${(by+10).toFixed(1)}" ${F} font-size="11" fill="${CHART('text2')}">${esc(d.name)}</text>`;
     s+=`<rect x="${trackX}" y="${by.toFixed(1)}" width="${trackW}" height="${bh}" rx="2" fill="#F6F8FA"/>`;
-    s+=`<rect x="${trackX}" y="${by.toFixed(1)}" width="${(d.value/max)*trackW}" height="${bh}" rx="2" fill="${c}"/>`;
+    s+=`<rect x="${trackX}" y="${by.toFixed(1)}" width="${Math.max(0,(d.value/max)*trackW).toFixed(1)}" height="${bh}" rx="2" fill="${c}"/>`;
     s+=`<text x="${W-2}" y="${(by+10).toFixed(1)}" text-anchor="end" ${F} font-size="11" font-weight="bold" fill="${CHART('accent')}">${d.value}</text>`;
   });
   s+=`</svg>`; return s;
@@ -782,7 +785,8 @@ function curveChart(p, from, to, forExport, plotW){
   const mode=forExport?curveLastScaleMode:scurveAxisMode({maxCum,maxBar,barsVisible,current:curveLastScaleMode});
   if(!forExport) curveLastScaleMode=mode;
   const dual=mode==='dual';
-  const W=Math.max(1, Number(plotW)||curveFallbackWidth(m)), pw=W-CURVE_RIGHT_W, gw=pw/m;
+  const measured=Number(plotW)||0;
+  const W=measured>CURVE_RIGHT_W ? measured : curveFallbackWidth(m), pw=W-CURVE_RIGHT_W, gw=pw/m;
   const entries=curveLegendEntries(barsVisible,dual);
   const padL=CURVE_LEG_PAD_L, padR=dual?CURVE_RIGHT_W:12;
   const budget=Math.max(120,W-padL-padR);
@@ -945,7 +949,7 @@ export function deriveView(model, state){
   const recs = model.records.filter(r=>{
     if(!passSel(state.disciplines, r.fields['UESH Discipline'])) return false;
     if(!passSel(state.stages, r.stage)) return false;
-    if(state.search){ const col=state.searchCol||'Document No.'; const q=state.search.toLowerCase(); const v=(r.fields[col]!=null?String(r.fields[col]):'').toLowerCase(); if(!v.includes(q)) return false; }
+    if(state.search){ const col=state.searchCol; const q=state.search.toLowerCase(); const vals=col?[r.fields[col]]:Object.values(r.fields); if(!vals.some(v=>v!=null&&String(v).toLowerCase().includes(q))) return false; }
     return true;
   });
   // Excluded stages are not counted by default (single rule — no separate "include excluded"
@@ -1506,7 +1510,7 @@ function renderDashboard(root, model){
   const header = document.createElement('header'); header.className='app';
   const titleText = model.meta.projectTitle || (model.meta.workbookName ? model.meta.workbookName.replace(/\.(xlsx|xlsm)$/i,'') : 'Dashboard');
   const filterBtn = d => `<div class="tf-wrap"><button id="tfBtn_${d.key}" class="tf-btn" title="Applies to all panels — filters the whole dashboard" aria-expanded="false" aria-haspopup="true" aria-controls="tfPanel_${d.key}">${esc(d.label)}<span class="tf-cnt" id="tfCnt_${d.key}"></span></button><div class="tf-panel" id="tfPanel_${d.key}" role="group" aria-label="Filter every panel by ${esc(d.label.toLowerCase())}" hidden></div></div>`;
-  const colOpts = model.contract.fieldOrder.map(f => `<option value="${esc(f)}"${f==='Document No.'?' selected':''}>${esc(f)}</option>`).join('');
+  const colOpts = `<option value="">All columns</option>` + model.contract.fieldOrder.map(f => `<option value="${esc(f)}"${f==='Document No.'?' selected':''}>${esc(f)}</option>`).join('');
   const subLine = model.meta.dashboardTitle ? `<div class="sub">${esc(model.meta.dashboardTitle)}</div>` : '';
   header.innerHTML = `<div class="app-top" data-shell="titlebar"><div class="brand"><img class="logo" src="${LOGO_DATA}" alt="logo"><div class="ttl-stack"><h1 class="ttl">${esc(titleText)}</h1>${subLine}<div class="meta">Project start ${esc(model.meta.projectStartDate || '—')} · as of ${esc(model.meta.today)}</div></div></div><span class="page-label" id="activePageLabel" aria-live="polite">Overview</span></div>
 <div class="app-menu" data-shell="menubar"><div class="actions"><button id="sidebarToggle" class="btn" type="button" data-shell-toggle="left-sidebar" aria-label="Collapse left sidebar" title="Toggle left sidebar">☰</button><button id="reload" class="btn btn-primary">Load Workbook</button><button id="exportWorkbook" class="btn" type="button" title="Download all data tables as one XLSX workbook">Export</button></div><div class="filter-group">${defs.map(filterBtn).join('')}<div class="tf-wrap"><button id="searchToggle" class="btn" type="button" title="Applies to all panels — filters the whole dashboard" aria-haspopup="dialog" aria-controls="searchPanel">Search</button><div class="tf-panel search-panel" id="searchPanel" role="dialog" aria-label="Search documents — filters every panel"><div class="search-row"><div class="search" style="flex:1 1 auto;width:auto;min-width:240px;max-width:none"><select id="fCol" class="inter-sel is-attached" aria-label="Search column">${colOpts}</select><input id="fSearch" class="search-input" type="search" value="${esc(STATE.search)}" placeholder="Search Document No.…" aria-label="Search value"></div><button id="fGo" class="btn btn-primary" type="button">Find</button><button id="fReset" class="btn" type="button">Reset</button></div></div></div><button id="warnBtn" class="btn warn-toggle" aria-pressed="false" aria-label="Data-quality warnings (0)" hidden><span class="badge">0</span> <span id="warnLabel">Warnings</span></button></div></div>`;
@@ -1534,7 +1538,7 @@ function renderDashboard(root, model){
   fSearch.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); runSearch(); closeSearch(); } else if(e.key === 'Escape'){ fSearch.value=''; STATE.search=''; renderAll(wrap); closeSearch(); } });
   header.querySelector('#fGo').addEventListener('click', () => { runSearch(); closeSearch(); });
   header.querySelector('#fReset').addEventListener('click', () => { fSearch.value=''; runSearch(); closeSearch(); });
-  fCol.addEventListener('change', () => { fSearch.placeholder = 'Search ' + fCol.value + '…'; if(STATE.search) runSearch(); });
+  fCol.addEventListener('change', () => { fSearch.placeholder = 'Search ' + (fCol.value || 'all columns') + '…'; if(STATE.search) runSearch(); });
   if(searchToggle && searchPanel){
     searchToggle.addEventListener('click', e => { e.stopPropagation(); searchPanel.classList.toggle('open'); });
     document.addEventListener('click', e => { if(searchPanel && !searchPanel.contains(e.target) && !searchToggle.contains(e.target)) closeSearch(); });
@@ -2681,7 +2685,7 @@ function renderMatrix(panel, matrix, months, curMonth){
     + `<div class="panel-body">`
     // §18 split-header contract (1): header + body share ONE bordered, rounded container, so the pair
     // reads as a single table with continuous corners instead of a square header over a rounded box.
-    + `<div class="toolbar matrix-tools"><div class="tool-filters"></div><div class="tool-actions"><button class="ea btn btn-secondary" title="Expand every discipline">▾ Expand all</button><button class="ca btn btn-secondary" title="Collapse all disciplines">▸ Collapse all</button><button class="dl btn btn-secondary" title="Export fully-expanded report as PNG">⤓ PNG (full)</button><button class="cp btn btn-secondary" title="Copy fully-expanded report image">⧉ Copy</button><button class="csv btn btn-secondary" title="Download discipline summary matrix (disciplines + stages) as CSV">⤓ CSV</button></div></div>`
+    + `<div class="toolbar matrix-tools"><div class="tool-filters"></div><div class="tool-actions"><button class="ea btn btn-secondary" title="Expand every discipline">▾ Expand all</button><button class="ca btn btn-secondary" title="Collapse all disciplines">▸ Collapse all</button><button class="csv btn btn-secondary" title="Download discipline summary matrix (disciplines + stages) as CSV">⤓ CSV</button><button class="dl btn btn-secondary" title="Export fully-expanded report as PNG">⤓ PNG (full)</button><button class="cp btn btn-secondary" title="Copy fully-expanded report image">⧉ Copy</button></div></div>`
     + `<div class="matrixcard splitcard">`
     + `<div class="vheadwrap"><table class="matrix ds-table vheadtab" id="matrixHead"><caption class="sr-only">Discipline Summary Matrix — column headers.</caption>${headFrag}<thead>${matrixThead()}</thead></table></div>`
     + `<div class="tableScroll"><table class="matrix ds-table" id="matrixBody"><caption class="sr-only">Discipline Summary Matrix — a cross-tab of document counts by discipline per month, with a TOTAL row that is always last.</caption>${headBody}<tbody>${rows}</tbody>${tfoot}</table></div>`
@@ -3221,8 +3225,10 @@ function validationInfo(issues, model){
   return {SEV_SVG, sevKey, cnt, total:issues.length, eb, fired, cntByCode, msgByCode,
           rulesLoaded:(eb.order||[]).length, ruleRows};
 }
-const pchipHtml = (family,label,count,countAttrs='') =>
-  `<span class="pchip ${family}" data-pchip="${family}" data-pchip-count="${count}">${esc(label)} <b${countAttrs}>${Number(count).toLocaleString()}</b></span>`;
+const FUNNEL_SVG = '<svg class="pchip-funnel" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 2h8L6 5v3L4 9V5z" fill="currentColor"/></svg>';
+const narrowingActive = () => !!STATE.search || getFilterDefs(MODEL).some(d => !isBaseSet(d, STATE));
+const pchipHtml = (family,label,count,countAttrs='',glyph='') =>
+  `<span class="pchip ${family}" data-pchip="${family}" data-pchip-count="${count}">${glyph}${esc(label)} <b${countAttrs}>${Number(count).toLocaleString()}</b></span>`;
 
 /* Panel 1 — fired rule reference. No meta note, no card title, no row-count label. */
 function renderValidationRules(panel, issues, model){
@@ -3247,7 +3253,7 @@ function renderValidationRules(panel, issues, model){
   const ruleColsHTML = ()=>grid.colgroupHTML().replace('</colgroup>', '<col class="ds-gut" style="width:var(--ds-sbw,0px)"></colgroup>');
   panel.innerHTML=`<div class="panel-head"><h2>Validation Rules</h2><div class="head-actions"></div></div>
     <div class="panel-body">
-      <div class="pchip-row v-chip-row" data-panel-subtitle>${pchipHtml('violet','Loaded rules',info.rulesLoaded)}${pchipHtml('neutral','Fired rules',rules.length)}</div>
+      <div class="pchip-row v-chip-row" data-panel-subtitle>${pchipHtml('violet','Loaded rules',info.rulesLoaded,'',narrowingActive()?FUNNEL_SVG:'')}${pchipHtml('neutral','Fired rules',rules.length)}</div>
       <div class="c-card validation-rules-card" id="vref">
         <div class="toolbar validation-rules-tools"><div class="tool-filters"></div><div class="tool-actions"><button id="vrCsv" class="csv btn btn-secondary" title="Download fired validation rules as CSV">⤓ CSV</button></div></div>
         <div class="splitbox splitcard">
@@ -3328,7 +3334,7 @@ function renderValidationIssues(panel, issues, model){
   const issueFragCols = ()=> grid.colgroupHTML().replace('</colgroup>', '<col class="ds-gut" style="width:var(--ds-sbw,0px)"></colgroup>');
   panel.innerHTML=`<div class="panel-head"><h2>Validation Issues</h2><div class="head-actions"></div></div>
     <div class="panel-body">
-      <div class="pchip-row v-chip-row" data-panel-subtitle>${pchipHtml('green','All issues',info.total)}${pchipHtml('neutral','Shown issues',info.total,' data-validation-count')}<span class="vchips" id="vChips">${sevChips}</span></div>
+      <div class="pchip-row v-chip-row" data-panel-subtitle>${pchipHtml('green','All issues',info.total,'',narrowingActive()?FUNNEL_SVG:'')}${pchipHtml('neutral','Shown issues',info.total,' data-validation-count')}<span class="vchips" id="vChips">${sevChips}</span></div>
       <div class="c-card validation-issues-card">
         <div class="toolbar validation-tools">
           <div class="tool-filters">

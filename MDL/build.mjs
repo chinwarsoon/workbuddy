@@ -72,7 +72,11 @@ ${common.meta}
 <title>TWRP C3B2 — Master Document List Dashboard</title>
 </head>
 <body>
-<div id="app"></div>
+<div id="app">
+    <div data-shell="statusbar" hidden></div>
+    <div data-shell="filter-area" hidden></div>
+    <div data-shell="body" hidden></div>
+  </div>
 <script type="module">
 ${code}
 </script>
