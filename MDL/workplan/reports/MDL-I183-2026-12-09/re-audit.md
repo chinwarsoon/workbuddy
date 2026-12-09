@@ -49,4 +49,4 @@ No product source or generated HTML changed. The delivered HTML hash stays
 
 ## 4. Finding status
 
-G-01 to G-07 change from `OPEN` to `RESOLVED`, then `ALIGNED` after the records are updated. MDL I-183 is ALIGNED. Only E-01 and A-01 keep their current status.
+G-01 to G-07 change from `OPEN` to `RESOLVED`, then `ALIGNED` after the records are updated. MDL I-183 is ALIGNED. Only E-01 keeps its current status. A-01 is ALIGNED.

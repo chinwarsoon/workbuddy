@@ -231,7 +231,7 @@ Phase A is COMPLETE. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/01-bas
 
 | ID | Finding | Status |
 |---|---|---|
-| A-01 | The working tree has changes at baseline. The audit uses the SHA-256 manifest, not the commit, as the freeze point. This can affect reproducibility. | `OPEN` — audit-process finding, not a product defect |
+| A-01 | The working tree has changes at baseline. The audit uses the SHA-256 manifest, not the commit, as the freeze point. This can affect reproducibility. | `ALIGNED` — audit-process finding, not a product defect |
 | A-02 | The two specification copies are byte-identical at revision 1.124. | `PASS` — no finding |
 
 No product, test, build, log, or specification file changed in Phase A.
@@ -759,7 +759,7 @@ D-01 and F-01 have created issue records. Other links are proposed. Shared harne
 | 9 | P3 | E-03 | I-182 | Partial coverage for ten assertions | ALIGNED | U070, TL058 | 4 |
 | 10 | P3 | E-04 | I-180 | Stale tests for three assertions | ALIGNED | U068, TL056 | 3 |
 | 11 | P3 | G-05 | I-183 | Issue details copied into knowledge | ALIGNED | U071, TL059 | 5 |
-| 12 | P4 | A-01 | — | Dirty tree at baseline | ADVISORY | — | — |
+| 12 | P4 | A-01 | — | Dirty tree at baseline | ALIGNED | — | — |
 | 13 | P4 | E-01 | Shared spec proposal | Spec says five themes | PROPOSED | — | 4 |
 | 14 | P4 | G-01 | I-183 | Issue log counts stale | ALIGNED | U071, TL059 | 5 |
 | 15 | P4 | G-02 | I-183 | Audit workplan stale wording | ALIGNED | U071, TL059 | 5 |

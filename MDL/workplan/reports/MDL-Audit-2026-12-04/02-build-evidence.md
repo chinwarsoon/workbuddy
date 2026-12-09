@@ -103,7 +103,7 @@ This is source-data behavior from the current workbook. It is not a build defect
 |---|---|---|
 | — | No new Phase B finding. | — |
 
-The Phase A finding A-01 remains `OPEN`. It is unchanged by Phase B.
+The Phase A finding A-01 is ALIGNED after cleanup. Phase B did not change it.
 
 ## 8. Success criteria
 

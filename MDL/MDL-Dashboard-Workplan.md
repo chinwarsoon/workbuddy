@@ -1807,7 +1807,7 @@ all 56 UI-spec assertions, states, themes, data variants, exports and cross-sour
 
 | ID | Finding | Status |
 |---|---|---|
-| A-01 | The working tree has changes at baseline. The audit uses the SHA-256 manifest, not the commit, as the freeze point. This can affect reproducibility. | `OPEN` — audit-process finding, not a product defect |
+| A-01 | The working tree has changes at baseline. The audit uses the SHA-256 manifest, not the commit, as the freeze point. This can affect reproducibility. | `ALIGNED` — audit-process finding, not a product defect |
 | A-02 | The two specification copies are byte-identical at revision 1.124. | `PASS` — no finding |
 
 **Phase B result.** Phase B is complete. Evidence:
