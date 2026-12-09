@@ -1,7 +1,7 @@
 {
   "$schema": "https://github.com/chinwarsoon/workbuddy/schemas/knowledge_base_schema/1.0.0",
   "$id": "https://github.com/chinwarsoon/workbuddy/MDL/knowledge/1.0.0",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "title": "TWRP C3B2 Master Document List Dashboard — Knowledge Base",
   "description": "Machine-readable blueprint of the MDL dashboard: a standalone offline HTML file that reads the Master Document List workbook through the Code sheet contract and renders the register, validation and Issue Progress views.",
   "project_metadata": {
@@ -204,34 +204,37 @@
       "id": "I-119",
       "title": "Formula cells are read from the cache only",
       "status": "RESOLVED",
-      "severity": "Medium",
-      "details": "src/xlsx-reader.mjs now records formula cells with an empty cache. The pipeline attaches fieldCacheEmpty and emits one W-FORMULACACHE warning for Submission Status; the value stays unknown. No formula evaluator. The current workbook reports 93 empty W caches, none in an active record."
+      "record": "MDL/log/issue_log.md#I-119"
     },
     {
       "id": "I-120",
       "title": "Submission Status and Approval Status are independent dimensions",
       "status": "RESOLVED",
-      "severity": "Medium",
-      "details": "submissionCategory() drives Under Review from SUR. approvalCategory() is approval-only. A SUR + APP record can count in both dimensions. The current workbook has 5,123 active #VALUE! W cells, so real 38 to 53 reconciliation is data-blocked."
+      "record": "MDL/log/issue_log.md#I-120"
     },
     {
       "id": "I-172",
       "title": "PNG/PDF export generators bypass the theme system",
       "status": "RESOLVED",
-      "severity": "Medium",
-      "details": "exportTheme() supplies the active header pair, surface, line, text, muted and warning tokens to curveExportMarkup(), matrixReportHTML() and both canvas backfills. Ten render assertions pass and no legacy color literal remains in generated export markup."
+      "record": "MDL/log/issue_log.md#I-172"
     },
     {
       "id": "C-03",
       "title": "Drop-area role and duplicate tab stop",
-      "status": "DEFERRED_REVIEW",
-      "severity": "Medium",
-      "details": "The shared welcome drop area is a focusable div with no role. Review the ARIA name and the duplicate keyboard stop before PPP W4. A change needs spec §3.7 and harness assertion 45."
+      "status": "RESOLVED",
+      "record": "common/log/issue_log.md#C-03"
     }
   ],
   "total_issues_resolved": 170,
-  "total_issues_deferred": 1,
+  "total_issues_aligned": 8,
+  "total_issues_deferred": 0,
   "revisionHistory": [
+    {
+      "revision": "1.0.14",
+      "date": "2026-12-09",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-183 / G-05 and G-07 — known_issues now holds id, title, status and a record pointer. Full details stay in the issue logs. Totals use the MDL log scope: 170 RESOLVED, 8 ALIGNED, 0 DEFERRED. See U071 and TL059."
+    },
     {
       "revision": "1.0.13",
       "date": "2026-12-04",

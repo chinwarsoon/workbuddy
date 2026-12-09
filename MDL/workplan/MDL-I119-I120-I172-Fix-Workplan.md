@@ -2,7 +2,7 @@
 
 ## 1. Title and description
 
-Resolve three open MDL issues in one approved fix batch:
+Resolve three MDL issues in one approved fix batch:
 
 - I-119 — formula cells with an empty cached value are read as blank.
 - I-120 — Submission Status and Approval Status are collapsed into one classifier.
@@ -15,8 +15,8 @@ The batch keeps the standalone build, zero runtime dependencies and existing arc
 | Field | Value |
 |---|---|
 | Document ID | WP-MDL-I119-I120-I172-001 |
-| Revision | 0.2 |
-| Date | 2026-12-04 |
+| Revision | 0.3 |
+| Date | 2026-12-09 |
 | Author | CodeBuddy (AI) |
 | Status | DONE — delivered 2026-12-04 |
 | Issues | I-119, I-120, I-172 |
@@ -88,9 +88,9 @@ Out of scope:
 
 | Dependency | State | Use |
 |---|---|---|
-| I-119 | OPEN | Formula-cache source decision |
-| I-120 | OPEN | Business-rule split |
-| I-172 | OPEN | Export token fix |
+| I-119 | RESOLVED ✅ (2026-12-04) | Formula-cache source decision |
+| I-120 | RESOLVED ✅ (2026-12-04) | Business-rule split |
+| I-172 | RESOLVED ✅ (2026-12-04) | Export token fix |
 | `xlsx-reader.mjs` | Current | Add formula-cache metadata |
 | `pipeline.mjs` | Current | Add classifiers and warning |
 | `render.mjs` | Current | Consume classifiers and theme tokens |

@@ -1,20 +1,20 @@
 ID,Phase,Severity,Status,Evidence,ProposedIssue,Batch
 A-01,A,Advisory,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md,—,—
-C-01,C,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/03-suite-results.md,I-180,3
-C-02,C,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/03-suite-results.md,I-180,3
-D-01,D,High,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/04-harness-results.md,I-177,1
-D-02,D,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/04-harness-results.md,Harness proposal,3
-D-03,D,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/04-harness-results/skip-advisory-register.md,Harness proposal,3
+C-01,C,Medium,ALIGNED,MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md,I-180,3
+C-02,C,Medium,ALIGNED,MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md,I-180,3
+D-01,D,High,ALIGNED,MDL/workplan/reports/MDL-I177-H007-2026-12-06/re-audit.md,I-177,1
+D-02,D,Medium,ALIGNED,MDL/workplan/reports/MDL-D02-D03-2026-12-08/re-audit.md,I008,3
+D-03,D,Medium,ALIGNED,MDL/workplan/reports/MDL-D02-D03-2026-12-08/re-audit.md,I009,3
 E-01,E,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/05-spec-matrix.md,Shared spec proposal,4
-E-02,E,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/05-spec-matrix.md,I-181,4
-E-03,E,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/05-spec-matrix.md,I-181,4
-E-04,E,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/05-spec-matrix.md,I-180,3
-F-01,F,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/06-functional-visual.md,I-178,2
-F-02,F,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/06-functional-visual.md,I-179,2
-G-01,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-02,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-03,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-04,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-05,G,Medium,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-06,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
-G-07,G,Low,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md,I-182,5
+E-02,E,Medium,ALIGNED,MDL/workplan/reports/MDL-I182-2026-12-08/re-audit.md,I-182,4
+E-03,E,Medium,ALIGNED,MDL/workplan/reports/MDL-I182-2026-12-08/re-audit.md,I-182,4
+E-04,E,Medium,ALIGNED,MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md,I-180,3
+F-01,F,Medium,ALIGNED,MDL/workplan/reports/MDL-I178-2026-12-07/re-audit.md,I-178,2
+F-02,F,Medium,ALIGNED,MDL/workplan/reports/MDL-I179-2026-12-08/re-audit.md,I-179,2
+G-01,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-02,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-03,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-04,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-05,G,Medium,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-06,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5
+G-07,G,Low,ALIGNED,MDL/workplan/reports/MDL-I183-2026-12-09/re-audit.md,I-183,5

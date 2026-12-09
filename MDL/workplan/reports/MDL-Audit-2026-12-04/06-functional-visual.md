@@ -78,7 +78,7 @@ Evidence: `filters-tables-keyboard.log` and `documents-table.log`.
 | Documents table, fresh session | 200 body rows, pager buttons present, CSV present, chooser present, one splitbox |
 | Tab sequence | Discipline chip → Search → Warnings → five navigation items |
 
-R-12 is now closed by real-workbook evidence. D-02 remains open because no chart-board hover configuration was added. The hover probe confirms generic hover hosts and tooltips only.
+R-12 is now closed by real-workbook evidence. D-02 is closed by harness I008. The hover probe now confirms the configured Issue Progress chart board and its tooltip.
 
 ## 6. Welcome and workbook variants
 
@@ -110,16 +110,16 @@ No export download failed. No browser page error occurred during export.
 
 | ID | Finding | Repro command | Current evidence | Status |
 |---|---|---|---|---|
-| F-01 | Browser console reports `Error: <rect> attribute width: A negative value is not valid. ("-0.4")` on Progress, Overdue, Validation and Documents. | `node workplan/reports/MDL-Audit-2026-12-04/06-functional-visual/pages-themes-viewports.mjs` | `pages-themes-viewports.log`, 4 page-viewport rows with errors | `OPEN` — product defect candidate |
-| F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. Height, 3px strip and no-shadow clauses pass. | `node workplan/reports/MDL-Audit-2026-12-04/06-functional-visual/residual-gaps.mjs` | `residual-gaps.log`, desktop KPI row | `OPEN` — product dimension mismatch |
+| F-01 | Browser console reports `Error: <rect> attribute width: A negative value is not valid. ("-0.4")` on Progress, Overdue, Validation and Documents. | `node workplan/reports/MDL-Audit-2026-12-04/06-functional-visual/pages-themes-viewports.mjs` | `pages-themes-viewports.log`, 4 page-viewport rows with errors | `ALIGNED` — fixed by I-178 on 2026-12-07 |
+| F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. Height, 3px strip and no-shadow clauses pass. | `node workplan/reports/MDL-Audit-2026-12-04/06-functional-visual/residual-gaps.mjs` | `residual-gaps.log`, desktop KPI row; `MDL-I179-2026-12-08/re-audit.md` | `ALIGNED` — fixed by I-179 on 2026-12-08 |
 
 Older findings:
 
 - C-01 remains open. Phase F does not fix stale tests.
-- C-02 remains open. The two manual pipeline-harness checks are `C2 scurveAxisMode` and `C3 errBanner id`.
-- D-02 remains open. No chart-board hover configuration was added.
-- D-03 remains open. Tier 8 was used only from the full harness evidence.
-- E-02 is reduced. Assertions 9, 19, 28 and 30 now have direct evidence. Assertion 16 has partial evidence and F-02.
+- C-02 is ALIGNED. The two manual pipeline-harness checks keep `ctx.manual`; evidence is attached in `harness-layout/run-mdl.txt` lines 50 and 85. See the I-180 re-audit.
+- D-02 is ALIGNED. Harness I008 configures the Issue Progress chart board; Tier 6 alone passes 65 / 0 / 0 / 0.
+- D-03 is ALIGNED. Harness I009 loads the workbook for standalone Tier 8; Tier 8 alone passes 90 / 0 / 0 / 0.
+- E-02 is ALIGNED. Assertions 9, 16, 19, 28 and 30 have direct evidence after the I-179 and I-182 re-audits.
 - R-12 is closed by the real-workbook Overdue order result.
 
 ## 9. Success criteria
@@ -130,7 +130,7 @@ Older findings:
 | Filter and table evidence is captured | PASS |
 | Export files or screenshots are captured | PASS |
 | Workbook variants and error paths are tested | PASS |
-| Every finding has a repro command and current evidence | PASS — F-01 and F-02 |
+| Every finding has a repro command and current evidence | PASS — F-01 and F-02, with re-audits |
 
 Phase F is complete. Phase G may start after approval.
 

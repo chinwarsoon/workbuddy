@@ -1,7 +1,7 @@
 {
   "issueLog": {
-    "uniqueIds": 178,
-    "detailSections": 52,
+    "uniqueIds": 185,
+    "detailSections": 59,
     "registerRows": 133,
     "summary": {
       "OPEN": 0,
@@ -13,13 +13,13 @@
       "OPEN_PARTIAL": 0,
       "APPROVED": 0,
       "RESOLVED": 170,
-      "ALIGNED": 1
+      "ALIGNED": 8
     },
-    "total": 171,
-    "summarySum": 171
+    "total": 178,
+    "summarySum": 178
   },
   "knowledge": {
-    "version": "1.0.13",
+    "version": "1.0.14",
     "totalResolved": 170,
     "issueStates": {
       "I-119": "RESOLVED",
@@ -29,9 +29,9 @@
     "matchesResolvedCount": true
   },
   "references": {
-    "updateIdsInWorkplan": 23,
+    "updateIdsInWorkplan": 33,
     "missingUpdates": [],
-    "testIdsInWorkplan": 25,
+    "testIdsInWorkplan": 32,
     "missingTests": [],
     "findingIdsInMainWorkplan": {
       "A-01": true,

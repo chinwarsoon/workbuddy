@@ -5,7 +5,7 @@
 | Audit workplan | `MDL/workplan/MDL-Project-Audit-Workplan.md` revision 0.5 |
 | Phase | D — Full harness audit |
 | Tasks covered | T11.42.11, T11.42.12, T11.42.13, T11.42.14 |
-| Status | COMPLETE — with three open findings |
+| Status | COMPLETE — D-01 closed; D-02 and D-03 aligned on 2026-12-08 |
 | Date | 2026-12-05 |
 | Evidence folder | `MDL/workplan/reports/MDL-Audit-2026-12-04/04-harness-results/` |
 
@@ -47,7 +47,7 @@ The stable failures are:
 | 7 | `tier-7.log` | 0 | 48 passed, 0 failed, 0 advisory, 0 skipped |
 | 8 | `tier-8.log` | 1 | 6 passed, 79 failed, 0 advisory, 0 skipped |
 
-Tier 1 reproduces the two stable full-run failures. Tier 8 must be read in context, as D-03 records.
+Tier 1 reproduced the two stable full-run failures. Tier 8 now passes standalone after harness I009; the original gap is recorded in D-03.
 
 ## 4. Reason records
 
@@ -64,10 +64,10 @@ Tier 1 reproduces the two stable full-run failures. Tier 8 must be read in conte
 | ID | Finding | Class | Status |
 |---|---|---|---|
 | D-01 | The delivered HTML lacks `data-shell="statusbar"`, `data-shell="filter-area"` and `data-shell="body"`. Tier 1 fails two stable shell-zone assertions. | Product markup gap | `OPEN` |
-| D-02 | `harness-layout/checks/mdl.mjs` has `hover.boards: []`. Tier 6 does not cover chart hover. | Harness coverage gap | `OPEN` |
-| D-03 | Tier 8 fails 79 checks when run alone because the workbook is not loaded. The same checks pass in the full harness sequence. | Harness isolation defect | `OPEN` |
+| D-02 | `harness-layout/checks/mdl.mjs` has `hover.boards: []`. Tier 6 does not cover chart hover. | Harness coverage gap | `ALIGNED` — I008, 2026-12-08 |
+| D-03 | Tier 8 fails 79 checks when run alone because the workbook is not loaded. The same checks pass in the full harness sequence. | Harness isolation defect | `ALIGNED` — I009, 2026-12-08 |
 
-D-01 is a product finding. D-02 and D-03 are harness findings. No fix is made in Phase D.
+D-01 was a product finding. D-02 and D-03 were harness findings, both closed on 2026-12-08. No fix was made in Phase D.
 
 ## 6. Success criteria
 
@@ -75,7 +75,7 @@ D-01 is a product finding. D-02 and D-03 are harness findings. No fix is made in
 |---|---|
 | Three full runs have consistent results | PASS |
 | Every pass, fail, warning and skip has a reason | PASS — §4 and the registers |
-| Every applicable assertion is enabled or has a manual evidence step | OPEN — D-02 needs a Phase F manual probe |
+| Every applicable assertion is enabled or has a manual evidence step | PASS — D-02 closed by harness I008 |
 
 Phase D is complete with three findings. Phase E may start after approval.
 

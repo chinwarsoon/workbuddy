@@ -26,8 +26,8 @@ which closed on 2026-10-17.
 |---|---|
 | Document ID | `MDL/workplan/MDL-I95-I96-L3-Grid-Workplan.md` |
 | Status | **COMPLETE — approved 2026-10-17, phases 1–6 executed and verified.** Report: `../workplan/reports/MDL-I95-I96-L3-Grid-Report-2026-10-17.md`; I-95 / I-96 closed in `../log/issue_log.md` (revision 1.5). |
-| Version history | 1.0 — 2026-10-17 — initial plan · 1.1 — 2026-10-17 — phases rewritten in plain English with examples |
-| Issues covered | MDL I-95 (`OPEN 🔴`), I-96 (`OPEN_PARTIAL 🟠`) |
+| Version history | 1.0 — 2026-10-17 — initial plan · 1.1 — 2026-10-17 — phases rewritten in plain English with examples · 1.2 — 2026-12-09 — closed issue states aligned under I-183 |
+| Issues covered | MDL I-95 (`RESOLVED ✅`), I-96 (`RESOLVED ✅`) |
 | Decisions | D36–D40 in `../log/issue_log.md` §6.1 |
 | Phase reports | `MDL/workplan/reports/` (one per phase, §15) |
 
@@ -45,8 +45,8 @@ Deliver, on the real workbook, for **both** the Document Detail table and the Va
 
 | ID | Detail | Category | Status | Related phase |
 |---|---|---|---|---|
-| I-95 | Pinned columns + column chooser + column resize (Detail **and** Issue list, D36) | Enhancement / High 🟠 | OPEN | Phase 2–4 |
-| I-96 | Windowed rendering (>500 rows, D39) + matrix cross-tab residuals | Performance / High 🟠 | OPEN_PARTIAL (cross-tab rules done in I-92) | Phase 1, 5 |
+| I-95 | Pinned columns + column chooser + column resize (Detail **and** Issue list, D36) | Enhancement / High 🟠 | RESOLVED ✅ | Phase 2–4 |
+| I-96 | Windowed rendering (>500 rows, D39) + matrix cross-tab residuals | Performance / High 🟠 | RESOLVED ✅ | Phase 1, 5 |
 | I-97 | Workplan alignment (dangling "§12 I-xx" refs, §8/§9 duplication) | Documentation | candidate | after this plan |
 
 Out of scope: changing the data layer, CSV export content (export keeps reading the full sorted array),

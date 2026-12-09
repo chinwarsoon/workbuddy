@@ -9,13 +9,13 @@ Bring the MDL Issue Progress panel into line with `Dashboard-UI-Design-Spec.md` 
 | Field | Value |
 |---|---|
 | Document ID | WP-MDL-I136 |
-| Revision | 0.2 |
-| Date | 2026-11-22 |
+| Revision | 0.3 |
+| Date | 2026-12-09 |
 | Author | CodeBuddy (AI) |
 | Status | COMPLETE — implemented and verified 2026-11-22 |
 | Issue | I-136 in `MDL/log/issue_log.md` |
 | Severity | Medium |
-| Related work | I-121 (remaining dashboard gaps) remains open |
+| Related work | I-121 (remaining dashboard gaps) is RESOLVED |
 
 ### Version history
 
@@ -32,7 +32,7 @@ The object is the Issue Progress panel in the MDL dashboard. It is the combined 
 
 | ID | Details | Category | Status | Related phase |
 |---|---|---|---|---|
-| I-136 | Issue Progress panel does not meet UI spec | UI conformance | OPEN | 11.21, new |
+| I-136 | Issue Progress panel does not meet UI spec | UI conformance | RESOLVED ✅ | 11.21, new |
 
 In scope:
 

@@ -2,6 +2,22 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.61 | 2026-12-09 | CodeBuddy (AI) | **I-183 aligned.** G-01 to G-07 are corrected. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections, `matchesResolvedCount: true`, `missingEvidence: []`. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. See U071, TL059 and the I-183 re-audit. Status summary `APPROVED` 1 → 0 and `ALIGNED` 7 → 8. Total stays 178. |
+| 1.60 | 2026-12-09 | CodeBuddy (AI) | **I-183 logged — `APPROVED`.** Record-governance findings G-01 to G-07. Work item `§11.50` created. `Approved: 2026-12-09 by owner.` Status summary `APPROVED` 0 → 1 and total 177 → 178. No product file changed. |
+| 1.59 | 2026-12-08 | CodeBuddy (AI) | **I-182 aligned.** Sixteen direct probes added to `test_render.mjs`. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. E-02 and E-03 now have direct or linked evidence. See U070, TL058 and the I-182 re-audit. Status summary `APPROVED` 1 → 0 and `ALIGNED` 6 → 7. Total stays 177. |
+| 1.58 | 2026-12-08 | CodeBuddy (AI) | **I-182 logged — `APPROVED`.** Audit findings E-02 and E-03 move to a dedicated evidence issue after the I-181 product fixes. Work item `§11.49` created. `Approved: 2026-12-08 by owner.` Status summary `APPROVED` 0 → 1 and total 176 → 177. No file changed yet. |
+| 1.57 | 2026-12-08 | CodeBuddy (AI) | **I-181 aligned.** Matrix CSV, All columns search, funnel glyph and Y weights are fixed. Rebuilt at 457,488 bytes, SHA-256 `E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. See U069 and TL057. Status summary `APPROVED` 1 → 0 and `ALIGNED` 5 → 6. Total stays 176. |
+| 1.56 | 2026-12-08 | CodeBuddy (AI) | **I-181 logged — `APPROVED`.** Probes for the audit evidence plan exposed four product defects: matrix CSV order, missing All columns search option, subtitle chip funnel glyph and Y caption/tick weight. Work item `§11.48` created. `Approved: 2026-12-08 by owner.` Status summary `APPROVED` 0 → 1 and total 175 → 176. No file changed yet. |
+| 1.55 | 2026-12-08 | CodeBuddy (AI) | **D-02 and D-03 aligned by harness I008 and I009.** MDL audit findings D-02 and D-03 are closed. Tier 6 alone: 65 / 0 / 0 / 0. Tier 8 alone: 90 / 0 / 0 / 0. Three full runs pass 466 / 0 / 2 advisory / 41. See harness U051 and `workplan/reports/MDL-D02-D03-2026-12-08/re-audit.md`. No MDL issue status changed. |
+| 1.54 | 2026-12-08 | CodeBuddy (AI) | **I-180 aligned.** Stale pipeline, render and grid expectations are repaired. Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 444 / 0 / 2 advisory / 41. Manual evidence for C2 and C3 is recorded. See U068, TL056 and `workplan/reports/MDL-I180-2026-12-08/re-audit.md`. Status summary `IN_PROGRESS` 1 → 0 and `ALIGNED` 4 → 5. Total stays 175. |
+| 1.53 | 2026-12-08 | CodeBuddy (AI) | **I-180 logged — `IN_PROGRESS`.** Owner approved Batch 3 on 2026-12-08. The issue covers audit findings C-01, C-02 and E-04. Work item `§11.47` created. Status summary `IN_PROGRESS` 0 → 1 and total 174 → 175. `Approved: 2026-12-08 by owner.` No file changed yet. |
+| 1.52 | 2026-12-08 | CodeBuddy (AI) | **I-179 aligned.** The MDL KPI grid uses six columns at 1560 px or more, three from 881 px through 1559 px and two at 880 px or less. All cards stay at least 210 px wide. Harness 1.74 adds nine Tier 4h checks; three full runs pass 444 / 0 / 2 advisory / 41. See U067, harness U050 and TL055. Status summary `IN_PROGRESS` 1 → 0 and `ALIGNED` 3 → 4. Total stays 174. |
+| 1.51 | 2026-12-08 | CodeBuddy (AI) | **I-179 logged — `IN_PROGRESS`.** Owner approved the fix on 2026-12-08. Spec rev 1.125 sets six columns at 1560 px or more, three from 881 px through 1559 px and two at 880 px or less. Work item `§11.46` created. Status summary `APPROVED` 1 → 0 and `IN_PROGRESS` 0 → 1. Total stays 174. `Approved: 2026-12-08 by owner.` No product file changed yet. |
+| 1.50 | 2026-12-07 | CodeBuddy (AI) | **I-179 approved for review.** F-02 KPI card width mismatch. The fix is blocked by a conflict between the 6 / 3 / 2 grid rule and the 210 px card rule at 1440 px. Status summary `APPROVED` 0 → 1 and total 173 → 174. No product file changed. |
+| 1.49 | 2026-12-07 | CodeBuddy (AI) | **I-178 aligned.** Negative SVG widths are clamped to zero. Console probe is clean and three full harness runs pass 435 / 0 / 2 advisory / 41. See U066 and TL054. |
+| 1.48 | 2026-12-07 | CodeBuddy (AI) | **I-178 approved.** Negative SVG rectangle width from finding F-01. Status summary `APPROVED` 0 → 1 and total 172 → 173. No product file changed yet. |
+| 1.47 | 2026-12-06 | CodeBuddy (AI) | **I-177 aligned.** Static shell declarations added in U065. Tier 1 and three full harness runs pass with 435 / 0 / 2 advisory / 41. See harness I007 and TL053. |
+| 1.46 | 2026-12-06 | CodeBuddy (AI) | **I-177 approved.** Static shell declarations and a harness Tier 1 correction are approved under `MDL-I177-H007-Fix-Workplan.md`. Status summary `APPROVED` 0 → 1 and total 171 → 172. No product file changed yet. |
 | 1.45 | 2026-12-04 | CodeBuddy (AI) | **I-119, I-120 and I-172 resolved.** Added formula-cache metadata and a `W-FORMULACACHE` warning; split Submission Status and Approval Status into independent classifiers; and replaced export color literals with one `exportTheme()` resolver. Status summary is OPEN 0, IN_PROGRESS 0, RESOLVED 170 and ALIGNED 1, total 171. See `U064` and `TL052`. |
 | 1.44 | 2026-12-04 | CodeBuddy (AI) | **Documentation alignment.** I-116 and I-121 are RESOLVED. I-116 was closed on 2026-10-21 after every bounded table moved to the split header. I-121 is closed by I-129, I-154, I-160, I-161, I-167, I-169 and I-176. Status summary is OPEN 3, IN_PROGRESS 0, RESOLVED 167 and ALIGNED 1, total 171. See `U062` and `TL051`. |
 | 1.43 | 2026-12-04 | CodeBuddy (AI) | **I-176 resolved.** The Document Detail Table now paginates at 200 rows with a tool row below its title. Harness 1.71 adds config-gated §4.3 pagination and §4 tool-row placement checks; these would have caught the old defect. Harness 431 / 2 baseline / 2 advisory / 43. See `U061` and `TL050`. |
@@ -48,6 +64,146 @@
 | 1.2 | 2026-11-20 | CodeBuddy | **U003 fixed three Tier 2 geometry checks found during I-122 verification.** The earlier record had no baseline proof. |
 | 1.1 | 2026-11-20 | CodeBuddy | **I-122 raised and fixed.** Content body had no vertical scrollbar when panels exceeded one screen. Added harness coverage for every page. |
 | 1.0 | 2026-11-20 | CodeBuddy | Initial canonical issue log at `MDL/log/issue_log.md`. Records the shell increment decisions. The full historical register stays in `MDL/log/issue_log.md` and remains the active detailed ledger. |
+
+## I-183 — Record-governance findings G-01 to G-07
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-09 |
+| Raised | 2026-12-08 from audit findings G-01 to G-07 |
+| Issue | I-183 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.50 |
+| Spec clause | §8.2 assertion 10 and §8.4 conformance record |
+| Severity | 🟡 Medium |
+| Approved | 2026-12-09 by owner |
+
+**Description.** G-01 to G-07 record stale counts, stale wording, duplicated issue details and mixed record scopes. The issue log, main workplan, audit workplan, `AGENTS.md`, `knowledge.json` and three fix workplans need alignment.
+
+**Approved action.** Correct the seven record defects, run `record-audit.mjs` and `version-audit.mjs`, add `U071` and `TL059`, align the audit records and close I-183.
+
+**Resolution.** Updates: U071 — Tests: TL059 — Close: G-01 to G-07 corrected; one scope and one home for each record — Workplan: MDL-Dashboard-Workplan.md v1.36→v1.37.
+
+---
+
+## I-182 — E-02 and E-03 evidence coverage
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-08 |
+| Raised | 2026-12-08 from audit findings E-02 and E-03 |
+| Issue | I-182 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.49 |
+| Spec clause | §8.2 assertions 2, 5, 6, 9, 16, 19, 20, 28, 29, 30, 31, 34, 35, 38 and 41 |
+| Severity | 🟡 Medium |
+| Approved | 2026-12-08 by owner |
+
+**Description.** E-02 needs evidence for assertions 9, 16, 19, 28 and 30. E-03 needs direct probes for assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41. I-181 fixed the product defects exposed by the probe map.
+
+**Approved action.** Add direct probes to `MDL/test/test_render.mjs`, link existing harness evidence, add `U070` and `TL058`, run the suites and three full harness runs, then align the audit records.
+
+**Resolution.** Updates: U070 — Tests: TL058 — Close: E-02 and E-03 have direct or linked evidence; 16 probes pass in `test_render.mjs` — Workplan: MDL-Dashboard-Workplan.md v1.35→v1.36.
+
+---
+
+## I-181 — Product defects exposed by evidence probes
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-08 |
+| Raised | 2026-12-08 from the I-180 probe map |
+| Issue | I-181 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.48 |
+| Spec clause | §8.2 assertions 20, 29, 34 and 41 |
+| Severity | 🟡 Medium |
+| Approved | 2026-12-08 by owner |
+
+**Description.** Four direct probes found product defects. The matrix tool row places CSV after the image actions. The search picker has no `All columns` option. Subtitle chips have no funnel glyph when a narrowing filter is active. The Y caption and Y ticks use weight 600, not the required 700.
+
+**Approved action.** Fix the four defects in `src/render.mjs`, rebuild the HTML, and update the two stale shell assertions. Record the work in `U069` and `TL057`. A fifth item, the `.drill-cell` selector mismatch, stays as a separate decision.
+
+**Resolution.** Updates: U069 — Tests: TL057 — Close: matrix CSV precedes image actions; All columns searches every field; one funnel glyph appears only for a narrowing filter; Y caption and ticks use weight 700 — Workplan: MDL-Dashboard-Workplan.md v1.34→v1.35.
+
+---
+
+## I-180 — Stale tests and missing manual harness evidence
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-08 |
+| Raised | 2026-12-08 from audit findings C-01, C-02 and E-04 |
+| Issue | I-180 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.47 |
+| Spec clause | Assertions 17, 32 and 37; §3.5 warning area; §4.2 S-curve guardrail |
+| Severity | 🟡 Medium |
+| Approved | 2026-12-08 by owner |
+
+**Description.** C-01 records stale test expectations and fixtures against the frozen workbook and the current design. C-02 records two pipeline-harness checks with no attached evidence. E-04 records failures for assertions 17, 32 and 37 because of stale tests or fixture gaps.
+
+**Approved action.** Update the stale expectations and fixtures under an approved test task. Add the manual evidence to the pipeline harness record. D-02 and D-03 were closed by harness I008 and I009 on 2026-12-08.
+
+**Resolution.** Updates: U068 — Tests: TL056 — Close: test expectations match the frozen workbook and current design; C2 and C3 have attached evidence — Workplan: MDL-Dashboard-Workplan.md v1.32→v1.33.
+
+---
+
+## I-179 — KPI card width mismatch
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-08 |
+| Raised | 2026-12-07 from audit finding F-02 |
+| Issue | I-179 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.46 |
+| Spec clause | §5 assertion 16, width at least 210 px; §5 assertion 28, 6 / 3 / 2 grid (rev 1.125) |
+| Severity | 🟡 Medium |
+| Approved | 2026-12-08 by owner |
+
+**Description.** At 1440 px, each KPI card is 193 px wide. Assertion 16 requires at least 210 px. Height, top strip and no-shadow clauses pass. The six-column layout at 1440 px also passes assertion 28.
+
+**Blocker.** The two normative rules conflict at this viewport. Six cards at 210 px plus five 10 px gaps need 1310 px. The KPI grid has 1208 px. Changing the card width alone would break the 6 / 3 / 2 grid or cause overflow.
+
+**Decision.** The owner approved spec rev 1.125 on 2026-12-07. Amendment of assertion 28 is selected. Six columns need 1560 px or more, three columns apply from 881 px through 1559 px, and two columns apply at 880 px or less. Internal horizontal scroll is rejected.
+
+**Resolution.** Updates: U067 — Tests: TL055 — Close: KPI grid uses 1560 / 1559 / 880 px; every card stays at least 210 px wide — Workplan: MDL-Dashboard-Workplan.md v1.31→v1.32.
+
+---
+
+## I-178 — Negative SVG rectangle width reported on four panels
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-07 |
+| Raised | 2026-12-07 from audit finding F-01 |
+| Issue | I-178 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/MDL-Dashboard-Workplan.md` §11.45 |
+| Spec clause | SVG geometry must use valid non-negative dimensions |
+| Severity | 🟡 Medium |
+
+**Description.** The browser console reports a `<rect>` width of `-0.4` on Progress, Overdue, Validation and Documents. A rectangle cannot have a negative width. The dashboard still renders, but the console error is a product defect.
+
+**Approved action.** Find the width value before the rectangle is drawn. Set any negative value to zero. Rebuild, then rerun the visual probe and the full harness.
+
+**Resolution.** `Updates: U066` · `Tests: TL054` · `Close: negative widths are clamped to zero` · `Workplan: MDL-Dashboard-Workplan.md §11.45` · `Approved: 2026-12-07 by owner`. Re-audit: `MDL/workplan/reports/MDL-I178-2026-12-07/re-audit.md`.
+
+---
+
+## I-177 — Static shell declarations missing from the written HTML
+
+| Field | Value |
+|---|---|
+| Status | ALIGNED 🔗 — 2026-12-06 |
+| Raised | 2026-12-06 from audit finding D-01 |
+| Issue | I-177 in `MDL/log/issue_log.md` (this entry) |
+| Work item | `MDL/workplan/MDL-I177-H007-Fix-Workplan.md` — tasks T11.44.1 to T11.44.6 |
+| Spec clause | Tier 1 stable shell-zone checks |
+| Severity | 🟠 High |
+
+**Description.** Two Tier 1 checks fail in every audit harness run. The written HTML does not contain literal shell declarations for `statusbar`, `filter-area` and `body`. The page creates those zones at runtime. Browser tiers pass. The issue is a static declaration mismatch, not a visible dashboard failure.
+
+**Decision.** Fix both sides. Add hidden static declarations to the built HTML. Change Tier 1 so it accepts a static attribute or a runtime shell assignment. See harness issue I007.
+
+**Resolution.** `Updates: U065` · `Tests: TL053` · `Close: static shell declarations added and Tier 1 corrected` · `Workplan: MDL-I177-H007-Fix-Workplan.md` · `Approved: 2026-12-06 by owner`. Re-audit: `MDL/workplan/reports/MDL-I177-H007-2026-12-06/re-audit.md`.
+
+---
 
 ## I-176 — Document Detail Table had no pagination or tool row
 
@@ -937,11 +1093,11 @@ assumptions and backlog live here too (§6) — they are **not** duplicated in t
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for MDL |
 | ID scheme | `I-nn` (project-scoped, MDL namespace; PPP uses its own `I-nn` sequence — always name the project in cross-references, e.g. "MDL I-71" / "PPP I-83") |
-| IDs used | I-01 … I-96, I-97 … I-176 plus I-62a |
-| Next free ID | **I-177** |
+| IDs used | I-01 … I-96, I-97 … I-183 plus I-62a |
+| Next free ID | **I-184** |
 | Retired source (read-only history) | `MDL-Dashboard-Workplan-v0.3.md` §12 @ git `ed1b6c9` — do not edit; it does not reset ID allocation |
 | Related sources | `MDL/MDL-Dashboard-Workplan.md` (spec & build) · `Dashboard-UI-Design-Spec.md` (UI standard) · `PPP/PPP-Dashboard-Workplan.md` (PPP issue set) |
-| Row count | 134 register rows plus 42 per-issue sections above |
+| Row count | 133 register rows plus 59 per-issue sections above |
 
 **How to read this log**
 
@@ -1013,8 +1169,8 @@ All ten codes are listed, zero counts included (§26.3).
 | `OPEN_PARTIAL` 🟠 | 0 | — |
 | `APPROVED` 🔵 | 0 | — |
 | `RESOLVED` ✅ | 170 | I-119 (formula-cache warning, 2026-12-04), I-120 (independent submission/approval dimensions, 2026-12-04), I-172 (theme-aware exports, 2026-12-04), I-121 (umbrella closed, 2026-12-04), I-116 (split header, 2026-10-21), I-176 (Documents pagination and tool row, 2026-12-04), I-175 (welcome `Open now` token base, 2026-12-02), I-174 (welcome phase hold after paint, 2026-12-01), I-173 (welcome load-phase minimum visibility, 2026-12-01), I-171 (remaining text/fill contrast, 2026-12-01), I-170 (surface text colours, 2026-11-30), I-169 (typography contract, 2026-11-30), I-168 (header text/fill root-cause fix, 2026-11-28), I-167 (crosshair contract, 2026-11-28), I-166 (theme rework, 2026-11-28), I-165 (welcome 1.2.0 two-column card, 2026-11-27), I-164 (welcome page adoption, 2026-11-26), I-163, I-162, I-161, I-160, I-159, I-158, I-157, I-156, I-155, I-154, I-153, I-152, I-151, I-150, I-149, I-148, I-147, I-146, I-145, I-144, I-143, I-142, I-141, I-140, I-139, I-138, I-137 (S-curve panel, 2026-11-23), I-136 (Issue Progress panel conformance, 2026-11-22), I-135 (sidebar toggle page layout, 2026-11-21), I-134 (matrix table outer border and corners, 2026-11-21), I-133 (universal tool gaps and single matrix border, 2026-11-21), I-132 (matrix tool row alignment, 2026-11-21), I-131 (fixed tooltip label column, 2026-11-21), I-130 (general hover-window value alignment, 2026-11-21), I-129 (KPI hover windows, 2026-11-21), I-128 (footer metadata moved into the status bar, 2026-11-21), I-127 (bottom status bar aligned with the UI spec, 2026-11-20), I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20), I-125 (shared table crosshair, 2026-11-20), I-124 (matrix fit and rounded container, 2026-11-20), I-123 (matrix full width and no inner scrollbars, 2026-11-20), I-122 (content body vertical scrolling, 2026-11-20), I-35 (left sidebar, owner-approved shell, 2026-11-20), I-117 (V-23 column scope, 2026-10-24), I-118 (V-19 calculated columns, 2026-10-24), I-71 (canonical text-action class — PPP migrated, 2026-10-21), I-94 (scope labelling, 2026-10-20), I-89, I-90, I-95, I-96 (closed 2026-10-17), I-101, I-102, I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19), I-114 (filter vocabulary + panel-local rule filter, 2026-10-20) and all other issues |
-| `ALIGNED` 🔗 | 1 | I-115 |
-| **Total** | **171** | I-01 … I-96, I-97 … I-176 + I-62a |
+| `ALIGNED` 🔗 | 8 | I-115, I-177 (static shell declarations, 2026-12-06), I-178 (negative SVG width, 2026-12-07), I-179 (KPI card width, 2026-12-08), I-180 (stale tests and manual evidence, 2026-12-08), I-181 (probe-exposed product defects, 2026-12-08), I-182 (E-02 / E-03 evidence, 2026-12-08), I-183 (record governance, 2026-12-09) |
+| **Total** | **178** | I-01 … I-96, I-97 … I-183 + I-62a |
 
 One issue is `ALIGNED`: **I-115** (shared floating-panel ordering) — now closed and carrying a matching
 workplan entry (`MDL/MDL-Dashboard-Workplan.md` §4.0.1 item 7) plus a normative clause in the shared spec
@@ -1068,6 +1224,13 @@ verification 2026-10-18**, and **I-115 and I-94 were closed on verification 2026
 | 34 | **I-171** | 🟠 High | Remaining text/fill pairs are too close to their backgrounds | RESOLVED ✅ — 2026-12-01 | spec rev 1.121, common C-10 | Done — theme text tokens, matched semantic pairs, verified control fills, and computed harness checks. |
 | 35 | **I-172** | 🟡 Medium | PNG/PDF export generators bypass the theme system, always render the old frozen navy/white design | RESOLVED ✅ — 2026-12-04 | spec §6 rev 1.121, §8.2 assertion 56 (written for the live chart only, not export) | Done — `exportTheme()` now drives S-curve, matrix and canvas export colors. See `U064` and `TL052`. |
 | 36 | **I-174** | 🟠 High | Welcome phase hold was reduced by work done before the next phase | RESOLVED ✅ — 2026-12-01 | common C-11; follow-up to I-173 | Done — `report(i)` paints the phase and waits the full `phaseMinMs` before it resolves. |
+| 37 | **I-177** | 🟠 High | Static shell declarations missing from the written HTML | ALIGNED 🔗 — 2026-12-06 | harness I007 | Done — hidden static declarations added in U065; Tier 1 and three full runs pass. |
+| 38 | **I-178** | 🟡 Medium | Negative SVG rectangle width reported on four panels | ALIGNED 🔗 — 2026-12-07 | — | Done — widths clamped; console probe and three full runs pass. |
+| 39 | **I-179** | 🟡 Medium | KPI card width mismatch | ALIGNED 🔗 — 2026-12-08 | spec rev 1.125; harness 1.74 | Done — 1560 / 1559 / 880 px grid; nine Tier 4h checks pass. |
+| 40 | **I-180** | 🟡 Medium | Stale tests and missing manual harness evidence | ALIGNED 🔗 — 2026-12-08 | test repairs; harness evidence | Done — pipeline 111 / 0, render 237 / 0, grid 45 / 0, harness 444 / 0. |
+| 41 | **I-181** | 🟡 Medium | Product defects exposed by evidence probes | ALIGNED 🔗 — 2026-12-08 | spec §8.2 assertions 20 / 29 / 34 / 41 | Done — U069, TL057, harness 466 / 0 / 2 / 41. |
+| 42 | **I-182** | 🟡 Medium | E-02 and E-03 evidence coverage | ALIGNED 🔗 — 2026-12-08 | audit findings E-02 / E-03 | Done — U070, TL058, render 253 / 0, harness 466 / 0. |
+| 43 | **I-183** | 🟡 Medium | Record-governance findings G-01 to G-07 | ALIGNED 🔗 — 2026-12-09 | audit findings G-01 … G-07 | Done — U071, TL059, record-audit 178 / 178, harness 466 / 0. |
 
 **Open:** I-119, I-120, I-121 · **Deferred:** I-35 · **Resolved:** all other 161, including **I-174 (welcome phase hold after paint, 2026-12-01)**, **I-173 (welcome load-phase minimum visibility, 2026-12-01)**, **I-171 (remaining text/fill contrast, 2026-12-01)**, **I-170 (surface text colours, 2026-11-30)**, **I-169 (typography contract, 2026-11-30)**, **I-164 (welcome page adoption, 2026-11-26)**, **I-163 (Validation Rules resize alignment, 2026-11-25)**, **I-162 (harness ground truth and L3 sweep, 2026-11-25)**, **I-161 (one zebra token, 2026-11-25)**, **I-160 (two-panel Validation redesign, 2026-11-25)**, **I-159 … I-151 (Overdue List conformance, 2026-11-25)**, **I-150 (chart column centers align with attached-table headers, 2026-11-25)**, **I-149 (one table-header design for every table type, 2026-11-24)**, **I-148 (attached-table CSV and Y-axis caption typography, 2026-11-24)**, **I-147 (attached-table gap, fit and themed header fill, 2026-11-24)**, **I-146 (general two-row chart head, 2026-11-24)**, **I-145 (time-bar fill aligned with the thumbs, 2026-11-23)**, **I-144 (MDL time bar aligned with the Sub reference, 2026-11-23)**, **I-143 … I-137 (Issue Progress S-curve panel, 2026-11-23)**, **I-136 (Issue Progress panel conformance, 2026-11-22)**, **I-135 (sidebar toggle page layout, 2026-11-21)**, **I-134 (matrix table outer border and corners, 2026-11-21)**, **I-133 (universal tool gaps and single matrix border, 2026-11-21)**, **I-132 (matrix tool row alignment, 2026-11-21)**, **I-131 (fixed tooltip label column, 2026-11-21)**, **I-130 (general hover-window value alignment, 2026-11-21)**, **I-129 (KPI hover windows, 2026-11-21)**, **I-128 (footer metadata moved into the status bar, 2026-11-21)**, **I-127 (bottom status bar aligned with the UI spec, 2026-11-20)**, **I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20)**, **I-125 (shared table crosshair, 2026-11-20)**, **I-124 (matrix fit and rounded container, 2026-11-20)**, **I-123 (matrix full width and no inner scrollbars, 2026-11-20)**, **I-122 (content body vertical scrolling, 2026-11-20)**, **I-117 and I-118 (V-23 and V-19 rule scope, 2026-10-24)**, **I-116 (split-header standardisation, closed 2026-10-21)**, I-89, I-90, I-95 and I-96 (closed 2026-10-17), I-101, I-102 + I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19) and **I-114 (filter vocabulary + panel-local rule filter, 2026-10-20)**.
 

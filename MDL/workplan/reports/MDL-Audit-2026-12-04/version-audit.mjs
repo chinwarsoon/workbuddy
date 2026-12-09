@@ -45,7 +45,7 @@ console.log(JSON.stringify({
   },
   spec: {
     root: first(specRoot, /^\|\s*Revision\s*\|\s*([\d.]+)/m),
-    bundled: first(specBundle, /^\|\s*Revision\s*\|\s*([\d.]+)/m)
+    bundled: first(specBundle, /Derived from revision[^\n]*\|\s*([\d.]+)/m)
   },
   harness: {
     harness: first(harness, /^\/\/\s*Revision\s+([\d.]+)/m),

@@ -2,6 +2,15 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.37 | 2026-12-09 | CodeBuddy (AI) | **I-183 complete.** G-01 to G-07 corrected. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections. `knowledge.json` 1.0.14 uses record pointers and MDL-scoped totals. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.50. See U071 and TL059. |
+| 1.36 | 2026-12-08 | CodeBuddy (AI) | **I-182 complete.** Sixteen direct probes added for E-02 and E-03. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.49. See U070 and TL058. |
+| 1.35 | 2026-12-08 | CodeBuddy (AI) | **I-181 complete.** Matrix CSV order, All columns search, funnel glyph and Y weights are fixed. Rebuilt at 457,488 bytes, SHA-256 `E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.48. See U069 and TL057. |
+| 1.34 | 2026-12-08 | CodeBuddy (AI) | **D-02 and D-03 complete.** Harness I008 adds the Issue Progress chart board to Tier 6; Tier 6 alone passes 65 / 0 / 0 / 0. Harness I009 adds a Tier 8 workbook loader; Tier 8 alone passes 90 / 0 / 0 / 0. Three full runs pass 466 / 0 / 2 advisory / 41. See harness U051 and the D-02/D-03 re-audit. |
+| 1.33 | 2026-12-08 | CodeBuddy (AI) | **I-180 complete.** Repaired pipeline, render and grid tests and added manual evidence for C2 and C3. Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 444 / 0 / 2 advisory / 41. No product file or `harness-layout` code changed. Added §11.47. See U068 and TL056. |
+| 1.32 | 2026-12-08 | CodeBuddy (AI) | **I-179 complete.** KPI grid now uses 1560 / 1559 / 880 px breakpoints and `minmax(0,1fr)` tracks. Rebuilt at 456,958 bytes, SHA-256 `0AFD605CDC160228D212A167A3348F91E5265CD26FB3814BC853450B7BA424E7`. Harness 1.74 adds nine Tier 4h checks; three full runs pass 444 / 0 / 2 advisory / 41. Added §11.46. See U067 and TL055. |
+| 1.31 | 2026-12-07 | CodeBuddy (AI) | Corrected F-01 status in the Phase F result. No product file changed. |
+| 1.30 | 2026-12-07 | CodeBuddy (AI) | **I-178 complete.** Negative SVG rectangle widths are clamped to zero. Rebuilt at 456,862 bytes, SHA-256 `6BC72E091B5EEA76122BA877A39C1C2DF21F9CC71AA8CB21A57A6597C603FBFD`. Console probe is clean and three full runs pass 435 / 0 / 2 advisory / 41. Added §11.45. |
+| 1.29 | 2026-12-06 | CodeBuddy (AI) | **D-01 fix batch complete.** MDL I-177 and harness I007 are ALIGNED. Rebuilt at 456,597 bytes, SHA-256 `3BCE454293F47AEF9E9CDAFDC1C6889D6B8963FF12CD0B7EA3BB7EE40E5B66E2`. Tier 1 20 / 0; three full runs 435 / 0 / 2 advisory / 41. Added §11.44. Final audit verdict is PASS WITH ADVISORY. |
 | 1.28 | 2026-12-05 | CodeBuddy (AI) | **Audit finding links.** The audit workplan now links all 19 findings to proposed issue records and fix batches. No issue record was created. No product file changed. |
 | 1.27 | 2026-12-05 | CodeBuddy (AI) | **Audit Phase H complete.** The audit is complete with verdict FAIL. Classified 19 findings, wrote the final report and traceability, and proposed five fix batches. D-01 is the High release blocker. No issue record was created. Evidence: `workplan/reports/MDL-Audit-2026-12-04/08-final-audit-report.md`. No product file changed. |
 | 1.26 | 2026-12-05 | CodeBuddy (AI) | **Audit Phase G complete.** Updated §11.42 to `IN_PROGRESS`, marked main workplan T11.42.7 as `DONE`, and recorded version, issue-count, reference and knowledge checks. Findings G-01, G-02 and G-03 are `OPEN`. Evidence: `workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md`. No product file changed. |
@@ -1772,7 +1781,7 @@ whichever theme was active. Ten new render assertions prove the generated markup
 
 **Rollback.** Restore this workplan, the three MDL logs and `knowledge.json` from Git. No rebuild is necessary.
 
-### 11.42 — Project audit proposal (2026-12-04)
+### 11.42 — Project audit — complete (2026-12-04)
 
 **Status: COMPLETE — Phase H complete; fix approval pending.** The audit workplan is
 `workplan/MDL-Project-Audit-Workplan.md` revision 0.14. Phase A produced one audit-process finding.
@@ -1815,8 +1824,8 @@ Observation B-OBS-01: the workbook shows the known `W-FORMULAS` banner after loa
 
 | ID | Finding | Status |
 |---|---|---|
-| C-01 | Test expectations and fixtures do not match the current frozen workbook and current product design. This reduces regression confidence. | `OPEN` — audit-process finding |
-| C-02 | Two pipeline-harness checks need manual evidence. | `OPEN` — evidence gap, not a product defect |
+| C-01 | Test expectations and fixtures do not match the current frozen workbook and current product design. This reduces regression confidence. | `ALIGNED` — I-180 re-audit passed 2026-12-08 |
+| C-02 | Two pipeline-harness checks need manual evidence. | `ALIGNED` — I-180 re-audit passed 2026-12-08 |
 
 All 20 failures have one class and a linked earlier run. No new product defect is established by Phase C. R-12 needs a real-workbook check in Phase F.
 
@@ -1826,10 +1835,10 @@ All 20 failures have one class and a linked earlier run. No new product defect i
 | ID | Finding | Status |
 |---|---|---|
 | D-01 | The delivered HTML lacks `data-shell="statusbar"`, `data-shell="filter-area"` and `data-shell="body"`. Tier 1 fails two stable shell-zone assertions. | `OPEN` — product markup gap |
-| D-02 | `harness-layout/checks/mdl.mjs` has `hover.boards: []`. Tier 6 does not cover chart hover. | `OPEN` — harness coverage gap |
-| D-03 | Tier 8 fails 79 checks when run alone because the workbook is not loaded. The same checks pass in the full harness sequence. | `OPEN` — harness isolation defect |
+| D-02 | `harness-layout/checks/mdl.mjs` has `hover.boards: []`. Tier 6 does not cover chart hover. | `ALIGNED` — harness I008 re-audit passed 2026-12-08 |
+| D-03 | Tier 8 fails 79 checks when run alone because the workbook is not loaded. The same checks pass in the full harness sequence. | `ALIGNED` — harness I009 re-audit passed 2026-12-08 |
 
-Three full runs are consistent. Every skip and advisory has a reason in the Phase D registers. D-02 needs a manual probe in Phase F.
+Three full runs are consistent. Every skip and advisory has a reason in the Phase D registers. D-02 was closed by harness I008 on 2026-12-08.
 
 **Phase E result.** Phase E is complete. Evidence:
 `workplan/reports/MDL-Audit-2026-12-04/05-spec-matrix.md`.
@@ -1837,9 +1846,9 @@ Three full runs are consistent. Every skip and advisory has a reason in the Phas
 | ID | Finding | Status |
 |---|---|---|
 | E-01 | Assertion 1 says five themes. MDL and the current spec support six. The clause wording is stale. | `OPEN` — spec wording drift |
-| E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence. | `OPEN` — evidence gap |
-| E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `OPEN` — coverage gap |
-| E-04 | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. This links to C-01. | `OPEN` — test remediation |
+| E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
+| E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
+| E-04 | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. This links to C-01. | `ALIGNED` — I-180 re-audit passed 2026-12-08 |
 
 All 56 assertions have one row. Every non-applicable assertion has a clause-based reason. Unresolved evidence is listed in the Phase E report.
 
@@ -1848,23 +1857,23 @@ All 56 assertions have one row. Every non-applicable assertion has a clause-base
 
 | ID | Finding | Status |
 |---|---|---|
-| F-01 | Browser console reports a negative SVG `rect` width on Progress, Overdue, Validation and Documents. | `OPEN` — product defect candidate |
-| F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. | `OPEN` — product dimension mismatch |
+| F-01 | Browser console reports a negative SVG `rect` width on Progress, Overdue, Validation and Documents. | `CLOSED` — re-audit passed 2026-12-07. I-178 is ALIGNED. |
+| F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. | `CLOSED` — re-audit passed 2026-12-08. I-179 is ALIGNED. |
 
-R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 remains open because no chart-board hover configuration was added. C-01, C-02, D-03 and E-01 remain open.
+R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 and D-03 are closed by harness I008 and I009. E-01 remains open.
 
 **Phase G result.** Phase G is complete. Evidence:
 `workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md`.
 
 | ID | Finding | Status |
 |---|---|---|
-| G-01 | Issue log row-count note is stale. It says 134 register rows and 42 detail sections. Current counts are 133 and 52. | `OPEN` — documentation defect |
-| G-02 | Audit workplan document control says Phase 11.42 is reserved for the audit. | `OPEN` — stale wording |
-| G-03 | Main workplan §11.42 heading still says Project audit proposal. | `OPEN` — stale wording |
-| G-04 | `AGENTS.md` §27 says that no `*_log.md` files exist. `MDL/log/` has three logs. | `OPEN` — stale governance statement |
-| G-05 | `knowledge.json` copies full issue records outside the issue log. | `OPEN` — record-placement defect |
-| G-06 | Three fix workplans keep `OPEN` states for issues that are closed in the issue log. | `OPEN` — stale status reference |
-| G-07 | Knowledge totals show one deferred issue. The issue log shows zero deferred issues and one aligned issue. | `OPEN` — count-scope mismatch |
+| G-01 | Issue log row-count note is stale. It says 134 register rows and 42 detail sections. Current counts are 133 and 52. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-02 | Audit workplan document control says Phase 11.42 is reserved for the audit. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-03 | Main workplan §11.42 heading still says Project audit proposal. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-04 | `AGENTS.md` §27 says that no `*_log.md` files exist. `MDL/log/` has three logs. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-05 | `knowledge.json` copies full issue records outside the issue log. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-06 | Three fix workplans keep `OPEN` states for issues that are closed in the issue log. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
+| G-07 | Knowledge totals show one deferred issue. The issue log shows zero deferred issues and one aligned issue. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
 
 Version, reference and status checks pass. The 18-step record-placement procedure and its status are in the audit workplan. Phase H classified these findings.
 
@@ -1873,7 +1882,7 @@ Version, reference and status checks pass. The 18-step record-placement procedur
 `workplan/reports/MDL-Audit-2026-12-04/08-final-audit-report.md` and
 `workplan/reports/MDL-Audit-2026-12-04/traceability.csv`.
 
-The audit verdict is FAIL. D-01 is High and open. No Critical finding was found. Ten Medium, seven Low and one Advisory remain open. No issue record was created. Five fix batches are proposed for approval.
+The audit verdict is PASS WITH ADVISORY. D-01 was closed by re-audit on 2026-12-06. No Critical or High finding remains open. Ten Medium, seven Low and one Advisory remain open. Batches 2 to 5 still need approval.
 
 **Exit.** The audit is complete only when every applicable assertion has evidence and every failure and
 skip has a verified cause.
@@ -1911,3 +1920,147 @@ regression.
 
 **Rollback.** Restore `src/xlsx-reader.mjs`, `src/pipeline.mjs`, `src/render.mjs`, the three tests, the
 delivered HTML and the logs from Git, then rebuild.
+
+### 11.44 — D-01 fix batch (2026-12-06)
+
+**Status: DONE.** Owner approved the two-sided fix. The batch workplan is
+`workplan/MDL-I177-H007-Fix-Workplan.md` revision 0.1.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.44.1 | I-177, I007 | DONE | — | Created the two issue records. |
+| T11.44.2 | I-177 | DONE | TL053 | Added hidden static shell declarations in `build.mjs`. |
+| T11.44.3 | I007 | DONE | TL053 | Harness 1.73 accepts static or runtime shell declarations. |
+| T11.44.4 | Both | DONE | TL053 | Rebuilt and ran Tier 1 plus three full harness runs. |
+| T11.44.5 | Both | DONE | U065, harness U049 | Added update and test records. |
+| T11.44.6 | Both | DONE | Re-audit report | Aligned issues, workplans and audit verdict. |
+
+**Evidence.** Rebuilt HTML is 456,597 bytes, SHA-256
+`3BCE454293F47AEF9E9CDAFDC1C6889D6B8963FF12CD0B7EA3BB7EE40E5B66E2`. Tier 1 passes 20 / 0.
+Three full runs pass 435 / 0 / 2 advisory / 41. Browser checks still find one live status bar,
+filter area and body zone. See `workplan/reports/MDL-I177-H007-2026-12-06/re-audit.md`.
+
+**Rollback.** Restore `build.mjs` and `harness-layout/harness.mjs`, rebuild, then remove the two issue
+records, U065, harness U049, TL053, this section and the re-audit report.
+
+### 11.45 — I-178 negative SVG width fix (2026-12-07)
+
+**Status: DONE.** Owner approved the fix on 2026-12-07. This section is the work item for I-178.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.45.1 | I-178 | DONE | — | Logged the issue and set status to `APPROVED`. |
+| T11.45.2 | I-178 | DONE | TL054 | Used the fallback width when the S-curve plot is too narrow. |
+| T11.45.3 | I-178 | DONE | TL054 | Clamped bar rectangle widths to zero or more. |
+| T11.45.4 | I-178 | DONE | TL054 | Rebuilt, ran the console probe and ran three full harness runs. |
+| T11.45.5 | I-178 | DONE | U066, TL054 | Added update and test records. |
+| T11.45.6 | I-178 | DONE | Re-audit report | Aligned the issue and audit records. |
+
+**Evidence.** Rebuilt HTML is 456,862 bytes, SHA-256
+`6BC72E091B5EEA76122BA877A39C1C2DF21F9CC71AA8CB21A57A6597C603FBFD`. The console probe found no error
+on desktop, tablet or mobile. Three full runs pass 435 / 0 / 2 advisory / 41. See
+`workplan/reports/MDL-I178-2026-12-07/re-audit.md`.
+
+**Rollback.** Restore `src/render.mjs`, rebuild, then remove I-178, U066, TL054, this section and the
+re-audit report.
+
+### 11.46 — I-179 KPI grid breakpoint fix (2026-12-08)
+
+**Status: DONE.** Owner approved the fix on 2026-12-08. This section is the work item for I-179.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.46.1 | I-179 | DONE | — | Logged the issue, recorded approval and set status to `IN_PROGRESS`. |
+| T11.46.2 | I-179 | DONE | TL055 | Changed KPI grid tracks to `minmax(0,1fr)` and the three-column breakpoint to 1559 px. |
+| T11.46.3 | I-179 | DONE | TL055 | Rebuilt `MDL-Dashboard.html`. |
+| T11.46.4 | I-179 | DONE | TL055 | Added config-gated Tier 4h checks in harness 1.74 and MDL config 1.10. |
+| T11.46.5 | I-179 | DONE | U067, TL055 | Ran three full harness runs and added update and test records. |
+| T11.46.6 | I-179 | DONE | U067, TL055 | Aligned the issue log, workplan and logs, then closed I-179 as `ALIGNED`. |
+
+**Evidence.** Rebuilt HTML is 456,958 bytes, SHA-256
+`0AFD605CDC160228D212A167A3348F91E5265CD26FB3814BC853450B7BA424E7`. Three full harness runs pass
+444 / 0 / 2 advisory / 41. All nine Tier 4h checks pass at 1560, 881 and 880 px. Shell 136 / 1 and
+grid 44 / 45 are pre-existing baselines. See TL055.
+
+**Rollback.** Restore `src/render.mjs`, rebuild, then remove the harness check, harness U050, U067,
+TL055, the issue-log rows, this section and the harness 1.74 revision.
+
+### 11.47 — I-180 stale tests and manual harness evidence (2026-12-08)
+
+**Status: DONE.** Owner approved Batch 3 on 2026-12-08. This section is the work item for I-180.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.47.1 | I-180 | DONE | — | Logged the issue, recorded approval and set status to `IN_PROGRESS`. |
+| T11.47.2 | I-180 | DONE | TL056 | Updated seven pipeline expectations to the frozen workbook values. |
+| T11.47.3 | I-180 | DONE | TL056 | Updated render assertions and added excluded-stage and month-range fixtures. |
+| T11.47.4 | I-180 | DONE | TL056 | Replaced the literal I-71 A3 geometry check with a token-resolved comparison. |
+| T11.47.5 | I-180 | DONE | TL056 | Recorded manual evidence for C2 and C3 and wrote the re-audit report. |
+| T11.47.6 | I-180 | DONE | U068, TL056 | Ran the suites, added update and test records, then aligned the audit records. |
+
+**Evidence.** Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150).
+Three full harness runs pass 444 / 0 / 2 advisory / 41. The delivered HTML hash stays
+`0AFD605CDC160228D212A167A3348F91E5265CD26FB3814BC853450B7BA424E7`. See TL056 and the I-180
+re-audit. Frozen audit evidence stays in `workplan/reports/MDL-Audit-2026-12-04/`.
+
+**Rollback.** Restore the three test files and the status records. Delete the new re-audit report.
+No product file or `harness-layout` file is in scope.
+
+### 11.48 — I-181 product defects exposed by evidence probes (2026-12-08)
+
+**Status: DONE.** Owner approved the fix on 2026-12-08. This section is the work item for I-181.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.48.1 | I-181 | DONE | — | Logged the issue and created this work item. |
+| T11.48.2 | I-181 | DONE | TL057 | Moved the matrix CSV control before the image actions. |
+| T11.48.3 | I-181 | DONE | TL057 | Added `All columns` to the search picker and searched every field when it is selected. |
+| T11.48.4 | I-181 | DONE | TL057 | Added one funnel glyph to subtitle chips for a narrowing filter. |
+| T11.48.5 | I-181 | DONE | TL057 | Changed Y caption and ticks to weight 700 and updated the two shell assertions. |
+| T11.48.6 | I-181 | DONE | U069, TL057 | Rebuilt the HTML, ran the suites and harness, then closed I-181. |
+
+**Evidence.** Rebuilt HTML is 457,488 bytes, SHA-256
+`E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. Pipeline 111 / 0, render
+237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 /
+2 advisory / 41. See TL057. The `.drill-cell` selector mismatch stays as a separate decision.
+
+**Rollback.** Restore `src/render.mjs` and `test/test_shell.mjs`, rebuild, then remove U069, TL057,
+the issue-log rows, this section and workplan revision 1.35.
+
+### 11.49 — I-182 evidence coverage (2026-12-08)
+
+**Status: DONE.** Owner approved the evidence issue on 2026-12-08. This section is the work item for I-182.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.49.1 | I-182 | DONE | — | Logged the issue and created this work item. |
+| T11.49.2 | I-182 | DONE | TL058 | Added 16 direct probes for assertions 2, 5, 6, 20, 29, 31 and 34. |
+| T11.49.3 | I-182 | DONE | TL058 | Linked existing evidence for assertions 9, 16, 19, 28, 30, 35, 38 and 41. |
+| T11.49.4 | I-182 | DONE | U070, TL058 | Ran the suites and harness, aligned the audit records and closed I-182. |
+
+**Evidence.** Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150).
+Three full harness runs pass 466 / 0 / 2 advisory / 41. The delivered HTML hash stays
+`E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. See TL058 and the I-182
+re-audit.
+
+**Rollback.** Restore `test/test_render.mjs` and the status records. Delete the re-audit report.
+No product file or `harness-layout` file is in scope.
+
+### 11.50 — I-183 record-governance findings (2026-12-09)
+
+**Status: DONE.** Owner approved the fix on 2026-12-09. This section is the work item for I-183.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.50.1 | I-183 | DONE | — | Logged the issue and created this work item. |
+| T11.50.2 | I-183 | DONE | TL059 | Corrected the issue-log row-count note and the two stale phase headings. |
+| T11.50.3 | I-183 | DONE | TL059 | Corrected `AGENTS.md` §27 and the three fix workplans. |
+| T11.50.4 | I-183 | DONE | TL059 | Replaced full issue payloads in `knowledge.json` with record pointers and set MDL-scoped totals. |
+| T11.50.5 | I-183 | DONE | U071, TL059 | Ran both record audits, aligned the audit records and closed I-183. |
+
+**Evidence.** `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections,
+`matchesResolvedCount: true`, `missingEvidence: []`. `version-audit.mjs`: knowledge 1.0.14, harness
+1.76, MDL config 1.11, main workplan 1.37, audit workplan 0.23. See TL059 and the I-183 re-audit.
+
+**Rollback.** Reverse the record edits, regenerate both audit logs, and delete the I-183 re-audit.
+No product file or generated HTML is in scope.

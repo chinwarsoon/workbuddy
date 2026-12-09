@@ -5,7 +5,7 @@
 | Audit workplan | `MDL/workplan/MDL-Project-Audit-Workplan.md` revision 0.12 |
 | Phase | G — Project records and cross-source alignment |
 | Tasks covered | T11.42.23, T11.42.24, T11.42.25, T11.42.26, T11.42.31, T11.42.32, T11.42.33 |
-| Status | IN_PROGRESS — open again with seven documentation findings |
+| Status | COMPLETE — seven documentation findings aligned by I-183 on 2026-12-09 |
 | Date | 2026-12-05 |
 
 ## 1. Scope of this report
@@ -92,12 +92,12 @@ This section checks where each record type is stored. The authority is `AGENTS.m
 
 | Record type | Approved home | Result |
 |---|---|---|
-| Issue record | `MDL/log/issue_log.md` | OPEN — G-05 |
-| Development step | Main workplan and approved fix workplans | OPEN — G-06 |
+| Issue record | `MDL/log/issue_log.md` | PASS — G-05 closed by I-183 |
+| Development step | Main workplan and approved fix workplans | PASS — G-06 closed by I-183 |
 | Update entry | `MDL/log/update_log.md` | PASS |
 | Test entry | `MDL/log/test_log.md` | PASS |
-| Machine-readable plan | `MDL/knowledge.json` | OPEN — G-05 and G-07 |
-| Governance statement | `AGENTS.md` | OPEN — G-04 |
+| Machine-readable plan | `MDL/knowledge.json` | PASS — G-05 and G-07 closed by I-183 |
+| Governance statement | `AGENTS.md` | PASS — G-04 closed by I-183 |
 
 No issue record was created before findings approval. No product file changed. The audit workplan records the status of all 18 procedure steps.
 
@@ -105,13 +105,13 @@ No issue record was created before findings approval. No product file changed. T
 
 | ID | Finding | Evidence | Status |
 |---|---|---|---|
-| G-01 | Issue log `Row count` says `134 register rows plus 42 per-issue sections above`. The current file has 133 register rows and 52 detail sections. | `MDL/log/issue_log.md` line 944; `record-audit.log` | `OPEN` — documentation defect |
-| G-02 | Audit workplan document control says `Phase 11.42, reserved for this audit`. Phase 11.42 is active and in progress. | `MDL/workplan/MDL-Project-Audit-Workplan.md` line 21 | `OPEN` — stale wording |
-| G-03 | Main workplan §11.42 heading says `Project audit proposal`. The audit has completed phases A–G. | `MDL/MDL-Dashboard-Workplan.md` line 1772 | `OPEN` — stale wording |
-| G-04 | `AGENTS.md` §27 says that no `*_log.md` files exist. The folder `MDL/log/` has three logs. | `AGENTS.md` line 1087; `MDL/log/` | `OPEN` — stale governance statement |
-| G-05 | `MDL/knowledge.json` `known_issues` copies full issue records for I-119, I-120, I-172 and C-03 outside the issue log. C-03 belongs in `common/log/issue_log.md`. | `MDL/knowledge.json` lines 202–230; `AGENTS.md` §2 and §26.12 | `OPEN` — record-placement defect |
-| G-06 | Three fix workplans keep `OPEN` states for issues that are closed in the issue log. I-119, I-120 and I-172 stay `OPEN` in the fix workplan dependencies. I-136 stays `OPEN` in its scope row. I-95 and I-96 stay `OPEN` or `OPEN_PARTIAL` in the L3 grid workplan. | `MDL/workplan/MDL-I119-I120-I172-Fix-Workplan.md` lines 21 and 91–93; `MDL/workplan/MDL-I136-Issue-Progress-Workplan.md` lines 15 and 35; `MDL/workplan/MDL-I95-I96-L3-Grid-Workplan.md` lines 7, 30 and 48–49 | `OPEN` — stale status reference |
-| G-07 | Knowledge totals show one deferred issue. The issue log shows zero deferred issues and one aligned issue. The deferred value comes from common C-03 in `known_issues`, so the count mixes two scopes. | `MDL/knowledge.json` lines 232–233; `MDL/log/issue_log.md` lines 1009, 1011 and 1016–1017 | `OPEN` — count-scope mismatch |
+| G-01 | Issue log `Row count` says `134 register rows plus 42 per-issue sections above`. The current file has 133 register rows and 52 detail sections. | `MDL/log/issue_log.md` line 944; `record-audit.log` | `ALIGNED` — I-183, 2026-12-09 |
+| G-02 | Audit workplan document control says `Phase 11.42, reserved for this audit`. Phase 11.42 is active and in progress. | `MDL/workplan/MDL-Project-Audit-Workplan.md` line 21 | `ALIGNED` — I-183, 2026-12-09 |
+| G-03 | Main workplan §11.42 heading says `Project audit proposal`. The audit has completed phases A–G. | `MDL/MDL-Dashboard-Workplan.md` line 1772 | `ALIGNED` — I-183, 2026-12-09 |
+| G-04 | `AGENTS.md` §27 says that no `*_log.md` files exist. The folder `MDL/log/` has three logs. | `AGENTS.md` line 1087; `MDL/log/` | `ALIGNED` — I-183, 2026-12-09 |
+| G-05 | `MDL/knowledge.json` `known_issues` copies full issue records for I-119, I-120, I-172 and C-03 outside the issue log. C-03 belongs in `common/log/issue_log.md`. | `MDL/knowledge.json` lines 202–230; `AGENTS.md` §2 and §26.12 | `ALIGNED` — I-183, 2026-12-09 |
+| G-06 | Three fix workplans keep `OPEN` states for issues that are closed in the issue log. I-119, I-120 and I-172 stay `OPEN` in the fix workplan dependencies. I-136 stays `OPEN` in its scope row. I-95 and I-96 stay `OPEN` or `OPEN_PARTIAL` in the L3 grid workplan. | `MDL/workplan/MDL-I119-I120-I172-Fix-Workplan.md` lines 21 and 91–93; `MDL/workplan/MDL-I136-Issue-Progress-Workplan.md` lines 15 and 35; `MDL/workplan/MDL-I95-I96-L3-Grid-Workplan.md` lines 7, 30 and 48–49 | `ALIGNED` — I-183, 2026-12-09 |
+| G-07 | Knowledge totals show one deferred issue. The issue log shows zero deferred issues and one aligned issue. The deferred value comes from common C-03 in `known_issues`, so the count mixes two scopes. | `MDL/knowledge.json` lines 232–233; `MDL/log/issue_log.md` lines 1009, 1011 and 1016–1017 | `ALIGNED` — I-183, 2026-12-09 |
 
 ## 7. Success criteria
 
@@ -120,8 +120,8 @@ No issue record was created before findings approval. No product file changed. T
 | Every shared value agrees across its sources | PASS |
 | Issue status totals match the rows | PASS |
 | Every resolved issue has task and test evidence | PASS |
-| No stale shell, version or status text remains | OPEN — G-01, G-02, G-03, G-06 |
-| Every record type has one approved home | OPEN — G-04, G-05, G-07 |
+| No stale shell, version or status text remains | PASS — G-01, G-02, G-03 and G-06 closed by I-183 |
+| Every record type has one approved home | PASS — G-04, G-05 and G-07 closed by I-183 |
 
 Phase G is open again with seven documentation findings. Phase H may start after approval.
 

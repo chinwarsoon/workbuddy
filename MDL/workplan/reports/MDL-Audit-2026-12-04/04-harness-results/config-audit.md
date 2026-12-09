@@ -25,7 +25,7 @@
 | `contentScroll` | PASS | Content and body zone selectors are declared. |
 | `boardTable` | PASS | S-curve board table checks are enabled. |
 | `tableCrosshair` | PASS | Crosshair checks are enabled for all five pages. |
-| `hover` | GAP | `boards` is empty. Tier 6 chart hover coverage is not configured. |
+| `hover` | PASS | The Issue Progress chart board is configured. Tier 6 hover coverage is verified. |
 | `welcome` | PASS | Auto mode, load check and extra file are configured. |
 | `themes` | PASS | Six-theme Tier 8 is enabled. |
 | `typography` | PASS | Assertion 55 is enabled. |
@@ -35,8 +35,8 @@
 
 | ID | Gap | Evidence | Effect |
 |---|---|---|---|
-| D-02 | `hover.boards` is empty. | `harness-layout/checks/mdl.mjs` lines 138–143. Tier 6 has no chart-board list. | Chart hover behavior is not covered by the configured harness. Phase F must use an independent probe. |
-| D-03 | Tier 8 fails when run alone. | `04-harness-results/tier-8.log` has 79 failures. `full-1.log` shows the same Tier 8 checks pass after the workbook loads. | The separate tier command does not load the workbook before theme checks. This is a harness isolation defect. |
+| D-02 | `hover.boards` is empty. | `harness-layout/checks/mdl.mjs` lines 150–155. Tier 6 had no chart-board list. | Closed by harness I008 on 2026-12-08. The Issue Progress chart board is configured; Tier 6 alone passes 65 / 0 / 0 / 0. |
+| D-03 | Tier 8 fails when run alone. | `04-harness-results/tier-8.log` had 79 failures. `full-1.log` showed the same checks pass after the workbook loads. | Closed by harness I009 on 2026-12-08. `ensureLoadedForTier8` loads the workbook; Tier 8 alone passes 90 / 0 / 0 / 0. |
 
 ## Conclusion
 

@@ -101,8 +101,8 @@ Assertion 19 is partial. Its Breakdown clause is not applicable. The generic 14p
 | ID | Finding | Status |
 |---|---|---|
 | E-01 | Assertion 1 says five themes. The delivered MDL and the current spec revision support six themes. The clause wording is stale. | `OPEN` — spec wording drift |
-| E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence in the available sources. | `OPEN` — evidence gap |
-| E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `OPEN` — coverage gap |
+| E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence in the available sources. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
+| E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
 | E-04 | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. This is linked to C-01. | `OPEN` — test remediation, linked to C-01 |
 
 ## 5. Unresolved evidence required before Phase H

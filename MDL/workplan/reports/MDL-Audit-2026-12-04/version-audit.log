@@ -23,22 +23,22 @@
     ]
   },
   "knowledge": {
-    "version": "1.0.13",
+    "version": "1.0.14",
     "metadataVersion": "1.9",
     "metadataDate": "2026-12-04",
     "totalResolved": 170
   },
   "spec": {
     "root": null,
-    "bundled": null
+    "bundled": "1.125"
   },
   "harness": {
-    "harness": "1.72",
-    "mdlConfig": "1.9"
+    "harness": "1.76",
+    "mdlConfig": "1.11"
   },
   "records": {
-    "mainWorkplan": "1.25",
-    "auditWorkplan": "0.8",
+    "mainWorkplan": "1.37",
+    "auditWorkplan": "0.24",
     "issueLog": null,
     "testLog": null,
     "updateLog": null

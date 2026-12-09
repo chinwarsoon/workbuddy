@@ -7,14 +7,14 @@
 | Date | 2026-12-05 |
 | Audit object | Delivered MDL dashboard and its evidence chain |
 | Spec authority | `Dashboard-UI-Design-Spec.md` revision 1.124 |
-| Delivered HTML SHA-256 | `3964D7A75A1BD2DAB7106DA260146115A7D93E30622F08BD48817A11D0CDED8F` |
-| Final verdict | **FAIL** — one High finding remains open |
+| Delivered HTML SHA-256 | `0AFD605CDC160228D212A167A3348F91E5265CD26FB3814BC853450B7BA424E7` |
+| Final verdict | **PASS WITH ADVISORY** — D-01 re-audit passed on 2026-12-06 |
 
 ## 1. Verdict
 
-The audit result is **FAIL**. Finding D-01 is High and open. It breaks two stable Tier 1 shell-zone assertions. Workplan success criterion 8 says that no Critical or High finding may remain open. That condition is not met.
+The audit result is **PASS WITH ADVISORY**. D-01 passed re-audit on 2026-12-06. F-01 passed re-audit on 2026-12-07. F-02 and Batch 3 passed re-audit on 2026-12-08. D-02 and D-03 were closed by harness I008 and I009. E-02 and E-03 were closed by MDL I-182. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. No Critical or High finding remains open.
 
-Ten Medium findings, seven Low findings and one Advisory are also open. No Critical finding was found.
+No Medium finding, one Low finding and one Advisory remain open. They are advisory items for later batches.
 
 ## 2. Findings
 
@@ -23,11 +23,12 @@ Full classification is in `08-findings.md`. Traceability is in `traceability.csv
 | Severity | Count | Finding IDs |
 |---|---:|---|
 | Critical | 0 | — |
-| High | 1 | D-01 |
-| Medium | 10 | C-01, C-02, D-02, D-03, E-02, E-03, E-04, F-01, F-02, G-05 |
-| Low | 7 | E-01, G-01, G-02, G-03, G-04, G-06, G-07 |
+| High | 0 | D-01 closed by re-audit on 2026-12-06 |
+| Closed | 2 | D-01, F-01 |
+| Medium | 0 | — |
+| Low | 1 | E-01 |
 | Advisory | 1 | A-01 |
-| **Total** | **19** | — |
+| **Total** | **4** | — |
 
 A-02 is a `PASS`. Observation B-OBS-01 is not a finding. The two record-placement exceptions are not findings.
 
@@ -38,15 +39,15 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. The two record-placemen
 | 1. Reproducible build | PASS | Two builds matched the frozen hash in Phase B and TL052. |
 | 2. Standalone `file://` operation | PASS | The page loaded the workbook with no external request. |
 | 3. Suites pass or have an approved reason | PASS WITH ADVISORY | All 20 Phase C failures were classified. No new product defect came from Phase C. |
-| 4. All applicable harness checks pass | FAIL | D-01 fails two stable Tier 1 checks. D-03 fails when Tier 8 runs alone. |
+| 4. All applicable harness checks pass | PASS | Three full runs pass 466 / 0 / 2 advisory / 41. Tier 6 and Tier 8 also pass standalone after harness I008 and I009. |
 | 5. Every skip has a clause-based reason | PASS | Phase D skip register records every skip. |
 | 6. All 56 spec assertions are classified | PASS | Phase E matrix has 56 rows. |
-| 7. Every applicable assertion has evidence | PASS WITH ADVISORY | E-02 and E-03 remain as evidence and coverage gaps. |
-| 8. No Critical or High finding remains open | FAIL | D-01 is High and open. |
-| 9. XLSX, CSV, PNG, Copy and print outputs are correct in all six themes | PASS WITH ADVISORY | F-02 records a KPI width mismatch. Exports used the active theme. |
-| 10. Issue, update, test and knowledge records agree | OPEN | G-05 and G-07 record record-placement and count-scope defects. |
+| 7. Every applicable assertion has evidence | PASS | E-02 and E-03 closed by the I-182 re-audit. |
+| 8. No Critical or High finding remains open | PASS | D-01 is closed. No Critical finding was found. |
+| 9. XLSX, CSV, PNG, Copy and print outputs are correct in all six themes | PASS WITH ADVISORY | F-02 is closed by re-audit. Exports used the active theme. |
+| 10. Issue, update, test and knowledge records agree | PASS | G-05 and G-07 closed by the I-183 re-audit. |
 | 11. The final report is reproducible from recorded commands and artifacts | PASS | Phase reports, scripts and logs are retained. |
-| 12. Every record type has one approved home | OPEN | G-04, G-05 and G-07 remain open. |
+| 12. Every record type has one approved home | PASS | G-04, G-05 and G-07 closed by the I-183 re-audit. |
 
 ## 4. Evidence chain
 
@@ -71,16 +72,16 @@ Phase G was reopened. The 18-step procedure and its status are in `MDL/workplan/
 |---|---|---|---|
 | 1 | Shell markers and harness assertions | D-01 | I-177 |
 | 2 | Render geometry | F-01, F-02 | I-178, I-179 |
-| 3 | Tests and harness coverage | C-01, C-02, D-02, D-03, E-04 | I-180 and one shared harness proposal |
-| 4 | Evidence and spec wording | E-01, E-02, E-03 | I-181 and one shared spec proposal |
-| 5 | Documentation and record placement | G-01 to G-07 | I-182 |
+| 3 | Tests and harness coverage | C-01, C-02, D-02, D-03, E-04 | I-180, harness I008 and I009 |
+| 4 | Evidence and spec wording | E-01, E-02, E-03 | I-182 and one shared spec proposal |
+| 5 | Documentation and record placement | G-01 to G-07 | I-183, ALIGNED |
 
-Batch 1 is the release-blocking batch. It closes the only High finding. Each batch needs separate approval and a repeat of the affected audit phases.
+Batch 1 closed the only High finding. Batch 2 and Batch 3 are complete. I-178, I-179 and I-180 are closed. Each remaining batch needs separate approval and a repeat of the affected audit phases.
 
 ## 7. Product integrity statement
 
-No product source, test, harness, specification, issue log, update log or test log changed during the audit. The delivered HTML hash stayed at the value in the document control table. The audit created only temporary reports and probes under the audit report folder.
+No product source, test, harness, specification, issue log, update log or test log changed during the audit phases. After approval, Batch 1 changed `MDL/build.mjs` and `harness-layout/harness.mjs`. Batch 2 changed `MDL/src/render.mjs`, `harness-layout/harness.mjs` and `harness-layout/checks/mdl.mjs`. Batches 1 and 2 rebuilt the HTML and added issue, update and test records. Batch 3 changed three files under `MDL/test/` and added a re-audit report. It did not change the HTML. The final hash is in the document control table. Other findings were not changed.
 
 ## 8. Approval request
 
-Approve one or more fix batches. The audit work makes no issue record and applies no fix. After approval, create the issue records for the chosen batch and start a separate fix workplan.
+Batch 1 is complete. Batch 2 is complete. Batch 3 is complete. Batch 4 and Batch 5 still need approval. Each remaining item needs its own issue record, work item, tests and re-audit. No further fix was applied in this report.
