@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.6 | 2026-12-08 | CodeBuddy (AI) | Harness I001 — the bundled spec is a layout-only extract. The root spec stays the authority. |
 | 1.1 | 2026-10-24 | Codex | Documented the generic shell geometry checks. |
 | 1.2 | 2026-10-30 | opencode (AI) | Added the `samples/` review sample, its measurements and spec conflicts, and the `_shellreview` config. |
 | 1.3 | 2026-10-30 | opencode (AI) | Tier 3 can take a per-dashboard `groundTruth` adapter for a model shape that differs from MDL (used by PPP); the default path is unchanged. |
@@ -22,7 +23,7 @@ npx playwright install chromium
 # Run all tiers against all dashboards (auto-discovered from checks/)
 node harness.mjs
 
-# Point at a specific design spec (default: bundled spec/Dashboard-UI-Design-Spec.md; override with --spec)
+# Point at a specific design spec (default: root spec, else bundled layout-only extract; override with --spec)
 node harness.mjs --spec path/to/your-spec.md
 
 # MDL only, Tier 1 (structural, no browser)

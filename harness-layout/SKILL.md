@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.45 | 2026-12-08 | CodeBuddy (AI) | Harness I001 — the bundled spec is now a layout-only extract derived from root rev 1.125. Byte-identical sync is retired. |
 | 1.41 | 2026-11-28 | CodeBuddy (AI) | `harness.mjs` rev 1.51 — crosshair probe closure: computed `color()` alpha, computed 2px inset order, row-head scope limited to the active row, and pinned strong-tier check. Validated on MDL: 366 passed / 2 failed (Tier 1 baseline) / 2 advisory / 31 skipped. |
 | 1.42 | 2026-11-30 | AWS Quick (AI) | Spec re-synced to rev 1.117 — typography rewritten as a 13-role contract (size, weight, case, alignment, text-colour AND background-pairing per role); new §10a/§10b; font-scale Settings control added (`fontScale`, `tick` role exempt); §8.2 assertion 55; Appendix A.2 item 19 updated. Bundled copy byte-identical with the root copy (SHA256 `184189228313D951B8A4AF5155E8337360C7CAD076D3A3F0C593DAC5D3989462`, 353,548 bytes). Not yet implemented in `render.mjs` — this is a spec-only draft pending owner approval and a code pass. |
 | 1.43 | 2026-11-30 | AWS Quick (AI) | Spec re-synced to rev 1.118 — role table corrected after checking every text-colour/background pairing against all six live themes: `display`/`help-heading`/`section-heading`/`card-title`/`control`'s surface-text option moved from `--navy` (fails 1.00-1.14:1 in dark/ocean/presentation, where `--navy` means the chrome fill, not a dark accent) to `--accent` (verified 4.89-10.42:1 in all six themes); `meta` corrected from a failing `--on-fill`-on-`--chrome-bg` drafting error (fails in every theme) to the already-correct `--chrome-fg`. Mirrors a real, already-shipping bug confirmed in `render.mjs` (`h2`, `h3`, `.help-modal h3`, `.kpi .v`, `.tf-btn`, `.btn-secondary`) — not yet fixed in code, logged separately after the spec and sample are both reviewed. Bundled copy byte-identical with the root copy (SHA256 `DFD64047EC9FE28E32D0B3AEE50E64113F5810FAB925F942DEDC5E3C9879E3C1`, 355,218 bytes). || 1.44 | 2026-11-30 | AWS Quick (AI) | Spec re-synced to rev 1.119 — crosshair text-colour gap closed: requirement 2's header/sticky-axis rule and requirement 3's intersection rule never stated the TEXT colour of a highlighted header (only background/outline/weight/edge); verified `--thead-fg` stays >= 4.5:1 against the tinted `--crosshair-medium`/`-strong` background in every theme (7.78-16.65:1, checked against `--thead-bg`, the base the tint layers over); both rules now explicitly keep `--thead-fg`, prohibiting a switch to `--on-fill`/`--text`. No CSS change needed — `render.mjs` never set `color` on these classes, so the implementation was already correct; only the spec's silence is fixed. Bundled copy byte-identical with the root copy (SHA256 `5F8E40929AB865A7EF3CA435A2E62FD9D72E2D3E626B43B3D7183F40599C3808`, 357,540 bytes). |
@@ -50,7 +51,7 @@
 
 **Location**: `harness-layout/` (this folder; self-contained — copy it to any project)
 **Purpose**: Universal, **spec-driven** layout evaluation harness — reusable for any future project.
-**Spec reference**: the design spec is resolved at run time via `--spec`, defaulting to the bundled `spec/Dashboard-UI-Design-Spec.md` copy. Generic shell checks follow Dashboard UI Design Spec §3.1. Dashboard-specific data and pipeline checks belong in each dashboard check module or project test suite.
+**Spec reference**: the design spec is resolved at run time via `--spec`, defaulting to the repo-root spec, then to the bundled layout-only `spec/Dashboard-UI-Design-Spec.md` extract. The root spec is the authority. Generic shell checks follow §3.1. Dashboard-specific data and pipeline checks belong in each dashboard check module or project test suite.
 
 ---
 
@@ -78,7 +79,7 @@ harness-layout/
 ├── harness.mjs          ← main runner (all tiers; auto-discovers dashboards from checks/)
 ├── package.json         ← Playwright only
 ├── SKILL.md             ← this file
-├── spec/                ← bundled design-spec copy (self-contained default; override with --spec)
+├── spec/                ← bundled layout-only extract (self-contained fallback; override with --spec)
 └── checks/
     ├── mdl.mjs          ← MDL dashboard config (Tier 3 fully supported)
     ├── ppp.mjs          ← PPP dashboard config (Tier 3 limited — I-76)
@@ -386,7 +387,7 @@ export default {
 2. (Obsolete) The `DASHBOARDS` array is gone; dashboards are read from `checks/` at run time.
 3. If the dashboard has a modular `src/` pipeline, set all four path fields.
 4. If the dashboard is monolithic, set `pipelinePath: null` and log a workplan issue for modularisation.
-5. Point at your design spec with `--spec <path>` (defaults to the bundled `spec/Dashboard-UI-Design-Spec.md` copy). The encoded checks correspond to the Dashboard UI Design Spec; adapt the ruleset in `harness.mjs` for a different spec.
+5. Point at your design spec with `--spec <path>` (defaults to the repo-root spec, then to the bundled layout-only extract). The encoded checks correspond to the Dashboard UI Design Spec; adapt the ruleset in `harness.mjs` for a different spec.
 
 ---
 

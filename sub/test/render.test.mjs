@@ -1484,11 +1484,12 @@ test('I153 — C4 Scatter shows one point swatch beside the document number', ()
   const css = fs.readFileSync(path.join(root, 'engine/dashboard.css'), 'utf8');
   assert.match(css, /\.c4-tip-head\{display:flex;align-items:center;gap:6px\}/, 'the header rule exists');
   const repoRoot = path.dirname(root);
-  for (const rel of ['Dashboard-UI-Design-Spec.md', 'harness-layout/spec/Dashboard-UI-Design-Spec.md']) {
-    const spec = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
-    assert.match(spec, /1\.96/, `${rel} carries rev 1.96`);
-    assert.match(spec, /One-datum swatch placement/, `${rel} carries the single-swatch rule`);
-  }
+  const rootSpec = fs.readFileSync(path.join(repoRoot, 'Dashboard-UI-Design-Spec.md'), 'utf8');
+  const bundleSpec = fs.readFileSync(path.join(repoRoot, 'harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8');
+  assert.match(rootSpec, /1\.96/, 'the root spec carries rev 1.96');
+  assert.match(rootSpec, /One-datum swatch placement/, 'the root spec carries the single-swatch rule');
+  assert.match(bundleSpec, /One-datum swatch placement/, 'the layout extract carries the single-swatch rule');
+  assert.match(bundleSpec, /layout-only extract/, 'the bundled spec is a layout-only extract');
 
   let html = '';
   const node = { set innerHTML(value) { html = value; }, get innerHTML() { return html; } };
@@ -2100,7 +2101,7 @@ test('§4 rev 1.93 / I149 — Submittals chips: filter states T01–T10', () => 
   const built = fs.readFileSync(path.join(root, 'TWRP C3B2 - Document Submittal Dashboard.html'), 'utf8');
   assert.match(built, /--pchip-blue-bg:[^;]+;/, 'the built standalone carries the shared chip tokens');
   assert.match(fs.readFileSync(path.join(root, '../Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.93 \|/, 'the root spec copy carries rev 1.93');
-  assert.match(fs.readFileSync(path.join(root, '../harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.93 \|/, 'the harness spec copy carries rev 1.93');
+  assert.match(fs.readFileSync(path.join(root, '../harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8'), /layout-only extract/, 'the harness spec is a layout-only extract');
 });
 
 test('§4.4 rev 1.94 / I150 — drill column is omitted when no row is expandable', () => {
@@ -2131,7 +2132,7 @@ test('§4.4 rev 1.94 / I150 — drill column is omitted when no row is expandabl
   assert.match(html, /<tr class="expandable"/, 'and keeps its expandable rows');
 
   assert.match(fs.readFileSync(path.join(root, '../Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.94 \|/, 'the root spec carries rev 1.94');
-  assert.match(fs.readFileSync(path.join(root, '../harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8'), /\| 1\.94 \|/, 'the harness spec carries rev 1.94');
+  assert.match(fs.readFileSync(path.join(root, '../harness-layout/spec/Dashboard-UI-Design-Spec.md'), 'utf8'), /layout-only extract/, 'the harness spec is a layout-only extract');
 });
 
 test('§4 rev 1.88 / I145 — XLSX writer produces one worksheet per table', async () => {

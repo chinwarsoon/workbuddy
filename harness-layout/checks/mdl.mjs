@@ -1,3 +1,5 @@
+// Revision 1.11 | 2026-12-08 | CodeBuddy (AI) | MDL I008 / D-02 — add the Issue Progress chart board to the Tier 6 hover config.
+// Revision 1.10 | 2026-12-08 | CodeBuddy (AI) | Spec rev 1.125 / MDL I-179 — add kpiGrid config so harness 1.74 Tier 4h checks the 6 / 3 / 2 breakpoints and 210 px card minimum.
 // Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | MDL Documents — add layoutPages plus pagination and toolRow config so harness 1.71 checks all three paginated tables and their tool rows.
 // Revision 1.8 | 2026-12-02 | CodeBuddy (AI) | Spec rev 1.123 — settingsLayout block enables assertion 27 for the MDL Settings select.
 // Revision 1.7 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 — enable harness assertion 56 for computed text contrast on real selectors in all six themes.
@@ -36,6 +38,17 @@ export default {
     totalPlanned:  '.kpi:nth-child(1) .v',
     submitted:     '.kpi:nth-child(2) .v',
     overdueFirst:  '[data-kpi="overdueFirst"] .v',
+  },
+
+  // Tier 4h — §5 rev 1.125 KPI grid breakpoints and card minimum.
+  kpiGrid: {
+    selector: '.kpis',
+    minWidth: 210,
+    columns: [
+      { width: 1560, expected: 6 },
+      { width: 881, expected: 3 },
+      { width: 880, expected: 2 },
+    ],
   },
 
   // Tier 3 — filter trigger button selector (opens the Discipline filter panel)
@@ -135,10 +148,12 @@ export default {
     chartLinkedClass: 'curve-c1-table',
   },
 
-  // Tier 6 — spec §4.6: KPI cards carry one shared hover window.
+  // Tier 6 — spec §4.6: chart boards and KPI cards carry bound hover windows.
   hover: {
     ariaHidden: true,
-    boards: [],
+    boards: [
+      { name: 'Issue Progress chart', selector: '.curve-card .curve-c1-plot', snap: true, cursor: 'crosshair' },
+    ],
     kpi: { name: 'KPI card', selector: '.kpi-card', snap: false, cursor: 'help' },
   },
 

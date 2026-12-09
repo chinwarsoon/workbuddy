@@ -1,3 +1,7 @@
+// Revision 1.76 | 2026-12-08 | CodeBuddy (AI) | Harness I001 — the bundled spec is a layout-only extract. The root spec stays the authority and byte-identical sync is retired.
+// Revision 1.75 | 2026-12-08 | CodeBuddy (AI) | Harness I009 / D-03 — Tier 8 loads the workbook when run alone and skips with an explicit reason when no workbook is available.
+// Revision 1.74 | 2026-12-08 | CodeBuddy (AI) | MDL I-179 — Tier 4h adds a config-gated KPI grid breakpoint and 210 px card width check under spec rev 1.125.
+// Revision 1.73 | 2026-12-06 | CodeBuddy (AI) | Harness I007 — Tier 1 shell-zone checks accept a static attribute or a runtime assignment. This removes the false D-01 failure where MDL creates three zones at runtime.
 // Revision 1.72 | 2026-12-04 | CodeBuddy (AI) | PPP I-153/I-155 — the font-family audit rejects --font-mono; C1 chart visuals run on All, bar-value and hover probes run on the 6M preset with real pointer coordinates and up to five retries. Three consecutive PPP runs pass both C1 checks.
 // Revision 1.71 | 2026-12-04 | CodeBuddy (AI) | MDL Document Detail Table — Tier 4 adds config-gated §4.3 pagination checks (200 rows, full count, no windowing) and §4 tool-row placement checks (inside card, below title, filters left / actions right).
 // Revision 1.71 | 2026-12-04 | Codex | UI spec §6 — gate the Settings font-scale assertions on `typography.fontScale`; role tokens, scaled body/control/chip sizes, fixed ticks and SVG stack checks still run when a dashboard does not require a font-scale control.
@@ -101,9 +105,9 @@
 // requirements are removed. The 36 / 48 / 22 px bar heights and the 260 px sidebar width are removed
 // too, because the spec fixes no such values. The checks now assert stack order, containment and a
 // 140-320 px sidebar band (§3.2).
-// Revision 1.8 | 2026-10-24 | CodeBuddy (AI) | The design spec is now resolved from the repository
-// root first and from the bundled spec/ copy second, so the root copy is the authority and the
-// harness still runs on its own. The two copies are byte-identical.
+// Revision 1.8 | 2026-10-24 | CodeBuddy (AI) | The design spec is resolved from the repository root
+// first and from the bundled spec/ copy second, so the root copy is the authority and the harness
+// still runs on its own. Since revision 1.76 the bundled copy is a layout-only extract, not a mirror.
 // Revision 1.7 | 2026-10-24 | CodeBuddy (AI) | Spec §3.3 removes the content toolbar, so the three
 // content-zone checks no longer require a `toolbar` zone: they now assert `filter-area` and `body`.
 // Revision 1.6 | 2026-10-24 | CodeBuddy (AI) | The sidebar collapse-control and resize-handle checks
@@ -126,8 +130,8 @@
 //   --dashboard <name>  run one dashboard (auto-discovered from checks/); omit to run all
 //   --tier <n>          run only tier n (default: all)
 //   --workbook <path>   .xlsx for Tier 3 data verification (else advisory)
-//   --spec <path>       design spec to reference (default: the repository root copy of
-//                      Dashboard-UI-Design-Spec.md, else the bundled spec/ copy)
+//   --spec <path>       design spec to reference (default: the repository root spec, else the
+//                      bundled layout-only spec/ extract)
 //
 // Tier 3 requires --workbook pointing to the real .xlsx file.
 // Without --dashboard, all configured dashboards in checks/ are run.
@@ -157,7 +161,7 @@ const DASHBOARDS = existsSync(checksDir)
 
 // ── Spec resolution (spec-driven, self-contained) ──────────────────────────────
 // (1) --spec <path> if given; (2) the repository root copy, which is the authority; (3) the bundled
-// spec/ copy, which is byte-identical and keeps the harness portable on its own. The encoded checks
+// layout-only spec/ extract, which keeps the harness portable on its own. The encoded checks
 // correspond to the spec you point at.
 const argSpec = argVal('--spec');
 const ROOT_SPEC = resolve(here, '..', 'Dashboard-UI-Design-Spec.md');
@@ -204,10 +208,15 @@ async function runTier1(cfg) {
   const html = readFileSync(cfg.htmlPath, 'utf8');
   ok('HTML document declares viewport sizing', /<meta\s+name=["']viewport["']/i.test(html));
   ok('HTML does not depend on repository common assets', !/(?:^|[\"'])\/?common\/universal_ui_design\.(css|js)/i.test(html));
+  const hasShellZone = zone =>
+    html.includes(`data-shell="${zone}"`) ||
+    html.includes(`data-shell='${zone}'`) ||
+    html.includes(`dataset.shell='${zone}'`) ||
+    html.includes(`dataset.shell="${zone}"`);
   ok('dashboard defines stable shell zone markers', ['titlebar','menubar','left-sidebar','content','statusbar']
-    .every(zone => html.includes(`data-shell="${zone}"`)));
+    .every(hasShellZone));
   ok('content declares filter-area and body zones', ['filter-area','body']
-    .every(zone => html.includes(`data-shell="${zone}"`)));
+    .every(hasShellZone));
   // Browser-computed styles and warning bounds are checked in Tier 2; CSS may be external.
   const localCss = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["']/gi)].map(m=>m[1]);
   ok('dashboard CSS is project-local', localCss.some(src => !/^[a-z]+:\/\//i.test(src) && !/(?:^|\/)common\//.test(src)) || /<style\b/i.test(html));
@@ -2215,6 +2224,39 @@ async function lintMatrixHeaderRules(page, cfg) {
   else ok(name, failures.length === 0, detail);
 }
 
+// ── Tier 4h: §5 rev 1.125 KPI grid. The old 1100 px breakpoint let six cards fall below the
+// 210 px minimum. Probe the three normative viewport widths and measure the rendered grid.
+async function lintKpiGridBreakpoints(page, cfg, workbookPath) {
+  const k = cfg.kpiGrid;
+  if (!k) { skipped('§5 KPI grid breakpoints (not configured)'); return; }
+  console.log('\n── Tier 4h: §5 KPI grid breakpoints (rev 1.125) ──────────────');
+  if (!(await page.$(k.selector))) {
+    await page.goto(dashboardUrl(cfg));
+    if (workbookPath && existsSync(workbookPath)) await injectWorkbook(page, workbookPath, cfg).catch(() => {});
+  }
+  const vp = page.viewportSize();
+  for (const probe of k.columns) {
+    await page.setViewportSize({ width: probe.width, height: vp?.height ?? 900 });
+    await page.waitForTimeout(120);
+    const r = await page.evaluate(s => {
+      const grid = document.querySelector(s.selector);
+      if (!grid) return { missing: true };
+      const cards = [...grid.children].filter(e => getComputedStyle(e).display !== 'none');
+      const widths = cards.map(e => e.getBoundingClientRect().width);
+      return {
+        cols: getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length,
+        cards: widths.length,
+        min: widths.length ? Math.round(Math.min(...widths)) : 0,
+        overflow: grid.scrollWidth > grid.clientWidth + 1,
+      };
+    }, k);
+    ok(`${probe.width} px: KPI grid has ${probe.expected} columns`, !r.missing && r.cols === probe.expected, JSON.stringify(r));
+    ok(`${probe.width} px: KPI cards are at least ${k.minWidth} px wide`, !r.missing && r.cards > 0 && r.min >= k.minWidth, JSON.stringify(r));
+    ok(`${probe.width} px: KPI grid has no horizontal overflow`, !r.missing && !r.overflow, JSON.stringify(r));
+  }
+  await page.setViewportSize({ width: vp?.width ?? 1440, height: vp?.height ?? 900 });
+}
+
 async function runTier4(page, cfg, workbookPath) {
   console.log('\n── Tier 4: layout geometry (I-90 / I-89) ──────────────────');
   const g = cfg.geometry || {};
@@ -2287,6 +2329,7 @@ async function runTier4(page, cfg, workbookPath) {
   }
   console.log('\n── Tier 4c: table chrome (compulsory) ───────────────────────');
   await lintTableChrome(page, cfg);
+  await lintKpiGridBreakpoints(page, cfg, workbookPath);
 }
 
 // ── Tier 5: C1 attached-table geometry (spec §4.2 rev 1.62 / 1.64 / 1.70 / §8.2 assertion 21) ──
@@ -4468,8 +4511,26 @@ for (const name of dashboards) {
   }
 
 // ── Tier 8: §18.4 theme system — AA contrast per theme (spec §8.2 assertion 54) ──────────────
-// Config-gated by cfg.themes. Runs on whatever page state Tier 2 already reached (no reload); cycling
-// data-theme does not require the dashboard to be loaded.
+// Config-gated by cfg.themes. The contrast sweep needs rendered elements, so a standalone Tier 8
+// run loads the workbook first. A full sequence reuses the current loaded state.
+async function ensureLoadedForTier8(page, cfg, workbookPath) {
+  if (!workbookPath || !existsSync(workbookPath)) return false;
+  try {
+    const loaded = await page.evaluate(() => {
+      const bar = document.querySelector('.status-bar');
+      return !!bar && !bar.hidden && getComputedStyle(bar).display !== 'none';
+    }).catch(() => false);
+    if (loaded) { console.log('  Tier 8: workbook already loaded; reuse current dashboard state.'); return true; }
+    console.log('  Tier 8: loading workbook for theme checks…');
+    await page.goto(dashboardUrl(cfg));
+    const r = await revealShell(page, cfg, workbookPath);
+    console.log(`  Tier 8: ${r.loaded ? 'workbook loaded' : 'workbook not loaded'}; start theme sweep.`);
+    return r.loaded;
+  } catch (error) {
+    console.log(`  INFO: Tier 8 could not load the workbook — ${error.message.split('\n')[0]}`);
+    return false;
+  }
+}
 async function lintLayoutSetting(page, cfg) {
   const ls = cfg.settingsLayout;
   if (!ls) { skipped('27 Settings layout control — no settingsLayout config'); return; }
@@ -4620,6 +4681,7 @@ if (!targetTier || targetTier === 7) {
   if (!targetTier || targetTier === 8) {
     if (!cfg.themes) skipped('Tier 8 theme system (§18.4) — no themes config for this dashboard');
     else if (!page) skipped('Tier 8 theme system (browser unavailable)');
+    else if (!(await ensureLoadedForTier8(page, cfg, workbookPath))) skipped('Tier 8 theme system (no dashboard data)');
     else await lintThemes(page, cfg);
   }
 }
