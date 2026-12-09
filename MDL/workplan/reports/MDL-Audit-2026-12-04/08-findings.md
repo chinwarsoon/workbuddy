@@ -43,7 +43,7 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. Neither is in this coun
 | D-01 | D | High | The delivered HTML lacks three `data-shell` markers. Two Tier 1 assertions fail in every run. | Add the markers, rebuild and rerun Phase D. | I-177 | 1 |
 | D-02 | D | Medium | `hover.boards` is empty. Tier 6 has no chart-hover coverage. | Add a chart-board configuration to the shared harness. | I008, ALIGNED | 3 |
 | D-03 | D | Medium | Tier 8 fails 79 checks when run alone because the workbook is not loaded. | Make the isolated tier load its own fixture. | I009, ALIGNED | 3 |
-| E-01 | E | Low | Assertion 1 says five themes. The current spec supports six. | Correct the shared spec wording. | Shared spec proposal | 4 |
+| E-01 | E | Low | Assertion 1 says five themes. The current spec supports six. | Correct the shared spec wording. | C-16, ALIGNED | 4 |
 | E-02 | E | Medium | Assertions 9, 16, 19, 28 and 30 lacked direct evidence. Some gaps were closed in Phase F. | Close the remaining gaps with direct probes. | I-182, ALIGNED | 4 |
 | E-03 | E | Medium | Ten assertions have partial coverage only. | Add direct evidence for each listed assertion. | I-182, ALIGNED | 4 |
 | E-04 | E | Medium | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. | Fix the stale tests and fixtures. | I-180 | 3 |
@@ -57,7 +57,7 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. Neither is in this coun
 | G-06 | G | Low | Three fix workplans keep `OPEN` states for closed issues. | Update the stale state references. | I-183, ALIGNED | 5 |
 | G-07 | G | Low | Knowledge totals show one deferred issue. The issue log shows zero deferred and one aligned issue. | Use one scope for the totals. | I-183, ALIGNED | 5 |
 
-D-01 was closed by re-audit on 2026-12-06. F-01 was closed by re-audit on 2026-12-07. F-02 was closed by re-audit on 2026-12-08. C-01, C-02 and E-04 were closed by the Batch 3 re-audit on 2026-12-08. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. E-02 and E-03 were closed by the I-182 re-audit. G-01 to G-07 were closed by the I-183 re-audit. E-01 keeps its current status. A-01 is ALIGNED.
+D-01 was closed by re-audit on 2026-12-06. F-01 was closed by re-audit on 2026-12-07. F-02 was closed by re-audit on 2026-12-08. C-01, C-02 and E-04 were closed by the Batch 3 re-audit on 2026-12-08. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. E-02 and E-03 were closed by the I-182 re-audit. G-01 to G-07 were closed by the I-183 re-audit. E-01 is ALIGNED after spec rev 1.126. A-01 is ALIGNED.
 
 Proposed issue IDs for the other findings are not created records. The next free MDL ID is I-184.
 
@@ -79,7 +79,7 @@ These exceptions stay in the audit workplan status table. Phase H does not chang
 | 1 | Shell markers and harness assertions | D-01 | I-177 |
 | 2 | Render geometry | F-01, F-02 | I-178, I-179 |
 | 3 | Tests and harness coverage | C-01, C-02, D-02, D-03, E-04 | I-180, harness I008 and I009 |
-| 4 | Evidence and spec wording | E-01, E-02, E-03 | I-181 and one shared spec proposal |
+| 4 | Evidence and spec wording | E-01, E-02, E-03 | I-182 and C-16, ALIGNED |
 | 5 | Documentation and record placement | G-01 to G-07 | I-183 |
 
 Each batch needs its own approval. A fix batch must repeat the affected audit phases.

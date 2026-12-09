@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.33 | 2026-12-09 | CodeBuddy (AI) | **§18.2 and §27 made general.** Removed the MDL label from the shell rule. Removed the MDL log paths and migration note from the log convention. MDL details stay in MDL records. |
 | 1.32 | 2026-12-09 | CodeBuddy (AI) | **§27 — log-file statement corrected.** The repository has `*_log.md` files. MDL uses three logs. MDL I-183 / G-04. |
 | 1.31 | 2026-12-07 | CodeBuddy (AI) | **§18.10 — KPI grid aligned with spec rev 1.125.** §18.10 replaces the old `auto-fit` KPI grid with the 6 / 3 / 2 breakpoints at 1560 px, 881–1559 px and 880 px or less. Spec appendix A.2 item 24 separates the general fluid grid from the KPI rule. MDL I-179 / F-02. |
 | 1.30 | 2026-12-02 | CodeBuddy (AI) | **§18.1 / §18.7 welcome font and button governance.** Common C-14 removes the last welcome `font:inherit` controls; welcome 1.4.4 uses `--font-ui` directly on Help, Details and remove controls. Harness 1.57 checks those declarations, the governing host `.btn` base and computed `Open now` geometry. PPP I-115 and MDL I-175 adopt the shared base. |
@@ -453,7 +454,7 @@ All HTML files must follow these rules:
 
 ### 18.2 Layout (VS Code shell model)
 
-The page body uses the MDL two-row header (navy title bar + white menu bar) above a navy left
+The page body uses a two-row header (navy title bar + white menu bar) above a navy left
 navigation sidebar and a flexible content area, with a full-width navy status bar at the bottom.
 The shell fills the viewport exactly with no page scroll:
 
@@ -1085,9 +1086,7 @@ Every project keeps **three logs**. Write to them as work proceeds, not at the e
 - Do not create a log entry without the artifact it references: §26.9 Rule 3 requires every `Uxxx`
   marked done to reference at least one `Ixxx` and one `T{phase}.{seq}`.
 - A project that names or locates its logs differently must record that in `knowledge.json`.
-  MDL uses `MDL/log/issue_log.md` as its declared active issue log. The migration to that path is complete.
-- `*_log.md` files exist in this repository. MDL uses `MDL/log/issue_log.md`, `MDL/log/update_log.md`
-  and `MDL/log/test_log.md`. Treat §27 as the convention for new projects and for migration.
+- `*_log.md` files exist in this repository. Treat §27 as the convention for new projects and for migration.
 
 ## 28. Relocation and Import-Path Integrity
 

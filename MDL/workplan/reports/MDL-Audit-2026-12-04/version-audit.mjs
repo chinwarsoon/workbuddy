@@ -2,6 +2,7 @@ import fs from 'node:fs';
 
 const read = p => fs.readFileSync(p, 'utf8');
 const first = (s, re) => { const m = s.match(re); return m ? m[1] : null; };
+const firstRev = s => first(s, /^\|\s*(\d+\.\d+)\s*\|/m);
 const h = read('MDL/MDL-Dashboard.html');
 const m = JSON.parse(read('common/manifest.json'));
 const k = JSON.parse(read('MDL/knowledge.json'));
@@ -44,7 +45,7 @@ console.log(JSON.stringify({
     totalResolved: k.total_issues_resolved
   },
   spec: {
-    root: first(specRoot, /^\|\s*Revision\s*\|\s*([\d.]+)/m),
+    root: firstRev(specRoot),
     bundled: first(specBundle, /Derived from revision[^\n]*\|\s*([\d.]+)/m)
   },
   harness: {
@@ -52,10 +53,10 @@ console.log(JSON.stringify({
     mdlConfig: first(cfg, /^\/\/\s*Revision\s+([\d.]+)/m)
   },
   records: {
-    mainWorkplan: first(mainWp, /^\|\s*(\d+\.\d+)\s*\|/m),
-    auditWorkplan: first(auditWp, /^\|\s*Revision\s*\|\s*([\d.]+)\s*\|/m),
-    issueLog: first(issue, /^\|\s*Revision\s*\|\s*([\d.]+)\s*\|/m),
-    testLog: first(test, /^\|\s*Revision\s*\|\s*([\d.]+)\s*\|/m),
-    updateLog: first(update, /^\|\s*Revision\s*\|\s*([\d.]+)\s*\|/m)
+    mainWorkplan: firstRev(mainWp),
+    auditWorkplan: firstRev(auditWp),
+    issueLog: firstRev(issue),
+    testLog: firstRev(test),
+    updateLog: firstRev(update)
   }
 }, null, 2));

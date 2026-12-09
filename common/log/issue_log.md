@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.17 | 2026-12-09 | CodeBuddy (AI) | **C-16 resolved.** Active spec clauses now say six themes. Root spec rev 1.126 and the layout-only extract at 1.126 list the six theme names once. MDL E-01 closes on this evidence. See U029 and WP-THEME-001 W7. |
 | 1.16 | 2026-12-04 | CodeBuddy (AI) | **C-15 resolved.** Welcome typography uses the §6 role scale in both adopters. `welcome.css` 1.4.5 maps every text size through `calc(var(--fs-<role>) * var(--font-scale))` and uses direct `--font-ui` / `--font-mono` declarations. Harness 1.70 checks the delivered CSS; common welcome 79 / 0; PPP and MDL rebuilt. Evidence in U027 and PPP TL041. |
 | 1.15 | 2026-12-02 | CodeBuddy (AI) | **C-14 resolved.** Welcome Help, ignored-file Details and slot remove controls use `--font-ui` directly; no `font:inherit` remains. Manifest 1.5.4, welcome 1.4.4. Harness 1.57 and welcome tests 1.4.4 cover the rule. Evidence in U026. |
 | 1.14 | 2026-12-02 | CodeBuddy (AI) | **C-12 and C-13 resolved.** C-12: welcome theme-picker font now uses the shared `--font-ui` stack. C-13: sky and contrast `--welcome-accent` values pass 4.5:1 on `--welcome-left-bg`. Manifest 1.5.3, welcome 1.4.3, tokens 1.4.1. Evidence in U024, U025, PPP TL024 and MDL harness. |
@@ -34,11 +35,11 @@ five-section format from AGENTS.md §26.11.
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for `common/` |
 | ID scheme | `C-nn` (shared namespace; keep `common` in cross-references, e.g. `common C-07`) |
-| IDs used | C-01 … C-15 |
-| Next free ID | **C-16** |
+| IDs used | C-01 … C-16 |
+| Next free ID | **C-17** |
 | Format | Canonical (AGENTS.md §26.11) |
-| Related sources | `common/log/update_log.md` (U001–U014) · `common/workplan/Welcome-Page-Workplan.md` · `common/manifest.json` · `Dashboard-UI-Design-Spec.md` §3.7 · `AGENTS.md` §3 and §18.2 |
-| Row count | 13 |
+| Related sources | `common/log/update_log.md` (U001–U029) · `common/workplan/Welcome-Page-Workplan.md` · `common/workplan/Theme-Rework-Workplan.md` · `common/manifest.json` · `Dashboard-UI-Design-Spec.md` §6 and §8.2 · `AGENTS.md` §3 and §18.2 |
+| Row count | 16 |
 | Recovery note | Reconstructed on 2026-11-28 from update-log and workplan evidence. The file was empty and untracked. No byte-exact backup existed. |
 
 **How to read this log**
@@ -93,9 +94,9 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 | `WONT_IMPLEMENT` ⛔ | 0 | — |
 | `OPEN_PARTIAL` 🟠 | 0 | — |
 | `APPROVED` 🔵 | 0 | — |
-| `RESOLVED` ✅ | 15 | C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14, C-15 |
+| `RESOLVED` ✅ | 16 | C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14, C-15, C-16 |
 | `ALIGNED` 🔗 | 0 | — |
-| **Total** | **15** | C-01 … C-15 (15 resolved) |
+| **Total** | **16** | C-01 … C-16 (16 resolved) |
 
 ---
 
@@ -103,7 +104,7 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 
 ### 4.1 Pending list
 
-No issue is in progress. The next free ID is C-15.
+No issue is in progress. The next free ID is C-17.
 
 ### 4.2 Closed list
 
@@ -124,6 +125,7 @@ No issue is in progress. The next free ID is C-15.
 | 13 | C-13 | 2026-12-02 | `RESOLVED` ✅ | U025, PPP TL024, MDL harness |
 | 14 | C-14 | 2026-12-02 | `RESOLVED` ✅ | U026, PPP TL042, MDL TL049 |
 | 15 | C-15 | 2026-12-04 | `RESOLVED` ✅ | U027, harness U047, PPP TL041 |
+| 16 | C-16 | 2026-12-09 | `RESOLVED` ✅ | U029, spec rev 1.126, MDL E-01 re-audit |
 
 ---
 
@@ -149,3 +151,4 @@ Canonical fields: `ID | Date | Phase | Severity | Title | Description | Status |
 | **C-13** | 2026-12-02 | PPP I-113 | 🟠 High | Welcome accent heading fails AA in sky and contrast | The new harness token pair check measured 4.38:1 in sky and 3.09:1 in contrast. The schema accepted 3:1, while the spec names `--welcome-accent` a heading colour. | `RESOLVED` ✅ — 2026-12-02 | `tokens.css` 1.4.1, tokens schema 1.4.1, manifest 1.5.3 | U025 set sky `--welcome-accent` to `#0A63B2` (5.03:1) and contrast to `#2F86E8` (5.02:1). The schema minimum is now 4.5:1. Common tokens 179 / 0 and both harness runs pass the new pair. |
 | **C-14** | 2026-12-02 | PPP I-115 | 🟡 Medium | Welcome Help, Details and slot controls fall back to the browser font | Those controls used `font:inherit`, so their computed font was not the shared `--font-ui` stack. | `RESOLVED` ✅ — 2026-12-02 | `welcome.css` 1.4.4, manifest 1.5.4 | U026 replaced every `font:inherit` with explicit `font-family:var(--font-ui)` declarations. Harness 1.57 and welcome tests 1.4.4 confirm the computed fonts. |
 | **C-15** | 2026-12-04 | PPP I-146 | 🟡 Medium | Welcome typography ignores the §6 role scale | All welcome sizes were literals and did not respond to the three-step font-size preference. | `RESOLVED` ✅ — 2026-12-04 | `welcome.css` 1.4.5, manifest 1.5.4 | U027 mapped every welcome text size to a `--fs-*` role through `calc(... * var(--font-scale))` and resolved stacks directly to `--font-ui` / `--font-mono`. Harness 1.70 checks the delivered CSS in both adopters; common welcome tests 79 / 0. |
+| **C-16** | 2026-12-09 | MDL E-01 | 🟡 Medium | Active spec clauses say five themes | Six active clauses and assertion 1 used a stale theme count. The root spec and the layout-only extract did not list the six theme names together. | `RESOLVED` ✅ — 2026-12-09 | WP-THEME-001 W7 | U029 added the six theme names to root spec §6 and changed the six active clauses in both spec files. Root spec rev 1.126 and extract provenance 1.126 record the change. MDL E-01 re-audit closes the finding. |

@@ -2,11 +2,11 @@
 
 > This file is a layout-only extract for the shared harness. The repository root
 > `Dashboard-UI-Design-Spec.md` is the authority for all rules, including data, pipeline and export rules.
-> Derived from revision 1.125 (2026-12-07). Do not recreate this file by copying the full root spec.
+> Derived from revision 1.126 (2026-12-09). Do not recreate this file by copying the full root spec.
 
 | Field | Value |
 |---|---|
-| Derived from revision | 1.125 |
+| Derived from revision | 1.126 |
 | Scope | Layout, shell, panels, tables, tokens, visual assertions and welcome page |
 | Excluded | §3.8 data pipeline, §8.3 pipeline testability, data/business-rule detail, Appendix A.3–A.5 |
 | Status | Layout-only extract — harness I001 |
@@ -578,7 +578,7 @@ a dashboard uses in its own workplan.
     design is fully dedicated: `.pchip` classes and `--pchip-*` tokens only — no selector, value or
     token is shared with the severity chip.
   - **Standardized colour families (normative).** Chip colour carries meaning — one family per count
-    case, tokens `--pchip-{family}-{bg,border,ink}` defined in **all five themes** (§6): **blue** =
+    case, tokens `--pchip-{family}-{bg,border,ink}` defined in **all six themes** (§6): **blue** =
     submissions within the selected time window; **violet** = document groups within that window;
     **green** = distinct documents with a record in the cumulative window up to the window end;
     **neutral** = records currently displayed after all filters. All four chips MUST describe the
@@ -1801,7 +1801,7 @@ harness tier and dashboard test suite.
 - Subtle only: `var(--shadow)`. No large/decorative shadows.
 
 ### Semantic & tint tokens
-Components MUST use the semantic tokens defined in the project-local UI stylesheet for status and tint surfaces. The stylesheet must define all tokens that component rules use. Every dashboard uses the five themes from `AGENTS.md` §18.4;
+Components MUST use the semantic tokens defined in the project-local UI stylesheet for status and tint surfaces. The stylesheet must define all tokens that component rules use. Every dashboard uses the six themes from `AGENTS.md` §18.4;
 a dashboard MUST NOT add a separate theme system or a local dark-theme override.
 
 ### Token inventory (normative)
@@ -1876,7 +1876,7 @@ The project-local UI stylesheet MUST define every token below. Components refere
 | `--welcome-left-bg` | `var(--navy)` | Guide panel fill (§3.7 rev 1.111) |
 | `--welcome-left-fg` | `var(--surface)` | Guide panel text (§3.7 rev 1.111) |
 
-The five crosshair tokens MUST have a value in each of the five themes. Each translucent token MUST
+The five crosshair tokens MUST have a value in each of the six themes. Each translucent token MUST
 keep the underlying zebra fill visible. No component rule MAY replace these tokens with a literal
 colour or a CSS `filter`.
 
@@ -1972,7 +1972,7 @@ order and the no-explanatory-caption rule general requirements for every dashboa
 one-row composition is superseded, and no deviation is recorded for the MDL chart head.
 
 **Shared tokens (normative).** Define each size, typography and colour value ONCE as a CSS custom
-property in `:root`. Every colour value MUST reference a theme token, so all five themes resolve
+property in `:root`. Every colour value MUST reference a theme token, so all six themes resolve
 it at use time. Do not put a hard-coded hex value in a `.seg` rule. Required token groups:
 height, padding, font size, font weight, line height, active background / foreground, inactive
 hover background / foreground, pressed background, focus outline and disabled opacity. A generator
@@ -2510,7 +2510,7 @@ hard-coded into the generic check.
 
 | # | Assertion | Clause |
 |---|---|---|
-| 1 | Every dashboard loads project-local CSS and JS, implements the required shell tokens, and supports all five themes | §1, §3.1, §6 |
+| 1 | Every dashboard loads project-local CSS and JS, implements the required shell tokens, and supports all six themes listed in §6 | §1, §3.1, §6 |
 | 2 | Every text action follows the dimensions and behavior in this spec | §7.1 A3 |
 | 3 | Every action is a real `<button>`; no `<td>`/`<div>` carries `role="button"` | §7.1 |
 | 4 | Every control's label meets WCAG AA against its own effective background (≥ 4.5:1, or ≥ 3:1 for large/UI text), including pressed/toggle states | §7.1 |
@@ -2591,7 +2591,7 @@ advisory-with-reason, (b) its own suite passes, and (c) its workplan carries the
    `serve.py` as required by `AGENTS.md` §18.12. Build the shell exactly as stated in §18.2. Use this document for dashboard panels
    (§4), metrics (§5), and shared behaviors (§3, §7).
 3. Load `ui_help.json` for labels, help text, defaults, and output names. Confirm that every token used
-   by this document exists in the project UI stylesheet for all five themes (§6).
+   by this document exists in the project UI stylesheet for all six themes (§6).
 4. Decide the dashboard-specific status vocabulary, global filter dimensions, and file set. Record
    these choices in the dashboard workplan. The shell and navigation form are not choices.
 5. Wire the shared layout harness and add the dashboard's own check module and suite (§8.1).

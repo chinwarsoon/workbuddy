@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 0.6 | 2026-12-09 | CodeBuddy (AI) | **W7 complete.** `C-16` closed the stale five-theme wording. Root spec rev 1.126 and the layout-only extract at 1.126 list the six theme names once and use six themes in all active clauses. MDL E-01 closes on this evidence. See U029. |
 | 0.5 | 2026-12-05 | Codex | **Sub theme adoption complete.** W6 closed after Sub adopted shared tokens and six themes. See Sub workplan 3.41, issue log 1.68, and test log TEST-058. |
 | 0.4 | 2026-11-28 | CodeBuddy (AI) | **Crosshair regression validated.** CSS specificity fixes, test-probe closure, MDL rebuild at 436,311 bytes and a full suite rerun. Tokens 178 / 0, shell 127 / 0, harness 366 / 2 baseline, no crosshair failure. MDL version stays 1.9. See MDL TL045. |
 | 0.3 | 2026-11-28 | CodeBuddy (AI) | **Crosshair regression closed for spec rev 1.116.** Arrow-key navigation, pinned-cell tint, strong-tier ranges, token test resolver and harness checks complete. MDL version stays 1.9. Validated in rev 0.4 — see MDL TL045. |
@@ -20,9 +21,9 @@ to it (see `AGENTS.md` §3, and `Welcome-Page-Workplan.md` D9/D10 for the preced
 
 | Field | Value |
 |---|---|
-| Plan status | **Dashboard adoption complete** — W1 to W5 and W6 (PPP and Sub) complete. |
-| Issue | common `C-08` (chrome-token / six-theme rework) |
-| Related sources | `common/log/issue_log.md` (C-08) · `common/log/update_log.md` (U016+) · `AGENTS.md` §18.4 rev 2026-11-28 · `Dashboard-UI-Design-Spec.md` §6 / §8.2 rev 1.114 · `harness-layout/harness.mjs` rev 1.47 (Tier 8) |
+| Plan status | **Complete** — W1 to W6 and W7 (spec wording closure) complete. |
+| Issue | common `C-08` (chrome-token / six-theme rework); common `C-16` (spec wording closure) |
+| Related sources | `common/log/issue_log.md` (C-08, C-16) · `common/log/update_log.md` (U016–U029) · `AGENTS.md` §18.4 rev 2026-11-28 · `Dashboard-UI-Design-Spec.md` §6 / §8.2 rev 1.126 · `harness-layout/harness.mjs` rev 1.47 (Tier 8) |
 | Each dashboard's own workplan | MDL, PPP, and Sub workplans track completed adoption and verification. |
 
 ## 2. Problem found (owner review, 2026-11-27/28)
@@ -53,6 +54,7 @@ to it (see `AGENTS.md` §3, and `Welcome-Page-Workplan.md` D9/D10 for the preced
 | W4 | Node test run of `common/test/tokens.test.mjs` and the full common suite against the new module. | common | **DONE** | W2 |
 | W5 | MDL adoption: call `applyShellPrefs()` before `CommonWelcome.render()` (fixes T1); wire `WELCOME_CONFIG.themePicker`; delete the local hard-coded `:root`/`[data-theme]` CSS blocks for the inlined `common/tokens/tokens.css`; replace `COLORS`/`PALETTE` JS arrays with a `CHART()` function reading `--chart-1..6` at paint time; rename MDL's theme keys `navy`/`sepia` → `sky`/`ocean`/`presentation` (old saved values fall back to `light`, the existing fallback — not a crash). `MDL/build.mjs` tokens inlining. MDL's own issue-log row and workplan section. | MDL | **DONE** | W3 |
 | W6 | PPP and Sub theme adoption. | PPP, Sub | DONE 2026-12-05 | W4–W5 |
+| W7 | Close `C-16`. Add the six theme names once in root spec §6. Change six active clauses and assertion 1 from five themes to six themes in the root spec and the layout-only extract. Set extract provenance to 1.126. Re-audit MDL E-01. | Spec | **DONE 2026-12-09** | W6 |
 
 ## 4. Decisions captured
 

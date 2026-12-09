@@ -28,6 +28,7 @@ The audit is complete only when every applicable specification clause has eviden
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 0.25 | 2026-12-09 | CodeBuddy (AI) | E-01 aligned. Root spec rev 1.126 and the layout-only extract at 1.126 list six themes and use six themes in all active clauses. Common `C-16`, `U029` and WP-THEME-001 W7 record the shared change. Final audit verdict is now `PASS`. No product file changed. See `workplan/reports/MDL-E01-2026-12-09/re-audit.md`. |
 | 0.24 | 2026-12-09 | CodeBuddy (AI) | I-183 aligned. G-01 to G-07 corrected across issue log, workplans, `AGENTS.md`, knowledge and audit records. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections. Knowledge 1.0.14 uses record pointers and MDL-scoped totals. See `workplan/reports/MDL-I183-2026-12-09/re-audit.md`. |
 | 0.23 | 2026-12-08 | CodeBuddy (AI) | Mapping correction only. G-01 to G-07 move from I-182 to I-183 in the fix-batch table, traceability, findings report and final report. No finding status changed. |
 | 0.22 | 2026-12-08 | CodeBuddy (AI) | E-02 and E-03 aligned by MDL I-182. Sixteen direct probes added to `test_render.mjs`; render 253 / 0; three full harness runs pass 466 / 0 / 2 advisory / 41. The four product defects found by the probe map were closed by I-181. See `workplan/reports/MDL-I182-2026-12-08/re-audit.md`. |
@@ -473,7 +474,7 @@ Phase E is COMPLETE. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/05-spe
 
 | ID | Finding | Status |
 |---|---|---|
-| E-01 | Assertion 1 says five themes. MDL and the current spec support six. The clause wording is stale. | `OPEN` — spec wording drift |
+| E-01 | Assertion 1 says five themes. MDL and the current spec support six. The clause wording is stale. | `ALIGNED` — spec rev 1.126 re-audit passed 2026-12-09 |
 | E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
 | E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
 | E-04 | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. This links to C-01. | `ALIGNED` — I-180 re-audit passed 2026-12-08 |
@@ -558,7 +559,7 @@ Phase F is COMPLETE. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/06-fun
 | F-01 | Browser console reports a negative SVG `rect` width on Progress, Overdue, Validation and Documents. | `CLOSED` — re-audit passed 2026-12-07. I-178 is ALIGNED. |
 | F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. | `CLOSED` — re-audit passed 2026-12-08. I-179 is ALIGNED. |
 
-R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 and D-03 are closed by harness I008 and I009. E-01 remains open.
+R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 and D-03 are closed by harness I008 and I009. E-01 is ALIGNED after spec rev 1.126.
 
 ### Phase G — Project records and cross-source alignment
 
@@ -760,7 +761,7 @@ D-01 and F-01 have created issue records. Other links are proposed. Shared harne
 | 10 | P3 | E-04 | I-180 | Stale tests for three assertions | ALIGNED | U068, TL056 | 3 |
 | 11 | P3 | G-05 | I-183 | Issue details copied into knowledge | ALIGNED | U071, TL059 | 5 |
 | 12 | P4 | A-01 | — | Dirty tree at baseline | ALIGNED | — | — |
-| 13 | P4 | E-01 | Shared spec proposal | Spec says five themes | PROPOSED | — | 4 |
+| 13 | P4 | E-01 | C-16 | Spec says five themes | ALIGNED | U029 | 4 |
 | 14 | P4 | G-01 | I-183 | Issue log counts stale | ALIGNED | U071, TL059 | 5 |
 | 15 | P4 | G-02 | I-183 | Audit workplan stale wording | ALIGNED | U071, TL059 | 5 |
 | 16 | P4 | G-03 | I-183 | Main workplan stale heading | ALIGNED | U071, TL059 | 5 |

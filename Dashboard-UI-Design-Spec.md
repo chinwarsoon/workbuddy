@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.126 | 2026-12-09 | CodeBuddy (AI) | **§6 / §8.2 — active theme clauses now say six themes (MDL E-01).** The six theme names are listed once in §6. Six active clauses no longer say five themes. Revision-history rows are unchanged. The root spec stays the authority. The harness extract stays layout-only. Common C-16 and U029 record the shared change. |
 | 1.125 | 2026-12-07 | CodeBuddy (AI) | **§3.4.1 / §5 / §8.2 — KPI grid breakpoint aligned with the 210 px card rule (owner approval 2026-12-07).** The conflicting auto-fit sentence in §3.4.1 is removed. Six KPI columns require 1560 px or more; three columns apply from 881 px to 1559 px; two columns remain at 880 px or less. This keeps every card at least 210 px without horizontal page scrolling. MDL I-179 / F-02. Both byte-identical spec copies updated. |
 | 1.124 | 2026-12-03 | CodeBuddy (AI) | **§4.2 — chart-only S-curve panels adopt the C1 visual standard (owner instruction 2026-12-03).** Every §4.2 combined S-curve, with or without an attached table, MUST draw one tokenised area fill beneath each visible cumulative line, carry a bordered plot zone (`1px solid var(--border)`), print non-zero bar values vertically rotated 90° reading bottom-to-top, and end the month domain exactly one month after the last data month (or at project start when later). Chart-only panels MUST also expose the C1 crosshair column band (tokenised `--blue` fill at 0.08 opacity, `pointer-events:none`, hidden until the column is hovered or focused) alongside the dashed snap line. Transient crosshair state MUST be cleared on pointer leave / blur / repaint / print and stripped from PNG / Copy. This makes the previously attached-table-scoped area-fill and column-sync visuals general for §4.2 S-curves; class names remain implementation-specific. PPP implementation issue I-138. Both byte-identical spec copies updated. |
 | 1.123 | 2026-12-02 | CodeBuddy (AI) | **§3.3 — stale layout sentence removed.** The old sentence sent the layout toggle to the menu bar. Section 3.1 rev 1.86 and assertion 27 still require a panel-layout control in Settings and forbid it in the menu bar and content area. Harness 1.55 implements assertion 27. Both byte-identical spec copies updated. |
@@ -860,7 +861,7 @@ a dashboard uses in its own workplan.
     design is fully dedicated: `.pchip` classes and `--pchip-*` tokens only — no selector, value or
     token is shared with the severity chip.
   - **Standardized colour families (normative).** Chip colour carries meaning — one family per count
-    case, tokens `--pchip-{family}-{bg,border,ink}` defined in **all five themes** (§6): **blue** =
+    case, tokens `--pchip-{family}-{bg,border,ink}` defined in **all six themes** (§6): **blue** =
     submissions within the selected time window; **violet** = document groups within that window;
     **green** = distinct documents with a record in the cumulative window up to the window end;
     **neutral** = records currently displayed after all filters. All four chips MUST describe the
@@ -1979,6 +1980,9 @@ redeclare a shared token that a common module defines. Use the semantic names in
 and keep their meaning and values consistent across dashboards. Define token values for all six
 themes in `AGENTS.md` §18.4. Use the shared `--font-ui` stack; do not require a CDN font.
 
+The six themes are `light`, `dark`, `sky`, `ocean`, `presentation` and `contrast`. This is the one
+approved theme list for this spec. Section 8.2 assertion 1 refers to this list.
+
 The shell layout, typography, spacing, and semantic color tokens are part of this shared dashboard
 spec. A project may add tokens for its domain, but it MUST NOT change the shared token meanings or
 shell geometry. The harness checks shell geometry; theme and contrast checks belong to the applicable
@@ -2084,7 +2088,7 @@ harness tier and dashboard test suite.
 - Subtle only: `var(--shadow)`. No large/decorative shadows.
 
 ### Semantic & tint tokens
-Components MUST use the semantic tokens defined in the project-local UI stylesheet for status and tint surfaces. The stylesheet must define all tokens that component rules use. Every dashboard uses the five themes from `AGENTS.md` §18.4;
+Components MUST use the semantic tokens defined in the project-local UI stylesheet for status and tint surfaces. The stylesheet must define all tokens that component rules use. Every dashboard uses the six themes from `AGENTS.md` §18.4;
 a dashboard MUST NOT add a separate theme system or a local dark-theme override.
 
 ### Token inventory (normative)
@@ -2159,7 +2163,7 @@ The project-local UI stylesheet MUST define every token below. Components refere
 | `--welcome-left-bg` | `var(--navy)` | Guide panel fill (§3.7 rev 1.111) |
 | `--welcome-left-fg` | `var(--surface)` | Guide panel text (§3.7 rev 1.111) |
 
-The five crosshair tokens MUST have a value in each of the five themes. Each translucent token MUST
+The five crosshair tokens MUST have a value in each of the six themes. Each translucent token MUST
 keep the underlying zebra fill visible. No component rule MAY replace these tokens with a literal
 colour or a CSS `filter`.
 
@@ -2255,7 +2259,7 @@ order and the no-explanatory-caption rule general requirements for every dashboa
 one-row composition is superseded, and no deviation is recorded for the MDL chart head.
 
 **Shared tokens (normative).** Define each size, typography and colour value ONCE as a CSS custom
-property in `:root`. Every colour value MUST reference a theme token, so all five themes resolve
+property in `:root`. Every colour value MUST reference a theme token, so all six themes resolve
 it at use time. Do not put a hard-coded hex value in a `.seg` rule. Required token groups:
 height, padding, font size, font weight, line height, active background / foreground, inactive
 hover background / foreground, pressed background, focus outline and disabled opacity. A generator
@@ -2793,7 +2797,7 @@ hard-coded into the generic check.
 
 | # | Assertion | Clause |
 |---|---|---|
-| 1 | Every dashboard loads project-local CSS and JS, implements the required shell tokens, and supports all five themes | §1, §3.1, §6 |
+| 1 | Every dashboard loads project-local CSS and JS, implements the required shell tokens, and supports all six themes listed in §6 | §1, §3.1, §6 |
 | 2 | Every text action follows the dimensions and behavior in this spec | §7.1 A3 |
 | 3 | Every action is a real `<button>`; no `<td>`/`<div>` carries `role="button"` | §7.1 |
 | 4 | Every control's label meets WCAG AA against its own effective background (≥ 4.5:1, or ≥ 3:1 for large/UI text), including pressed/toggle states | §7.1 |
@@ -2879,7 +2883,7 @@ advisory-with-reason, (b) its own suite passes, and (c) its workplan carries the
    `serve.py` as required by `AGENTS.md` §18.12. Build the shell exactly as stated in §18.2. Use this document for dashboard panels
    (§4), metrics (§5), and shared behaviors (§3, §7).
 3. Load `ui_help.json` for labels, help text, defaults, and output names. Confirm that every token used
-   by this document exists in the project UI stylesheet for all five themes (§6).
+   by this document exists in the project UI stylesheet for all six themes (§6).
 4. Implement the data pipeline with importable stages and no HTML build step (§3.8). Use the source
    file contract that applies to the dashboard (§3.8.3), and test each stage (§8.3).
 5. Decide the dashboard-specific status vocabulary, global filter dimensions, and file set. Record

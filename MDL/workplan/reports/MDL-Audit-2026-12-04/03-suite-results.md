@@ -105,6 +105,8 @@ The pipeline harness reported 2 manual checks. They are not failures. They remai
 
 No new product defect is established by Phase C. R-12 needs a real-workbook check in Phase F before it can be closed.
 
+Current status: C-01 is `ALIGNED` by MDL I-180. See `MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md` and `traceability.csv`.
+
 ## 8. Success criteria
 
 | Criterion | Result |

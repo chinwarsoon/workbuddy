@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.38 | 2026-12-09 | CodeBuddy (AI) | **E-01 complete.** Root spec rev 1.126 and the layout-only extract at 1.126 list six themes and use six themes in all active clauses. Common `C-16`, `U029` and WP-THEME-001 W7 record the shared change. Final audit verdict is now `PASS`. No product file changed. See the MDL E-01 re-audit. |
 | 1.37 | 2026-12-09 | CodeBuddy (AI) | **I-183 complete.** G-01 to G-07 corrected. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections. `knowledge.json` 1.0.14 uses record pointers and MDL-scoped totals. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.50. See U071 and TL059. |
 | 1.36 | 2026-12-08 | CodeBuddy (AI) | **I-182 complete.** Sixteen direct probes added for E-02 and E-03. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.49. See U070 and TL058. |
 | 1.35 | 2026-12-08 | CodeBuddy (AI) | **I-181 complete.** Matrix CSV order, All columns search, funnel glyph and Y weights are fixed. Rebuilt at 457,488 bytes, SHA-256 `E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. Pipeline 111 / 0, render 237 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. Added §11.48. See U069 and TL057. |
@@ -1845,7 +1846,7 @@ Three full runs are consistent. Every skip and advisory has a reason in the Phas
 
 | ID | Finding | Status |
 |---|---|---|
-| E-01 | Assertion 1 says five themes. MDL and the current spec support six. The clause wording is stale. | `OPEN` — spec wording drift |
+| E-01 | Assertion 1 says five themes. MDL and the current spec support six. The clause wording is stale. | `ALIGNED` — spec rev 1.126 re-audit passed 2026-12-09 |
 | E-02 | Assertions 9, 16, 19, 28 and 30 have no direct evidence. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
 | E-03 | Assertions 2, 5, 6, 20, 29, 31, 34, 35, 38 and 41 have partial coverage only. | `ALIGNED` — I-182 re-audit passed 2026-12-08 |
 | E-04 | Assertions 17, 32 and 37 fail because of stale tests or fixture gaps. This links to C-01. | `ALIGNED` — I-180 re-audit passed 2026-12-08 |
@@ -1860,7 +1861,7 @@ All 56 assertions have one row. Every non-applicable assertion has a clause-base
 | F-01 | Browser console reports a negative SVG `rect` width on Progress, Overdue, Validation and Documents. | `CLOSED` — re-audit passed 2026-12-07. I-178 is ALIGNED. |
 | F-02 | Desktop KPI card width is 193 px. Assertion 16 records a 210 px contract. | `CLOSED` — re-audit passed 2026-12-08. I-179 is ALIGNED. |
 
-R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 and D-03 are closed by harness I008 and I009. E-01 remains open.
+R-12 is closed by the real-workbook Overdue order result. E-02 is reduced. D-02 and D-03 are closed by harness I008 and I009. E-01 is ALIGNED after spec rev 1.126.
 
 **Phase G result.** Phase G is complete. Evidence:
 `workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md`.

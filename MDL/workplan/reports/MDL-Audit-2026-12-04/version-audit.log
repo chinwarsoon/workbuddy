@@ -29,18 +29,18 @@
     "totalResolved": 170
   },
   "spec": {
-    "root": null,
-    "bundled": "1.125"
+    "root": "1.126",
+    "bundled": "1.126"
   },
   "harness": {
     "harness": "1.76",
     "mdlConfig": "1.11"
   },
   "records": {
-    "mainWorkplan": "1.37",
-    "auditWorkplan": "0.24",
-    "issueLog": null,
-    "testLog": null,
-    "updateLog": null
+    "mainWorkplan": "1.38",
+    "auditWorkplan": "0.25",
+    "issueLog": "1.61",
+    "testLog": "1.57",
+    "updateLog": "1.71"
   }
 }

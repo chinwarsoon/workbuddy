@@ -115,7 +115,7 @@ No export download failed. No browser page error occurred during export.
 
 Older findings:
 
-- C-01 remains open. Phase F does not fix stale tests.
+- C-01 was `OPEN` in Phase F. MDL I-180 later made it `ALIGNED`. See `MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md`.
 - C-02 is ALIGNED. The two manual pipeline-harness checks keep `ctx.manual`; evidence is attached in `harness-layout/run-mdl.txt` lines 50 and 85. See the I-180 re-audit.
 - D-02 is ALIGNED. Harness I008 configures the Issue Progress chart board; Tier 6 alone passes 65 / 0 / 0 / 0.
 - D-03 is ALIGNED. Harness I009 loads the workbook for standalone Tier 8; Tier 8 alone passes 90 / 0 / 0 / 0.
