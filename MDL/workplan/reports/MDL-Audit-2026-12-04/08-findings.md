@@ -37,7 +37,7 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. Neither is in this coun
 
 | ID | Phase | Severity | Finding | Proposed action | Proposed issue | Batch |
 |---|---|---|---|---|---|---|
-| A-01 | A | Advisory | The working tree has changes at baseline. The SHA-256 manifest is the freeze point. | Keep the hash freeze. Record the dirty tree in the final report. | — | — |
+| A-01 | A | Advisory | The working tree has changes at baseline. The SHA-256 manifest is the freeze point. | Keep the hash freeze. Record the dirty tree in the final report. | ALIGNED | — |
 | C-01 | C | Medium | Test expectations and fixtures do not match the frozen workbook and current design. | Update the stale expectations and fixtures under an approved test task. | I-180 | 3 |
 | C-02 | C | Medium | Two pipeline-harness checks need manual evidence. | Add the manual evidence to the pipeline harness record. | I-180 | 3 |
 | D-01 | D | High | The delivered HTML lacks three `data-shell` markers. Two Tier 1 assertions fail in every run. | Add the markers, rebuild and rerun Phase D. | I-177 | 1 |
@@ -57,7 +57,7 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. Neither is in this coun
 | G-06 | G | Low | Three fix workplans keep `OPEN` states for closed issues. | Update the stale state references. | I-183, ALIGNED | 5 |
 | G-07 | G | Low | Knowledge totals show one deferred issue. The issue log shows zero deferred and one aligned issue. | Use one scope for the totals. | I-183, ALIGNED | 5 |
 
-D-01 was closed by re-audit on 2026-12-06. F-01 was closed by re-audit on 2026-12-07. F-02 was closed by re-audit on 2026-12-08. C-01, C-02 and E-04 were closed by the Batch 3 re-audit on 2026-12-08. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. E-02 and E-03 were closed by the I-182 re-audit. G-01 to G-07 were closed by the I-183 re-audit. E-01 and A-01 keep their current status.
+D-01 was closed by re-audit on 2026-12-06. F-01 was closed by re-audit on 2026-12-07. F-02 was closed by re-audit on 2026-12-08. C-01, C-02 and E-04 were closed by the Batch 3 re-audit on 2026-12-08. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. E-02 and E-03 were closed by the I-182 re-audit. G-01 to G-07 were closed by the I-183 re-audit. E-01 keeps its current status. A-01 is ALIGNED.
 
 Proposed issue IDs for the other findings are not created records. The next free MDL ID is I-184.
 

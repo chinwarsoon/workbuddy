@@ -1,5 +1,5 @@
 ID,Phase,Severity,Status,Evidence,ProposedIssue,Batch
-A-01,A,Advisory,OPEN,MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md,—,—
+A-01,A,Advisory,ALIGNED,MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md,—,—
 C-01,C,Medium,ALIGNED,MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md,I-180,3
 C-02,C,Medium,ALIGNED,MDL/workplan/reports/MDL-I180-2026-12-08/re-audit.md,I-180,3
 D-01,D,High,ALIGNED,MDL/workplan/reports/MDL-I177-H007-2026-12-06/re-audit.md,I-177,1

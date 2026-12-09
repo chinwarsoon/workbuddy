@@ -8,13 +8,14 @@
 | Audit object | Delivered MDL dashboard and its evidence chain |
 | Spec authority | `Dashboard-UI-Design-Spec.md` revision 1.124 |
 | Delivered HTML SHA-256 | `0AFD605CDC160228D212A167A3348F91E5265CD26FB3814BC853450B7BA424E7` |
+| Final work commit | `522d57d19820dbe298760ece28cd34b169f02c8b` |
 | Final verdict | **PASS WITH ADVISORY** — D-01 re-audit passed on 2026-12-06 |
 
 ## 1. Verdict
 
 The audit result is **PASS WITH ADVISORY**. D-01 passed re-audit on 2026-12-06. F-01 passed re-audit on 2026-12-07. F-02 and Batch 3 passed re-audit on 2026-12-08. D-02 and D-03 were closed by harness I008 and I009. E-02 and E-03 were closed by MDL I-182. MDL I-177, harness I007, MDL I-178, MDL I-179, MDL I-180, harness I008, harness I009, MDL I-181, MDL I-182 and MDL I-183 are ALIGNED. No Critical or High finding remains open.
 
-No Medium finding, one Low finding and one Advisory remain open. They are advisory items for later batches.
+No Medium finding and one Low finding remain open. A-01 is ALIGNED. The Low finding is an advisory item for a later batch.
 
 ## 2. Findings
 
@@ -27,7 +28,8 @@ Full classification is in `08-findings.md`. Traceability is in `traceability.csv
 | Closed | 2 | D-01, F-01 |
 | Medium | 0 | — |
 | Low | 1 | E-01 |
-| Advisory | 1 | A-01 |
+| Advisory | 0 | — |
+| Aligned | 1 | A-01 |
 | **Total** | **4** | — |
 
 A-02 is a `PASS`. Observation B-OBS-01 is not a finding. The two record-placement exceptions are not findings.
@@ -53,7 +55,7 @@ A-02 is a `PASS`. Observation B-OBS-01 is not a finding. The two record-placemen
 
 | Phase | Report | Main result |
 |---|---|---|
-| A | `01-baseline.md` | Baseline frozen. A-01 advisory. |
+| A | `01-baseline.md` | Baseline frozen. A-01 ALIGNED. |
 | B | `02-build-evidence.md` | Two builds matched. Standalone load passed. |
 | C | `03-suite-results.md` | All 20 failures classified. |
 | D | `04-harness-results.md` | 433 passed, 2 failed, 2 advisory, 41 skipped in three stable runs. |
