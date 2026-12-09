@@ -30,22 +30,22 @@ ok('25 fields mapped', Object.keys(map).length === 25, 'got ' + Object.keys(map)
 const letters = Object.values(map).map(m=>m.letter).sort();
 ok('letters span A–Y', letters[0]==='A' && letters[letters.length-1]==='Y', letters.join(','));
 
-console.log('2) Error block (Code!AI:AL) — 28 rules, valid severities');
+console.log('2) Error block (Code!AI:AL) — 35 rules, valid severities');
 const eb = model.contract.errorBlock.map;
 const codes = Object.keys(eb);
-ok('28 error codes present', codes.length === 28, 'got ' + codes.length);
+ok('35 error codes present', codes.length === 35, 'got ' + codes.length);
 const expected = Array.from({length:28},(_,i)=>'V-'+String(i+1).padStart(2,'0'));
 ok('V-01..V-28 all present', expected.every(c=>codes.includes(c)));
 const sevDist = {}; codes.forEach(c=>sevDist[eb[c].severity]=(sevDist[eb[c].severity]||0)+1);
 ok('severities only Error/Warning/Info', Object.keys(sevDist).every(s=>['Error','Warning','Info'].includes(s)), JSON.stringify(sevDist));
-ok('severity distribution 7 Error / 20 Warning / 1 Info', sevDist.Error===7 && sevDist.Warning===20 && (sevDist.Info||0)===1, JSON.stringify(sevDist));
+ok('severity distribution 9 Error / 25 Warning / 1 Info', sevDist.Error===9 && sevDist.Warning===25 && (sevDist.Info||0)===1, JSON.stringify(sevDist));
 
 console.log('3) Lookups read at runtime from Code blocks (no hard-coded lists)');
 const L = model.contract.lookups;
 ok('stage lookup = 19', L.stage.codes.size === 19, 'got ' + L.stage.codes.size);
 ok('UESH discipline lookup = 20', L.uesh.codes.size === 20, 'got ' + L.uesh.codes.size);
 ok('doc type lookup = 63', L.docType.codes.size === 63, 'got ' + L.docType.codes.size);
-ok('discipline-code lookup = 20', L.disciplineCode.codes.size === 20, 'got ' + L.disciplineCode.codes.size);
+ok('discipline-code lookup = 27', L.disciplineCode.codes.size === 27, 'got ' + L.disciplineCode.codes.size);
 ok('authority lookup = 6', L.authority.codes.size === 6, 'got ' + L.authority.codes.size);
 ok('submission-status lookup = 4', L.submissionStatus.codes.size === 4, 'got ' + L.submissionStatus.codes.size);
 ok('approval lookup = 4', L.approval.codes.size === 4, 'got ' + L.approval.codes.size);
@@ -60,8 +60,8 @@ ok('firstClientReview = 20', rr.firstClientReview === 20, JSON.stringify(rr));
 ok('resubmissionDuration = 14', rr.resubmissionDuration === 14);
 
 console.log('5) Discipline tab discovery');
-ok('10 discipline tabs available', model.tabs.available.length === 10, JSON.stringify(model.tabs.available));
-ok('10 disciplines with no list yet', model.contract.noListYetDisciplines.length === 10, 'got ' + model.contract.noListYetDisciplines.length);
+ok('11 discipline tabs available', model.tabs.available.length === 11, JSON.stringify(model.tabs.available));
+ok('9 disciplines with no list yet', model.contract.noListYetDisciplines.length === 9, 'got ' + model.contract.noListYetDisciplines.length);
 
 console.log('6) Validation sourcing — severity & message from Code!AI:AL');
 const sampled = {};
@@ -106,7 +106,7 @@ console.log(`\nRESULT: ${pass} passed, ${fail} failed`);
 
 // ---------- interactive filter derivation (no DOM) ----------
 console.log('9) Interactive filtering (deriveView)');
-const base = model.records.filter(r=>r.isActive).length;
+const base = 5058; // frozen workbook count after the default filter (audit P-06)
 // Filter state contract: every counted value is listed in the sets (no set = nothing selected).
 const EXCL_STAGES = ['Deleted','Void','Superseded'];
 const fullDisc = new Set([...new Set(model.records.map(r=>r.discipline).filter(Boolean))]);

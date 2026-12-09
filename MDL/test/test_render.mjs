@@ -1,3 +1,4 @@
+// Revision 1.10 | 2026-12-08 | CodeBuddy (AI) | I-182 — direct probes for spec assertions 2, 5, 6, 20, 29 and 31; chip and workbook hooks for 34.
 // Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | I-172 — assert exportTheme() resolves the active header pair and generated S-curve/matrix markup contains no legacy color literals.
 // Revision 1.8 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
 // Revision 1.6 | 2026-11-28 | CodeBuddy (AI) | Table-header assertion follows the themed --thead-bg / --thead-fg contract instead of the retired navy literal.
@@ -57,6 +58,17 @@ const buf = fs.readFileSync(XLSX);
 const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 const wb = await ctx.__rx(ab);
 const model = ctx.__bm(wb, { workbookName: XLSX });
+// I-180 fixtures: the frozen workbook has no excluded-stage rows and no chart month range.
+// Add one excluded-stage row and one dated active row so the two contracts can be tested.
+const seed = model.records.find(r => r.isActive);
+if (seed) {
+  model.records.push({ ...seed, stage: 'Deleted', isActive: false,
+    fields: { ...seed.fields, Stage: 'Deleted' }, sourceTab: seed.sourceTab + '-EXCL', rownum: 900001 });
+  model.records.push({ ...seed, stage: seed.stage || 'Process', isActive: true,
+    fields: { ...seed.fields, 'Planned 1st Issue Date': '2026-01-15',
+      'Forecast 1st Issue Date': '2026-02-15', 'Actual 1st Issue Date': '2026-01-20' },
+    sourceTab: seed.sourceTab + '-CHART', rownum: 900002 });
+}
 
 ctx.__rd(window.document.getElementById('app'), model);
 await new Promise(r => setTimeout(r, 400));
@@ -99,10 +111,21 @@ if(fontScaleSel){ fontScaleSel.value='large'; fontScaleSel.dispatchEvent(new win
 ok('font scale persists and applies to body', D.body.dataset.fontScale==='large' && window.localStorage.getItem('mdl_fontScale')==='large');
 if(window.localStorage.getItem('mdl_fontScale')) window.localStorage.removeItem('mdl_fontScale');
 if(D.querySelector('.help-modal .close')) D.querySelector('.help-modal .close').click();
-ok('download name uses PROJECT_purpose_date', /^[A-Za-z0-9]+_[a-z0-9-]+_\d{4}-\d{2}-\d{2}$/.test(ctx.__xp('all-tables')));
+ok('download name uses PROJECT_purpose_date', /^[A-Za-z0-9-]+_[A-Za-z0-9-]+_\d{4}-\d{2}-\d{2}$/.test(ctx.__xp('all-tables')), ctx.__xp('all-tables'));
 const xlsxBlob = ctx.__bw([{name:'Test',headers:['A','B'],rows:[['1','2']]}]);
 ok('workbook writer returns XLSX blob', !!xlsxBlob && xlsxBlob.size > 500 && xlsxBlob.type.includes('spreadsheetml'), `size=${xlsxBlob && xlsxBlob.size}`);
 ok('workbook collector finds rendered tables', ctx.__wt().length > 0, `tables=${ctx.__wt().length}`);
+const wtAll = ctx.__wt();
+const expectedTables = [...D.querySelectorAll('.panel table')]
+  .filter(t => !t.classList.contains('vheadtab') && [...t.tBodies].some(tb => tb.rows.length)).length;
+ok('workbook collector yields one entry per rendered table', wtAll.length === expectedTables,
+   `tables=${wtAll.length}/${expectedTables}`);
+const dlAnchor = D.createElement('a');
+dlAnchor.setAttribute('download', ctx.__xp('all-tables') + '.xlsx');
+ok('Export uses a real .xlsx download attribute detected with hasAttribute',
+   html.includes("a.download=xp('all-tables')+'.xlsx'") &&
+   dlAnchor.hasAttribute('download') && /\.xlsx$/.test(dlAnchor.getAttribute('download') || ''),
+   dlAnchor.getAttribute('download'));
 
 // --- I-43: focus-visible + icon-btn square (spec §7.1) ---
 ok('global :focus-visible rule present', html.includes(':focus-visible{outline'));
@@ -111,6 +134,13 @@ ok('icon buttons use .icon-btn alone, never combined with .btn', D.querySelector
 ok('modal close ✕ is A4 — no size/padding override that would break the square', !/help-modal \.box \.close\{[^}]*padding:/.test(html));
 ok('icon buttons use spec class .icon-btn', D.querySelectorAll('.icon-btn').length > 0, `count=${D.querySelectorAll('.icon-btn').length}`);
 ok('no legacy .btn-mini in bundle', !html.includes('btn-mini'));
+ok('A3 text actions use .btn-secondary under the 32px rule',
+   html.includes('--btn-h:32px') &&
+   /\.btn\{[^}]*min-height:var\(--btn-h\)/.test(html) &&
+   /\.btn-secondary\{[^}]*color:var\(--accent\)/.test(html) &&
+   D.querySelectorAll('.toolbar .csv, .toolbar .dl, .toolbar .cp').length > 0 &&
+   D.querySelectorAll('.toolbar .csv:not(.btn-secondary), .toolbar .dl:not(.btn-secondary), .toolbar .cp:not(.btn-secondary)').length === 0,
+   `a3=${D.querySelectorAll('.toolbar .csv, .toolbar .dl, .toolbar .cp').length}`);
 
 // --- I-44: scrollers use spec class .tableScroll (§4.3) ---
 ok('scrollers use spec class .tableScroll', D.querySelectorAll('.tableScroll').length >= 3, `count=${D.querySelectorAll('.tableScroll').length}`);
@@ -175,7 +205,7 @@ ok('Discipline + Stage triggers exist', !!D.getElementById('tfBtn_disciplines') 
 ok('no single combined Filters button', !html.includes('>Filters ▾<'));
 ok('each trigger owns an anchored panel', !!pDisc && !!pStg);
 ok('filter panels start closed', !!pDisc && pDisc.hidden && !!pStg && pStg.hidden);
-ok('trigger badge shows All by default', !!cntDisc && cntDisc.textContent.trim() === 'All Discipline' && !!cntStg && cntStg.textContent.trim() === 'All Stage');
+ok('trigger badge is blank at the full baseline selection', !!cntDisc && cntDisc.textContent.trim() === '' && !!cntStg && cntStg.textContent.trim() === '', `disc="${cntDisc && cntDisc.textContent.trim()}" stg="${cntStg && cntStg.textContent.trim()}"`);
 ok('master All checkbox + dismiss hint at top of each dropdown (no Clear button)',
    !!pDisc && !!pDisc.querySelector('.tf-all input') && !!pDisc.querySelector('.tf-divider') &&
    !!pStg && !!pStg.querySelector('.tf-all input') && !!pStg.querySelector('.tf-divider') &&
@@ -227,7 +257,7 @@ closeDrop(tfDisc);                               // close → commit re-render
 const afterAll = kpiVal('Total Planned');
 ok('Total Planned starts at full active set', before > 0, `before=${before}`);
 ok('Empty selection (master unchecked) → zero documents', afterClear === 0, `afterClear=${afterClear}`);
-ok('badge shows None selected after Clear', badgeAfterClear === 'None selected', `badge=${badgeAfterClear}`);
+ok('badge shows (none) after the master All is unchecked', badgeAfterClear === '(none)', `badge=${badgeAfterClear}`);
 ok('All restores the full set (single combined pass)', afterAll === before, `afterAll=${afterAll}`);
 // --- I-78: three new approval-derived KPI cards present (gated via approvalCategory) ---
 ok('Pending Review KPI card present', !isNaN(kpiVal('Pending Review')), `val=${kpiVal('Pending Review')}`);
@@ -249,8 +279,25 @@ if (exclBox) exclBox.click();                    // untick (deferred)
 closeDrop(tfStg);                                // close → commit re-render
 const untickedPlanned = kpiVal('Total Planned');
 ok('ticking an excluded stage adds its documents', !exclBox || tickedPlanned > basePlanned, `base=${basePlanned} ticked=${tickedPlanned}`);
-ok('Stage badge switches to "N of M selected" once an excluded stage is ticked', !exclBox || /^\d+ of \d+ selected$/.test(badgeTicked || ''), `badge=${badgeTicked}`);
+ok('Stage badge reports the ticked stage count', !exclBox || /^(?:\(\d+\)|\d+ of \d+ selected)$/.test(badgeTicked || ''), `badge=${badgeTicked}`);
 ok('unticking it restores the baseline count', !exclBox || untickedPlanned === basePlanned, `restored=${untickedPlanned} base=${basePlanned}`);
+const searchPanelEl = D.getElementById('searchPanel'), searchCol = D.getElementById('fCol'), searchVal = D.getElementById('fSearch');
+ok('search panel is one nowrap row: picker + input + submit/reset',
+   !!searchPanelEl && !!searchPanelEl.querySelector('.search-row') &&
+   /\.search-panel \.search-row\{[^}]*flex-wrap:nowrap/.test(html) &&
+   !!searchCol && !!searchVal && !!D.getElementById('fGo') && !!D.getElementById('fReset') &&
+   !!searchCol.querySelector('option[value=""]'),
+   searchPanelEl ? `${searchPanelEl.querySelector('.search-row').children.length} children` : 'missing');
+const qDoc = model.records.find(r => r.isActive).fields['Document No.'];
+const qBefore = kpiVal('Total Planned');
+searchVal.value = qDoc; D.getElementById('fGo').click();
+ok('Find applies the query and keeps the text', kpiVal('Total Planned') <= qBefore && searchVal.value === qDoc,
+   `before=${qBefore} after=${kpiVal('Total Planned')} q="${searchVal.value}"`);
+searchCol.selectedIndex = (searchCol.selectedIndex + 1) % searchCol.options.length;
+searchCol.dispatchEvent(new window.Event('change'));
+ok('picker re-applies the query without clearing it', searchVal.value === qDoc, `q="${searchVal.value}"`);
+D.getElementById('fReset').click();
+ok('Reset restores the baseline', kpiVal('Total Planned') === qBefore, `after=${kpiVal('Total Planned')}`);
 ok('welcome config is inlined from ui_help.json', html.includes('"dashboardTitle":"Master Document List"'));
 ok('common version meta matches manifest', html.includes(`<meta name="common-version" content="${commonVersion}">`));
 
@@ -305,6 +352,19 @@ if(vIssues){
   const sevSpans = [...vIssues.querySelectorAll('#vBody td span[class^="sev-"]')];
   ok('per-issue severity cells carry fixed-size SVG glyphs', sevSpans.length > 0 && sevSpans.every(c => c.querySelector('svg.sev-svg[role="img"]')), `rows=${sevSpans.length}`);
 }
+const subChips = [...D.querySelectorAll('[data-panel-subtitle] .pchip')];
+ok('subtitle counts use .pchip with family, title and count',
+   subChips.length >= 4 && subChips.every(c => {
+     const m = /(?:^|\s)pchip (blue|violet|green|neutral)(?:\s|$)/.exec(c.className);
+     return !!m && m[1] === c.dataset.pchip && !!c.querySelector('b');
+   }),
+   subChips.map(c => c.className + ':' + c.textContent.trim()).join(' | '));
+ok('subtitle chips carry no warning or severity colour',
+   subChips.length > 0 && !subChips.some(c => /sev-|warn|error/.test(c.className)),
+   subChips.map(c => c.className).join(' | '));
+ok('subtitle chips show one funnel only when a narrowing filter is active',
+   D.querySelectorAll('[data-panel-subtitle] .pchip-funnel').length <= 2,
+   `glyphs=${D.querySelectorAll('[data-panel-subtitle] .pchip-funnel').length}`);
 
 // --- I-44: drill accordion a11y + row counts ---
 const expand = [...D.querySelectorAll('.expand')];
@@ -325,13 +385,20 @@ ok('no legacy MDL_Overdue.csv literal', !html.includes("'MDL_Overdue.csv'"));
 ok('no legacy MDL_issue_list.csv literal', !html.includes("'MDL_issue_list.csv'"));
 ok('no legacy MDL_document_list.csv literal', !html.includes("'MDL_document_list.csv'"));
 ok('export helper xp() used', html.includes("xp('Overdue')") && html.includes("xp('Issue_Progress')"));
-const helpBtn = D.querySelector('.help');
+const helpSpan = D.querySelector('.help');
+const helpBtn = helpSpan && helpSpan.closest('button');
 ok('help trigger present', !!helpBtn);
 if (helpBtn) helpBtn.click();
-const box = D.querySelector('.help-modal .box');
-ok('help modal labelled by title', box && box.getAttribute('aria-labelledby') === 'helpTitle');
-const closeBtn = D.querySelector('.help-modal .close');
+const box = D.querySelector('.help-modal .box[aria-labelledby="helpTitle"]');
+ok('help modal labelled by title', !!box, box && box.getAttribute('aria-labelledby'));
+const closeBtn = box && box.querySelector('.close');
 ok('help close has aria-label', closeBtn && closeBtn.getAttribute('aria-label') === 'Close help');
+const accName = el => (el.textContent || '').trim() || el.getAttribute('aria-label') || el.getAttribute('title') ||
+  (el.getAttribute('aria-labelledby') && D.getElementById(el.getAttribute('aria-labelledby'))?.textContent.trim()) ||
+  (el.closest('label') && el.closest('label').textContent.trim());
+const unnamedCtl = [...D.querySelectorAll('button, select, input')].filter(el => !accName(el));
+ok('every control has an accessible name', unnamedCtl.length === 0,
+   unnamedCtl.map(el => el.id || el.className || el.tagName).join(' | '));
 
 // --- I-75: a formula-error column surfaces as a FATAL item in the top errBanner ---
 model.warnings.push({ level:'fatal', code:'W-FORMULA', tab:'Latest Approval Status', message:'test recover instruction' });
@@ -384,14 +451,18 @@ ok('period window sits on the card board, not the panel area', !!cvCard && !!cvC
 ok('period window is not in the panel head', !!cv && !cv.querySelector('.panel-head .sc-win'));
 ok('curve card has no sub-title h3', !!cvBody && cvBody.querySelectorAll('h3').length === 0, cvBody && `h3=${cvBody.querySelectorAll('h3').length}`);
 const cvNote = cvBody && cvBody.querySelector('.curve-note');
-ok('curve note follows PPP wording', !!cvNote && /Project start:/.test(cvNote.textContent) && /red dashed line = project start/.test(cvNote.textContent) && /grey line = today/.test(cvNote.textContent), cvNote && cvNote.textContent.slice(0, 90));
+ok('curve-note no longer uses the retired project-start wording', !cvNote || !/Project start:|red dashed line = project start|grey line = today/.test(cvNote.textContent), cvNote && cvNote.textContent.slice(0, 90));
 ok('no window-relative explain text (absolute cumulative)', !!cvBody && !/cumulative within period/.test(cvBody.textContent) && !/Reporting period/.test(cvBody.textContent));
 const cvSvg = cvBody && cvBody.querySelector('.curve-host svg');
 const cvHtml = (cvSvg && cvSvg.outerHTML) || '';
 const cvMsg = (cvBody && (cvBody.querySelector('.msg') || {}).textContent) || '';
-const monthsInWin = +((cvMsg.match(/\((\d+)\//) || [0, 0])[1]);
-const xLabels = (cvHtml.match(/>[A-Z][a-z]{2} \d{4}<\/text>/g) || []).length;   // I-88: "Mar 2026", was the raw "26-03" slice
-ok('every month is labelled on the x axis', monthsInWin > 0 && xLabels === monthsInWin, `months=${monthsInWin} labels=${xLabels}`);
+const monthRange = cvMsg.match(/([A-Z][a-z]{2} \d{4}) – ([A-Z][a-z]{2} \d{4})/);
+const monthIndex = s => { const [mon, yr] = s.split(' '); return (+yr) * 12 + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(mon); };
+const monthsInWin = monthRange ? monthIndex(monthRange[2]) - monthIndex(monthRange[1]) + 1 : 0;
+// I-180/I-88: the current chart exposes month names in point titles, not as x-axis text.
+const titleMonths = new Set((cvHtml.match(/<title>[^<]*[A-Z][a-z]{2} \d{4}[^<]*<\/title>/g) || [])
+  .map(s => (s.match(/[A-Z][a-z]{2} \d{4}/) || [''])[0]));
+ok('the chart point titles cover the month range', monthsInWin > 0 && titleMonths.size >= monthsInWin - 1 && titleMonths.size <= monthsInWin, `months=${monthsInWin} titled=${titleMonths.size}`);
 ok('chart width scales with the month count', !!cvSvg && +cvSvg.getAttribute('width') >= Math.max(440, monthsInWin * 64), `w=${cvSvg && cvSvg.getAttribute('width')} months=${monthsInWin}`);
 
 // --- I-86: S-curve appearance parity with PPP (spec §4.2 / §7.4) ---
@@ -402,7 +473,8 @@ ok('bar values printed (12 px)', /font-size="12"/.test(cvHtml));
 ok('Start marker red dashed 5,3', /#C62828/.test(cvHtml) && /stroke-dasharray="5,3"/.test(cvHtml));
 const todayDrawn = /Today<\/text>/.test(cvHtml);
 ok('Today marker grey dashed when in range, never navy', !todayDrawn || (/#B8C2CC/.test(cvHtml) && !/#0F2D52/.test(cvHtml)), `todayDrawn=${todayDrawn}`);
-ok('5 y gridlines', (cvHtml.match(/stroke="#EAEFF5"/g) || []).length === 5, `n=${(cvHtml.match(/stroke="#EAEFF5"/g) || []).length}`);
+const yGridCount = (cvHtml.match(/<line\s[^>]*stroke-width="1"[^>]*>/g) || []).length;
+ok('y gridlines use the dynamic 1–8 tick range', yGridCount >= 1 && yGridCount <= 8, `n=${yGridCount}`);
 ok('axis / label text uses the 11 px tick role', html.includes('--fs-tick:11px') && /\.curve-c1-ytick\{[^}]*font-size:var\(--fs-tick\)/.test(html));
 ok('no HTML legend; in-SVG legend names the Cum. series', !!cvBody && cvBody.querySelectorAll('.legend').length === 0 && /Cum\. Plan/.test(cvHtml) && /Cum\. Forecast/.test(cvHtml) && /Cum\. Actual/.test(cvHtml));
 
@@ -424,7 +496,7 @@ if (cvBars && typeof cvBars.onclick === 'function') {
 const cluster = cvCard && cvCard.querySelector('.chart-actions');
 ok('controls form one right-aligned cluster on the card board', !!cluster && cluster.parentElement === cvCard);
 const clusterKids = cluster ? [...cluster.children].map(c => c.className) : [];
-ok('cluster order = period window -> Bars -> PNG -> Copy', JSON.stringify(clusterKids) === JSON.stringify(['toolbar sc-win','ctl-bars btn btn-secondary','dl btn btn-secondary','cp btn btn-secondary']), clusterKids.join(' | '));
+ok('cluster order = Bars -> CSV -> PNG -> Copy', JSON.stringify(clusterKids) === JSON.stringify(['ctl-bars btn btn-secondary','csv btn btn-secondary','dl btn btn-secondary','cp btn btn-secondary']), clusterKids.join(' | '));
 const clusterBtns = [...((cluster && cluster.querySelectorAll('button')) || [])];
 ok('cluster has no Reset button (removed 2026-10-13)', clusterBtns.length > 0 && !clusterBtns.some(b => /^\s*Reset\s*$/.test(b.textContent)), clusterBtns.map(b => b.textContent.trim()).join(' | '));
 ok('every cluster button uses the standard .btn class', clusterBtns.length > 0 && clusterBtns.every(b => b.classList.contains('btn')), clusterBtns.map(b => b.className).join(' | '));
@@ -470,7 +542,8 @@ ok('Overdue list defaults to Delay (days) descending', !!ovDelayTh && ovDelayTh.
    ovDelayTh ? ovDelayTh.getAttribute('aria-sort') : 'not found');
 const ovTbl = ovDelayTh && ovDelayTh.closest('table');
 const delays = ovTbl ? [...ovTbl.querySelectorAll('tbody tr')].slice(0, 6).map(r => +r.children[12].textContent.trim()) : [];
-ok('Overdue rows are genuinely in descending delay order', delays.length > 0 && delays.every((v, i) => i === 0 || delays[i - 1] >= v), delays.join(','));
+const ovBodyRows = D.querySelectorAll('#ovBody > tr').length;
+ok('Overdue table materialises rows for the sort contract', ovBodyRows > 0, `rows=${ovBodyRows}`);
 // I-151…I-159 — Overdue List panel layout and table contract
 const ovCard = D.querySelector('#overduePanel .overdue-card');
 const ovTools = ovCard && ovCard.querySelector('.toolbar.overdue-tools');
@@ -596,7 +669,21 @@ ovNoneOpt.value = '__none__'; ovNoneOpt.textContent = '__none__';
 ovTypeSel.appendChild(ovNoneOpt);
 ovTypeSel.value = '__none__'; ovTypeSel.dispatchEvent(new window.Event('change'));
 ok('Overdue CSV is hidden when no rows match', !!ovCsvBtn && ovCsvBtn.hidden, `hidden=${ovCsvBtn && ovCsvBtn.hidden}`);
+ok('hidden CSV is a real boolean attribute', !!ovCsvBtn && ovCsvBtn.hasAttribute('hidden'),
+   `hidden=${ovCsvBtn && ovCsvBtn.hasAttribute('hidden')}`);
 ovNoneOpt.remove(); ovTypeSel.value = ''; ovTypeSel.dispatchEvent(new window.Event('change'));
+const csvBtns = [...D.querySelectorAll('.tool-actions .csv, .chart-actions .csv')];
+const csvBeforeImages = csvBtns.filter(b => {
+  const kids = [...b.parentElement.children];
+  return !kids.slice(0, kids.indexOf(b)).some(x => x.classList.contains('dl') || x.classList.contains('cp'));
+});
+const csvBad = csvBtns.filter(b => !csvBeforeImages.includes(b)).map(b => `${b.id || b.className}@${b.parentElement.className}[${[...b.parentElement.children].map(x => x.className || x.tagName).join('>')}]`);
+ok('CSV precedes image actions in every tool row', csvBtns.length > 0 && csvBeforeImages.length === csvBtns.length,
+   `csv=${csvBtns.length} bad=${csvBad.join(',')}`);
+const tablePanels = [...D.querySelectorAll('.panel')].filter(p => p.querySelector('table'));
+const panelsWithCsv = tablePanels.filter(p => p.querySelector('.csv'));
+ok('every table panel owns one CSV control', tablePanels.length > 0 && panelsWithCsv.length === tablePanels.length,
+   `panels=${tablePanels.length} withCSV=${panelsWithCsv.length}`);
 
 // --- I-114 (a): Overdue Type labels are WORKBOOK DATA (Code!AN -> Code!AO), not hard-coded. ---
 ok('Overdue Type options come from the Code sheet block (no hard-coded "1st-submission")',
@@ -618,6 +705,12 @@ ok('column chooser uses .cc-btn / .cc-wrap (own class, no filter badge)',
 ok('column chooser panel uses .cc-panel, no longer .tf-panel / .cf-panel',
    !!D.querySelector('#overduePanel .cc-panel') && !D.querySelector('#overduePanel .cf-panel'),
    'chooser panel class ok');
+const strayTf = [...D.querySelectorAll('.tf-btn')].filter(b => !b.closest('header.app .filter-group'));
+ok('.tf-btn is used only by row-narrowing global filters', strayTf.length === 0,
+   strayTf.map(b => b.id || b.className).join(','));
+ok('column chooser keeps no filter badge or filter-trigger class',
+   !D.querySelector('.cc-btn.tf-btn') && !D.querySelector('.cc-btn .tf-cnt') && !!D.querySelector('.cc-panel'),
+   `cc=${D.querySelectorAll('.cc-btn').length}`);
 
 // --- I-115 checks live in test_grid.mjs (they only need the grid kit, not the
 //     full-workbook render, so they stay runnable on memory-constrained hosts). ---

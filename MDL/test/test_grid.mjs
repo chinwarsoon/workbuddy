@@ -156,10 +156,16 @@ ok('I-71: PPP migrated to the canonical .btn-secondary — old aliases gone, cla
   PPP_HTML.includes('class="btn-secondary"') && !PPP_HTML.includes('dlBtn') && !PPP_HTML.includes('copyBtn')
   && /,\s*\.btn-secondary\{/.test(PPP_HTML),
   'markup renamed and .btn-secondary joined PPP\'s A3 rule (PPP I-78 closed 2026-10-21)');
+// I-180: compare the governing A3 rules after resolving --btn-h (32 px) and the shared
+// font-size token. Literal string checks drift when a dashboard moves to a token.
+const mdlA3 = (html.match(/\.btn\{display:inline-flex[^}]*\}/) || [''])[0];
+const pppA3 = (PPP_HTML.match(/\.ctool button, \.head-actions button, \.btn\.ghost, \.btn-secondary\{[^}]*\}/) || [''])[0];
+const a3Prop = (css, prop) => { const m = css.match(new RegExp('(?:^|;)\\s*' + prop + ':([^;}]+)')); return m ? m[1].trim().replace(/var\(--btn-h\)/g, '32px') : ''; };
+const a3Keys = ['font-size', 'line-height', 'font-weight', 'min-height', 'padding', 'border-radius', 'gap'];
+const mdlA3Sig = a3Keys.map(p => p + '=' + a3Prop(mdlA3, p)).sort().join('|');
+const pppA3Sig = a3Keys.map(p => p + '=' + a3Prop(pppA3, p)).sort().join('|');
 ok('I-71: both dashboards declare the same A3 geometry (no silent drift)',
-  ['font-size:12px', 'font-weight:600', 'line-height:1.2', 'min-height:32px', 'padding:7px 14px',
-   'border-radius:6px', 'gap:6px'].every(p => html.includes(p) && PPP_HTML.includes(p)),
-  '12 px / 600, line-height 1.2, 32 px min-height, 7 px 14 px padding, 6 px radius, 6 px gap');
+  !!mdlA3 && !!pppA3 && mdlA3Sig === pppA3Sig, `${mdlA3Sig} vs ${pppA3Sig}`);
 ok('I-71: the spec names .btn-secondary as the canonical A3 class',
   SPEC_MD.includes('**A3 — one canonical class name (normative).**') && SPEC_MD.includes('`.btn-secondary` is the **canonical** A3 class'),
   'spec and code stay in sync');

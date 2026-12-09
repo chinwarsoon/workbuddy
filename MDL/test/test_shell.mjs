@@ -180,8 +180,8 @@ ok('I-150 chart viewBox uses the real plot width',html.includes('function curveF
 ok('I-147 export keeps the gap and themed header fill',html.includes("tableGap=parseFloat(cs.getPropertyValue('--c1-plot-table-gap'))")&&html.includes('fill="${header?et.theadBg:et.surface}'));
 ok('I-148 attached table offers CSV before PNG',html.includes("csv.className='csv btn btn-secondary'; csv.textContent='⤓ CSV'")&&html.indexOf('cluster.appendChild(csv);')<html.indexOf('cluster.appendChild(dl);')&&html.includes('csv.onclick=()=>curveTableCSV(st)'));
 ok('I-148 CSV exports the full window with BOM and compliant name',html.includes("downloadCSV(xp('Issue_Progress_Table')+'.csv',lines.join('\\n'))")&&html.includes("[ 'Reporting Month',...idx.map(i=>monthLabel(p.months[i])) ]")&&html.includes("\\uFEFF'+text"));
-ok('I-148 Y-axis caption centred, rotated and bold',html.includes('top:50%;transform:translateY(-50%) rotate(180deg)')&&html.includes('font-size:var(--fs-tick);font-weight:600;line-height:1;color:var(--text2)'));
-ok('I-148 Y tick labels use the fixed tick role',html.includes('font-size:var(--fs-tick);font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2)'));
+ok('I-148 Y-axis caption centred, rotated and bold',html.includes('top:50%;transform:translateY(-50%) rotate(180deg)')&&html.includes('font-size:var(--fs-tick);font-weight:700;line-height:1;color:var(--text2)'));
+ok('I-148 Y tick labels use the fixed tick role',html.includes('font-size:var(--fs-tick);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--text2)'));
 ok('I-142 attached table uses the shared binder',html.includes("table.className='ds-table curve-c1-table'")&&html.includes("table.classList.contains('curve-c1-table')"));
 ok('I-142 plot zone has a token background and I-147 rounded gap corners',html.includes('cursor:crosshair;border:1px solid var(--border);border-radius:0 10px 10px 0;background:var(--surface)'));
 ok('I-143 chart tap-to-show and ARIA link',html.includes("curveTipAt(st,curveNearest(st,e.clientX,e.clientY)")&&html.includes("aria-describedby','curveChartTip'"));
