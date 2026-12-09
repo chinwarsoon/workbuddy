@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.125 | 2026-12-07 | CodeBuddy (AI) | **§3.4.1 / §5 / §8.2 — KPI grid breakpoint aligned with the 210 px card rule (owner approval 2026-12-07).** The conflicting auto-fit sentence in §3.4.1 is removed. Six KPI columns require 1560 px or more; three columns apply from 881 px to 1559 px; two columns remain at 880 px or less. This keeps every card at least 210 px without horizontal page scrolling. MDL I-179 / F-02. Both byte-identical spec copies updated. |
 | 1.124 | 2026-12-03 | CodeBuddy (AI) | **§4.2 — chart-only S-curve panels adopt the C1 visual standard (owner instruction 2026-12-03).** Every §4.2 combined S-curve, with or without an attached table, MUST draw one tokenised area fill beneath each visible cumulative line, carry a bordered plot zone (`1px solid var(--border)`), print non-zero bar values vertically rotated 90° reading bottom-to-top, and end the month domain exactly one month after the last data month (or at project start when later). Chart-only panels MUST also expose the C1 crosshair column band (tokenised `--blue` fill at 0.08 opacity, `pointer-events:none`, hidden until the column is hovered or focused) alongside the dashed snap line. Transient crosshair state MUST be cleared on pointer leave / blur / repaint / print and stripped from PNG / Copy. This makes the previously attached-table-scoped area-fill and column-sync visuals general for §4.2 S-curves; class names remain implementation-specific. PPP implementation issue I-138. Both byte-identical spec copies updated. |
 | 1.123 | 2026-12-02 | CodeBuddy (AI) | **§3.3 — stale layout sentence removed.** The old sentence sent the layout toggle to the menu bar. Section 3.1 rev 1.86 and assertion 27 still require a panel-layout control in Settings and forbid it in the menu bar and content area. Harness 1.55 implements assertion 27. Both byte-identical spec copies updated. |
 | 1.122 | 2026-12-01 | AWS Quick (AI) | **§3.7.7 — minimum phase visibility (owner review 2026-12-01: 'when file is loaded, the page does show automatic check and loading page immediately').** `report(i)`'s zero-delay implementation let a fast parse resolve all three load phases within one tick, so the phase list flashed by invisibly before the 10-second success hold — the phase list existed structurally but was never actually seen. New `phaseMinMs` config key (default 300 ms, max 2000 ms) is enforced inside the module's own `report()`, which now returns a Promise the project's `load` handler MUST `await`. `common/welcome` 1.4.3 implements the floor; `render.mjs` 1.13 updates MDL's `load` handler to await each `report(i)` call instead of a fire-and-forget call plus its own separate zero-delay wait. Both byte-identical spec copies updated. |
@@ -382,11 +383,8 @@ cells. Their size MUST follow the available content width at every screen scale,
 zoom set with Control + mouse scroll. A panel MUST NOT keep a first-render pixel width when the
 viewport or the zoom changes. It MUST reflow so it always fills the column it occupies.
 
-The KPI panel is the reference pattern. Its cards use an auto-fit grid
-(`repeat(auto-fit, minmax(210px, 1fr))`) with no fixed pixel widths, so the cards fill the width and
-reflow as the column narrows or widens. Every other panel MUST reach the same result: a fluid grid or
-flex container whose columns are `1fr` (or `auto-fit`), never a hard-coded pixel width that freezes
-the panel at its first render.
+Every panel MUST reach the same result: a fluid grid or flex container whose columns are `1fr` (or
+`auto-fit`), never a hard-coded pixel width that freezes the panel at its first render.
 
 This rule covers panel size only. It does NOT govern the cards, charts or tables inside a panel. An
 inner card MAY keep a fixed pixel width where a requirement demands it (for example, a constant bar
@@ -771,12 +769,14 @@ network access at runtime.
   `href`, `src`, `import` or `fetch` to `common/`.
 - **Reference implementation.** MDL is the model: one HTML file, one inline script, no imports and
   no `fetch`.
-- **Spec copies stay in sync (governance).** The root spec (`Dashboard-UI-Design-Spec.md`) and the
-  bundled copy (`harness-layout/spec/Dashboard-UI-Design-Spec.md`) are byte-identical. Update both in
-  the same change. Each copy is the rollback for the other: if an edit to one is wrong, restore from
-  the other's pre-edit state. The single-option principle applies throughout — where C1 and C3 once
-  diverged, the spec states ONE standard (for example, the chart legend is one in-SVG element type for
-  every panel, §4.2).
+- **Spec authority and the bundled extract (governance).** The root spec (`Dashboard-UI-Design-Spec.md`)
+  is the single normative authority. The bundled file (`harness-layout/spec/Dashboard-UI-Design-Spec.md`)
+  is a layout-only extract for the shared harness. It carries layout, shell, panel, table, token,
+  welcome and visual assertion rules. It does not carry data, pipeline or export-data chapters. Update
+  the root spec first, then regenerate the bundled extract from the sections listed in its provenance
+  header. Do not restore one file from the other. The single-option principle applies throughout —
+  where C1 and C3 once diverged, the spec states ONE standard (for example, the chart legend is one
+  in-SVG element type for every panel, §4.2).
 ---
 
 ## 4. Panel / Card Standard
@@ -1915,10 +1915,10 @@ between visible panels on each page (spec §8.2 assertion 19).
   **left**) and `−` (collapse, **right**) buttons in the right-aligned action cluster, corner panel
   number. The KPI panel stays full width at every `Panel Columns` value; that control changes the
   panel grid only (§3.1 rev 1.87).
-- **KPI cards use a 6 / 3 / 2 responsive grid (normative).** The grid holds six columns at wide
-  widths, three columns at 1100 px or less, and two columns at 880 px or less. Use
+- **KPI cards use a 6 / 3 / 2 responsive grid (normative).** The grid holds six columns at 1560 px or
+  more, three columns from 881 px through 1559 px, and two columns at 880 px or less. Use
   `grid-template-columns:repeat(6,minmax(0,1fr))` with a 10 px gap (§18.10) and two media queries at
-  `max-width:1100px` and `max-width:880px`. Do not use `auto-fit` here: it can yield five or four
+  `max-width:1559px` and `max-width:880px`. Do not use `auto-fit` here: it can yield five or four
   columns, which the 6 / 3 / 2 contract forbids. A KPI density control, where offered, MUST have
   these three states only and MUST NOT introduce other column counts.
 - The KPI panel carries **no subtitle** — the per-panel explanation lives in the Help modal
@@ -1953,7 +1953,7 @@ between visible panels on each page (spec §8.2 assertion 19).
 ### KPI card CSS (normative example)
 ```css
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1559px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:880px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{box-sizing:border-box;height:72px;padding:10px;background:var(--surface);
   border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:8px;
@@ -2820,7 +2820,7 @@ hard-coded into the generic check.
 | 25 | Every gap in the three Breakdown panels is a named token from the §6 inventory and no rule hard-codes a gap value (§0, §4.2 rev 1.80); the tool row (part 3) sits inside its owning card — chart card 2 in both chart panels, summary table card 9 in the Breakdown Summary panel — with equal `--c3-tool-pad` on all four sides and the same padding in all three panels, and only the two chart cards use a scoped negative margin equal to `--c3-card-pad` that cancels the outer card padding while the card border and the chart / table inset stay (§4.2 rev 1.80); the bar-plot-to-attached-table gap equals the derived token `--c3-plot-table-gap` = `--c3-axis-label-h / 3` (6 px at the default 18 px label height), is minimized without the table overlapping the plot baseline or the `0` tick label, and still scales with the label height (§4.2 rev 1.80) | §0, §4.2, §6 |
 | 26 | Every chart board on every dashboard uses the universal bordered composition: bordered axis, plot and attached-table zones, each `1px solid var(--border)` (§4.2 rev 1.81); the Pie / donut view carries the bordered plot zone though it renders no y-axis or attached-table zone (§4.1 rev 1.81); overlapping bordered zones — the y-axis zone and the plot zone — meet at right angles with `border-radius:0` shared corners, while gap-separated zones (the bar plot and the attached table) carry the general `border-radius:10px` (§4.2 rev 1.81); and every data table shows exactly ONE outer border `1px solid var(--border)` with `border-radius:10px`, from its `.ds-split` wrapper, its owning `.c-card` or the table element itself (§7.2 rev 1.81) | §4.1, §4.2, §7.2 |
 | 27 | Where a dashboard offers a panel-column layout control, it is a labelled `<select data-setting="layout">` in the Settings panel, with the values `one`, `two` and `three` and the visible labels `One`, `Two` and `Three`; the chosen value is saved in `localStorage`, applied to `document.body.dataset.layout` on load and on every repaint, and the menu bar and content area hold no layout control (§3.1 rev 1.86) | §3.1, §3.3 |
-| 28 | The KPI panel is first and outside the panel grid and stays full width at every panel-layout value; KPI cards use six columns at wide widths, three at 1100 px or less and two at 880 px or less; a KPI density control, where offered, uses those three states only and never five or four columns (§3.1 / §5 rev 1.87) | §3.1, §5 |
+| 28 | The KPI panel is first and outside the panel grid and stays full width at every panel-layout value; KPI cards use six columns at 1560 px or more, three columns from 881 px through 1559 px and two columns at 880 px or less, so every card stays at least 210 px wide without horizontal page scrolling; a KPI density control, where offered, uses those three states only and never five or four columns (§3.1 / §5 rev 1.125) | §3.1, §5 |
 | 29 | Every on-screen table has one `⤓ CSV` control in its own tool row before any image action; the control is absent or hidden when the table has no rows or no table renders in the current view (§4 rev 1.88) | §4 |
 | 30 | Every CSV export contains all columns and all rows that match the applied filters, with a UTF-8 BOM, and ignores pagination, viewport and column chooser state (§4 rev 1.88) | §4 |
 | 31 | The top menu `Export` downloads one `.xlsx` workbook with one worksheet per table across all data pages, each page in its current view state; a bare boolean attribute is detected with `hasAttribute` (§4 rev 1.90) | §4 |
@@ -2937,7 +2937,7 @@ different implementations, the spec above states ONE standard.
 | 21 | Spacing system | 8 pt scale `4·8·12·16·24·32·48`; gutters `--c1-gutter`/`--c3-gutter:104px`, `--sidebar-w:160px` |
 | 22 | Border and radius | Radii `10/8/6px`; single-border rule (`.c-card:has(.ds-split){border:0}`) |
 | 23 | Hover / focus | `:focus-visible` 2px `var(--blue)`, `outline-offset:-2px`; WCAG AA |
-| 24 | Responsive | `ResizeObserver` reflow, no h-scroll, `auto-fit`, flex-wrap below `1280px` |
+| 24 | Responsive | `ResizeObserver` reflow, no h-scroll, fluid `1fr` grids, KPI 6 / 3 / 2 at 1560 / 881–1559 / 880 px, flex-wrap below `1280px` |
 | 25 | Tooltip | `.chart-tip`: `pointer-events:none`, 4-edge clamp, `aria-hidden`+empty when hidden |
 | 26 | Keyboard / touch | `tabindex=0`, `aria-describedby`, Escape/blur, touch tap-to-show |
 | 27 | PNG / Copy | Native SVG serialisation, no `<foreignObject>`, top legend kept, transient stripped |
@@ -2962,7 +2962,7 @@ different implementations, the spec above states ONE standard.
 | 41 | Performance | SVG `H=300` `ResizeObserver`, scroller `340px`, 200-row pagination, Canvas conditional |
 | 42 | Component testing | Two-layer `harness-layout` Tiers 1–5 + unit/integration |
 | 43 | Design exceptions | Mandatory Conformance Record in workplan (clause, reason, posture, end state) |
-| 44 | Version control | Root and harness copies byte-identical; preserve revision rows; regenerate standalone build |
+| 44 | Version control | Root spec is the authority; bundled harness spec is a layout-only extract with a provenance header; preserve revision rows; regenerate standalone build |
 
 ### A.4 Prioritised migration plan
 

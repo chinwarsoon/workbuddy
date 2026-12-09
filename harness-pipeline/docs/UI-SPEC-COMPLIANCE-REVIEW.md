@@ -4,9 +4,10 @@
 > **Date:** 2026-11-03 · **Author:** AI test-engineer (harness-pipeline)
 > **Spec source (authoritative):** `Dashboard-UI-Design-Spec.md` at the **repo root**
 > (`github.com/chinwarsoon/workbuddy`, rev 1.56, ~98 KB).
-> `harness-layout/spec/Dashboard-UI-Design-Spec.md` is a **re-synced copy** of this root spec —
-> both verified at **rev 1.56** (the root file's revision table re-states "re-synced from this file" at
-> rev 1.50, and the harness copy's own table already carries rev 1.56, so they are current and in sync).
+> `harness-layout/spec/Dashboard-UI-Design-Spec.md` is now a **layout-only extract** derived from the
+> root spec. Since harness I001 (2026-12-08), it is not a byte-identical copy. The root file is the
+> authority for data, pipeline and export-data rules. The historical rev 1.56 mirror statement above
+> is retained only as review context.
 > Every normative clause below is anchored to the **root** copy. Retrieval note: the root raw URL is
 > rate-limited for `curl` in this sandbox, so the §3.8 / §3.8.4 / §3.5 / §4.2 clauses were extracted
 > from the root copy via WebFetch; the harness copy was downloaded in full as a faithful mirror for
@@ -170,10 +171,9 @@ instance and is verified green.
    rule explicit.
 6. **Extend §8.2 assertion catalogue** with a `scurveAxisMode` assertion (e.g. assertion 21) so the
    guardrail is machine-checked, not just prose.
-7. **Make the root↔harness re-sync explicit & version-pinned.** Add a normative note (or a CI check)
-   that `harness-layout/spec/Dashboard-UI-Design-Spec.md` MUST be a verbatim re-sync of the repo-root
-   `Dashboard-UI-Design-Spec.md` at the same rev (the revision table already states the intent; pin it
-   so a root edit can never silently diverge from the bundled copy the harness reads).
+7. **Root↔harness sync (closed by I001).** The old recommendation required a verbatim re-sync. It is
+   superseded. The bundled file is now a layout-only extract with a provenance header. The root spec
+   is the authority, and only the listed layout sections are copied into the extract.
 8. **Add a `meta.today` local-date assertion** to the §8.2 catalogue (closes G9) — guards against
    UTC `toISOString()` drift in Overdue/approval/schedule math.
 

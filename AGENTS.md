@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.32 | 2026-12-09 | CodeBuddy (AI) | **§27 — log-file statement corrected.** The repository has `*_log.md` files. MDL uses three logs. MDL I-183 / G-04. |
+| 1.31 | 2026-12-07 | CodeBuddy (AI) | **§18.10 — KPI grid aligned with spec rev 1.125.** §18.10 replaces the old `auto-fit` KPI grid with the 6 / 3 / 2 breakpoints at 1560 px, 881–1559 px and 880 px or less. Spec appendix A.2 item 24 separates the general fluid grid from the KPI rule. MDL I-179 / F-02. |
 | 1.30 | 2026-12-02 | CodeBuddy (AI) | **§18.1 / §18.7 welcome font and button governance.** Common C-14 removes the last welcome `font:inherit` controls; welcome 1.4.4 uses `--font-ui` directly on Help, Details and remove controls. Harness 1.57 checks those declarations, the governing host `.btn` base and computed `Open now` geometry. PPP I-115 and MDL I-175 adopt the shared base. |
 | 1.29 | 2026-12-02 | CodeBuddy (AI) | **§18.8 layout setting closure.** Spec rev 1.123 removes the stale §3.3 sentence that sent the layout toggle to the menu bar. Harness 1.55 implements assertion 27. PPP I-102 is closed by removing the rejected menu-bar KPI-density toggle and adopting the 6 / 3 / 2 KPI grid. |
 | 1.28 | 2026-12-01 | CodeBuddy (AI) | **§18.2 / §18.4 — text contrast closure.** Spec rev 1.121 moves title text to `--chrome-fg`, requires matched semantic fill pairs, requires theme tokens for SVG text, and adds assertion 56 for computed contrast checks. MDL I-171 and common C-10 close the delivered defects. |
@@ -570,7 +572,7 @@ Every tool that loads files must implement:
 
 Dashboards that display pipeline or data metrics must use card components:
 
-- **KPI cards** — grid of metric tiles (`display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr))`). Each card is 72 px high and shows exactly two lines: a 22 px value and a 10 px uppercase label. A 3 px top strip carries the status colour. There is no sub-label, no gauge and no box shadow. `Dashboard-UI-Design-Spec.md` §5 is the normative rule.
+- **KPI cards** — grid of metric tiles with six columns at 1560 px or more, three columns from 881 px through 1559 px, and two columns at 880 px or less. Each card is 72 px high and shows exactly two lines: a 22 px value and a 10 px uppercase label. A 3 px top strip carries the status colour. There is no sub-label, no gauge and no box shadow. `Dashboard-UI-Design-Spec.md` §5 is the normative rule.
 - **Stage cards** — one card per pipeline stage; each shows a numbered emoji icon, stage name, meta line (truncated with ellipsis), status text (PENDING / RUNNING / PASS / FAIL), and a 4 px progress bar.
 - **Stage cards** must be clickable (`cursor: pointer`): hover state adds `border-color: var(--accent)` + `box-shadow: 0 0 0 1px var(--accent)`. KPI cards are not clickable: they carry no action, so they get no `cursor: pointer` and no hover ring.
 - Stage status colors: PASS → `--success`, FAIL → `--danger`, RUNNING → `--accent`, PENDING → `--text3`.
@@ -1084,8 +1086,8 @@ Every project keeps **three logs**. Write to them as work proceeds, not at the e
   marked done to reference at least one `Ixxx` and one `T{phase}.{seq}`.
 - A project that names or locates its logs differently must record that in `knowledge.json`.
   MDL uses `MDL/log/issue_log.md` as its declared active issue log. The migration to that path is complete.
-- No `*_log.md` files exist in this repository yet. Treat §27 as the target convention for new
-  projects and for migration.
+- `*_log.md` files exist in this repository. MDL uses `MDL/log/issue_log.md`, `MDL/log/update_log.md`
+  and `MDL/log/test_log.md`. Treat §27 as the convention for new projects and for migration.
 
 ## 28. Relocation and Import-Path Integrity
 
