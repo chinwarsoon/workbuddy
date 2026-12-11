@@ -1,0 +1,51 @@
+========================================================================
+isExcelError / isAbsent
+========================================================================
+  PASS  ten tokens are defined  (#NULL! #DIV/0! #VALUE! #REF! #NAME? #N/A #NUM! #GETTING_DATA #SPILL! #CALC!)
+  PASS  token #NULL! matches (case and space insensitive)
+  PASS  token #DIV/0! matches (case and space insensitive)
+  PASS  token #VALUE! matches (case and space insensitive)
+  PASS  token #REF! matches (case and space insensitive)
+  PASS  token #NAME? matches (case and space insensitive)
+  PASS  token #N/A matches (case and space insensitive)
+  PASS  token #NUM! matches (case and space insensitive)
+  PASS  token #GETTING_DATA matches (case and space insensitive)
+  PASS  token #SPILL! matches (case and space insensitive)
+  PASS  token #CALC! matches (case and space insensitive)
+  PASS  a near-token is rejected
+  PASS  a plain string is rejected
+  PASS  empty string is not a token
+  PASS  null / number / Date are not tokens
+  PASS  isAbsent: null, undefined, blank and token
+  PASS  isAbsent: real values are present
+========================================================================
+toDate
+========================================================================
+  PASS  ISO text takes the written day  (Thu Mar 19 2026 00:00:00 GMT+0800 (Singapore Standard Time))
+  PASS  ISO text with a zone keeps the written day  (Thu Mar 19 2026 00:00:00 GMT+0800 (Singapore Standard Time))
+  PASS  Excel serial converts (epoch 1899-12-30)  (Tue Dec 09 2025 00:00:00 GMT+0800 (Singapore Standard Time))
+  PASS  serial stored as text converts the same way
+  PASS  Date normalises to local midnight
+  PASS  blank, token and garbage return null
+========================================================================
+colRefToIndex / fmt
+========================================================================
+  PASS  A -> 0
+  PASS  M -> 12
+  PASS  AA -> 26
+  PASS  bad refs -> -1
+  PASS  fmt renders an en-GB date  (30 Oct 2026)
+  PASS  fmt renders a dash for a non-date
+========================================================================
+contract parsing (labels, not fixed positions)
+========================================================================
+  PASS  labels are read from column A
+  PASS  data types are read from column C  ({"Package Title":"Text","Package No.":"Text","PO Plan Date":"Date"})
+  PASS  buildFieldToCol maps title -> D  (3)
+  PASS  buildFieldToCol maps packageNo -> B  (1)
+  PASS  buildFieldToCol maps poPlan -> R  (17)
+  PASS  labels come from the contract keys
+  PASS  lookup blocks are located by row-1 title  ({"discipline":"E","disciplineCode":"E","status":"K"})
+  PASS  a renamed lookup title still resolves by prefix
+
+SUMMARY: 37 passed, 0 failed

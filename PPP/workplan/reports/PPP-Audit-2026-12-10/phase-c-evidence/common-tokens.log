@@ -1,0 +1,181 @@
+PASS  no selector other than :root / [data-theme="…"]
+PASS  module holds no project title / file name
+PASS  theme "light" block exists
+PASS  theme "dark" block exists
+PASS  theme "sky" block exists
+PASS  theme "ocean" block exists
+PASS  theme "presentation" block exists
+PASS  theme "contrast" block exists
+PASS  theme "light" defines all 75 required tokens
+PASS  theme "dark" defines all 75 required tokens
+PASS  theme "sky" defines all 75 required tokens
+PASS  theme "ocean" defines all 75 required tokens
+PASS  theme "presentation" defines all 75 required tokens
+PASS  theme "contrast" defines all 75 required tokens
+PASS  all themes use the exact shared --font-ui stack
+PASS  light: Body text (--text on --surface) >= 4.5:1 — 15.07:1
+PASS  light: Secondary text (--text2 on --surface) >= 4.5:1 — 7.93:1
+PASS  light: Link (--link on --surface) >= 4.5:1 — 6.11:1
+PASS  light: Accent / focus ring (--accent on --surface) >= 3:1 — 4.89:1
+PASS  light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 4.89:1
+PASS  light: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 14.28:1
+PASS  light: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 9.90:1
+PASS  light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 7.47:1
+PASS  light: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 9.29:1
+PASS  light: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 5.85:1
+PASS  light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 5.89:1
+PASS  light: Error chip (--error-fg on --error-bg) >= 4.5:1 — 6.25:1
+PASS  light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 14.28:1
+PASS  light: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 8.27:1
+PASS  light: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 5.65:1
+PASS  light: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 6.88:1
+PASS  light: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 8.46:1
+PASS  light: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 6.15:1
+PASS  light: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 7.42:1
+PASS  light: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 5.44:1
+PASS  light: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 5.42:1
+PASS  light: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 6.15:1
+PASS  light: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 5.85:1
+PASS  light: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 5.23:1
+PASS  light: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 13.23:1
+PASS  light: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 12.24:1
+PASS  light: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 12.03:1
+PASS  dark: Body text (--text on --surface) >= 4.5:1 — 13.90:1
+PASS  dark: Secondary text (--text2 on --surface) >= 4.5:1 — 8.49:1
+PASS  dark: Link (--link on --surface) >= 4.5:1 — 8.90:1
+PASS  dark: Accent / focus ring (--accent on --surface) >= 3:1 — 6.58:1
+PASS  dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 5.67:1
+PASS  dark: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 14.00:1
+PASS  dark: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 11.06:1
+PASS  dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 9.06:1
+PASS  dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 14.00:1
+PASS  dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 8.12:1
+PASS  dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 7.41:1
+PASS  dark: Error chip (--error-fg on --error-bg) >= 4.5:1 — 7.34:1
+PASS  dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 14.00:1
+PASS  dark: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 6.62:1
+PASS  dark: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 7.75:1
+PASS  dark: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 8.51:1
+PASS  dark: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 7.52:1
+PASS  dark: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 7.00:1
+PASS  dark: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 7.89:1
+PASS  dark: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 5.13:1
+PASS  dark: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 6.82:1
+PASS  dark: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 7.00:1
+PASS  dark: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 8.12:1
+PASS  dark: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 7.52:1
+PASS  dark: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 9.91:1
+PASS  dark: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 8.53:1
+PASS  dark: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 8.16:1
+PASS  sky: Body text (--text on --surface) >= 4.5:1 — 13.19:1
+PASS  sky: Secondary text (--text2 on --surface) >= 4.5:1 — 7.60:1
+PASS  sky: Link (--link on --surface) >= 4.5:1 — 5.96:1
+PASS  sky: Accent / focus ring (--accent on --surface) >= 3:1 — 5.31:1
+PASS  sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 5.31:1
+PASS  sky: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 13.15:1
+PASS  sky: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 8.29:1
+PASS  sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 5.31:1
+PASS  sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 11.66:1
+PASS  sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 5.08:1
+PASS  sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 5.46:1
+PASS  sky: Error chip (--error-fg on --error-bg) >= 4.5:1 — 6.13:1
+PASS  sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 13.15:1
+PASS  sky: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 5.03:1
+PASS  sky: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 6.07:1
+PASS  sky: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 7.51:1
+PASS  sky: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 8.89:1
+PASS  sky: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 5.54:1
+PASS  sky: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 5.25:1
+PASS  sky: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 5.27:1
+PASS  sky: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 4.91:1
+PASS  sky: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 5.54:1
+PASS  sky: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 5.08:1
+PASS  sky: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 6.50:1
+PASS  sky: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 10.82:1
+PASS  sky: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 9.99:1
+PASS  sky: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 9.88:1
+PASS  ocean: Body text (--text on --surface) >= 4.5:1 — 13.06:1
+PASS  ocean: Secondary text (--text2 on --surface) >= 4.5:1 — 9.13:1
+PASS  ocean: Link (--link on --surface) >= 4.5:1 — 9.89:1
+PASS  ocean: Accent / focus ring (--accent on --surface) >= 3:1 — 7.98:1
+PASS  ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 5.71:1
+PASS  ocean: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 14.14:1
+PASS  ocean: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 11.87:1
+PASS  ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 9.31:1
+PASS  ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 14.14:1
+PASS  ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 8.19:1
+PASS  ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 7.64:1
+PASS  ocean: Error chip (--error-fg on --error-bg) >= 4.5:1 — 8.32:1
+PASS  ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 14.14:1
+PASS  ocean: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 9.08:1
+PASS  ocean: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 7.38:1
+PASS  ocean: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 7.02:1
+PASS  ocean: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 6.86:1
+PASS  ocean: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 6.87:1
+PASS  ocean: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 6.11:1
+PASS  ocean: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 7.54:1
+PASS  ocean: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 8.24:1
+PASS  ocean: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 6.87:1
+PASS  ocean: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 8.19:1
+PASS  ocean: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 7.61:1
+PASS  ocean: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 9.15:1
+PASS  ocean: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 7.63:1
+PASS  ocean: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 7.32:1
+PASS  presentation: Body text (--text on --surface) >= 4.5:1 — 16.71:1
+PASS  presentation: Secondary text (--text2 on --surface) >= 4.5:1 — 11.34:1
+PASS  presentation: Link (--link on --surface) >= 4.5:1 — 12.35:1
+PASS  presentation: Accent / focus ring (--accent on --surface) >= 3:1 — 10.42:1
+PASS  presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 7.40:1
+PASS  presentation: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 19.10:1
+PASS  presentation: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 12.96:1
+PASS  presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 7.84:1
+PASS  presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 19.10:1
+PASS  presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 9.84:1
+PASS  presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 9.65:1
+PASS  presentation: Error chip (--error-fg on --error-bg) >= 4.5:1 — 8.28:1
+PASS  presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 19.10:1
+PASS  presentation: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 11.91:1
+PASS  presentation: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 7.78:1
+PASS  presentation: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 9.97:1
+PASS  presentation: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 8.63:1
+PASS  presentation: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 7.58:1
+PASS  presentation: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 8.42:1
+PASS  presentation: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 9.17:1
+PASS  presentation: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 10.71:1
+PASS  presentation: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 7.58:1
+PASS  presentation: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 9.84:1
+PASS  presentation: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 10.45:1
+PASS  presentation: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 12.53:1
+PASS  presentation: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 10.32:1
+PASS  presentation: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 9.79:1
+PASS  contrast: Body text (--text on --surface) >= 4.5:1 — 21.00:1
+PASS  contrast: Secondary text (--text2 on --surface) >= 4.5:1 — 14.54:1
+PASS  contrast: Link (--link on --surface) >= 4.5:1 — 10.47:1
+PASS  contrast: Accent / focus ring (--accent on --surface) >= 3:1 — 5.98:1
+PASS  contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1 — 8.31:1
+PASS  contrast: Chrome text (title/status bar) (--chrome-fg on --chrome-bg) >= 4.5:1 — 21.00:1
+PASS  contrast: Nav text on nav rail (--nav-fg on --nav-bg) >= 4.5:1 — 18.50:1
+PASS  contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1 — 10.31:1
+PASS  contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1 — 18.50:1
+PASS  contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1 — 10.24:1
+PASS  contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1 — 9.12:1
+PASS  contrast: Error chip (--error-fg on --error-bg) >= 4.5:1 — 8.60:1
+PASS  contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1 — 18.50:1
+PASS  contrast: Welcome accent heading (--welcome-accent on --welcome-left-bg) >= 4.5:1 — 5.02:1
+PASS  contrast: Status chip: amber-2 (routed/transferred family) (--status-amber2-fg on --status-amber2-bg) >= 4.5:1 — 10.11:1
+PASS  contrast: Status chip: neutral (unavailable family) (--status-neutral-fg on --status-neutral-bg) >= 4.5:1 — 11.79:1
+PASS  contrast: Status chip: neutral-2 (not-submitted family) (--status-neutral2-fg on --status-neutral2-bg) >= 4.5:1 — 16.24:1
+PASS  contrast: Status chip: purple (routing-error family) (--status-purple-fg on --status-purple-bg) >= 4.5:1 — 11.19:1
+PASS  contrast: Accent purple vs surface (border/accent use) (--accent-purple on --surface) >= 3:1 — 11.55:1
+PASS  contrast: Badge bg vs on-fill text (--on-fill on --badge-bg) >= 4.5:1 — 8.21:1
+PASS  contrast: pchip blue ink/bg (--pchip-blue-ink on --pchip-blue-bg) >= 4.5:1 — 9.19:1
+PASS  contrast: pchip violet ink/bg (--pchip-violet-ink on --pchip-violet-bg) >= 4.5:1 — 11.19:1
+PASS  contrast: pchip green ink/bg (--pchip-green-ink on --pchip-green-bg) >= 4.5:1 — 10.24:1
+PASS  contrast: pchip neutral ink/bg (--pchip-neutral-ink on --pchip-neutral-bg) >= 4.5:1 — 11.19:1
+PASS  contrast: Body text over crosshair faint tint (--text on --crosshair-faint) >= 4.5:1 — 17.38:1
+PASS  contrast: Body text over crosshair medium tint (--text on --crosshair-medium) >= 4.5:1 — 15.91:1
+PASS  contrast: Body text over crosshair strong tint (--text on --crosshair-strong) >= 4.5:1 — 15.61:1
+PASS  dark-family themes (dark/ocean/presentation) use distinct --chrome-bg values — #0B2036, #052320, #000000
+PASS  every theme uses a distinct --accent colour — #1B6FD6, #5AA9F5, #0B6CC4, #2FD7B6, #FFB454, #005FCC
+
+179 passed / 0 failed

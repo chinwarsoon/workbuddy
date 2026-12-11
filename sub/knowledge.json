@@ -2,13 +2,13 @@
   "project_metadata": {
     "name": "TWRP C3B2 — Document Submittal Log Interactive Dashboard",
     "abbreviation": "SUB",
-    "version": "2.53.0",
-    "date": "2026-12-05",
+    "version": "2.57.0",
+    "date": "2026-12-11",
     "description": "Browser dashboard for planned documents and submission history.",
     "purpose": "Show document scope, submission status, review delay, approval outcomes, and coverage from the project MDL and Document Submittal Log workbooks."
   },
   "architecture_overview": {
-    "status": "Wave 9 welcome hardening complete: MDL full-screen welcome overlay (no dashboard parts until load); golden-ratio (1:1.618) drop area holding the Choose/Load buttons; no hardcoded project title (title renders from model after load); spec Dashboard-UI-Design-Spec.md §3.7 and AGENTS.md §18.2 hardened. Wave 8 Option B shell (MDL two-row header + navy left nav, light default) remains. Wave 5 regression and Wave 6 owner review remain. Data engine unchanged. Wave 10 aligned the KPI cards to spec §5 and aligned the harness shell checks to spec §3.1. Data engine unchanged. Tier 2 now reveals the shell by loading the workbook first. Wave 11 consolidated the Documents Logged KPI to distinct document numbers and normalised the submission-to-plan join. Wave 18 completed the Submittals panel and closed two defects. I069: the drill-cell rule now out-specifies the base cell rule (`.ds-table .drill-cell`), so it clips instead of painting an ellipsis. I070: one shared `columnChooser` builds the B7 control for every table, and the global filters follow D42 — all five dimensions start fully ticked from the data, blanks read `(blank)`, an empty tick set filters every row out, and the master is tri-state. Sub UI update 2026-12-05: CommonWelcome and shared theme tokens 1.5.5 are inlined at build time. The welcome classifies the two required workbooks by Code-sheet Dashboard Title, displays three load phases, and provides the six-theme picker and success hold. The shell uses six shared themes, thirteen spec font roles, shared --font-ui in SVG, and theme-scoped chart colors. Data pipeline unchanged.",
+    "status": "Wave 9 welcome hardening complete: MDL full-screen welcome overlay (no dashboard parts until load); golden-ratio (1:1.618) drop area holding the Choose/Load buttons; no hardcoded project title (title renders from model after load); spec Dashboard-UI-Design-Spec.md §3.7 and AGENTS.md §18.2 hardened. Wave 8 Option B shell (MDL two-row header + navy left nav, light default) remains. Wave 5 regression and Wave 6 owner review remain. Data engine unchanged. Wave 10 aligned the KPI cards to spec §5 and aligned the harness shell checks to spec §3.1. Data engine unchanged. Tier 2 now reveals the shell by loading the workbook first. Wave 11 consolidated the Documents Logged KPI to distinct document numbers and normalised the submission-to-plan join. Wave 18 completed the Submittals panel and closed two defects. I069: the drill-cell rule now out-specifies the base cell rule (`.ds-table .drill-cell`), so it clips instead of painting an ellipsis. I070: one shared `columnChooser` builds the B7 control for every table, and the global filters follow D42 — all five dimensions start fully ticked from the data, blanks read `(blank)`, an empty tick set filters every row out, and the master is tri-state. Sub UI update 2026-12-05: CommonWelcome and shared theme tokens 1.5.5 are inlined at build time. The welcome classifies the two required workbooks by Code-sheet Dashboard Title, displays three load phases, and provides the six-theme picker and success hold. The shell uses six shared themes, thirteen spec font roles, shared --font-ui in SVG, and theme-scoped chart colors. Data pipeline unchanged. December 9 welcome follow-up: workbook Help, optional brand removal, and 22 px display size (TEST-059). Sub inlines common set 1.6.0 and opens automatically after both required workbooks pass validation (I162, TEST-060). I163: the menu-bar Load Workbook action now destroys the terminal welcome controller, renders a fresh controller, rebinds test hooks, clears file state, and hides the shell until the next successful load. I164: the welcome uses the PPP and UI spec default success hold of 1500 ms with a 0 ms done dwell, so the ready state, countdown, and Open now button appear after both workbooks pass. Closeout review 2026-12-11: six UI spec findings are logged as I165–I170. The issue-log cleanup and corrected 156-row count are recorded in issue log 1.76, update log U076 and TEST-064.",
     "modules": [
       {
         "name": "Dashboard page",
@@ -18,7 +18,7 @@
       {
         "name": "Dashboard UI shell",
         "path": "engine/dashboard.css; engine/dashboard.js",
-        "status": "Complete; CommonWelcome from common/welcome and shared tokens 1.5.5 are inlined at build time. Six themes (light, dark, sky, ocean, presentation, contrast) use shared chrome, nav, header, semantic, chart, and welcome tokens. Typography uses the shared --font-ui stack and thirteen §6 roles; SVG text uses theme tokens. Welcome uses Code-sheet identity, visible load phases, a theme picker, and configured success hold."
+        "status": "Complete; common set 1.6.0 is inlined at build time. Six themes (light, dark, sky, ocean, presentation, contrast) use shared chrome, nav, header, semantic, chart, and welcome tokens. Typography uses the shared --font-ui stack and thirteen §6 roles; SVG text uses theme tokens. Welcome uses Code-sheet identity, visible load phases, a theme picker, and automatic opening after both workbooks pass."
       },
       {
         "name": "Brand logo asset",
@@ -191,6 +191,11 @@
       "name": "Playwright Chromium",
       "purpose": "Layout harness browser checks",
       "status": "Available; browser layout harness checks pass in the supported Chromium environment."
+    },
+    {
+      "name": "agent-browser CLI",
+      "purpose": "Interactive browser automation for review and screenshots",
+      "status": "Installed globally as agent-browser 0.27.0 on 2026-12-11. Smoke test passed on about:blank. Version 0.45.0 requires Node.js 22 and was not used on this Node.js 20.18.0 machine."
     }
   ],
   "known_issues": [
@@ -262,6 +267,24 @@
     }
   ],
   "revisionHistory": [
+    {
+      "revision": "2.56",
+      "date": "2026-12-11",
+      "author": "CodeBuddy (AI)",
+      "summary": "DOC-CLOSE-01: recorded global agent-browser CLI 0.27.0 in infrastructure and logs. TEST-063 smoke test passed on about:blank. Version 0.45.0 requires Node.js 22 and was not used on this Node.js 20.18.0 machine. Added closeout notes to I163 and I164 reports so historical no-browser statements stay accurate. See U075 and TEST-063."
+    },
+    {
+      "revision": "2.55",
+      "date": "2026-12-10",
+      "author": "CodeBuddy (AI)",
+      "summary": "I164: SUB now uses the PPP and UI spec default success hold. ui_help.json 0.8 and harness-layout/checks/sub.mjs 1.24 set successHoldMs 1500 and doneDwellMs 0; welcome_theme_font.test.mjs 0.3 adds one regression test. Standalone rebuilt twice to 533,565 bytes, SHA256 58881840ABB64775C4C9D4F60BFFFD248BF6162CDC868E9085DF021BAF0C5293. Targeted 5/5, pipeline 24/0, render 70/4 pre-existing failures. See U074 and TEST-062."
+    },
+    {
+      "revision": "2.54",
+      "date": "2026-12-10",
+      "author": "CodeBuddy (AI)",
+      "summary": "I163: menu-bar Load Workbook reopens a fresh CommonWelcome controller after a completed load. dashboard.js 2.22 adds shared welcome handlers, hook rebinding, and reopenWelcome(); welcome_theme_font.test.mjs 0.2 adds one regression test. Standalone rebuilt twice to 533,399 bytes, SHA256 49CB1096202B653E3FC546DA4286C5B9959A10B0228FCD824A54C19F03E114D1. Targeted 4/4, pipeline 24/0, render 70/4 pre-existing failures. See U073 and TEST-061."
+    },
     {
       "revision": "2.53",
       "date": "2026-12-05",

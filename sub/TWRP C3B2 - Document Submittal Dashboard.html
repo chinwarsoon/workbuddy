@@ -11,7 +11,7 @@
   <meta name="description" content="Document submittal dashboard for the TWRP C3B2 project.">
   <title>TWRP C3B2 · Document Submittal Dashboard</title>
   <!-- STANDALONE:BEGIN -->
-  <meta name="common-version" content="1.5.5">
+  <meta name="common-version" content="1.6.0">
   <style>
 /* ===== shared/tokens/tokens.css (tokens 1.4.1) ===== */
 /* shared/tokens/tokens.css
@@ -126,7 +126,7 @@
  --shadow:none;
  --welcome-left-bg:#001526;--welcome-left-fg:#FFFFFF;--welcome-left-border:#000000;--welcome-accent:#2F86E8;--accent-purple:#4B2477;--badge-bg:#A30000;--status-amber2-bg:#F3E3CF;--status-amber2-fg:#4A2C00;--status-neutral-bg:#E2E8F0;--status-neutral-fg:#1F2A37;--status-neutral2-bg:#DCE3EC;--status-neutral2-fg:#000000;--status-purple-bg:#EDE0F5;--status-purple-fg:#3A1A5C;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F1F5F9;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
 
-/* ===== shared/welcome/welcome.css (welcome 1.4.6) ===== */
+/* ===== shared/welcome/welcome.css (welcome 1.5.0) ===== */
 /* shared/welcome/welcome.css
  * Revision 1.4.6 | 2026-12-04 | CodeBuddy (AI) | PPP I-153 — the last shared welcome font-family
  *   declarations resolve var(--font-ui) directly; the monospace exception is removed under the
@@ -286,6 +286,8 @@
 .cw-theme-menu button:hover{background:var(--surface2,var(--soft))}
 .cw-theme-menu button.cw-is-active{font-weight:700}
   /* ===== sub/engine/dashboard.css ===== */
+/* Revision 2.32 | 2026-12-09 | Codex | I161: set the display size to 22 px. */
+/* Revision 2.31 | 2026-12-05 | Codex | UI spec §6 / I158 — use shared text color for C1 chart axis labels and fix the theme contrast pairing. */
 /* Revision 2.30 | 2026-12-04 | Codex | UI spec §§3.1, 3.7, 6, 8.2 / I155, I157, I158 — use chrome, nav and table-header tokens; use shared role sizes; remove duplicate shared pchip tokens; scale body and controls; keep chart ticks fixed. */
 /* Revision 2.29 | 2026-12-04 | Codex | UI spec §§3.7, 6 / I155, I157, I158 — use shared welcome and six-theme token modules; remove the local welcome layout, shared theme-token duplicates and local font stack; keep the welcome scrollable on short viewports; map chart series to shared chart tokens. */
 /* Revision 2.28 | 2026-11-19 | CodeBuddy (AI) | §4.6 rev 1.96 / I153 — the C4 Scatter header aligns one tokenized swatch with the document number. Body rows have no swatch. No token or placement rule changes. */
@@ -356,7 +358,7 @@
 /* Revision 2.2 | 2026-10-24 | CodeBuddy (AI) | Option B shell: MDL two-row header + navy left nav sidebar; light default. */
 :root{
   
-  --fs-display:34px; --fs-title:17px; --fs-title-sub:12px; --fs-help-heading:16px; --fs-section-heading:13px;
+  --fs-display:22px; --fs-title:17px; --fs-title-sub:12px; --fs-help-heading:16px; --fs-section-heading:13px;
   --fs-card-title:13px; --fs-body:13px; --fs-control:12px; --fs-caption:11px; --fs-chip:11px;
   --fs-chip-count:13px; --fs-tick:10px; --fs-meta:11px; --font-scale:1;
   --th-bg:var(--thead-bg); --tag-bg:var(--status-neutral-bg); --tag-border:var(--border); --row-hover:var(--surface2); --th-hover:var(--surface3);
@@ -1294,11 +1296,12 @@ body .breakdown-grid > .panel:nth-child(3){grid-column:1 / -1}
 }
   </script>
   <script type="application/json" id="ui-help">
-{"version":"0.4","title":"Submittal Dashboard UI help","description":"Labels and user help for the project-local dashboard.","revisionHistory":[{"revision":"0.5","date":"2026-12-04","author":"Codex","summary":"Add the two-file shared welcome configuration, Code-sheet titles, load phases, Help copy, footer, checks, success hold, theme picker, and build-inlined logo."},{"revision":"0.4","date":"2026-11-18","author":"CodeBuddy (AI)","summary":"I151 — Validation page help now describes two independent panels and the panel-local error-code filter."},{"revision":"0.3","date":"2026-11-14","author":"CodeBuddy (AI)","summary":"I133 — added the Breakdown page help entry and the Others dimension definition. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook (V-29 orphan)."},{"revision":"0.2","date":"2026-10-24","author":"Codex","summary":"Completed Wave 4 dashboard labels and help content."},{"revision":"0.1","date":"2026-10-24","author":"Codex","summary":"Added dashboard page labels, file instructions, and status glossary."}],"filePanel":{"title":"Workbook files","instructions":"Select the Master Document List and the Document Submittal Log for each load.","requiredFiles":[{"id":"mdl","label":"Master Document List","match":"Master Document List"},{"id":"log","label":"Document Submittal Log","match":"Submittal Log"}],"selectionOrder":["mdl","log"],"validation":"Both files are required. The dashboard checks each workbook before it shows data."},"labels":{"warningToggle":"Warnings","search":"Search","loadData":"Load Data","chooseFiles":"Choose workbooks","statusReady":"Both workbooks loaded.","statusSelectFiles":"Select both workbooks to begin."},"pages":{"Overview":"Submission totals, plan coverage, status, approval, and delay measures.","Breakdown":"Three independent panels: Submissions, Approval Status and Breakdown Summary. Each panel owns its Month, Break-down-by and, for charts, Bar/Pie view. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook.","Submittals":"All submission rows and calculated turnaround and delay values.","Validation":"Two independent panels: Validation Rules shows the loaded and fired rule counts with one row per fired code; Validation Issues shows the issue counts with severity totals and an error-code filter that narrows only the Issues panel.","Forward and Overdue":"Look-ahead (next 1–4 weeks), Overdue (past due), and Coverage (not-yet-submitted MDL rows).","Analytical":"Open overdue records, review aging, and the forward queue.","Help":"Load both workbooks, use global filters, and select a page.","Settings":"Theme and warning area preferences."},"statusGlossary":{"submission":{"SUR":"Submitted under review","RTR":"Returned","NTS":"Not submitted","NFS":"Not for submission"},"approval":{"APP":"Approved","AWC":"Approved with comments","NAP":"Not approved","REJ":"Rejected","INF":"For information"}},"welcome":{"title":"Document Submittal Dashboard","instruction":"Choose the Master Document List and Document Submittal Log. The dashboard checks both workbooks before it loads.","mode":"confirm","files":[{"key":"mdl","name":"Master Document List","dashboardTitle":"Master Document List"},{"key":"log","name":"Document Submittal Log","dashboardTitle":"Document Submittal Log"}],"phases":["Reading the workbooks","Checking the data","Building the dashboard"],"phaseMinMs":300,"successHoldMs":1500,"doneDwellMs":0,"help":"Choose the two required workbooks. Each workbook must contain a Code sheet with its Dashboard Title and both files must have the same Project Title.","description":"Load the two project workbooks to review planned documents, submissions, approvals, and review delays.","checks":["Code sheet dashboard title","Project title matches in both files","Workbook data and required fields"],"brand":{"name":"UESH","tagline":"Document control"},"footer":{"privacy":"Works offline. Your data stays in this browser.","version":"Sub Dashboard","owner":"UESH"},"themePicker":{"current":"light","themes":[{"key":"light","label":"Light","dot":"var(--chart-1)"},{"key":"dark","label":"Dark","dot":"var(--chart-1)"},{"key":"sky","label":"Sky","dot":"var(--chart-1)"},{"key":"ocean","label":"Ocean","dot":"var(--chart-1)"},{"key":"presentation","label":"Presentation","dot":"var(--chart-1)"},{"key":"contrast","label":"Contrast","dot":"var(--chart-1)"}]},"logo":{"src":"data:image/jpeg;base64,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","alt":"UESH logo"}}}
+{"version":"0.8","title":"Submittal Dashboard UI help","description":"Labels and user help for the project-local dashboard.","revisionHistory":[{"revision":"0.8","date":"2026-12-10","author":"CodeBuddy (AI)","summary":"I164: use the PPP and UI spec default success hold of 1500 ms with a 0 ms done dwell."},{"revision":"0.7","date":"2026-12-09","author":"Codex","summary":"I162 automatic workbook loading."},{"revision":"0.6","date":"2026-12-09","author":"Codex","summary":"I159 and I160: clarify workbook Help and remove welcome brand text."},{"revision":"0.5","date":"2026-12-04","author":"Codex","summary":"Add the two-file shared welcome configuration, Code-sheet titles, load phases, Help copy, footer, checks, success hold, theme picker, and build-inlined logo."},{"revision":"0.4","date":"2026-11-18","author":"CodeBuddy (AI)","summary":"I151 — Validation page help now describes two independent panels and the panel-local error-code filter."},{"revision":"0.3","date":"2026-11-14","author":"CodeBuddy (AI)","summary":"I133 — added the Breakdown page help entry and the Others dimension definition. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook (V-29 orphan)."},{"revision":"0.2","date":"2026-10-24","author":"Codex","summary":"Completed Wave 4 dashboard labels and help content."},{"revision":"0.1","date":"2026-10-24","author":"Codex","summary":"Added dashboard page labels, file instructions, and status glossary."}],"filePanel":{"title":"Workbook files","instructions":"Select two workbooks. On the Code sheet, the Dashboard Title must be Master Document List in one workbook and Document Submittal Log in the other. Both Code sheets must have the same Project Title.","requiredFiles":[{"id":"mdl","label":"Master Document List","match":"Master Document List"},{"id":"log","label":"Document Submittal Log","match":"Submittal Log"}],"selectionOrder":["mdl","log"],"validation":"Both files are required. The dashboard checks each workbook before it shows data."},"labels":{"warningToggle":"Warnings","search":"Search","loadData":"Load Data","chooseFiles":"Choose workbooks","statusReady":"Both workbooks loaded.","statusSelectFiles":"Select both workbooks to begin."},"pages":{"Overview":"Submission totals, plan coverage, status, approval, and delay measures.","Breakdown":"Three independent panels: Submissions, Approval Status and Breakdown Summary. Each panel owns its Month, Break-down-by and, for charts, Bar/Pie view. Others means a Document Submittal Log row whose Document No. is not registered in the MDL workbook.","Submittals":"All submission rows and calculated turnaround and delay values.","Validation":"Two independent panels: Validation Rules shows the loaded and fired rule counts with one row per fired code; Validation Issues shows the issue counts with severity totals and an error-code filter that narrows only the Issues panel.","Forward and Overdue":"Look-ahead (next 1–4 weeks), Overdue (past due), and Coverage (not-yet-submitted MDL rows).","Analytical":"Open overdue records, review aging, and the forward queue.","Help":"Load both workbooks, use global filters, and select a page.","Settings":"Theme and warning area preferences."},"statusGlossary":{"submission":{"SUR":"Submitted under review","RTR":"Returned","NTS":"Not submitted","NFS":"Not for submission"},"approval":{"APP":"Approved","AWC":"Approved with comments","NAP":"Not approved","REJ":"Rejected","INF":"For information"}},"welcome":{"title":"Document Submittal Dashboard","instruction":"Choose the Master Document List and Document Submittal Log. The dashboard opens automatically when both workbooks pass the checks.","mode":"auto","files":[{"key":"mdl","name":"Master Document List","dashboardTitle":"Master Document List"},{"key":"log","name":"Document Submittal Log","dashboardTitle":"Document Submittal Log"}],"phases":["Reading the workbooks","Checking the data","Building the dashboard"],"phaseMinMs":300,"successHoldMs":1500,"doneDwellMs":0,"help":"What file do I need?","description":"Load the two project workbooks to review planned documents, submissions, approvals, and review delays.","checks":["Code sheet dashboard title","Project title matches in both files","Workbook data and required fields"],"footer":{"privacy":"Works offline. Your data stays in this browser.","version":"Sub Dashboard","owner":"UESH"},"themePicker":{"current":"light","themes":[{"key":"light","label":"Light","dot":"var(--chart-1)"},{"key":"dark","label":"Dark","dot":"var(--chart-1)"},{"key":"sky","label":"Sky","dot":"var(--chart-1)"},{"key":"ocean","label":"Ocean","dot":"var(--chart-1)"},{"key":"presentation","label":"Presentation","dot":"var(--chart-1)"},{"key":"contrast","label":"Contrast","dot":"var(--chart-1)"}]},"logo":{"src":"data:image/jpeg;base64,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","alt":"UESH logo"}}}
   </script>
   <script type="module">
 
-/* ===== shared/welcome/welcome.mjs (welcome 1.4.6) ===== */
+/* ===== shared/welcome/welcome.mjs (welcome 1.5.0) ===== */
+// Revision 1.5.0 | 2026-12-09 | Codex | I162: allow automatic loading for multiple workbooks.
 // shared/welcome/welcome.mjs
 // Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
 // phaseMinMs before it resolves, so each load phase gets its own visible hold instead of sharing the
@@ -1373,8 +1376,9 @@ const CommonWelcome = (() => {
       cfg.files.forEach((f, i) => { if (!f.key || !f.name || !f.dashboardTitle) e.push(`files[${i}] needs key, name and dashboardTitle`); });
       if (new Set(cfg.files.map(f => f.key)).size !== cfg.files.length) e.push('files[].key must be unique');
       if (new Set(cfg.files.map(f => f.dashboardTitle)).size !== cfg.files.length) e.push('files[].dashboardTitle must be unique');
-      const want = cfg.files.length === 1 ? 'auto' : 'confirm';
-      if (cfg.mode !== want) e.push(`mode must be "${want}" for ${cfg.files.length} file(s)`);
+      if (cfg.mode !== 'auto' && !(cfg.mode === 'confirm' && cfg.files.length >= 2)) {
+        e.push('mode must be "auto", or "confirm" with at least two files');
+      }
     }
     if (cfg.successHoldMs !== undefined && !(Number.isInteger(cfg.successHoldMs) && cfg.successHoldMs >= 0 && cfg.successHoldMs <= HOLD_MAX)) e.push(`successHoldMs must be an integer 0–${HOLD_MAX}`);
     if (cfg.doneDwellMs !== undefined && !(Number.isInteger(cfg.doneDwellMs) && cfg.doneDwellMs >= 0 && cfg.doneDwellMs <= DWELL_MAX)) e.push(`doneDwellMs must be an integer 0–${DWELL_MAX}`);
@@ -1416,7 +1420,7 @@ const CommonWelcome = (() => {
   /**
    * Decide what a picked set of files does to the slots (§3.7.5 rev 1.110, C-04). Pure; exported for tests.
    * A file goes only to the slot of its own type (by Dashboard Title). A failed file marks a slot only
-   * when its type is known and that slot is not already accepted (in auto mode: the one slot). Every
+   * when its type is known and that slot is not already accepted (in a one-file configuration: the only slot). Every
    * other failed or unrequired file is ignored and listed in the summary; it never changes a slot.
    * @param {object} cfg welcome configuration
    * @param {{file:{name:string}, r:{ok:boolean, dashboardTitle?:string, projectTitle?:string, reason?:string}}[]} results
@@ -1470,7 +1474,7 @@ const CommonWelcome = (() => {
     const status = (lvl, msg) => { try { h.onStatus?.(lvl, 'CommonWelcome: ' + msg); } catch { /* never block */ } };
     if (problems.length) { status('error', 'invalid config — ' + problems.join('; ')); throw new Error('CommonWelcome config: ' + problems.join('; ')); }
     const L = { ...DEFAULT_LABELS, ...(cfg.labels || {}) };
-    const N = cfg.files.length, multi = N > 1;
+    const N = cfg.files.length, multi = N > 1, confirm = cfg.mode === 'confirm';
     const phases = cfg.phases?.length ? cfg.phases : ['Reading the workbook', 'Checking the data', 'Building the dashboard'];
     const hold = cfg.successHoldMs ?? HOLD_DEFAULT;
     const dwell = cfg.doneDwellMs ?? DWELL_DEFAULT;
@@ -1486,7 +1490,7 @@ const CommonWelcome = (() => {
     const many = (one, more) => multi ? more : one;
     const themePickerHtml = cfg.themePicker ? `<div class="cw-theme"><button type="button" class="cw-theme-btn" aria-haspopup="true" aria-expanded="false"><span class="cw-theme-dot" aria-hidden="true"></span><span class="cw-theme-label">${esc(L.theme)}</span></button><div class="cw-theme-menu" role="menu" hidden></div></div>` : '';
     root.innerHTML = `<div class="cw-screen" role="main">
-      <div class="cw-center"><section class="cw-card ${multi ? 'is-confirm' : 'is-auto'}" aria-labelledby="cw-title">
+      <div class="cw-center"><section class="cw-card ${confirm ? 'is-confirm' : 'is-auto'}" aria-labelledby="cw-title">
         <header class="cw-topbar">
           <div class="cw-brand">${cfg.logo?.src ? `<img class="cw-logo" src="${esc(cfg.logo.src)}" alt="${esc(cfg.logo.alt || '')}">` : ''}
             ${cfg.brand?.name ? `<span class="cw-brand-t"><b>${esc(cfg.brand.name)}</b>${cfg.brand.tagline ? `<small>${esc(cfg.brand.tagline)}</small>` : ''}</span>` : ''}</div>
@@ -1521,9 +1525,9 @@ const CommonWelcome = (() => {
       const n = acceptedCount(s), busy = s.view === 'loading', after = s.view === 'ready' || s.view === 'done';
       // left panel: three steps, the same in every mode (§3.7.6 rev 1.111)
       const checking = Object.values(s.slots).some(x => x.state === 'checking');
-      const step = after || busy ? 3 : multi ? (n === N ? 3 : (n > 0 || checking ? 2 : 1)) : (checking || n > 0 ? 2 : 1);
+      const step = after || busy ? 3 : confirm ? (n === N ? 3 : (n > 0 || checking ? 2 : 1)) : (checking || n > 0 ? 2 : 1);
       const steps = [[many(L.stepA, fill(L.stepAMany, { n: N })), many(L.stepAText, fill(L.stepATextMany, { n: N }))],
-        [L.stepB, L.stepBText], [L.stepC, many(L.stepCText, L.stepCTextMany)]];
+        [L.stepB, L.stepBText], [L.stepC, confirm ? L.stepCTextMany : many(L.stepCText, 'It opens as soon as all workbooks pass the checks.')]];
       $('.cw-steps').innerHTML = steps.map(([t, d], i) => {
         const k = i + 1, c = (k < step || (k === 3 && s.view === 'done')) ? 'is-done' : k === step ? 'is-now' : '';
         return `<li class="cw-step ${c}"${c === 'is-now' ? ' aria-current="step"' : ''}><span class="cw-step-n" aria-hidden="true">${c === 'is-done' ? '✓' : k}</span><span><b>${esc(t)}</b><span class="cw-step-d">${esc(d)}</span></span></li>`;
@@ -1537,7 +1541,7 @@ const CommonWelcome = (() => {
             return `<li class="cw-phase ${c}"><span class="cw-phase-d" aria-hidden="true">${c === 'is-done' ? '✓' : ''}</span>${esc(p)}${c === 'is-running' ? '…' : ''}</li>`;
           }).join('')}</ol>
           ${after ? `<div class="cw-ready" role="status"><span class="cw-ready-ic" aria-hidden="true">✓</span><div><b>${esc(L.ready)}</b><div class="cw-ready-s">${s.view === 'done' ? esc(L.doneNote) : esc(fill(L.openingIn, { s: (hold / 1000).toFixed(1) }))}</div></div>
-            <button type="button" class="btn cw-open"${s.view === 'done' ? ' disabled' : ''}>${esc(L.openNow)}</button></div>` : ''}
+            ${hold > 0 ? `<button type="button" class="btn cw-open"${s.view === 'done' ? ' disabled' : ''}>${esc(L.openNow)}</button>` : ''}</div>` : ''}
           <div class="cw-bar"><i style="width:${after ? 100 : Math.round(Math.max(0, at) / phases.length * 100)}%"></i></div></div>`;
       } else {
         const err = !!s.alert;
@@ -1563,10 +1567,10 @@ const CommonWelcome = (() => {
           <ul>${s.ignored.map(x => `<li><b>${esc(x.file)}</b> — ${esc(x.reason)}</li>`).join('')}</ul></div>` : '';
       // action row: Open dashboard (confirm mode) becomes primary only when every file is ready (§3.7.6 rev 1.111)
       const canOpen = n === N && !(s.alert && !s.retry) && !busy && !after;
-      $('.cw-act').innerHTML = multi
+      $('.cw-act').innerHTML = confirm
         ? `<button type="button" class="btn cw-load${canOpen ? ' btn-primary' : ''}" ${canOpen ? '' : 'disabled'}>${esc(busy ? L.loading : after ? L.opening : s.retry ? L.loadAgain : n < N ? `${L.load} (${n} of ${N})` : L.load)} <span aria-hidden="true">→</span></button>`
         : '';
-      $('.cw-act-t').textContent = busy || after ? L.actBusy : n === N ? L.actReady : many(L.actAuto, fill(L.actMany, { N }));
+      $('.cw-act-t').textContent = busy || after ? L.actBusy : confirm ? (n === N ? L.actReady : fill(L.actMany, { N })) : L.actAuto;
       if (busy) root.querySelectorAll('button').forEach(b => { if (!b.classList.contains('cw-help')) b.disabled = true; });
     }
 
@@ -1598,11 +1602,17 @@ const CommonWelcome = (() => {
      * own type; unrequired or untyped files go to the ignored summary; set errors go to the alert.
      * @param {File[]} picked
      */
-    async function accept(picked) {
+    let pendingPick = Promise.resolve();
+    function accept(picked) {
+      const next = pendingPick.then(() => acceptPick(picked));
+      pendingPick = next.catch(error => status('error', error.message));
+      return next;
+    }
+
+    async function acceptPick(picked) {
       if (!picked.length || s.view !== 'slots') return;
       let extra = [];
       if (!multi && picked.length > 1) { extra = picked.slice(1).map(f => ({ file: f.name, reason: L.onlyOne })); picked = picked.slice(0, 1); }
-      const beforeSlots = { ...s.slots }, beforeFiles = { ...files };
       if (!multi) set({ type: 'checking', keys: [cfg.files[0].key] });
       const results = [];
       for (const file of picked) {
@@ -1610,19 +1620,17 @@ const CommonWelcome = (() => {
         try { r = await h.inspect(file); } catch (e) { r = { ok: false, reason: L.unreadable + (e?.message ? ' ' + e.message : '') }; }
         results.push({ file, r: r || { ok: false, reason: L.unreadable } });
       }
+      if (s.view !== 'slots') return;
+      const beforeSlots = { ...s.slots };
       const p = plan(cfg, results, beforeSlots, L);
       popOpen = false;
       if (p.setError) { set({ type: 'restore', slots: beforeSlots, alert: p.setError }); status('warning', 'set error: ' + p.setError); return; }
-      for (const k of Object.keys(files)) delete files[k];
-      Object.assign(files, beforeFiles, p.accepted);
+      Object.assign(files, p.accepted);
       for (const k of Object.keys(p.slots)) if (p.slots[k].state !== 'accepted') delete files[k];
       const ignored = [...p.ignored, ...extra];
       set({ type: 'restore', slots: p.slots, alert: '', ignored, picked: p.picked + extra.length, used: p.used });
       ignored.forEach(x => status('warning', `ignored: ${x.file} — ${x.reason}`));
-      if (!multi && p.slots[cfg.files[0].key].state === 'accepted') {
-        await new Promise(r => (typeof requestAnimationFrame === 'function'
-          ? requestAnimationFrame(() => requestAnimationFrame(r))
-          : setTimeout(r, 0)));
+      if (!confirm && p.used > 0 && acceptedCount(s) === N) {
         await load();
       }
     }
@@ -5153,8 +5161,12 @@ function buildIssueCsv() {
   const q = v => { v = String(v ?? ''); return /[",\n\r]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v; };
   return '﻿' + [indexes.map(i => q(headers[i])), ...rows.map(r => indexes.map(i => q(r[i])))].map(r => r.join(',')).join('\r\n');
 }
+// Revision 0.40 | 2026-12-05 | Codex | UI spec §6 / I158 — use shared text token in generated C1 axis and bar-value SVG labels.
 
 /* ===== engine/dashboard.js ===== */
+// Revision 2.22 | 2026-12-10 | CodeBuddy (AI) | I163: reopen a fresh welcome controller from the menu-bar Load Workbook action.
+// Revision 2.21 | 2026-12-09 | Codex | I159: welcome Help keyboard focus and Escape.
+// Revision 2.20 | 2026-12-05 | Codex | UI spec §6, §8.2 / I158 — use the shared text token for C1 SVG axes and bar values in all six themes.
 // Revision 2.19 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — set the fixed chart tick role and shared SVG font style.
 // Revision 2.18 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — use CommonWelcome for Code-sheet file checks, visible load phases and the theme picker; preserve the shell through the configured success hold; use the shared font token for SVG labels; accept _loadFile inputs by workbook content.
 // Revision 2.17 | 2026-11-17 | CodeBuddy (AI) | §4 rev 1.90 / I146 — `exportAllTablesXlsx()` harvests every table across all data pages through `collectExportTables()`, rendering each page into a detached scratch element so the visible page and its registry snapshot stay untouched. The workbook now carries one worksheet per table dashboard-wide. Handler paths and the standardized name are unchanged.
@@ -6094,7 +6106,12 @@ async function readAndBuild(report = null) {
     setStatus(uiHelp?.labels?.statusReady || 'Both workbooks loaded.');
     if (!report) document.body.classList.add('loaded');
     updateFiles();
-    return () => document.body.classList.add('loaded');
+    return () => {
+      document.body.classList.add('loaded');
+      const heading = $('.panel-head h2');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus();
+    };
   } catch (error) {
     model = null;
     document.body.classList.remove('loaded');
@@ -6111,23 +6128,64 @@ async function inspectFile(file) {
   return inspectWorkbook(workbook, contract);
 }
 let welcomeController = null;
+const welcomeHandlers = {
+  inspect: inspectFile,
+  load: async (picked, report) => {
+    files = { mdl: picked.mdl, log: picked.log };
+    fileInfo = { mdl: null, log: null };
+    for (const kind of ['mdl', 'log']) {
+      const info = await inspectFile(files[kind]);
+      fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
+    }
+    return readAndBuild(report);
+  },
+  onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); $('#help-modal [data-close]')?.focus(); },
+  onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
+  onStatus: (level, message) => setStatus(message),
+};
 async function loadThroughWelcomeTestHook(picked) {
   if (!welcomeController) throw new Error('The welcome page is not ready.');
   await welcomeController.accept(picked);
   const slots = welcomeController.state().slots;
   if (!['mdl', 'log'].every(key => slots[key]?.state === 'accepted')) return;
-  document.querySelector('#welcome-screen .cw-load')?.click();
   const deadline = Date.now() + 25000;
   while (!document.body.classList.contains('loaded') && Date.now() < deadline) {
     await new Promise(resolve => setTimeout(resolve, 50));
   }
   if (!document.body.classList.contains('loaded')) throw new Error('The dashboard did not open after the welcome load.');
 }
-window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
-window._loadFile = async file => loadThroughWelcomeTestHook([file]);
+function wireWelcomeHooks() {
+  window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
+  window._loadFile = async file => loadThroughWelcomeTestHook([file]);
+}
+/**
+ * Reopen the welcome screen after a completed load.
+ * The old controller is terminal after `done`, so it must be destroyed and rendered again.
+ * @returns {void}
+ */
+function reopenWelcome() {
+  try { welcomeController?.destroy(); } catch (error) { console.warn(error); }
+  if (uiHelp?.welcome?.themePicker) uiHelp.welcome.themePicker.current = state.theme;
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, welcomeHandlers);
+  wireWelcomeHooks();
+  files = { mdl: null, log: null };
+  fileInfo = { mdl: null, log: null };
+  const statusFiles = $('#status-files');
+  if (statusFiles) statusFiles.textContent = 'MDL: — · Log: —';
+  updateFiles();
+  document.body.classList.remove('loaded');
+  setStatus(uiHelp?.labels?.statusSelectFiles || 'Select both workbooks to begin.');
+}
+wireWelcomeHooks();
 
 function openModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = false; }
-function closeModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = true; }
+function closeModal(id) { const modal = document.getElementById(id); if (modal) {
+  modal.hidden = true;
+  if (id === 'help-modal') {
+    const opener = document.body.classList.contains('loaded') ? $('#help-button') : $('.cw-help');
+    opener?.focus();
+  }
+} }
 function helpHtml() {
   const copy = uiHelp?.pages || {};
   const glossary = uiHelp?.statusGlossary || {};
@@ -6158,6 +6216,11 @@ function toggleDrill(row, btn) {
   if (control) control.setAttribute('aria-expanded', String(willOpen));
 }
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('#help-modal').hidden) {
+    closeModal('help-modal');
+    return;
+  }
+
   // §7.1 — Escape closes any open floating panel.
   if (event.key === 'Escape') {
     closeFilterPanels();
@@ -6189,7 +6252,7 @@ document.addEventListener('click', async event => {
   if (target.id === 'settings-button') openModal('settings-modal');
   if (target.id === 'help-button') { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); }
   if (target.dataset.close) closeModal(target.dataset.close);
-  if (target.id === 'load-button-menu') { if (files.mdl && files.log) { await readAndBuild(); } else document.querySelector('#welcome-screen .cw-choose')?.click(); }
+  if (target.id === 'load-button-menu') reopenWelcome();
   // §4.1 — the collapse toggle belongs to the panel; its state is kept in `state` so a re-render
   // restores it rather than snapping the panel back open.
   if (target.dataset.panelToggle) {
@@ -6429,21 +6492,7 @@ try {
   uiHelp = JSON.parse(document.getElementById('ui-help').textContent);
   state.rememberNames = localStorage.getItem('sub-dashboard-remember-names') === 'true';
   uiHelp.welcome.themePicker.current = state.theme;
-  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, {
-    inspect: inspectFile,
-    load: async (picked, report) => {
-      files = { mdl: picked.mdl, log: picked.log };
-      fileInfo = { mdl: null, log: null };
-      for (const kind of ['mdl', 'log']) {
-        const info = await inspectFile(files[kind]);
-        fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
-      }
-      return readAndBuild(report);
-    },
-    onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); },
-    onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
-    onStatus: (level, message) => setStatus(message),
-  });
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, welcomeHandlers);
 }
 catch (error) {
   setStatus(error.message);
@@ -6514,7 +6563,7 @@ bindTableCrosshair(document);
         </div>
       </section>
     </main>
-    <footer class="status-bar" data-shell="statusbar"><span id="status-left"><span id="status-files">No workbooks loaded</span> · <span id="status-message">Select both workbooks to begin.</span></span><span id="status-right">Dashboard v2.53.0</span></footer>
+    <footer class="status-bar" data-shell="statusbar"><span id="status-left"><span id="status-files">No workbooks loaded</span> · <span id="status-message">Select both workbooks to begin.</span></span><span id="status-right">Dashboard v2.55.0</span></footer>
   </div>
 
   <div class="modal" id="settings-modal" hidden>

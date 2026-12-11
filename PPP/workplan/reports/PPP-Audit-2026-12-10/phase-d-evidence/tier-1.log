@@ -1,0 +1,39 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 1: universal structure ─────────────────────────────────
+  PASS HTML document declares viewport sizing
+  PASS HTML does not depend on repository common assets
+  PASS dashboard defines stable shell zone markers
+  PASS content declares filter-area and body zones
+  PASS dashboard CSS is project-local
+  PASS dashboard ships a project-local module, linked or inlined
+  PASS dashboard refers to local or root-relative assets
+  PASS actions do not use div or td role=button
+  PASS configured source directory exists
+  PASS 51 common-version meta present
+  FAIL 51 common-version equals manifest (or pin) html 1.5.5 / want 1.6.0
+  PASS 51 no literal common/ text in the delivered HTML
+  SKIP 55 typography (not configured)
+  PASS 55 PPP shared --font-ui stack is inlined
+  PASS 55 PPP all 13 role-size tokens exist
+  PASS 55 PPP role sizes use --font-scale
+  PASS 55 PPP tick role stays fixed
+  PASS 55 PPP font scale has three steps
+  PASS 55 PPP font-scale Settings control exists
+  PASS 55 PPP font token is inlined from the shared source
+  PASS 55 PPP no font alias or font shorthand
+  PASS 55 PPP font-family declarations use shared tokens
+  PASS 55 PPP chart text colours resolve from tokens
+  PASS 55 PPP SVG text names the shared font
+  PASS PPP status bar reads chrome tokens and the meta role
+  PASS PPP status bar has left and right groups
+
+════════════════════════════════════════════════════════════
+RESULT: 24 passed, 1 failed, 0 advisory warnings, 1 skipped
+════════════════════════════════════════════════════════════

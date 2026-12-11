@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-11T15:29:02+08:00",
+  "original": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831",
+  "builds": [
+    "fca81ebd7ed1cc6de5e2bffc4edb170be5e5937c11c4fdf225c969f194491294",
+    "fca81ebd7ed1cc6de5e2bffc4edb170be5e5937c11c4fdf225c969f194491294"
+  ],
+  "sourceCommit": "8d1a376cd03b8910602042cd3bac169c59cccb98",
+  "commonInputs": {
+    "manifest.json": "4d77a9a18870713f13af35af74a8e8c8cf45ab2e884633c5ccd411c09f27f526",
+    "build/inline-common.mjs": "4457cdabca214dbda0ad7b7264df05f4a3b91b8b54e8d2dd834fa4827d210ee3",
+    "tokens/tokens.css": "880352fc5639e0104f1977fc886761786d6130cce6d93771b22f2b3e47f72e1f",
+    "welcome/welcome.css": "f1caf604c008760433c2f61d98a5e06f22fc5938ed04c9e50b63678995aab9ae",
+    "welcome/welcome.mjs": "3a733c1c7b8779622d1a924053ef711c6731220c1016a27cb898498a796a9ca6"
+  },
+  "verifiedBeforeDeliveryStamp": "a2b5cb206e6a6d9630a9db6a81b3efbb1568100b2efb4fa240872ad4edafa347",
+  "deliveryRevision": "1.59.1"
+}

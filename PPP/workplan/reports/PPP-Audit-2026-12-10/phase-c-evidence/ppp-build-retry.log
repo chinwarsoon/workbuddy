@@ -1,0 +1,75 @@
+========================================================================
+A. artifact shape (spec §3.9)
+========================================================================
+  PASS  the file exists and is not empty  (336242 bytes)
+  PASS  exactly one script block  (1)
+  PASS  the script is inline (no src)
+  PASS  no ES import statement in the script
+  PASS  no dynamic import or fetch
+  PASS  no local href/src reference  (none)
+  PASS  no external http(s) reference except the SVG namespace  (none)
+  PASS  no CDN font or stylesheet
+  PASS  no module script tag
+  PASS  the built script parses
+========================================================================
+B. built artifact renders the same KPI values as the source pipeline
+========================================================================
+  PASS  the built page renders six KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  built KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129  vs  129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  the built status bar is written
+  PASS  the built validation panel reports the same warning count
+  PASS  the built page keeps #dash visible after load
+========================================================================
+C. file:// browser check (Chromium)
+========================================================================
+  PASS  file:// load renders the KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  file:// KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  file:// load has no console error
+  PASS  file:// status bar is visible
+  PASS  §5: every KPI card is 72 px high  (72,72,72,72,72,72)
+  PASS  §5: every KPI card has exactly two lines  (2,2,2,2,2,2)
+  PASS  §5: no KPI sub-status line  (0)
+  PASS  §5: KPI status class drives the top strip  (kpi | kpi ok | kpi warn | kpi warn | kpi ok | kpi ok)
+  PASS  §7.1: CSV actions are .btn-secondary with a data-act hook  ({"csv":5,"legacy":0,"allSecondary":true})
+  PASS  §6: six themes are offered in Settings  (6)
+  PASS  §6: each theme sets its own background token  (light=rgb(243, 245, 248) | dark=rgb(142, 146, 153) | sky=rgb(153, 160, 169) | ocean=rgb(134, 148, 153) | presentation=rgb(62, 75, 77) | contrast=rgb(104, 110, 110))
+  PASS  §6: KPI value text stays readable in every theme (>= 3:1)  (light=4.89 dark=6.58 sky=5.31 ocean=7.98 presentation=10.42 contrast=5.98)
+  PASS  §6: the chosen theme is persisted
+  PASS  P8: five menu items  (overview,schedule,overdue,quality,reference)
+  PASS  P8: the overview page shows only KPI and charts  (kpiPanel,charts)
+  PASS  P8: the schedule page shows only PO plan and look-ahead  (scPanel,lookPanel)
+  PASS  P8: the overdue page shows only the overdue panel  (ovlPanel)
+  PASS  P8: the quality page shows validation rules and issues  (vrefPanel,vissPanel)
+  PASS  P8: the reference page shows only the benchmark  (benchPanel)
+  PASS  P8: the page title follows the page  (Data Quality / Reference)
+  PASS  P8: the page is persisted  (quality / reference)
+  PASS  §4: stacked panels are separated (never touching)  ({"overview":[14],"schedule":[14],"quality":[14],"cards":2,"chartCards":[16]})
+  PASS  §4: each validation panel owns one card  (2)
+  PASS  §4.1: the two chart cards are separated  ([16])
+  PASS  P8: KPI cards are focusable and carry detail
+  PASS  P8: every chart host is focusable and carries detail  ([true,true,true])
+  PASS  P8: native SVG titles are retired  (0)
+  PASS  P8: severity icons are fixed-size and flat  ({"rows":101,"icons":101,"flat":"rgba(0, 0, 0, 0)"})
+  PASS  §7.1: the active menu item meets the 3:1 control-contrast floor  ({"ratio":10.31,"bg":"rgb(0, 66, 117)"})
+  PASS  P8.1: every PO month has a hover band  (22)
+  PASS  P8.1: the hover window updates when the pointer moves to another month  (changed)
+  PASS  P8.1: the snap line is visible and tracks the hovered month  (shown=true moved=true)
+  PASS  §3.5: the notice area is outside the scrolling body
+  PASS  §3.5: the notice area sits directly below the menu bar  (banner=123 menu=123)
+  PASS  §3.5: scrolling the panels does not move the notice area  (top 123->123 scrolled=240)
+  PASS  §3.4.1: no horizontal page or content scroll at 1024  ({"doc":1024,"win":1024,"overflow":0,"poHost":768,"poSvg":760,"splitDelta":0})
+  PASS  §3.4.1: the PO chart follows its host width at 1024  (760 <= 768)
+  PASS  §3.4.1: the split header matches its body at 1024  (0)
+  PASS  §3.4.1: no horizontal scroll at 800  ({"doc":800,"win":800,"overflow":0,"poHost":0,"poSvg":0,"splitDelta":0})
+  PASS  §3.4.1: the validation split header re-syncs at 800  (0)
+  PASS  §7.1 B1: the filter trigger is 12 px / 600  (12px/600)
+  PASS  §7.1 B1: the filter trigger is borderless and transparent in the menu bar  (rgba(0, 0, 0, 0) / rgba(0, 0, 0, 0))
+  PASS  §7.1 B1: the filter trigger carries no icon or caret  (0)
+  PASS  §7.1 B1: the panel order is master + note + divider, then the list, then the footer  (["tf-head","tf-list","tf-foot"])
+  PASS  §7.1 B1: a selection shows the count badge and the filtered state  ({"badge":"15","hidden":false,"filtered":true,"foot":"15 of 16 selected"})
+  PASS  §7.1 A5: the search submit is affixed, accent-filled and right-rounded  ({"size":"12px","weight":"600","border":"rgba(0, 0, 0, 0)","bg":"rgba(0, 0, 0, 0)","triggerSvgs":0,"badgeHidden":true,"panelOrder":["tf-head","tf-list","tf-foot"],"headOrder":["","tf-note","tf-divider"],"hasNote":true,"hasDivider":true,"hasFooter":true,"goW":36,"goBg":"rgb(0, 95, 204)","accent":"rgb(0, 95, 204)","goRadius":"6px","rowItems":3,"colOptions":["all","title","packageNo","discipline","itemCategory","status"],"colClass":"inter-sel is-attached","colBorderRight":"0px","colRadius":"6px","rowTops":[129,129,129],"picked":{"badge":"15","hidden":false,"filtered":true,"foot":"15 of 16 selected"}})
+  PASS  §7.1 B5: the search row carries an attached column picker with All columns first  (["all","title","packageNo","discipline","itemCategory","status"])
+  PASS  §7.1 B5: the attached picker is left-rounded with no right border, on the same row  ({"r":"6px","b":"0px","t":[129,129,129]})
+  PASS  §7.1 B5: the picker narrows the query to the chosen column  ({"all":"25","disc":"23","status":"0"})
+
+SUMMARY: 64 passed, 0 failed

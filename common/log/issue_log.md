@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.18 | 2026-12-11 | CodeBuddy (AI) | **C-17 logged.** Shared welcome keeps the Help button enabled during load, while spec §3.7.7 requires all welcome buttons disabled. Related to PPP I-156 and harness I011. OPEN. |
 | 1.17 | 2026-12-09 | CodeBuddy (AI) | **C-16 resolved.** Active spec clauses now say six themes. Root spec rev 1.126 and the layout-only extract at 1.126 list the six theme names once. MDL E-01 closes on this evidence. See U029 and WP-THEME-001 W7. |
 | 1.16 | 2026-12-04 | CodeBuddy (AI) | **C-15 resolved.** Welcome typography uses the §6 role scale in both adopters. `welcome.css` 1.4.5 maps every text size through `calc(var(--fs-<role>) * var(--font-scale))` and uses direct `--font-ui` / `--font-mono` declarations. Harness 1.70 checks the delivered CSS; common welcome 79 / 0; PPP and MDL rebuilt. Evidence in U027 and PPP TL041. |
 | 1.15 | 2026-12-02 | CodeBuddy (AI) | **C-14 resolved.** Welcome Help, ignored-file Details and slot remove controls use `--font-ui` directly; no `font:inherit` remains. Manifest 1.5.4, welcome 1.4.4. Harness 1.57 and welcome tests 1.4.4 cover the rule. Evidence in U026. |
@@ -35,7 +36,7 @@ five-section format from AGENTS.md §26.11.
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for `common/` |
 | ID scheme | `C-nn` (shared namespace; keep `common` in cross-references, e.g. `common C-07`) |
-| IDs used | C-01 … C-16 |
+| IDs used | C-01 … C-17 |
 | Next free ID | **C-17** |
 | Format | Canonical (AGENTS.md §26.11) |
 | Related sources | `common/log/update_log.md` (U001–U029) · `common/workplan/Welcome-Page-Workplan.md` · `common/workplan/Theme-Rework-Workplan.md` · `common/manifest.json` · `Dashboard-UI-Design-Spec.md` §6 and §8.2 · `AGENTS.md` §3 and §18.2 |
@@ -86,7 +87,7 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 
 | Code | Count | IDs |
 |---|---:|---|
-| `OPEN` 🔴 | 0 | — |
+| `OPEN` 🔴 | 1 | C-17 |
 | `IN_PROGRESS` 🟣 | 0 | — |
 | `DEFERRED` ⏸️ | 0 | — |
 | `DEFERRED_STUDY` 🔍 | 0 | — |
@@ -96,7 +97,7 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 | `APPROVED` 🔵 | 0 | — |
 | `RESOLVED` ✅ | 16 | C-01, C-02, C-03, C-04, C-05, C-06, C-07, C-08, C-09, C-10, C-11, C-12, C-13, C-14, C-15, C-16 |
 | `ALIGNED` 🔗 | 0 | — |
-| **Total** | **16** | C-01 … C-16 (16 resolved) |
+| **Total** | **17** | C-01 … C-17 (16 resolved, 1 open) |
 
 ---
 
@@ -104,7 +105,11 @@ All ten codes are listed with zero counts included (AGENTS.md §26.3).
 
 ### 4.1 Pending list
 
-No issue is in progress. The next free ID is C-17.
+| Priority | ID | Severity | Status | Summary |
+|---:|---|---|---|---|
+| 1 | C-17 | 🟡 Medium | `OPEN` | Shared welcome keeps the Help button enabled during load. Spec §3.7.7 requires all welcome buttons disabled. |
+
+No other issue is in progress. The next free ID is C-18.
 
 ### 4.2 Closed list
 
@@ -152,3 +157,4 @@ Canonical fields: `ID | Date | Phase | Severity | Title | Description | Status |
 | **C-14** | 2026-12-02 | PPP I-115 | 🟡 Medium | Welcome Help, Details and slot controls fall back to the browser font | Those controls used `font:inherit`, so their computed font was not the shared `--font-ui` stack. | `RESOLVED` ✅ — 2026-12-02 | `welcome.css` 1.4.4, manifest 1.5.4 | U026 replaced every `font:inherit` with explicit `font-family:var(--font-ui)` declarations. Harness 1.57 and welcome tests 1.4.4 confirm the computed fonts. |
 | **C-15** | 2026-12-04 | PPP I-146 | 🟡 Medium | Welcome typography ignores the §6 role scale | All welcome sizes were literals and did not respond to the three-step font-size preference. | `RESOLVED` ✅ — 2026-12-04 | `welcome.css` 1.4.5, manifest 1.5.4 | U027 mapped every welcome text size to a `--fs-*` role through `calc(... * var(--font-scale))` and resolved stacks directly to `--font-ui` / `--font-mono`. Harness 1.70 checks the delivered CSS in both adopters; common welcome tests 79 / 0. |
 | **C-16** | 2026-12-09 | MDL E-01 | 🟡 Medium | Active spec clauses say five themes | Six active clauses and assertion 1 used a stale theme count. The root spec and the layout-only extract did not list the six theme names together. | `RESOLVED` ✅ — 2026-12-09 | WP-THEME-001 W7 | U029 added the six theme names to root spec §6 and changed the six active clauses in both spec files. Root spec rev 1.126 and extract provenance 1.126 record the change. MDL E-01 re-audit closes the finding. |
+| **C-17** | 2026-12-11 | Welcome review | 🟡 Medium | Help button stays enabled during load | Spec §3.7.7 requires all welcome buttons disabled while the load runs. `welcome.mjs` disables every button except `.cw-help`, and the click handler still calls `h.onHelp?.()`. PPP I-156 records the product impact, and harness I011 records the weaker check. | `OPEN` 🔴 — 2026-12-11 | — | — |

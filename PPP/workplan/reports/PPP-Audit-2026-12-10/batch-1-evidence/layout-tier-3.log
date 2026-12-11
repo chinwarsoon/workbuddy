@@ -1,0 +1,57 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 3: data + filter verification ──────────────────────────
+  PASS KPI totalPlanned: DOM 129 = pipeline 129
+  SKIP KPI submitted (no selector configured)
+  SKIP KPI overdueFirst (no selector configured)
+  PASS configured filter: DOM 5 = pipeline 5
+  SKIP validation issue count (no selector configured)
+  SKIP W-FORMULA banner check (no formula errors in workbook)
+  SKIP W-FORMULA banner strip count
+  PASS status bar shows selected file and version
+  PASS status bar shows version, update date and copyright
+  PASS global filter strip shows a summary
+  PASS export menu carries the full workbook item
+  PASS load workbook action is wired
+  PASS sidebar toggle collapses and restores a parked width
+  PASS full workbook export downloads a valid XLSX
+  PASS reload shows only the welcome page
+  PASS dashboard shell returns after a fresh load
+  PASS c1 dual-handle track carries the data-c1period contract
+  PASS c1 svg follows the host width (no fixed pixel width)
+  PASS c1 period text uses the Month – Month format
+  PASS c1 handles carry aria-valuetext
+  PASS c1 time bar carries one tick per reporting month
+  PASS c1 y axis uses the nice-number standard (at most 8 labels)
+  PASS c1 6M preset selects six months ending at to
+  PASS c1 manual handle move clears the stored preset
+  PASS c1 time bar keeps a 2px gap to the chart top
+  PASS c1 input updates only the track visuals; change repaints once
+  PASS c1 help copy names the track handles, not From / To sliders
+  PASS seg tokens resolve from the :root group (--seg-h, --tool-gap, B2.1 colours)
+  PASS seg active chip fills --navy with white text
+  PASS seg inactive chip hovers --surface2 with --blue text
+  PASS seg active chip keeps its fill on hover
+  PASS seg focus ring sits inside at offset -2px
+  PASS c1 print hides the tool row, track and chip group
+  PASS c1 print keeps the period text
+  PASS c1 chart draws one tokenised area fill per cumulative series
+  PASS c1 chart has one board border and one plot-zone border, no duplicates
+  PASS c1 domain ends exactly one month after the last data month
+  PASS c1 bar values are vertical, rotated 90° bottom-to-top
+  PASS c1 crosshair band activates on hover with the snap line
+  PASS c1 hit bands sit behind marks and reference guides are pointer-transparent
+  PASS c1 keyboard focus activates the month band and centre line
+  PASS c1 scroll clears BOTH the band and the centre line
+  PASS c1 Escape clears transient crosshair state
+  PASS c1 PNG/Copy strips transient crosshair state
+
+════════════════════════════════════════════════════════════
+RESULT: 39 passed, 0 failed, 0 advisory warnings, 5 skipped
+════════════════════════════════════════════════════════════

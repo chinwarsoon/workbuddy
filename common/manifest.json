@@ -2,8 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "common module manifest",
   "description": "Shared design source for the dashboards. Build-time only (AGENTS.md §3).",
-  "version": "1.5.5",
+  "version": "1.6.0",
   "revisionHistory": [
+    {"revision": "1.6.0", "date": "2026-12-09", "author": "Codex", "summary": "Welcome 1.5.0 allows automatic loading with multiple workbooks."},
     {
       "revision": "1.5.5",
       "date": "2026-12-04",
@@ -134,7 +135,7 @@
     },
     {
       "name": "welcome",
-      "version": "1.4.6",
+      "version": "1.5.0",
       "spec": "Dashboard-UI-Design-Spec.md §3.7 rev 1.121",
       "namespace": "CommonWelcome",
       "css": [

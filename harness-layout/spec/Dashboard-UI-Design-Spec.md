@@ -2,11 +2,11 @@
 
 > This file is a layout-only extract for the shared harness. The repository root
 > `Dashboard-UI-Design-Spec.md` is the authority for all rules, including data, pipeline and export rules.
-> Derived from revision 1.126 (2026-12-09). Do not recreate this file by copying the full root spec.
+> Derived from revision 1.127 (2026-12-09). Do not recreate this file by copying the full root spec.
 
 | Field | Value |
 |---|---|
-| Derived from revision | 1.126 |
+| Derived from revision | 1.127 |
 | Scope | Layout, shell, panels, tables, tokens, visual assertions and welcome page |
 | Excluded | §3.8 data pipeline, §8.3 pipeline testability, data/business-rule detail, Appendix A.3–A.5 |
 | Status | Layout-only extract — harness I001 |
@@ -329,13 +329,13 @@ Each dashboard MUST declare one welcome configuration. Labels and text come from
 | `title` | Generic application label (see §3.7.3) |
 | `instruction` | One instruction sentence |
 | `files[]` | One entry per required workbook, **1 to 6 entries**: display name and expected `Dashboard Title`. Each `Dashboard Title` MUST be unique (rev 1.110). |
-| `mode` | `auto` when `files[]` has one entry; `confirm` when it has two or more |
+| `mode` | `auto` for 1?6 files; `confirm` for 2?6 files when users need to review their selection |
 | `phases[]` | Load phase labels, in order (default: Reading, Checking, Building) |
 | `help` | Help button text (top bar) |
 | `description` | One or two sentences under the title in the guide panel (rev 1.111) |
 | `checks[]` | 0–5 lines for `What the check looks for`. Each line MUST name a check that the dashboard really runs (rev 1.111). |
 | `brand` | Optional `{ name, tagline }` text beside the logo in the top bar (rev 1.111) |
-| `successHoldMs` | Success hold after a successful load, 0–10000 ms (default 1500). 0 skips the hold (tests). (rev 1.112) |
+| `successHoldMs` | Success hold after a successful load, 0–10000 ms (default 1500). 0 opens after the final phase without a countdown or Open now control. (rev 1.112) |
 | `doneDwellMs` | Dwell after the done step paints, before the dashboard opener runs, 0–10000 ms (default 0). 0 keeps the two-frame behavior (rev 1.113). |
 
 The welcome MUST render from this configuration. It MUST NOT hardcode a file count, file name or
@@ -404,7 +404,7 @@ load mode in markup.
 - A **file error** applies to one file. Reasons: not a readable workbook; no Code sheet; no
   `Dashboard Title`; the title matches no expected value. A file goes ONLY to the slot of its own type
   (its `Dashboard Title`). A failed file marks a slot as rejected only when its type is known and that
-  slot is not already accepted (in `auto` mode: the one slot). Other accepted files MUST stay accepted.
+  slot is not already accepted (in a one-file configuration: the only slot). Other accepted files MUST stay accepted.
 - **Ignored files (rev 1.110).** Every other failed or unrequired file, including files beyond the
   required count, is **ignored**: it MUST NOT change any slot, and it MUST be listed in one
   **ignored-file summary** in the file-list header (`n of m files used · k ignored`), with a Details control
@@ -417,9 +417,13 @@ load mode in markup.
 
 - The welcome MUST have at most one primary button at a time (rev 1.111). `Choose file(s)` is the
   primary button while any required file is not ready. When every file is ready, it becomes secondary.
-- **`auto` mode (one file).** No Open button. When the file passes the check, the load starts at once.
-  The action row shows a one-line explanation.
-- **`confirm` mode (two or more files).** The action row holds `Open dashboard (n of N)`, disabled until
+- **`auto` mode (1?6 files).** The instruction MUST say before selection that the dashboard
+  opens automatically after all required files pass the checks. Show accepted filenames and
+  identify the files still needed. Keep accepted files when another pick is rejected and prevent
+  loading when there is a set error. Start loading once the complete set passes, through the same
+  path for file selection and drag-and-drop. The action row has no Open dashboard button.
+  Automatic opening with a zero success hold moves focus to the visible dashboard page heading.
+- **`confirm` mode (two or more files with a review step).** The action row holds `Open dashboard (n of N)`, disabled until
   every file is accepted and no set error exists; it then becomes the primary button. The load starts
   only on this click.
 
@@ -2556,7 +2560,7 @@ hard-coded into the generic check.
 | 44 | The top bar holds the logo and a Help button; the guide panel holds one heading, the description, three steps (the current one `aria-current="step"`) and, when configured, the check list; the task panel holds one heading and one instruction with no lead-in label; the footer with the code-derived year is inside the task panel (§3.7 rev 1.111) | §3.7.3 |
 | 45 | The drop box contains the native `Choose file(s)` button with its own visible border, is a named `role="group"` and is not focusable; the drop box and the load stage share one fixed-height row with hidden overflow; the card has no `aspect-ratio`; the columns split 1 : 1.618 (±2 %) (§3.7 rev 1.111) | §3.7.1, §3.7.4 |
 | 46 | `.welcome-screen` is `position:fixed` with `overflow:auto`; `html, body` do not scroll; a drop anywhere on the page is accepted and a drag shows the full-screen overlay (§3.7 rev 1.111) | §3.7.1, §3.7.4 |
-| 47 | `auto` mode renders no Open button; `confirm` mode renders one `Open dashboard` button with an `n of N` count, disabled until all slots are accepted; exactly one primary button exists in every state; `Choose file(s)` is primary while a file is not ready (§3.7 rev 1.111) | §3.7.6 |
+| 47 | `auto` mode starts when all required workbooks pass the checks and renders no Open dashboard button; `confirm` mode renders one `Open dashboard` button with an `n of N` count, disabled until all slots are accepted; exactly one primary button exists in every state; `Choose file(s)` is primary while a file is not ready (§3.7 rev 1.111) | §3.7.6 |
 | 48 | A failed file marks only the slot of its own type and never an accepted slot; unrequired, untyped or extra files change no slot and are listed in one ignored-file summary; a set error renders once in a `role="alert"` element in the upper zone and leaves the previous selection intact; the slot list is `aria-live` (§3.7 rev 1.111) | §3.7.4, §3.7.5 |
 | 49 | During load, the phase list renders on the welcome card with `aria-busy="true"`, every welcome button is disabled, and the running indicator respects `prefers-reduced-motion`; the success hold shows a `role="status"` ready message and an enabled, focused `Open now` button (§3.7 rev 1.111) | §3.7.7 |
 | 50 | Every load path, including test hooks, classifies workbooks by `Dashboard Title`, not by file name; welcome rules use tokens only, with no literal colour and no `min-height` override (§3.7 rev 1.111) | §3.7.5, §3.7.9 |

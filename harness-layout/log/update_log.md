@@ -10,6 +10,8 @@
 
 | ID | Date | File | Change | Refs |
 |----|------|------|--------|------|
+| U054 | 2026-12-11 | `harness.mjs` | Harness 1.78 checks the PPP workbook download name against the Code sheet slug and local date. Tier 3 passed 39 with five skips. | PPP I-161, TL090 |
+| U053 | 2026-12-10 | `harness.mjs` | Harness 1.77 verifies two workbook drops for Sub I162. Both new checks passed. | I010, P3.2 |
 | U052 | 2026-12-08 | `spec/Dashboard-UI-Design-Spec.md`, `../Dashboard-UI-Design-Spec.md`, `harness.mjs`, `README.md`, `SKILL.md`, `../harness-pipeline/docs/UI-SPEC-COMPLIANCE-REVIEW.md`, `../sub/test/render.test.mjs`, `../MDL/workplan/reports/MDL-Audit-2026-12-04/version-audit.mjs` | Harness 1.76 / I001: the bundled spec is a layout-only extract derived from root rev 1.125. Byte-identical sync is retired. Full MDL harness passes 466 / 0 / 2 advisory / 41 with both the root spec and the bundled extract. | I001 |
 | U051 | 2026-12-08 | `harness.mjs`, `checks/mdl.mjs` | Harness 1.75 / MDL config 1.11: D-02 adds the Issue Progress chart board to Tier 6; D-03 adds `ensureLoadedForTier8` and passes `workbookPath` in dispatch. Tier 6 alone: 65 / 0 / 0 / 0. Tier 8 alone: 90 / 0 / 0 / 0. Three full MDL runs pass 466 / 0 / 2 advisory / 41. | I008, I009, MDL D-02, D-03 |
 | U050 | 2026-12-08 | `harness.mjs`, `checks/mdl.mjs` | Harness 1.74 / MDL config 1.10: Tier 4h probes 1560, 881 and 880 px and asserts 6 / 3 / 2 KPI columns, a 210 px card minimum and no grid overflow. Other dashboards skip because they have no `kpiGrid` config. Verified in MDL TL055: three full runs at 444 / 0 / 2 advisory / 41 with all nine new checks passing. | MDL I-179 |

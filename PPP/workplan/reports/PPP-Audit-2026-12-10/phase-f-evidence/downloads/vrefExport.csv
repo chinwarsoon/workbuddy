@@ -1,0 +1,5 @@
+﻿"Severity","Code","Group","Description","Count"
+"warning","V-05","Criticality","Criticality must be one of the listed values; empty count is reported separately","1"
+"warning","V-08","Dates / Stages","Stage plan dates are out of sequence","81"
+"warning","V-20","Structure / Rows","Expected N data rows but only M had content","0"
+"warning","V-26","PO / Procurement","PO Actual date is set but the PO Number is blank","19"

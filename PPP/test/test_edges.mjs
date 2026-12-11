@@ -1,5 +1,6 @@
 /* Layer 2b - edge cases (spec §3.8.4/§3.8.5, T8.8.13).
  * Real workbook, mutated in memory only. Run: node test/test_edges.mjs
+ * Revision 1.1 - 2026-12-11 - Codex: I-160. Test native Excel errors and blank controls.
  * Revision 1.0 - 2026-10-30 - opencode (AI): first edge-case layer (P4).
  */
 import fs from 'node:fs';
@@ -38,6 +39,27 @@ ok('a blank text cell is undefined, not an empty string', blankStatus === 1 && b
   'status ' + blankStatus + ', criticality ' + blankCrit + ', supplier ' + blankSupp);
 ok('no baseline formula token is counted', Object.keys(base.model.formulaErrors.fields).length === 0);
 ok('no baseline W-FORMULA warning', baseReport.warnings.length === 0);
+
+// Excel stores the formula and cached error in A1. B1 is an empty styled cell.
+const nativeBytes = fs.readFileSync(new URL('./fixtures/cached-excel-error.xlsx', import.meta.url));
+const nativeGrid = await parseXlsx(nativeBytes.buffer.slice(nativeBytes.byteOffset, nativeBytes.byteOffset + nativeBytes.byteLength));
+const [cachedError, blank] = nativeGrid.Cache[0];
+ok('I-160: reader preserves the native cached error and leaves the blank null', cachedError === '#N/A' && blank === null);
+const checkForecast = async raw => {
+  const input = await load();
+  const forecast = codeOf(input).find(row => row[0] === 'PO Forecast Date')[1];
+  const column = forecast.slice('Column-'.length).split('').reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
+  pppOf(input)[base.model.packages[0]._row - 1][column] = raw;
+  const { model, vctx } = buildModel(input, 'x.xlsx');
+  return { forecast: model.packages[0].poForecast, warnings: validate(model.packages, vctx).warnings };
+};
+const errorControl = await checkForecast(cachedError);
+const blankControl = await checkForecast(blank);
+ok('I-160: error and blank both normalize to absent', errorControl.forecast === undefined && blankControl.forecast === undefined);
+ok('I-160: only the native error reports one fatal forecast warning',
+  errorControl.warnings.length === 1 && errorControl.warnings[0].code === 'W-FORMULA'
+  && errorControl.warnings[0].level === 'fatal' && /PO Forecast Date.*col V.*1 of/.test(errorControl.warnings[0].message)
+  && blankControl.warnings.length === 0);
 
 console.log('='.repeat(72));
 console.log('B. an error token behaves exactly like a blank');

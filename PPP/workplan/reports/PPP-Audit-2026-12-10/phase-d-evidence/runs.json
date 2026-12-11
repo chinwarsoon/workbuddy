@@ -1,0 +1,184 @@
+{
+  "runs": [
+    {
+      "name": "full-1",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp"
+      ],
+      "start": "2026-12-11T13:03:31+08:00",
+      "finish": "2026-12-11T13:04:53+08:00",
+      "exit": 1
+    },
+    {
+      "name": "full-2",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp"
+      ],
+      "start": "2026-12-11T13:04:53+08:00",
+      "finish": "2026-12-11T13:06:14+08:00",
+      "exit": 1
+    },
+    {
+      "name": "full-3",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp"
+      ],
+      "start": "2026-12-11T13:06:14+08:00",
+      "finish": "2026-12-11T13:07:44+08:00",
+      "exit": 1
+    },
+    {
+      "name": "tier-1",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "1"
+      ],
+      "start": "2026-12-11T13:07:44+08:00",
+      "finish": "2026-12-11T13:07:44+08:00",
+      "exit": 1
+    },
+    {
+      "name": "tier-2",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "2"
+      ],
+      "start": "2026-12-11T13:07:44+08:00",
+      "finish": "2026-12-11T13:07:49+08:00",
+      "exit": 0
+    },
+    {
+      "name": "tier-3",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "3"
+      ],
+      "start": "2026-12-11T13:07:49+08:00",
+      "finish": "2026-12-11T13:08:09+08:00",
+      "exit": 0
+    },
+    {
+      "name": "tier-4",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "4"
+      ],
+      "start": "2026-12-11T13:08:09+08:00",
+      "finish": "2026-12-11T13:08:31+08:00",
+      "exit": 1
+    },
+    {
+      "name": "tier-5",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "5"
+      ],
+      "start": "2026-12-11T13:08:31+08:00",
+      "finish": "2026-12-11T13:09:11+08:00",
+      "exit": 0
+    },
+    {
+      "name": "tier-6",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "6"
+      ],
+      "start": "2026-12-11T13:09:11+08:00",
+      "finish": "2026-12-11T13:09:12+08:00",
+      "exit": 0
+    },
+    {
+      "name": "tier-7",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "7"
+      ],
+      "start": "2026-12-11T13:09:12+08:00",
+      "finish": "2026-12-11T13:09:17+08:00",
+      "exit": 0
+    },
+    {
+      "name": "tier-8",
+      "command": [
+        "node",
+        "harness-layout/harness.mjs",
+        "--dashboard",
+        "ppp",
+        "--tier",
+        "8"
+      ],
+      "start": "2026-12-11T13:09:17+08:00",
+      "finish": "2026-12-11T13:09:21+08:00",
+      "exit": 1
+    }
+  ],
+  "inputs": {
+    "PPP/Procurement-Dashboard.html": {
+      "phase_a": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831",
+      "before": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831",
+      "after": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831"
+    },
+    "PPP/TWRP C3B2 - Procurement Package Plan.xlsx": {
+      "phase_a": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1",
+      "before": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1",
+      "after": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1"
+    },
+    "harness-layout/harness.mjs": {
+      "phase_a": "167025bbf74eaeaa841b2292d181eb349908c31d75ad3875d97666a891fc5f06",
+      "before": "167025bbf74eaeaa841b2292d181eb349908c31d75ad3875d97666a891fc5f06",
+      "after": "167025bbf74eaeaa841b2292d181eb349908c31d75ad3875d97666a891fc5f06"
+    },
+    "harness-layout/checks/ppp.mjs": {
+      "phase_a": "3579ae824d6a9b349e181e52940634de50bb867ba5a4ac36e9dba39deca17208",
+      "before": "3579ae824d6a9b349e181e52940634de50bb867ba5a4ac36e9dba39deca17208",
+      "after": "3579ae824d6a9b349e181e52940634de50bb867ba5a4ac36e9dba39deca17208"
+    },
+    "harness-layout/spec/Dashboard-UI-Design-Spec.md": {
+      "phase_a": "ebc94f150e7c9ba2e5ddb51f84d15c55c931a03f9a92bac2d35c975cb962dd86",
+      "before": "ebc94f150e7c9ba2e5ddb51f84d15c55c931a03f9a92bac2d35c975cb962dd86",
+      "after": "ebc94f150e7c9ba2e5ddb51f84d15c55c931a03f9a92bac2d35c975cb962dd86"
+    },
+    "Dashboard-UI-Design-Spec.md": {
+      "phase_a": "a0e61081a9fb45a4c9d24a98e93763c69541694a349de25b449fd0b657403731",
+      "before": "a0e61081a9fb45a4c9d24a98e93763c69541694a349de25b449fd0b657403731",
+      "after": "a0e61081a9fb45a4c9d24a98e93763c69541694a349de25b449fd0b657403731"
+    }
+  }
+}

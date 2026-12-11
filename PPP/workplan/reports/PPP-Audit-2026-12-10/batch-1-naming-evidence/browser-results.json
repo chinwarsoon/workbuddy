@@ -1,0 +1,39 @@
+{
+  "zone": "Asia/Singapore",
+  "started": "2026-12-11T07:51:01.194Z",
+  "downloads": [
+    {
+      "label": "Project Title",
+      "day": "2026-12-11",
+      "actual": "TWRP-C3B2_All-Tables_2026-12-11.xlsx",
+      "expected": "TWRP-C3B2_All-Tables_2026-12-11.xlsx",
+      "sheetCount": 5,
+      "passed": true
+    },
+    {
+      "label": "Project Title",
+      "day": "2026-12-12",
+      "actual": "TWRP-C3B2_All-Tables_2026-12-12.xlsx",
+      "expected": "TWRP-C3B2_All-Tables_2026-12-12.xlsx",
+      "sheetCount": 5,
+      "passed": true
+    },
+    {
+      "label": "Project Code fallback",
+      "day": "2026-12-11",
+      "actual": "C3B2_All-Tables_2026-12-11.xlsx",
+      "expected": "C3B2_All-Tables_2026-12-11.xlsx",
+      "sheetCount": 5,
+      "passed": true
+    },
+    {
+      "label": "Project Code fallback",
+      "day": "2026-12-12",
+      "actual": "C3B2_All-Tables_2026-12-12.xlsx",
+      "expected": "C3B2_All-Tables_2026-12-12.xlsx",
+      "sheetCount": 5,
+      "passed": true
+    }
+  ],
+  "finished": "2026-12-11T07:51:11.002Z"
+}

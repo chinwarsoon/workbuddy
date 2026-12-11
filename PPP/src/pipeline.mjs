@@ -1,4 +1,5 @@
 /* PPP pipeline - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.3 - 2026-12-11 - Codex: I-161. Keep the Code sheet title for export naming.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged.
    Revision 1.1 - 2026-10-30 - opencode (AI): P2. STAGES, todayMidnight, stageDue and
      stageIsOverdue moved here from render.mjs. validate() used them as implicit globals, so the
@@ -324,7 +325,8 @@ export function buildModel(result, filename){
   const projStartDate = pStartVal ? toDate(pStartVal) : null;
   if(pStartVal && (!projStartDate || isNaN(projStartDate))) throw new Error('Invalid Project Start Date in Code sheet.');
 
-  const projectTitle = codeMeta['Project Title'] || filename.replace(/\.xlsx?$/i,'').replace(/\.csv$/i,'');
+  const metadataTitle = String(codeMeta['Project Title'] ?? '').trim();
+  const projectTitle = metadataTitle || filename.replace(/\.xlsx?$/i,'').replace(/\.csv$/i,'');
   /* canonical status: accepts either the code (NS) or the full description */
   const statusCanon=(function(){
     const m={}; const descs=lookups.status||[], codes=lookups.statusCode||[];
@@ -332,7 +334,7 @@ export function buildModel(result, filename){
     return v=>{ const s=String(v==null?'':v).trim(); return m[s.toLowerCase()]||s; };
   })();
 
-  const model = { project:{title:projectTitle, code:codeMeta['Project Code']||'', client:codeMeta['Client']||'', startDate:projStartDate},
+  const model = { project:{title:projectTitle, metadataTitle, code:codeMeta['Project Code']||'', client:codeMeta['Client']||'', startDate:projStartDate},
        packages, lookups, lookupMeta, statusCanon, errorTable, formulaErrors, warnings:[],
        codeInfo:{ hasTypes, typeCount:ft.found, fieldCount:Object.keys(fieldToCol).length, metaTypes,
                   errorCount:Object.keys(errorTable).length, errorCodeCol:lsrc.errorCode||null, errorDescCol:lsrc.errorDescription||null,

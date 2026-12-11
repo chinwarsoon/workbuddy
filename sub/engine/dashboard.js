@@ -1,3 +1,5 @@
+// Revision 2.22 | 2026-12-10 | CodeBuddy (AI) | I163: reopen a fresh welcome controller from the menu-bar Load Workbook action.
+// Revision 2.21 | 2026-12-09 | Codex | I159: welcome Help keyboard focus and Escape.
 // Revision 2.20 | 2026-12-05 | Codex | UI spec §6, §8.2 / I158 — use the shared text token for C1 SVG axes and bar values in all six themes.
 // Revision 2.19 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — set the fixed chart tick role and shared SVG font style.
 // Revision 2.18 | 2026-12-04 | Codex | UI spec §§3.7, 6, 8.2 / I154, I155, I157, I158 — use CommonWelcome for Code-sheet file checks, visible load phases and the theme picker; preserve the shell through the configured success hold; use the shared font token for SVG labels; accept _loadFile inputs by workbook content.
@@ -942,7 +944,12 @@ async function readAndBuild(report = null) {
     setStatus(uiHelp?.labels?.statusReady || 'Both workbooks loaded.');
     if (!report) document.body.classList.add('loaded');
     updateFiles();
-    return () => document.body.classList.add('loaded');
+    return () => {
+      document.body.classList.add('loaded');
+      const heading = $('.panel-head h2');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus();
+    };
   } catch (error) {
     model = null;
     document.body.classList.remove('loaded');
@@ -959,23 +966,64 @@ async function inspectFile(file) {
   return inspectWorkbook(workbook, contract);
 }
 let welcomeController = null;
+const welcomeHandlers = {
+  inspect: inspectFile,
+  load: async (picked, report) => {
+    files = { mdl: picked.mdl, log: picked.log };
+    fileInfo = { mdl: null, log: null };
+    for (const kind of ['mdl', 'log']) {
+      const info = await inspectFile(files[kind]);
+      fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
+    }
+    return readAndBuild(report);
+  },
+  onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); $('#help-modal [data-close]')?.focus(); },
+  onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
+  onStatus: (level, message) => setStatus(message),
+};
 async function loadThroughWelcomeTestHook(picked) {
   if (!welcomeController) throw new Error('The welcome page is not ready.');
   await welcomeController.accept(picked);
   const slots = welcomeController.state().slots;
   if (!['mdl', 'log'].every(key => slots[key]?.state === 'accepted')) return;
-  document.querySelector('#welcome-screen .cw-load')?.click();
   const deadline = Date.now() + 25000;
   while (!document.body.classList.contains('loaded') && Date.now() < deadline) {
     await new Promise(resolve => setTimeout(resolve, 50));
   }
   if (!document.body.classList.contains('loaded')) throw new Error('The dashboard did not open after the welcome load.');
 }
-window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
-window._loadFile = async file => loadThroughWelcomeTestHook([file]);
+function wireWelcomeHooks() {
+  window._loadFiles = async (mdlFile, logFile) => loadThroughWelcomeTestHook([mdlFile, logFile]);
+  window._loadFile = async file => loadThroughWelcomeTestHook([file]);
+}
+/**
+ * Reopen the welcome screen after a completed load.
+ * The old controller is terminal after `done`, so it must be destroyed and rendered again.
+ * @returns {void}
+ */
+function reopenWelcome() {
+  try { welcomeController?.destroy(); } catch (error) { console.warn(error); }
+  if (uiHelp?.welcome?.themePicker) uiHelp.welcome.themePicker.current = state.theme;
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, welcomeHandlers);
+  wireWelcomeHooks();
+  files = { mdl: null, log: null };
+  fileInfo = { mdl: null, log: null };
+  const statusFiles = $('#status-files');
+  if (statusFiles) statusFiles.textContent = 'MDL: — · Log: —';
+  updateFiles();
+  document.body.classList.remove('loaded');
+  setStatus(uiHelp?.labels?.statusSelectFiles || 'Select both workbooks to begin.');
+}
+wireWelcomeHooks();
 
 function openModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = false; }
-function closeModal(id) { const modal = document.getElementById(id); if (modal) modal.hidden = true; }
+function closeModal(id) { const modal = document.getElementById(id); if (modal) {
+  modal.hidden = true;
+  if (id === 'help-modal') {
+    const opener = document.body.classList.contains('loaded') ? $('#help-button') : $('.cw-help');
+    opener?.focus();
+  }
+} }
 function helpHtml() {
   const copy = uiHelp?.pages || {};
   const glossary = uiHelp?.statusGlossary || {};
@@ -1006,6 +1054,11 @@ function toggleDrill(row, btn) {
   if (control) control.setAttribute('aria-expanded', String(willOpen));
 }
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('#help-modal').hidden) {
+    closeModal('help-modal');
+    return;
+  }
+
   // §7.1 — Escape closes any open floating panel.
   if (event.key === 'Escape') {
     closeFilterPanels();
@@ -1037,7 +1090,7 @@ document.addEventListener('click', async event => {
   if (target.id === 'settings-button') openModal('settings-modal');
   if (target.id === 'help-button') { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); }
   if (target.dataset.close) closeModal(target.dataset.close);
-  if (target.id === 'load-button-menu') { if (files.mdl && files.log) { await readAndBuild(); } else document.querySelector('#welcome-screen .cw-choose')?.click(); }
+  if (target.id === 'load-button-menu') reopenWelcome();
   // §4.1 — the collapse toggle belongs to the panel; its state is kept in `state` so a re-render
   // restores it rather than snapping the panel back open.
   if (target.dataset.panelToggle) {
@@ -1277,21 +1330,7 @@ try {
   uiHelp = JSON.parse(document.getElementById('ui-help').textContent);
   state.rememberNames = localStorage.getItem('sub-dashboard-remember-names') === 'true';
   uiHelp.welcome.themePicker.current = state.theme;
-  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, {
-    inspect: inspectFile,
-    load: async (picked, report) => {
-      files = { mdl: picked.mdl, log: picked.log };
-      fileInfo = { mdl: null, log: null };
-      for (const kind of ['mdl', 'log']) {
-        const info = await inspectFile(files[kind]);
-        fileInfo[kind] = { dashboardTitle: info.dashboardTitle, projectTitle: info.projectTitle };
-      }
-      return readAndBuild(report);
-    },
-    onHelp: () => { $('#help-body').innerHTML = helpHtml(); openModal('help-modal'); },
-    onThemeChange: key => { state.theme = key; updateTheme(); paint(); },
-    onStatus: (level, message) => setStatus(message),
-  });
+  welcomeController = CommonWelcome.render($('#welcome-screen'), uiHelp.welcome, welcomeHandlers);
 }
 catch (error) {
   setStatus(error.message);

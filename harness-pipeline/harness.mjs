@@ -66,12 +66,17 @@ for (const name of names){
   console.log('='.repeat(78));
 
   for (const a of (cfg.assertions || [])){
-    if (a.needs === 'render' && !ctx.render){ ctx.manual(a.id + ' ' + a.desc, 'render not loaded — Layer-2 design behaviors also covered by harness-layout'); continue; }
-    if (a.needs === 'pipeline' && !ctx.pipeline){ ctx.manual(a.id + ' ' + a.desc, 'pipeline not loaded'); continue; }
     const before = results.length;
-    try { await a.run(ctx); }
-    catch (e){ results.push({ name: a.id + ' ' + a.desc, pass: false, manual: false, detail: 'ERROR: ' + e.message }); }
+    if (a.needs === 'render' && !ctx.render) {
+      ctx.manual(a.id + ' ' + a.desc, 'render not loaded — Layer-2 design behaviors also covered by harness-layout');
+    } else if (a.needs === 'pipeline' && !ctx.pipeline) {
+      ctx.manual(a.id + ' ' + a.desc, 'pipeline not loaded');
+    } else {
+      try { await a.run(ctx); }
+      catch (e){ results.push({ name: a.id + ' ' + a.desc, pass: false, manual: false, detail: 'ERROR: ' + e.message }); }
+    }
     if (results.length === before) results.push({ name: a.id + ' ' + a.desc, pass: false, manual: false, detail: 'no assertion recorded' });
+    for (const result of results.slice(before)) result.assertionId = a.id;
   }
 
   const p = results.filter(r => r.pass).length;
@@ -87,7 +92,8 @@ for (const name of names){
 }
 
 fs.mkdirSync(path.resolve(here, 'test_output'), { recursive: true });
-fs.writeFileSync(path.resolve(here, 'test_output', 'tier1.json'), JSON.stringify(logs, null, 2));
+// Revision 0.2 | 2026-12-10 | Codex | I002: allow an invocation-specific report.
+fs.writeFileSync(arg('--report') || path.resolve(here, 'test_output', 'tier1.json'), JSON.stringify(logs, null, 2));
 console.log('\n' + '='.repeat(78));
 console.log(`TIER 1 TOTAL: ${totalPass} pass, ${totalFail} fail, ${totalManual} manual`);
 console.log('='.repeat(78));

@@ -1,0 +1,49 @@
+{
+  "task": "B2",
+  "checkedAt": "2026-12-11T01:23:30.696Z",
+  "html": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP\\Procurement-Dashboard.html",
+  "workbook": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP\\TWRP C3B2 - Procurement Package Plan.xlsx",
+  "offlineMode": true,
+  "requests": [
+    "file:///C:/Users/qinghua.song/DSAI/workbuddy/PPP/Procurement-Dashboard.html"
+  ],
+  "errors": [],
+  "checks": {
+    "welcomePickerPresent": {
+      "value": true,
+      "detail": null
+    },
+    "workbookLoaded": {
+      "value": true,
+      "detail": null
+    },
+    "kpiCount": {
+      "value": 6,
+      "detail": [
+        "129",
+        "69%",
+        "19",
+        "0%",
+        "129/129",
+        "129/129"
+      ]
+    },
+    "statusBarVisible": {
+      "value": true,
+      "detail": null
+    },
+    "statusBarText": {
+      "value": "File: TWRP C3B2 - Procurement Package Plan.xlsxPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026",
+      "detail": null
+    },
+    "externalNetworkRequests": {
+      "value": 0,
+      "detail": []
+    },
+    "consoleOrPageErrors": {
+      "value": 0,
+      "detail": []
+    }
+  },
+  "limitations": []
+}

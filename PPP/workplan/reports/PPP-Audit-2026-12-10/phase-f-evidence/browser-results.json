@@ -1,0 +1,5174 @@
+{
+  "started": "2026-12-11T05:47:54.719Z",
+  "asOf": "2026-12-11",
+  "zone": "Asia/Singapore",
+  "checks": {
+    "overview": {
+      "values": [
+        "129",
+        "69%",
+        "19",
+        "0%",
+        "129/129",
+        "129/129"
+      ],
+      "expected": [
+        "129",
+        "69%",
+        "19",
+        "0%",
+        "129/129",
+        "129/129"
+      ],
+      "kpiDetail": [],
+      "category": "Design Consultancy Service",
+      "narrowed": "7",
+      "expectedCategory": 7,
+      "deselectedKpi": "129",
+      "searchCount": "1",
+      "empty": "0",
+      "reset": "129"
+    },
+    "schedule": {
+      "chart": {
+        "monthly": [
+          [
+            "Mar 2026",
+            0,
+            0,
+            0
+          ],
+          [
+            "Apr 2026",
+            2,
+            2,
+            2
+          ],
+          [
+            "May 2026",
+            2,
+            2,
+            0
+          ],
+          [
+            "Jun 2026",
+            0,
+            0,
+            2
+          ],
+          [
+            "Jul 2026",
+            2,
+            0,
+            6
+          ],
+          [
+            "Aug 2026",
+            6,
+            4,
+            2
+          ],
+          [
+            "Sep 2026",
+            7,
+            3,
+            5
+          ],
+          [
+            "Oct 2026",
+            7,
+            3,
+            2
+          ],
+          [
+            "Nov 2026",
+            15,
+            23,
+            0
+          ],
+          [
+            "Dec 2026",
+            33,
+            36,
+            0
+          ],
+          [
+            "Jan 2027",
+            19,
+            21,
+            0
+          ],
+          [
+            "Feb 2027",
+            13,
+            13,
+            0
+          ],
+          [
+            "Mar 2027",
+            14,
+            13,
+            0
+          ],
+          [
+            "Apr 2027",
+            5,
+            4,
+            0
+          ],
+          [
+            "May 2027",
+            0,
+            0,
+            0
+          ],
+          [
+            "Jun 2027",
+            3,
+            3,
+            0
+          ],
+          [
+            "Jul 2027",
+            0,
+            0,
+            0
+          ],
+          [
+            "Aug 2027",
+            1,
+            1,
+            0
+          ],
+          [
+            "Sep 2027",
+            0,
+            0,
+            0
+          ],
+          [
+            "Oct 2027",
+            0,
+            0,
+            0
+          ],
+          [
+            "Nov 2027",
+            0,
+            1,
+            0
+          ],
+          [
+            "Dec 2027",
+            0,
+            0,
+            0
+          ]
+        ],
+        "cumulative": [
+          [
+            "Mar 2026",
+            "Cum. Plan",
+            0
+          ],
+          [
+            "Apr 2026",
+            "Cum. Plan",
+            2
+          ],
+          [
+            "May 2026",
+            "Cum. Plan",
+            4
+          ],
+          [
+            "Jun 2026",
+            "Cum. Plan",
+            4
+          ],
+          [
+            "Jul 2026",
+            "Cum. Plan",
+            6
+          ],
+          [
+            "Aug 2026",
+            "Cum. Plan",
+            12
+          ],
+          [
+            "Sep 2026",
+            "Cum. Plan",
+            19
+          ],
+          [
+            "Oct 2026",
+            "Cum. Plan",
+            26
+          ],
+          [
+            "Nov 2026",
+            "Cum. Plan",
+            41
+          ],
+          [
+            "Dec 2026",
+            "Cum. Plan",
+            74
+          ],
+          [
+            "Jan 2027",
+            "Cum. Plan",
+            93
+          ],
+          [
+            "Feb 2027",
+            "Cum. Plan",
+            106
+          ],
+          [
+            "Mar 2027",
+            "Cum. Plan",
+            120
+          ],
+          [
+            "Apr 2027",
+            "Cum. Plan",
+            125
+          ],
+          [
+            "May 2027",
+            "Cum. Plan",
+            125
+          ],
+          [
+            "Jun 2027",
+            "Cum. Plan",
+            128
+          ],
+          [
+            "Jul 2027",
+            "Cum. Plan",
+            128
+          ],
+          [
+            "Aug 2027",
+            "Cum. Plan",
+            129
+          ],
+          [
+            "Mar 2026",
+            "Cum. Forecast",
+            0
+          ],
+          [
+            "Apr 2026",
+            "Cum. Forecast",
+            2
+          ],
+          [
+            "May 2026",
+            "Cum. Forecast",
+            4
+          ],
+          [
+            "Jun 2026",
+            "Cum. Forecast",
+            4
+          ],
+          [
+            "Jul 2026",
+            "Cum. Forecast",
+            4
+          ],
+          [
+            "Aug 2026",
+            "Cum. Forecast",
+            8
+          ],
+          [
+            "Sep 2026",
+            "Cum. Forecast",
+            11
+          ],
+          [
+            "Oct 2026",
+            "Cum. Forecast",
+            14
+          ],
+          [
+            "Nov 2026",
+            "Cum. Forecast",
+            37
+          ],
+          [
+            "Dec 2026",
+            "Cum. Forecast",
+            73
+          ],
+          [
+            "Jan 2027",
+            "Cum. Forecast",
+            94
+          ],
+          [
+            "Feb 2027",
+            "Cum. Forecast",
+            107
+          ],
+          [
+            "Mar 2027",
+            "Cum. Forecast",
+            120
+          ],
+          [
+            "Apr 2027",
+            "Cum. Forecast",
+            124
+          ],
+          [
+            "May 2027",
+            "Cum. Forecast",
+            124
+          ],
+          [
+            "Jun 2027",
+            "Cum. Forecast",
+            127
+          ],
+          [
+            "Jul 2027",
+            "Cum. Forecast",
+            127
+          ],
+          [
+            "Aug 2027",
+            "Cum. Forecast",
+            128
+          ],
+          [
+            "Sep 2027",
+            "Cum. Forecast",
+            128
+          ],
+          [
+            "Oct 2027",
+            "Cum. Forecast",
+            128
+          ],
+          [
+            "Nov 2027",
+            "Cum. Forecast",
+            129
+          ],
+          [
+            "Mar 2026",
+            "Cum. Actual",
+            0
+          ],
+          [
+            "Apr 2026",
+            "Cum. Actual",
+            2
+          ],
+          [
+            "May 2026",
+            "Cum. Actual",
+            2
+          ],
+          [
+            "Jun 2026",
+            "Cum. Actual",
+            4
+          ],
+          [
+            "Jul 2026",
+            "Cum. Actual",
+            10
+          ],
+          [
+            "Aug 2026",
+            "Cum. Actual",
+            12
+          ],
+          [
+            "Sep 2026",
+            "Cum. Actual",
+            17
+          ],
+          [
+            "Oct 2026",
+            "Cum. Actual",
+            19
+          ],
+          [
+            "Nov 2026",
+            "Cum. Actual",
+            19
+          ],
+          [
+            "Dec 2026",
+            "Cum. Actual",
+            19
+          ]
+        ]
+      },
+      "hover": true,
+      "look": {
+        "1": {
+          "summary": "PO Plan from 11 Dec 2026 to 11 Jan 2027 (18 packages)",
+          "rows": [
+            [
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "17 Dec 2026",
+              "6",
+              "Not Start"
+            ],
+            [
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "20 Dec 2026",
+              "9",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "VDB",
+              "Electrical",
+              "26 Dec 2026",
+              "15",
+              "—"
+            ],
+            [
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Pressure Relief Valve",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Electrical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "ICA Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ]
+          ]
+        },
+        "2": {
+          "summary": "PO Plan from 11 Dec 2026 to 11 Feb 2027 (37 packages)",
+          "rows": [
+            [
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "17 Dec 2026",
+              "6",
+              "Not Start"
+            ],
+            [
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "20 Dec 2026",
+              "9",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "VDB",
+              "Electrical",
+              "26 Dec 2026",
+              "15",
+              "—"
+            ],
+            [
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Pressure Relief Valve",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Electrical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "ICA Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Instrument Stanchion Support",
+              "Instrument, Control & Automation (ICA)",
+              "14 Jan 2027",
+              "34",
+              "Not Start"
+            ],
+            [
+              "Piping Secondary Support (MS)",
+              "Piping",
+              "15 Jan 2027",
+              "35",
+              "Not Start"
+            ],
+            [
+              "Total Solid Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "15 Jan 2027",
+              "35",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ICA Junction Box",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Not Start"
+            ],
+            [
+              "Solenoid Valve",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Requisition in Progress"
+            ],
+            [
+              "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Orthophosphate Analyser\nConductivity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Auto Sampler",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Switch",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Differential Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Transmitter c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Switch c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Requisition in Progress"
+            ],
+            [
+              "Structure Steel Installation Contractor",
+              "Project Management",
+              "01 Feb 2027",
+              "52",
+              "Not Start"
+            ],
+            [
+              "LCP Panel",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Not Start"
+            ],
+            [
+              "Rotameter c/w Flow (Reed) Switch",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Requisition in Progress"
+            ],
+            [
+              "Surge Protection Device",
+              "Instrument, Control & Automation (ICA)",
+              "07 Feb 2027",
+              "58",
+              "Requisition in Progress"
+            ]
+          ]
+        },
+        "3": {
+          "summary": "PO Plan from 11 Dec 2026 to 11 Mar 2027 (51 packages)",
+          "rows": [
+            [
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "17 Dec 2026",
+              "6",
+              "Not Start"
+            ],
+            [
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "20 Dec 2026",
+              "9",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "VDB",
+              "Electrical",
+              "26 Dec 2026",
+              "15",
+              "—"
+            ],
+            [
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Pressure Relief Valve",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Electrical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "ICA Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Instrument Stanchion Support",
+              "Instrument, Control & Automation (ICA)",
+              "14 Jan 2027",
+              "34",
+              "Not Start"
+            ],
+            [
+              "Piping Secondary Support (MS)",
+              "Piping",
+              "15 Jan 2027",
+              "35",
+              "Not Start"
+            ],
+            [
+              "Total Solid Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "15 Jan 2027",
+              "35",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ICA Junction Box",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Not Start"
+            ],
+            [
+              "Solenoid Valve",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Requisition in Progress"
+            ],
+            [
+              "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Orthophosphate Analyser\nConductivity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Auto Sampler",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Switch",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Differential Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Transmitter c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Switch c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Requisition in Progress"
+            ],
+            [
+              "Structure Steel Installation Contractor",
+              "Project Management",
+              "01 Feb 2027",
+              "52",
+              "Not Start"
+            ],
+            [
+              "LCP Panel",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Not Start"
+            ],
+            [
+              "Rotameter c/w Flow (Reed) Switch",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Requisition in Progress"
+            ],
+            [
+              "Surge Protection Device",
+              "Instrument, Control & Automation (ICA)",
+              "07 Feb 2027",
+              "58",
+              "Requisition in Progress"
+            ],
+            [
+              "Instrument Tubing System",
+              "Instrument, Control & Automation (ICA)",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Fire Protection System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "ACMV System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "Air Damper",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+              "Mechanical",
+              "17 Feb 2027",
+              "68",
+              "Requisition in Progress"
+            ],
+            [
+              "pH Analyser\nDissolved Oxygen Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ORP Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Vibration Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Requisition in Progress"
+            ],
+            [
+              "RIO Panel Component",
+              "Instrument, Control & Automation (ICA)",
+              "28 Feb 2027",
+              "79",
+              "Not Start"
+            ],
+            [
+              "GI grating",
+              "Civil",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Stainless Steel Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "CSEL Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Low Point Leak Detector",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Portable Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Requisition in Progress"
+            ]
+          ]
+        },
+        "4": {
+          "summary": "PO Plan from 11 Dec 2026 to 11 Apr 2027 (63 packages)",
+          "rows": [
+            [
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "17 Dec 2026",
+              "6",
+              "Not Start"
+            ],
+            [
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "20 Dec 2026",
+              "9",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "VDB",
+              "Electrical",
+              "26 Dec 2026",
+              "15",
+              "—"
+            ],
+            [
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Pressure Relief Valve",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Electrical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "ICA Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Instrument Stanchion Support",
+              "Instrument, Control & Automation (ICA)",
+              "14 Jan 2027",
+              "34",
+              "Not Start"
+            ],
+            [
+              "Piping Secondary Support (MS)",
+              "Piping",
+              "15 Jan 2027",
+              "35",
+              "Not Start"
+            ],
+            [
+              "Total Solid Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "15 Jan 2027",
+              "35",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ICA Junction Box",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Not Start"
+            ],
+            [
+              "Solenoid Valve",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Requisition in Progress"
+            ],
+            [
+              "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Orthophosphate Analyser\nConductivity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Auto Sampler",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Switch",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Differential Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Transmitter c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Switch c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Requisition in Progress"
+            ],
+            [
+              "Structure Steel Installation Contractor",
+              "Project Management",
+              "01 Feb 2027",
+              "52",
+              "Not Start"
+            ],
+            [
+              "LCP Panel",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Not Start"
+            ],
+            [
+              "Rotameter c/w Flow (Reed) Switch",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Requisition in Progress"
+            ],
+            [
+              "Surge Protection Device",
+              "Instrument, Control & Automation (ICA)",
+              "07 Feb 2027",
+              "58",
+              "Requisition in Progress"
+            ],
+            [
+              "Instrument Tubing System",
+              "Instrument, Control & Automation (ICA)",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Fire Protection System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "ACMV System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "Air Damper",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+              "Mechanical",
+              "17 Feb 2027",
+              "68",
+              "Requisition in Progress"
+            ],
+            [
+              "pH Analyser\nDissolved Oxygen Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ORP Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Vibration Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Requisition in Progress"
+            ],
+            [
+              "RIO Panel Component",
+              "Instrument, Control & Automation (ICA)",
+              "28 Feb 2027",
+              "79",
+              "Not Start"
+            ],
+            [
+              "GI grating",
+              "Civil",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Stainless Steel Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "CSEL Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Low Point Leak Detector",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Portable Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Requisition in Progress"
+            ],
+            [
+              "ICA Nameplate",
+              "Instrument, Control & Automation (ICA)",
+              "15 Mar 2027",
+              "94",
+              "Not Start"
+            ],
+            [
+              "EICA Labelling",
+              "Instrument, Control & Automation (ICA)",
+              "15 Mar 2027",
+              "94",
+              "Not Start"
+            ],
+            [
+              "Cable Gland",
+              "Instrument, Control & Automation (ICA)",
+              "16 Mar 2027",
+              "95",
+              "Not Start"
+            ],
+            [
+              "Room Temperature Sensor",
+              "Instrument, Control & Automation (ICA)",
+              "16 Mar 2027",
+              "95",
+              "Pending Vendor Approval"
+            ],
+            [
+              "BMS",
+              "Building Services",
+              "16 Mar 2027",
+              "95",
+              "Requisition in Progress"
+            ],
+            [
+              "Weight Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "20 Mar 2027",
+              "99",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Motion Switch",
+              "Instrument, Control & Automation (ICA)",
+              "20 Mar 2027",
+              "99",
+              "Pending Vendor Approval"
+            ],
+            [
+              "PST System",
+              "Mechanical",
+              "31 Mar 2027",
+              "110",
+              "Pending Vendor Approval"
+            ],
+            [
+              "RIO Panel Rack and Component Installation",
+              "Instrument, Control & Automation (ICA)",
+              "31 Mar 2027",
+              "110",
+              "Not Start"
+            ],
+            [
+              "PVC and cPVC Piping",
+              "Piping",
+              "02 Apr 2027",
+              "112",
+              "Not Start"
+            ],
+            [
+              "Chemical Valve Box",
+              "Piping",
+              "02 Apr 2027",
+              "112",
+              "Not Start"
+            ],
+            [
+              "Limit Switch",
+              "Instrument, Control & Automation (ICA)",
+              "03 Apr 2027",
+              "113",
+              "Requisition in Progress"
+            ]
+          ]
+        },
+        "6": {
+          "summary": "PO Plan from 11 Dec 2026 to 11 Jun 2027 (65 packages)",
+          "rows": [
+            [
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "17 Dec 2026",
+              "6",
+              "Not Start"
+            ],
+            [
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "20 Dec 2026",
+              "9",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "21 Dec 2026",
+              "10",
+              "Requisition in Progress"
+            ],
+            [
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "24 Dec 2026",
+              "13",
+              "Requisition in Progress"
+            ],
+            [
+              "VDB",
+              "Electrical",
+              "26 Dec 2026",
+              "15",
+              "—"
+            ],
+            [
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "30 Dec 2026",
+              "19",
+              "Not Start"
+            ],
+            [
+              "Pressure Relief Valve",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "30 Dec 2026",
+              "19",
+              "Requisition in Progress"
+            ],
+            [
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Electrical Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "ICA Installation Contractor",
+              "Project Management",
+              "01 Jan 2027",
+              "21",
+              "Not Start"
+            ],
+            [
+              "Instrument Stanchion Support",
+              "Instrument, Control & Automation (ICA)",
+              "14 Jan 2027",
+              "34",
+              "Not Start"
+            ],
+            [
+              "Piping Secondary Support (MS)",
+              "Piping",
+              "15 Jan 2027",
+              "35",
+              "Not Start"
+            ],
+            [
+              "Total Solid Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "15 Jan 2027",
+              "35",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ICA Junction Box",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Not Start"
+            ],
+            [
+              "Solenoid Valve",
+              "Instrument, Control & Automation (ICA)",
+              "18 Jan 2027",
+              "38",
+              "Requisition in Progress"
+            ],
+            [
+              "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Orthophosphate Analyser\nConductivity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Auto Sampler",
+              "Instrument, Control & Automation (ICA)",
+              "23 Jan 2027",
+              "43",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Pressure Switch",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Differential Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Transmitter c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Temperature Switch c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "29 Jan 2027",
+              "49",
+              "Requisition in Progress"
+            ],
+            [
+              "Structure Steel Installation Contractor",
+              "Project Management",
+              "01 Feb 2027",
+              "52",
+              "Not Start"
+            ],
+            [
+              "LCP Panel",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Not Start"
+            ],
+            [
+              "Rotameter c/w Flow (Reed) Switch",
+              "Instrument, Control & Automation (ICA)",
+              "04 Feb 2027",
+              "55",
+              "Requisition in Progress"
+            ],
+            [
+              "Surge Protection Device",
+              "Instrument, Control & Automation (ICA)",
+              "07 Feb 2027",
+              "58",
+              "Requisition in Progress"
+            ],
+            [
+              "Instrument Tubing System",
+              "Instrument, Control & Automation (ICA)",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Fire Protection System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "ACMV System",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Requisition in Progress"
+            ],
+            [
+              "Air Damper",
+              "Building Services",
+              "14 Feb 2027",
+              "65",
+              "Not Start"
+            ],
+            [
+              "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+              "Mechanical",
+              "17 Feb 2027",
+              "68",
+              "Requisition in Progress"
+            ],
+            [
+              "pH Analyser\nDissolved Oxygen Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "ORP Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Vibration Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "20 Feb 2027",
+              "71",
+              "Requisition in Progress"
+            ],
+            [
+              "RIO Panel Component",
+              "Instrument, Control & Automation (ICA)",
+              "28 Feb 2027",
+              "79",
+              "Not Start"
+            ],
+            [
+              "GI grating",
+              "Civil",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Stainless Steel Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "CSEL Piping",
+              "Piping",
+              "01 Mar 2027",
+              "80",
+              "Not Start"
+            ],
+            [
+              "Low Point Leak Detector",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Portable Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "06 Mar 2027",
+              "85",
+              "Requisition in Progress"
+            ],
+            [
+              "ICA Nameplate",
+              "Instrument, Control & Automation (ICA)",
+              "15 Mar 2027",
+              "94",
+              "Not Start"
+            ],
+            [
+              "EICA Labelling",
+              "Instrument, Control & Automation (ICA)",
+              "15 Mar 2027",
+              "94",
+              "Not Start"
+            ],
+            [
+              "Cable Gland",
+              "Instrument, Control & Automation (ICA)",
+              "16 Mar 2027",
+              "95",
+              "Not Start"
+            ],
+            [
+              "Room Temperature Sensor",
+              "Instrument, Control & Automation (ICA)",
+              "16 Mar 2027",
+              "95",
+              "Pending Vendor Approval"
+            ],
+            [
+              "BMS",
+              "Building Services",
+              "16 Mar 2027",
+              "95",
+              "Requisition in Progress"
+            ],
+            [
+              "Weight Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "20 Mar 2027",
+              "99",
+              "Pending Vendor Approval"
+            ],
+            [
+              "Motion Switch",
+              "Instrument, Control & Automation (ICA)",
+              "20 Mar 2027",
+              "99",
+              "Pending Vendor Approval"
+            ],
+            [
+              "PST System",
+              "Mechanical",
+              "31 Mar 2027",
+              "110",
+              "Pending Vendor Approval"
+            ],
+            [
+              "RIO Panel Rack and Component Installation",
+              "Instrument, Control & Automation (ICA)",
+              "31 Mar 2027",
+              "110",
+              "Not Start"
+            ],
+            [
+              "PVC and cPVC Piping",
+              "Piping",
+              "02 Apr 2027",
+              "112",
+              "Not Start"
+            ],
+            [
+              "Chemical Valve Box",
+              "Piping",
+              "02 Apr 2027",
+              "112",
+              "Not Start"
+            ],
+            [
+              "Limit Switch",
+              "Instrument, Control & Automation (ICA)",
+              "03 Apr 2027",
+              "113",
+              "Requisition in Progress"
+            ],
+            [
+              "Truck Position Sensor",
+              "Instrument, Control & Automation (ICA)",
+              "20 Apr 2027",
+              "130",
+              "Requisition in Progress"
+            ],
+            [
+              "Aluminium Railing, Ladder and Cover",
+              "Structural",
+              "01 Jun 2027",
+              "172",
+              "Not Start"
+            ]
+          ]
+        }
+      }
+    },
+    "overdue": {
+      "stages": {
+        "mr": {
+          "summary": "Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7 · showing MR Issue (97 rows)",
+          "rows": [
+            [
+              "▸",
+              "Structure Steel Installation Contractor",
+              "Project Management",
+              "MR Issue",
+              "03 Dec 2025",
+              "—",
+              "373 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Transformer",
+              "Electrical",
+              "MR Issue",
+              "03 Feb 2026",
+              "—",
+              "311 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Electrical Consultant",
+              "Design Management",
+              "MR Issue",
+              "14 Feb 2026",
+              "—",
+              "300 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "HVSG Panel and 6.6kV DOL STARTER",
+              "Electrical",
+              "MR Issue",
+              "12 Mar 2026",
+              "—",
+              "274 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "BIM Consultant",
+              "Design Management",
+              "MR Issue",
+              "16 Mar 2026",
+              "—",
+              "270 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "ESSB (Combined in LVSG Package)",
+              "Electrical",
+              "MR Issue",
+              "07 May 2026",
+              "—",
+              "218 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "M&E Consultant (Building Service)",
+              "Design Management",
+              "MR Issue",
+              "15 May 2026",
+              "—",
+              "210 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Penstock",
+              "Mechanical",
+              "MR Issue",
+              "04 Jun 2026",
+              "—",
+              "190 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "High Speed Turbo Blower",
+              "Mechanical",
+              "MR Issue",
+              "09 Jun 2026",
+              "—",
+              "185 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Tank PVC Lining Installation Contractor",
+              "Project Management",
+              "MR Issue",
+              "16 Jun 2026",
+              "—",
+              "178 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Diffusers",
+              "Process",
+              "MR Issue",
+              "29 Jun 2026",
+              "—",
+              "165 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Surge Vessel and Accumulator",
+              "Mechanical",
+              "MR Issue",
+              "02 Jul 2026",
+              "—",
+              "162 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Static Mixer",
+              "Mechanical",
+              "MR Issue",
+              "05 Jul 2026",
+              "—",
+              "159 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "CSA Consultant",
+              "Design Management",
+              "MR Issue",
+              "15 Jul 2026",
+              "—",
+              "149 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Intermediate Screen, Conveyor system, and Grit Classifier",
+              "Mechanical",
+              "MR Issue",
+              "26 Jul 2026",
+              "—",
+              "138 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Scum and Grease Removal System",
+              "Mechanical",
+              "MR Issue",
+              "26 Jul 2026",
+              "—",
+              "138 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "FRP Tank Cover",
+              "Mechanical",
+              "MR Issue",
+              "26 Jul 2026",
+              "—",
+              "138 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "LVSG, MCC, LV VFD, Harmonic Filter, Lighting DB, Fire DB, Lifting Rack for ACB",
+              "Electrical",
+              "MR Issue",
+              "27 Jul 2026",
+              "—",
+              "137 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Integrally Geared (Single-Stage Centrifugal) Blower",
+              "Mechanical",
+              "MR Issue",
+              "30 Jul 2026",
+              "—",
+              "134 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "CFD analysis/ hydraulic modelling / surge analysis",
+              "Mechanical",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Pressure Relief Valve",
+              "Piping",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Pressure Reducing Valve - Metal",
+              "Piping",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Pressure Sustaning Valve - Metal",
+              "Piping",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Plastic Valve (Ball, Check, Back Pressure)",
+              "Piping",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Condensate Drain",
+              "Piping",
+              "MR Issue",
+              "01 Aug 2026",
+              "—",
+              "132 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "6.6kV DOL STARTER (Combined in HVSG package)",
+              "Electrical",
+              "MR Issue",
+              "18 Aug 2026",
+              "—",
+              "115 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "MDB (Combined in LVSG Package)",
+              "Electrical",
+              "MR Issue",
+              "18 Aug 2026",
+              "—",
+              "115 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Emergency Generator",
+              "Electrical",
+              "MR Issue",
+              "21 Aug 2026",
+              "—",
+              "112 d",
+              "Pending PO Confirmation"
+            ],
+            [
+              "▸",
+              "PC Pump",
+              "Mechanical",
+              "MR Issue",
+              "27 Aug 2026",
+              "—",
+              "106 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Double Disc Centrifugal Pump",
+              "Mechanical",
+              "MR Issue",
+              "27 Aug 2026",
+              "—",
+              "106 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Chemical Dosing Pump",
+              "Mechanical",
+              "MR Issue",
+              "27 Aug 2026",
+              "—",
+              "106 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Hose Point and Hose Reel",
+              "Piping",
+              "MR Issue",
+              "31 Aug 2026",
+              "—",
+              "102 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "HAZOP and ALMOP Consultant",
+              "Design Management",
+              "MR Issue",
+              "02 Sept 2026",
+              "—",
+              "100 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Structure Steel Fabricator",
+              "Project Management",
+              "MR Issue",
+              "02 Sept 2026",
+              "—",
+              "100 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Concrete Work Contractor",
+              "Project Management",
+              "MR Issue",
+              "02 Sept 2026",
+              "—",
+              "100 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "PLC Panel",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "04 Sept 2026",
+              "—",
+              "98 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Ejector",
+              "Mechanical",
+              "MR Issue",
+              "09 Sept 2026",
+              "—",
+              "93 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Hopper and Hopper slide gate",
+              "Mechanical",
+              "MR Issue",
+              "17 Sept 2026",
+              "—",
+              "85 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "MV, LV, and Earthing Cable",
+              "Electrical",
+              "MR Issue",
+              "24 Sept 2026",
+              "—",
+              "78 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Level Switch Sludge Blanket – Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "24 Sept 2026",
+              "—",
+              "78 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Toxicity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "29 Sept 2026",
+              "—",
+              "73 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Volatile Organic Compound (VOC) Gas Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "29 Sept 2026",
+              "—",
+              "73 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Compressed Air System",
+              "Mechanical",
+              "MR Issue",
+              "01 Oct 2026",
+              "—",
+              "71 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Centrifugal Pump",
+              "Mechanical",
+              "MR Issue",
+              "01 Oct 2026",
+              "—",
+              "71 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Spray Nozzle",
+              "Mechanical",
+              "MR Issue",
+              "01 Oct 2026",
+              "—",
+              "71 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Cable Raceway",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "02 Oct 2026",
+              "—",
+              "70 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "DI and DIPU Piping",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "FRP Piping",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "HDPE Piping",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Chemical Valve Box",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Gasket",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Standard/Primary Support",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Bolts and Nuts",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping SP Items (to be separated)",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Secondary Support (Unistrut)",
+              "Piping",
+              "MR Issue",
+              "04 Oct 2026",
+              "—",
+              "68 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Metal Knife Gate Valve (Manual and On-off)",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Ball Valves (Manual and On-off)",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Butterfly Valves (Manual and On-off)",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Gate, Check, Globe Valves (Manual and On-off)",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Air Release Valve",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Aeration Control Valve",
+              "Piping",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Instrument, Control, and Communication Cable",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "08 Oct 2026",
+              "—",
+              "64 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Hyperbolic Mixers",
+              "Mechanical",
+              "MR Issue",
+              "18 Oct 2026",
+              "—",
+              "54 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "EICA Unistrut Support",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "18 Oct 2026",
+              "—",
+              "54 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Local Display",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "21 Oct 2026",
+              "—",
+              "51 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter – RF Admittance\nLevel Switch – Conductive Probe\nLevel Switch – Tuning Fork",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "22 Oct 2026",
+              "—",
+              "50 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Level Switch - Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "22 Oct 2026",
+              "—",
+              "50 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "22 Oct 2026",
+              "—",
+              "50 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Thermal Mass Flowmeter\nThermal Flow Switch",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "25 Oct 2026",
+              "—",
+              "47 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Flowmeter - Electromagnetic",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "25 Oct 2026",
+              "—",
+              "47 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Flowmeter - Open Channel Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "25 Oct 2026",
+              "—",
+              "47 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "VDB",
+              "Electrical",
+              "MR Issue",
+              "27 Oct 2026",
+              "—",
+              "45 d",
+              "—"
+            ],
+            [
+              "▸",
+              "MFS Membrane",
+              "Process",
+              "MR Issue",
+              "28 Oct 2026",
+              "—",
+              "44 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "MR Issue",
+              "31 Oct 2026",
+              "—",
+              "41 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "MR Issue",
+              "31 Oct 2026",
+              "—",
+              "41 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Mechanical Installation Contractor",
+              "Project Management",
+              "MR Issue",
+              "02 Nov 2026",
+              "—",
+              "39 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Electrical Installation Contractor",
+              "Project Management",
+              "MR Issue",
+              "02 Nov 2026",
+              "—",
+              "39 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "ICA Installation Contractor",
+              "Project Management",
+              "MR Issue",
+              "02 Nov 2026",
+              "—",
+              "39 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Instrument Stanchion Support",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "15 Nov 2026",
+              "—",
+              "26 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Secondary Support (MS)",
+              "Piping",
+              "MR Issue",
+              "16 Nov 2026",
+              "—",
+              "25 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Total Solid Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "16 Nov 2026",
+              "—",
+              "25 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "ICA Junction Box",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "19 Nov 2026",
+              "—",
+              "22 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Solenoid Valve",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "19 Nov 2026",
+              "—",
+              "22 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Lighting and Small Power",
+              "Electrical",
+              "MR Issue",
+              "20 Nov 2026",
+              "—",
+              "21 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "24 Nov 2026",
+              "—",
+              "17 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "24 Nov 2026",
+              "—",
+              "17 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Orthophosphate Analyser\nConductivity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "24 Nov 2026",
+              "—",
+              "17 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Auto Sampler",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "24 Nov 2026",
+              "—",
+              "17 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Pressure Gauge",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Pressure Switch",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Differential Pressure Transmitter",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Temperature Transmitter c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Temperature Switch c/w RTD",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "LCP Panel",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "06 Dec 2026",
+              "—",
+              "5 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Rotameter c/w Flow (Reed) Switch",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "06 Dec 2026",
+              "—",
+              "5 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Surge Protection Device",
+              "Instrument, Control & Automation (ICA)",
+              "MR Issue",
+              "09 Dec 2026",
+              "—",
+              "2 d",
+              "Requisition in Progress"
+            ]
+          ]
+        },
+        "po": {
+          "summary": "Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7 · showing PO Issue (42 rows)",
+          "rows": [
+            [
+              "▸",
+              "M&E Consultant (Building Service)",
+              "Design Management",
+              "PO Issue",
+              "15 Jul 2026",
+              "15 Nov 2026",
+              "149 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Penstock",
+              "Mechanical",
+              "PO Issue",
+              "03 Aug 2026",
+              "15 Jan 2027",
+              "130 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "High Speed Turbo Blower",
+              "Mechanical",
+              "PO Issue",
+              "08 Aug 2026",
+              "15 Nov 2026",
+              "125 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Static Mixer",
+              "Mechanical",
+              "PO Issue",
+              "03 Sept 2026",
+              "15 Nov 2026",
+              "99 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "FRP Tank Cover",
+              "Mechanical",
+              "PO Issue",
+              "24 Sept 2026",
+              "15 Jan 2027",
+              "78 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Integrally Geared (Single-Stage Centrifugal) Blower",
+              "Mechanical",
+              "PO Issue",
+              "28 Sept 2026",
+              "15 Nov 2026",
+              "74 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "CFD analysis/ hydraulic modelling / surge analysis",
+              "Mechanical",
+              "PO Issue",
+              "30 Sept 2026",
+              "15 Nov 2026",
+              "72 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "PC Pump",
+              "Mechanical",
+              "PO Issue",
+              "26 Oct 2026",
+              "15 Dec 2026",
+              "46 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Double Disc Centrifugal Pump",
+              "Mechanical",
+              "PO Issue",
+              "26 Oct 2026",
+              "15 Dec 2026",
+              "46 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Chemical Dosing Pump",
+              "Mechanical",
+              "PO Issue",
+              "26 Oct 2026",
+              "15 Dec 2026",
+              "46 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Hose Point and Hose Reel",
+              "Piping",
+              "PO Issue",
+              "30 Oct 2026",
+              "—",
+              "42 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "HAZOP and ALMOP Consultant",
+              "Design Management",
+              "PO Issue",
+              "01 Nov 2026",
+              "—",
+              "40 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Structure Steel Fabricator",
+              "Project Management",
+              "PO Issue",
+              "01 Nov 2026",
+              "—",
+              "40 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Concrete Work Contractor",
+              "Project Management",
+              "PO Issue",
+              "01 Nov 2026",
+              "—",
+              "40 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "PLC Panel",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "03 Nov 2026",
+              "—",
+              "38 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Ejector",
+              "Mechanical",
+              "PO Issue",
+              "08 Nov 2026",
+              "—",
+              "33 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Hopper and Hopper slide gate",
+              "Mechanical",
+              "PO Issue",
+              "16 Nov 2026",
+              "—",
+              "25 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "MV, LV, and Earthing Cable",
+              "Electrical",
+              "PO Issue",
+              "23 Nov 2026",
+              "—",
+              "18 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Level Switch Sludge Blanket – Ultrasonic",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "23 Nov 2026",
+              "—",
+              "18 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Lifting Equipment",
+              "Mechanical",
+              "PO Issue",
+              "26 Nov 2026",
+              "—",
+              "15 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Toxicity Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "28 Nov 2026",
+              "—",
+              "13 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Volatile Organic Compound (VOC) Gas Analyser",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "28 Nov 2026",
+              "—",
+              "13 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "Compressed Air System",
+              "Mechanical",
+              "PO Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Centrifugal Pump",
+              "Mechanical",
+              "PO Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Spray Nozzle",
+              "Mechanical",
+              "PO Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Condensate Drain",
+              "Piping",
+              "PO Issue",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Cable Raceway",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "01 Dec 2026",
+              "—",
+              "10 d",
+              "Pending Vendor Approval"
+            ],
+            [
+              "▸",
+              "DI and DIPU Piping",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "FRP Piping",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "HDPE Piping",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Gasket",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Standard/Primary Support",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Bolts and Nuts",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping SP Items (to be separated)",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Piping Secondary Support (Unistrut)",
+              "Piping",
+              "PO Issue",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Metal Knife Gate Valve (Manual and On-off)",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Ball Valves (Manual and On-off)",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Butterfly Valves (Manual and On-off)",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Gate, Check, Globe Valves (Manual and On-off)",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Air Release Valve",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Aeration Control Valve",
+              "Piping",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Instrument, Control, and Communication Cable",
+              "Instrument, Control & Automation (ICA)",
+              "PO Issue",
+              "07 Dec 2026",
+              "—",
+              "4 d",
+              "Pending Vendor Approval"
+            ]
+          ]
+        },
+        "vd": {
+          "summary": "Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7 · showing VD Approval (27 rows)",
+          "rows": [
+            [
+              "▸",
+              "Penstock",
+              "Mechanical",
+              "VD Approval",
+              "04 Jul 2026",
+              "—",
+              "160 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Diffusers",
+              "Process",
+              "VD Approval",
+              "29 Jul 2026",
+              "—",
+              "135 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Static Mixer",
+              "Mechanical",
+              "VD Approval",
+              "04 Aug 2026",
+              "—",
+              "129 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Scum and Grease Removal System",
+              "Mechanical",
+              "VD Approval",
+              "25 Aug 2026",
+              "25 Nov 2026",
+              "108 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "FRP Tank Cover",
+              "Mechanical",
+              "VD Approval",
+              "25 Aug 2026",
+              "—",
+              "108 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Integrally Geared (Single-Stage Centrifugal) Blower",
+              "Mechanical",
+              "VD Approval",
+              "29 Aug 2026",
+              "—",
+              "104 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "PC Pump",
+              "Mechanical",
+              "VD Approval",
+              "26 Sept 2026",
+              "—",
+              "76 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Double Disc Centrifugal Pump",
+              "Mechanical",
+              "VD Approval",
+              "26 Sept 2026",
+              "—",
+              "76 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Chemical Dosing Pump",
+              "Mechanical",
+              "VD Approval",
+              "26 Sept 2026",
+              "—",
+              "76 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Hose Point and Hose Reel",
+              "Piping",
+              "VD Approval",
+              "30 Sept 2026",
+              "—",
+              "72 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "RIO Panel Component",
+              "Instrument, Control & Automation (ICA)",
+              "VD Approval",
+              "30 Sept 2026",
+              "—",
+              "72 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "RIO Panel Rack and Component Installation",
+              "Instrument, Control & Automation (ICA)",
+              "VD Approval",
+              "30 Sept 2026",
+              "—",
+              "72 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Hopper and Hopper slide gate",
+              "Mechanical",
+              "VD Approval",
+              "17 Oct 2026",
+              "—",
+              "55 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Lifting Equipment",
+              "Mechanical",
+              "VD Approval",
+              "27 Oct 2026",
+              "—",
+              "45 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Compressed Air System",
+              "Mechanical",
+              "VD Approval",
+              "31 Oct 2026",
+              "—",
+              "41 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Centrifugal Pump",
+              "Mechanical",
+              "VD Approval",
+              "31 Oct 2026",
+              "—",
+              "41 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Spray Nozzle",
+              "Mechanical",
+              "VD Approval",
+              "31 Oct 2026",
+              "—",
+              "41 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Metal Knife Gate Valve (Manual and On-off)",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Ball Valves (Manual and On-off)",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Butterfly Valves (Manual and On-off)",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Metal Gate, Check, Globe Valves (Manual and On-off)",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Air Release Valve",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Aeration Control Valve",
+              "Piping",
+              "VD Approval",
+              "07 Nov 2026",
+              "—",
+              "34 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "CFD analysis/ hydraulic modelling / surge analysis",
+              "Mechanical",
+              "VD Approval",
+              "29 Nov 2026",
+              "—",
+              "12 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Automatic Lubircation System (ALS)",
+              "Mechanical",
+              "VD Approval",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Safety Shower and Eye Wash",
+              "Mechanical",
+              "VD Approval",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "PLC Panel",
+              "Instrument, Control & Automation (ICA)",
+              "VD Approval",
+              "03 Dec 2026",
+              "—",
+              "8 d",
+              "Not Start"
+            ]
+          ]
+        },
+        "fat": {
+          "summary": "Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7 · showing FAT (5 rows)",
+          "rows": [
+            [
+              "▸",
+              "CFD analysis/ hydraulic modelling / surge analysis",
+              "Mechanical",
+              "FAT",
+              "30 Sept 2026",
+              "—",
+              "72 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Surge Vessel and Accumulator",
+              "Mechanical",
+              "FAT",
+              "04 Nov 2026",
+              "—",
+              "37 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Hose Point and Hose Reel",
+              "Piping",
+              "FAT",
+              "29 Nov 2026",
+              "—",
+              "12 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Condensate Drain",
+              "Piping",
+              "FAT",
+              "30 Nov 2026",
+              "—",
+              "11 d",
+              "Not Start"
+            ],
+            [
+              "▸",
+              "Ejector",
+              "Mechanical",
+              "FAT",
+              "08 Dec 2026",
+              "—",
+              "3 d",
+              "Requisition in Progress"
+            ]
+          ]
+        },
+        "ros": {
+          "summary": "Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7 · showing ROS (7 rows)",
+          "rows": [
+            [
+              "▸",
+              "Electrical Consultant",
+              "Design Management",
+              "ROS",
+              "15 May 2026",
+              "—",
+              "210 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "BIM Consultant",
+              "Design Management",
+              "ROS",
+              "15 Jun 2026",
+              "—",
+              "179 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "M&E Consultant (Building Service)",
+              "Design Management",
+              "ROS",
+              "15 Aug 2026",
+              "—",
+              "118 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "CSA Consultant",
+              "Design Management",
+              "ROS",
+              "15 Sept 2026",
+              "—",
+              "87 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "Tank PVC Lining Installation Contractor",
+              "Project Management",
+              "ROS",
+              "15 Sept 2026",
+              "—",
+              "87 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ],
+            [
+              "▸",
+              "CFD analysis/ hydraulic modelling / surge analysis",
+              "Mechanical",
+              "ROS",
+              "30 Oct 2026",
+              "—",
+              "42 d",
+              "Requisition in Progress"
+            ],
+            [
+              "▸",
+              "Surge Vessel and Accumulator",
+              "Mechanical",
+              "ROS",
+              "04 Dec 2026",
+              "—",
+              "7 d",
+              "PO Issued, Prepare Vendor Data Submission"
+            ]
+          ]
+        }
+      },
+      "keyboardDrill": "true",
+      "detail": "Package No.: MR-PM-0011\nDiscipline: Project Management\nItem Category: Construction Work Package\nCriticality: Not Applicable\nStatus: Not Start\nLead Time: 30 wk\nEngineer: TBC\nStage\tPlan\tForecast\tActual\tFlag\nMR\t03 Dec 2025\t—\t—\t⚠ overdue\nPO\t01 Feb 2027\t—\t—\t\nVD\t—\t—\t—\t\nFAT\t—\t—\t—\t\nROS\t—\t—\t—\t\nValidation — this package\nNo data-quality issues for this package.\nValidation — project-wide\nWarning V-05 Criticality empty on 4 package(s) — the inspection view stays empty"
+    },
+    "validationAndReference": {
+      "rules": [
+        [
+          "",
+          "V-05",
+          "Criticality",
+          "Criticality must be one of the listed values; empty count is reported separately",
+          "1"
+        ],
+        [
+          "",
+          "V-08",
+          "Dates / Stages",
+          "Stage plan dates are out of sequence",
+          "81"
+        ],
+        [
+          "",
+          "V-20",
+          "Structure / Rows",
+          "Expected N data rows but only M had content",
+          "0"
+        ],
+        [
+          "",
+          "V-26",
+          "PO / Procurement",
+          "PO Actual date is set but the PO Number is blank",
+          "19"
+        ]
+      ],
+      "issues": [
+        [
+          "",
+          "V-05",
+          "—",
+          "Criticality",
+          "4 / 129",
+          "Criticality empty on 4 package(s) — the inspection view stays empty"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0016",
+          "PO → VD Plan",
+          "28 Sept 2026 > 29 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0017",
+          "PO → VD Plan",
+          "30 Nov 2026 > 31 Oct 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0018",
+          "PO → VD Plan",
+          "31 Mar 2027 > 01 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PR-0019",
+          "PO → VD Plan",
+          "28 Aug 2026 > 29 Jul 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0020",
+          "VD → FAT Plan",
+          "07 Jan 2027 > 08 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0021",
+          "PO → VD Plan",
+          "26 Nov 2026 > 27 Oct 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PR-0022",
+          "PO → VD Plan",
+          "27 Dec 2026 > 27 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0023",
+          "PO → VD Plan",
+          "03 Sept 2026 > 04 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0024",
+          "PO → VD Plan",
+          "17 Dec 2026 > 17 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0002",
+          "PO → VD Plan",
+          "31 Aug 2026 > 01 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0026",
+          "VD → FAT Plan",
+          "29 Nov 2026 > 30 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0027",
+          "PO → VD Plan",
+          "30 Nov 2026 > 31 Oct 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0028",
+          "PO → VD Plan",
+          "26 Oct 2026 > 26 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0029",
+          "PO → VD Plan",
+          "26 Oct 2026 > 26 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0030",
+          "PO → VD Plan",
+          "26 Oct 2026 > 26 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0031",
+          "PO → VD Plan",
+          "24 Sept 2026 > 25 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0032",
+          "PO → VD Plan",
+          "17 Feb 2027 > 18 Jan 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0033",
+          "PO → VD Plan",
+          "24 Sept 2026 > 25 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0034",
+          "PO → VD Plan",
+          "16 Nov 2026 > 17 Oct 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0035",
+          "PO → VD Plan",
+          "24 Sept 2026 > 25 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0036",
+          "PO → VD Plan",
+          "30 Dec 2026 > 30 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0037",
+          "PO → VD Plan",
+          "03 Aug 2026 > 04 Jul 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0038",
+          "PO → VD Plan",
+          "30 Nov 2026 > 31 Oct 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-M-0039",
+          "PO → VD Plan",
+          "30 Dec 2026 > 30 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0040",
+          "PO → VD Plan",
+          "30 Oct 2026 > 30 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0041",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0042",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0043",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0044",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0045",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0046",
+          "VD → FAT Plan",
+          "28 Feb 2027 > 30 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0047",
+          "VD → FAT Plan",
+          "28 Feb 2027 > 30 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0048",
+          "VD → FAT Plan",
+          "28 Feb 2027 > 30 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0049",
+          "VD → FAT Plan",
+          "28 Feb 2027 > 30 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0050",
+          "VD → FAT Plan",
+          "29 Jan 2027 > 30 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-PI-0051",
+          "PO → VD Plan",
+          "07 Dec 2026 > 07 Nov 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-E-0067",
+          "PO → VD Plan",
+          "25 Sept 2026 > 30 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-E-0068",
+          "PO → VD Plan",
+          "06 Apr 2027 > 30 Aug 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-E-0073",
+          "VD → FAT Plan",
+          "22 Jan 2027 > 16 Jan 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-E-0074",
+          "VD → FAT Plan",
+          "21 Mar 2027 > 28 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0076",
+          "PO → VD Plan",
+          "28 Feb 2027 > 30 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0077",
+          "PO → VD Plan",
+          "31 Mar 2027 > 30 Sept 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0078",
+          "VD → FAT Plan",
+          "05 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0079",
+          "VD → FAT Plan",
+          "22 Aug 2027 > 16 Aug 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0080",
+          "VD → FAT Plan",
+          "19 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0081",
+          "VD → FAT Plan",
+          "05 Feb 2027 > 16 Jan 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0082",
+          "VD → FAT Plan",
+          "15 May 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0083",
+          "VD → FAT Plan",
+          "30 Jan 2027 > 16 Dec 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0084",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0085",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0086",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0087",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0088",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0089",
+          "VD → FAT Plan",
+          "30 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0090",
+          "VD → FAT Plan",
+          "15 May 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0091",
+          "VD → FAT Plan",
+          "19 Feb 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0093",
+          "VD → FAT Plan",
+          "19 Feb 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0094",
+          "VD → FAT Plan",
+          "19 Feb 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0096",
+          "VD → FAT Plan",
+          "05 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0099",
+          "VD → FAT Plan",
+          "05 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0102",
+          "VD → FAT Plan",
+          "21 Apr 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0107",
+          "VD → FAT Plan",
+          "21 Apr 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0108",
+          "VD → FAT Plan",
+          "05 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0110",
+          "VD → FAT Plan",
+          "19 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0111",
+          "VD → FAT Plan",
+          "19 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0112",
+          "VD → FAT Plan",
+          "02 Jun 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0113",
+          "VD → FAT Plan",
+          "19 Jun 2027 > 16 May 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0114",
+          "VD → FAT Plan",
+          "21 Apr 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0115",
+          "PO → VD Plan",
+          "20 Dec 2026 > 30 Jul 2026",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0116",
+          "VD → FAT Plan",
+          "19 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0117",
+          "VD → FAT Plan",
+          "08 Apr 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0118",
+          "VD → FAT Plan",
+          "14 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0119",
+          "VD → FAT Plan",
+          "14 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0120",
+          "VD → FAT Plan",
+          "15 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0121",
+          "VD → FAT Plan",
+          "15 Mar 2027 > 13 Feb 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-I-0122",
+          "VD → FAT Plan",
+          "15 Feb 2027 > 16 Jan 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-B-0123",
+          "VD → FAT Plan",
+          "15 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-B-0124",
+          "VD → FAT Plan",
+          "15 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-B-0125",
+          "VD → FAT Plan",
+          "15 May 2027 > 15 Apr 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-B-0126",
+          "VD → FAT Plan",
+          "15 Apr 2027 > 16 Mar 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-08",
+          "MR-B-0127",
+          "VD → FAT Plan",
+          "15 Aug 2027 > 16 Jul 2027",
+          "Stage plan dates are out of sequence"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-D-0001",
+          "PO Number",
+          "30 Sept 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-D-0005",
+          "PO Number",
+          "01 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-D-0006",
+          "PO Number",
+          "13 Apr 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-PM-0007",
+          "PO Number",
+          "14 Aug 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-PR-0019",
+          "PO Number",
+          "18 Aug 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-PR-0022",
+          "PO Number",
+          "23 Jun 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-M-0024",
+          "PO Number",
+          "28 Apr 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-M-0002",
+          "PO Number",
+          "02 Oct 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-M-0031",
+          "PO Number",
+          "21 Jun 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-M-0033",
+          "PO Number",
+          "23 Sept 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0065",
+          "PO Number",
+          "18 Sept 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0066",
+          "PO Number",
+          "17 Sept 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0067",
+          "PO Number",
+          "17 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0068",
+          "PO Number",
+          "17 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0070",
+          "PO Number",
+          "15 Oct 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0071",
+          "PO Number",
+          "17 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0072",
+          "PO Number",
+          "17 Sept 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0074",
+          "PO Number",
+          "03 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ],
+        [
+          "",
+          "V-26",
+          "MR-E-0129",
+          "PO Number",
+          "17 Jul 2026",
+          "PO Actual date is set but PO Number is blank"
+        ]
+      ],
+      "benchmark": [
+        [
+          "Power transformer",
+          "36–78 weeks",
+          "252–546"
+        ],
+        [
+          "MV/HV switchgear",
+          "20–40 weeks",
+          "140–280"
+        ],
+        [
+          "Generator (std)",
+          "12–20 weeks",
+          "84–140"
+        ],
+        [
+          "Chiller",
+          "16–24 weeks",
+          "112–168"
+        ],
+        [
+          "Pump (std)",
+          "8–14 weeks",
+          "56–98"
+        ],
+        [
+          "Cooling tower",
+          "12–20 weeks",
+          "84–140"
+        ],
+        [
+          "Air handling unit",
+          "12–18 weeks",
+          "84–126"
+        ],
+        [
+          "Motor control center",
+          "26–40 weeks",
+          "182–280"
+        ],
+        [
+          "SCADA / PLC",
+          "20–30 weeks",
+          "140–210"
+        ],
+        [
+          "Structural steel",
+          "16–36 weeks",
+          "112–252"
+        ],
+        [
+          "Elevator / escalator",
+          "24–40 weeks",
+          "168–280"
+        ],
+        [
+          "Fire & life-safety",
+          "16–30 weeks",
+          "112–210"
+        ]
+      ]
+    },
+    "downloads": {
+      "lookExport": {
+        "downloaded": true,
+        "name": "TWRP-C3B2_look-ahead_2026-12-11.csv",
+        "file": "lookExport.csv",
+        "sha256": "b3783fcf3655d42d66b80ca22166486adec9d40b61811921fd0335dc203720bb",
+        "size": 5365,
+        "toast": "Look-ahead exported (51 rows)",
+        "signature": "efbbbf225061636b"
+      },
+      "ovlExport": {
+        "downloaded": true,
+        "name": "TWRP-C3B2_overdue_2026-12-11.csv",
+        "file": "ovlExport.csv",
+        "sha256": "bec172e4718ceb63fc1dce9ec937083d0a542f467363d0d74c9e25fdcb4835ce",
+        "size": 10993,
+        "toast": "Overdue list exported (97 rows)",
+        "signature": "efbbbf225061636b"
+      },
+      "vrefExport": {
+        "downloaded": true,
+        "name": "TWRP-C3B2_rules_2026-12-11.csv",
+        "file": "vrefExport.csv",
+        "sha256": "2c19f9ab9674e1aab7a1b72bd02efb5a0231a2938e4551a0f6a8c0b60966a97a",
+        "size": 428,
+        "toast": "Rules exported (4 rows)",
+        "signature": "efbbbf2253657665"
+      },
+      "vExport": {
+        "downloaded": true,
+        "name": "TWRP-C3B2_issues_2026-12-11.csv",
+        "file": "vExport.csv",
+        "sha256": "11a45e663a7611f0895998d3ebdf2211915567c56ca10ed636b4b2ea2411ce15",
+        "size": 11449,
+        "toast": "Issues exported (101 rows)",
+        "signature": "efbbbf2253657665"
+      },
+      "benchExport": {
+        "downloaded": true,
+        "name": "TWRP-C3B2_benchmark_2026-12-11.csv",
+        "file": "benchExport.csv",
+        "sha256": "0e7fd3025bbbf0940e59c7960cc6958535e6a2eefbf444c8ce76075ca2ff3ed4",
+        "size": 615,
+        "toast": "Benchmark list exported (12 rows)",
+        "signature": "efbbbf2245717569"
+      },
+      "menuLook": {
+        "downloaded": false,
+        "toast": "Benchmark list exported (12 rows)"
+      },
+      "menuValidation": {
+        "downloaded": false,
+        "toast": "Benchmark list exported (12 rows)"
+      },
+      "menuWorkbook": {
+        "downloaded": true,
+        "name": "TWRP C3B2 - all tables.xlsx",
+        "file": "menu-xlsx.xlsx",
+        "sha256": "5f33ab30bfb76a229fe8507a761baca83e4949a661af3554fdab7c2f83967eaa",
+        "size": 481771,
+        "toast": "Workbook exported: 102 worksheets.",
+        "signature": "504b030414000008"
+      },
+      "filtered": {
+        "downloaded": true,
+        "name": "TWRP C3B2 - all tables.xlsx",
+        "file": "filtered-workbook.xlsx",
+        "sha256": "0f61c400d60e15f1d538170dc7cc1be1fa36e8c04773bf1fc137d67577e4a104",
+        "size": 86683,
+        "toast": "Workbook exported: 10 worksheets.",
+        "signature": "504b030414000008"
+      }
+    },
+    "visuals": {
+      "desktop": {
+        "overview": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "schedule": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "overdue": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "quality": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "reference": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        }
+      },
+      "tablet": {
+        "overview": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "schedule": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "overdue": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "quality": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "reference": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        }
+      },
+      "mobile": {
+        "overview": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "schedule": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "overdue": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        },
+        "quality": {
+          "selected": true,
+          "visibleSections": 2,
+          "overflow": 0
+        },
+        "reference": {
+          "selected": true,
+          "visibleSections": 1,
+          "overflow": 0
+        }
+      }
+    },
+    "settings": {
+      "sizes": {
+        "small": "small",
+        "normal": "normal",
+        "large": "large"
+      },
+      "persisted": {
+        "theme": "sky",
+        "font": "large"
+      },
+      "layoutControl": 0
+    },
+    "themeExports": {
+      "light": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-light.png",
+          "sha256": "46ef5f64c5290ffd89ca1947bc00fc58ecaa8b5e439eb9963d5a545b1f8862ea",
+          "size": 223922,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "46ef5f64c5290ffd89ca1947bc00fc58ecaa8b5e439eb9963d5a545b1f8862ea",
+        "clipboardSize": 223922,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      },
+      "dark": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-dark.png",
+          "sha256": "8c2334409db4cea3438e62b7d9595af73ab43d084eb6dd3aa3918b56afef2840",
+          "size": 211847,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "8c2334409db4cea3438e62b7d9595af73ab43d084eb6dd3aa3918b56afef2840",
+        "clipboardSize": 211847,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      },
+      "sky": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-sky.png",
+          "sha256": "96958623fe9264e98f54d98d4840d59079bf3ba09497d91a007f5e25c4ce4c36",
+          "size": 210483,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "96958623fe9264e98f54d98d4840d59079bf3ba09497d91a007f5e25c4ce4c36",
+        "clipboardSize": 210483,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      },
+      "ocean": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-ocean.png",
+          "sha256": "cf301793a685d59e91b275ec08c2037090902ab2edc682cd2b7e1de929e35d8c",
+          "size": 214667,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "cf301793a685d59e91b275ec08c2037090902ab2edc682cd2b7e1de929e35d8c",
+        "clipboardSize": 214667,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      },
+      "presentation": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-presentation.png",
+          "sha256": "b4bf6f144d97655352cdc7e0873706c1f4ca53589f21f9790380cb33bbd0f997",
+          "size": 225075,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "b4bf6f144d97655352cdc7e0873706c1f4ca53589f21f9790380cb33bbd0f997",
+        "clipboardSize": 225075,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      },
+      "contrast": {
+        "hoverWidth": 50.8,
+        "png": {
+          "downloaded": true,
+          "name": "TWRP C3B2 svg-po.png",
+          "file": "po-contrast.png",
+          "sha256": "57a51e37608772b3d25cc170595d07fa142f8fbc40a4f3002ea5634098bcf531",
+          "size": 203513,
+          "toast": "Downloaded PNG",
+          "signature": "89504e470d0a1a0a"
+        },
+        "clipboardSha": "57a51e37608772b3d25cc170595d07fa142f8fbc40a4f3002ea5634098bcf531",
+        "clipboardSize": 203513,
+        "clipboardMatchesPng": true,
+        "serializations": [
+          {
+            "hasBand": false,
+            "labels": true
+          },
+          {
+            "hasBand": false,
+            "labels": true
+          }
+        ],
+        "print": {
+          "period": true,
+          "pngAction": false,
+          "band": false,
+          "snap": false,
+          "reducedMotion": true
+        }
+      }
+    },
+    "reopenDropRecovery": {
+      "blocked": "locator.waitFor: Timeout 4500ms exceeded."
+    },
+    "touch": {
+      "navigationVisible": true,
+      "selected": true,
+      "tappedDrill": "true"
+    }
+  },
+  "errors": [
+    "exportLookCsv is not defined",
+    "exportValidationCsv is not defined"
+  ],
+  "finished": "2026-12-11T05:49:05.092Z"
+}

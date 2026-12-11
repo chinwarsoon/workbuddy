@@ -3,7 +3,7 @@
   "$id": "urn:workbuddy:common:welcome-config:1.4.0",
   "title": "Welcome configuration",
   "description": "Per-dashboard welcome configuration (UI spec §3.7.2 rev 1.113). Text comes from ui_help.json; file types come from the source contract.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -38,7 +38,7 @@
         "auto",
         "confirm"
       ],
-      "description": "auto when files has one entry; confirm when two or more (§3.7.6)."
+      "description": "auto for 1?6 files; confirm for 2?6 files when the user must review the selection (?3.7.6)."
     },
     "phases": {
       "type": "array",
@@ -170,22 +170,6 @@
     }
   },
   "allOf": [
-    {
-      "if": {
-        "properties": {
-          "mode": {
-            "const": "auto"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "files": {
-            "maxItems": 1
-          }
-        }
-      }
-    },
     {
       "if": {
         "properties": {

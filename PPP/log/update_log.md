@@ -6,6 +6,85 @@ changes behind each revision.
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U149 | 2026-12-11 | Codex | Recorded Batch 3 in knowledge revision 1.64.0. I-162/I-163, B3.1/B3.2. |
+| U148 | 2026-12-11 | Codex | Added TL091–TL094 for B3.1/B3.2, I-162/I-163. |
+| U147 | 2026-12-11 | Codex | Recorded approval and closure of I-162 and I-163 in issue log rev 2.47. B3.1/B3.2. |
+| U146 | 2026-12-11 | Codex | Aligned PPP dashboard workplan rev 1.88 with I-162/I-163, B3.1/B3.2. |
+| U145 | 2026-12-11 | Codex | Recorded approval and closure in audit workplan revs 1.20 and 1.21. I-162/I-163, B3.1/B3.2. |
+| U144 | 2026-12-11 | Codex | Recorded [Batch 3 retest](../workplan/reports/PPP-Audit-2026-12-10/12-batch-3-layout-retest.md) and evidence. I-162/I-163, B3.1/B3.2. |
+| U143 | 2026-12-11 | Codex | Updated built-artifact tests to rev 1.5. I-162/I-163, B3.1/B3.2. |
+| U142 | 2026-12-11 | Codex | Updated renderer rev 1.11 for Schedule label spacing, legend fit and font serialization. I-163, B3.2. |
+| U141 | 2026-12-11 | Codex | Rebuilt delivery rev 1.59.4 with KPI and Schedule responsive changes. I-162/I-163, B3.1/B3.2. |
+| U140 | 2026-12-11 | Codex | Recorded I-161 in knowledge revision 1.63.0. |
+| U139 | 2026-12-11 | Codex | Added TL087–TL090 for the XLSX naming retest. |
+| U138 | 2026-12-11 | Codex | Recorded I-161 approval and closure in issue log rev 2.46. |
+| U137 | 2026-12-11 | Codex | Updated the PPP developer workplan to rev 1.87. |
+| U136 | 2026-12-11 | Codex | Updated audit workplan rev 1.19 with H-08 closure. |
+| U135 | 2026-12-11 | Codex | Added the [H-08 retest report](../workplan/reports/PPP-Audit-2026-12-10/11-h08-download-name-retest.md) and dated download evidence. |
+| U134 | 2026-12-11 | Codex | Updated the layout Tier 3 XLSX check for I-161. See layout U054 and TL090. |
+| U133 | 2026-12-11 | Codex | Rebuilt the standalone at delivery rev 1.59.3 with common 1.5.5. |
+| U132 | 2026-12-11 | Codex | Updated `src/render.mjs` rev 1.10 with the shared dated name formatter. |
+| U131 | 2026-12-11 | Codex | Updated `src/pipeline.mjs` rev 1.3 to preserve the Code sheet title separately from the display title. |
+| U130 | 2026-12-11 | Codex | Added approved task B1.4 to audit workplan rev 1.18. |
+| U129 | 2026-12-11 | Codex | Recorded I-160 evidence in PPP knowledge revision 1.62.0. |
+| U128 | 2026-12-11 | Codex | Added TL083–TL086 for batch 2 verification. |
+| U127 | 2026-12-11 | Codex | Closed I-160 in issue log revision 2.45. |
+| U126 | 2026-12-11 | Codex | Updated audit workplan revision 1.17 with H-04 closure and evidence. |
+| U125 | 2026-12-11 | Codex | Updated the PPP developer workplan to revision 1.86. |
+| U124 | 2026-12-11 | Codex | Added the [batch 2 retest report](../workplan/reports/PPP-Audit-2026-12-10/10-batch-2-retest.md) and evidence. |
+| U123 | 2026-12-11 | Codex | Rebuilt the standalone delivery at file revision 1.59.2 with common 1.5.5 for I-160. |
+| U122 | 2026-12-11 | Codex | Updated `test/test_edges.mjs` to revision 1.1 for I-160. |
+| U121 | 2026-12-11 | Codex | Added the revision 1.0 native Excel error and blank test fixture for I-160. |
+| U120 | 2026-12-11 | Codex | Updated `src/xlsx-reader.mjs` to revision 1.1 to preserve recognized native error tokens for I-160. |
+| U119 | 2026-12-11 | Codex | Added the approved H-04 task scope to the audit workplan at revision 1.16. |
+| U118 | 2026-12-11 | Codex | Updated PPP knowledge revision 1.61.0 for I-157–I-159 and TL079–TL082. |
+| U117 | 2026-12-11 | Codex | Added TL079–TL082 for batch 1 verification. |
+| U116 | 2026-12-11 | Codex | Updated the issue log to rev 2.44 and recorded approval and closure for I-157–I-159. |
+| U115 | 2026-12-11 | Codex | Updated the audit workplan to rev 1.15 with batch 1 results and the issue register status. |
+| U114 | 2026-12-11 | Codex | Updated the developer workplan to rev 1.85 for B1.1–B1.3. |
+| U113 | 2026-12-11 | Codex | Added the [batch 1 retest report](../workplan/reports/PPP-Audit-2026-12-10/09-batch-1-retest.md) and supporting evidence. |
+| U112 | 2026-12-11 | Codex | Updated `test/test_build.mjs` rev 1.4 for I-157–I-159. |
+| U111 | 2026-12-11 | Codex | Rebuilt `Procurement-Dashboard.html` delivery rev 1.59.1 with verified common 1.5.5 inputs for I-157–I-159. |
+| U110 | 2026-12-11 | Codex | Updated `src/render.mjs` rev 1.9 for I-157–I-159, tasks B1.1–B1.3. |
+| U109 | 2026-12-11 | Codex | Added the approved Batch 1 task scope to audit workplan rev 1.14. |
+| U108 | 2026-12-11 | Codex | Updated the [PPP audit workplan to rev 1.13](../workplan/PPP-Project-Audit-Workplan.md#finding-to-issue-register). Added the 13 finding-to-issue links, fix batches, and outstanding evidence and Procurement follow-up. |
+| U107 | 2026-12-11 | Codex | Added PPP knowledge revision 1.60.0 with the final audit verdict and references. |
+| U106 | 2026-12-11 | Codex | Added TL078 for the Phase H final verification. |
+| U105 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.12 with Phase H completion and the readiness verdict. |
+| U104 | 2026-12-11 | Codex | Added the [Phase H final report](../workplan/reports/PPP-Audit-2026-12-10/08-final-audit-report.md) with 13 findings, five proposed fix batches, and the FAIL verdict. |
+| U103 | 2026-12-11 | Codex | Added knowledge revision 1.59.0 with the Phase G audit result and cleanup proposal reference. |
+| U102 | 2026-12-11 | Codex | Added TL077 for the Phase G document and folder verification. |
+| U101 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.11 with the Phase G result. |
+| U100 | 2026-12-11 | Codex | Added the [Phase G report](../workplan/reports/PPP-Audit-2026-12-10/07-records-and-folders.md), file inventory, and reference checks. |
+| U099 | 2026-12-11 | Codex | Added PPP knowledge revision 1.58.0 with the Phase F reconciliation and findings. |
+| U098 | 2026-12-11 | Codex | Added TL072–TL076 for the workbook, browser and export checks. |
+| U097 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.10 with the Phase F result. |
+| U096 | 2026-12-11 | Codex | Added the [Phase F report](../workplan/reports/PPP-Audit-2026-12-10/06-procurement-and-browser.md) and procurement and browser evidence. |
+| U095 | 2026-12-11 | Codex | Added knowledge revision 1.57.0 with the Phase E assessment and open coverage. |
+| U094 | 2026-12-11 | Codex | Added TL068–TL071 for the Phase E verification. |
+| U093 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.9 with the Phase E result. |
+| U092 | 2026-12-11 | Codex | Added the [Phase E matrix](../workplan/reports/PPP-Audit-2026-12-10/05-spec-matrix.md) and supplemental browser evidence. |
+| U091 | 2026-12-11 | Codex | Added PPP knowledge revision 1.56.0 with Phase D results and I-156 evidence. |
+| U090 | 2026-12-11 | Codex | Added TL056–TL067 for the PPP layout runs and browser probe. |
+| U089 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.8 with the Phase D result. |
+| U088 | 2026-12-11 | Codex | Added the [Phase D report](../workplan/reports/PPP-Audit-2026-12-10/04-harness-results.md), skip register, and run evidence. |
+| U087 | 2026-12-11 | Codex | Added knowledge revision 1.55.0 with the Phase C result and remaining I-156 coverage. |
+| U086 | 2026-12-11 | Codex | Added Phase C suite records TL047–TL055, including the Chromium retry. |
+| U085 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.7 with the Phase C approval and result. |
+| U084 | 2026-12-11 | Codex | Added the [Phase C suite report](../workplan/reports/PPP-Audit-2026-12-10/03-suite-results.md) and command evidence. |
+| U083 | 2026-12-11 | Codex | Added PPP knowledge revision 1.54.0 with the B3 and B1b baseline corrections and current closure references. |
+| U082 | 2026-12-11 | Codex | Updated the PPP audit workplan to rev 1.6. Recorded the Phase B baseline corrections and linked the current report and logs. |
+| U081 | 2026-12-11 | Codex | Updated the Phase B report to rev 1.2. Recorded the B3 input sources and the B1b correction. Eleven files matched Phase A. The retained HTML matched H1/H2. |
+| U080 | 2026-12-11 | Codex | Corrected TL045 in the PPP test log. B3 PPP inputs matched Phase A and its five shared inputs matched frozen Git commit 8d1a376. Updated the TL046 report reference. |
+| U079 | 2026-12-11 | CodeBuddy (AI) | Phase B closure approved by the owner. Report rev 1.1 and workplan rev 1.5 record B1b, captured lint evidence, and the rollback reversal rule. B1b verified the retained HTML at H1 and H2, verified six copied PPP files and five copied shared `1.6.0` files against Phase A, then ran `node build.mjs` directly on those bytes from 10:40:47 to 10:40:47 SGT. Exit code 0. H4 equals H1 at `cd9dd3124c411d2ba8684630f9efa7d809f36febe88f5815812ca8de1a7ba8ea`. The IDE diagnostic tool `read_lints` was repeated and its zero-diagnostic output saved in `lint-evidence.txt`. The earlier zero result is labelled an operator observation. Knowledge revision 1.53.0 added. Instance version stays 1.0.0. Rollback must preserve these entries and append a superseding reversal. See TL046. |
+| U078 | 2026-12-11 | CodeBuddy (AI) | Phase B complete. Created [Phase B report rev 1.0](../workplan/reports/PPP-Audit-2026-12-10/02-build-and-offline.md) and its evidence folder. Added `test_output/phase-b/` with the isolated builds and `offline-check.mjs`. Workplan rev 1.4 records B1, B2, and B3. Two `1.6.0` builds matched at `cd9dd3124c411d2ba8684630f9efa7d809f36febe88f5815812ca8de1a7ba8ea`. The HEAD `1.5.5` build matched the delivered hash `d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831`. Offline `file://` load passed with six KPIs, status bar, 0 network requests, and 0 console errors. Original HTML hash unchanged. Knowledge revision entry added. Rollback: archive the report, evidence, and workspace, undo record edits, and log the reversal. See TL045. |
+| U077 | 2026-12-10 | Codex | Updated [PPP Project Audit Workplan rev 1.3](../workplan/PPP-Project-Audit-Workplan.md) with the A1 and A2 results, TL044 acceptance evidence, and the baseline inputs for Phase B. |
+| U076 | 2026-12-10 | Codex | Updated [PPP Project Audit Workplan rev 1.2](../workplan/PPP-Project-Audit-Workplan.md) to match AGENTS.md §15. Added the scope summary, architecture assessment, and required details for phases A–H. Preserved the Phase A result and approval status. |
+| U075 | 2026-12-10 | Codex | Recorded the Phase A file revisions in `log/update_log.md`. See A1–A2 and TL044. |
+| U074 | 2026-12-10 | Codex | Added TL044 to `log/test_log.md` for the Phase A baseline checks. |
+| U073 | 2026-12-10 | Codex | Updated [PPP Project Audit Workplan rev 1.1](../workplan/PPP-Project-Audit-Workplan.md) with the owner approval and Phase A result. See A1–A2 and TL044. |
+| U072 | 2026-12-10 | Codex | Created [Phase A baseline rev 1.0](../workplan/reports/PPP-Audit-2026-12-10/01-baseline.md) with working-tree evidence, tool versions, and 45 file hashes. See A1–A2 and TL044. |
+| U071 | 2026-12-10 | Codex | Created [PPP Project Audit Workplan rev 1.0](../workplan/PPP-Project-Audit-Workplan.md) for owner review. Phases A–H cover the dashboard, its evidence, and proposed document and folder cleanup. Audit execution awaits approval. |
 | U001 | 2026-10-30 | CodeBuddy (AI) | `Procurement-Dashboard.html` Rev 1.28 — registered the new `PO Number` contract field (`poNo:'PO Number'`) in `CODE_SHEET_KEYS`, and added a top-of-file revision comment. The field is Text type and maps to PPP column M. No view, export, KPI or validation rule uses it yet (I-81). |
 | U002 | 2026-10-30 | CodeBuddy (AI) | `test/test_pipeline.mjs` Rev 1.28 — added one assertion that `PO Number` maps to column M (`f2c.poNo === 12`) and that every parsed package carries a `poNo` property. Result: 64 passed, 4 failed (I-80). |
 | U003 | 2026-10-30 | CodeBuddy (AI) | `PPP-Dashboard-Workplan.md` Rev 1.28 — version 1.22 to 1.28; new §2 history row; §4.1.1 Group 1 table regenerated from the workbook (rows 2-41, `Dashboard Title` added, `PO Number` at row 22, later rows renumbered); I-80 and I-81 added to §7; status line and §0 note updated. |

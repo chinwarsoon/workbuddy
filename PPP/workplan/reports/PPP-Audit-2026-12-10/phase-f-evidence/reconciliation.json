@@ -1,0 +1,2719 @@
+{
+  "kpiMatch": true,
+  "monthly": {
+    "match": true,
+    "actualMonths": 22,
+    "expectedMonths": 22,
+    "actualLast": "Dec 2027",
+    "expectedLast": "Dec 2027"
+  },
+  "cumulative": {
+    "observations": 49,
+    "mismatches": [],
+    "endTotals": [
+      129,
+      129,
+      19
+    ]
+  },
+  "lookahead": {
+    "1": {
+      "actualCount": 18,
+      "expectedCount": 18,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "2": {
+      "actualCount": 37,
+      "expectedCount": 37,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "3": {
+      "actualCount": 51,
+      "expectedCount": 51,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "4": {
+      "actualCount": 63,
+      "expectedCount": 63,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "6": {
+      "actualCount": 65,
+      "expectedCount": 65,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    }
+  },
+  "overdue": {
+    "mr": {
+      "actualCount": 97,
+      "expectedCount": 97,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "po": {
+      "actualCount": 42,
+      "expectedCount": 42,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "vd": {
+      "actualCount": 27,
+      "expectedCount": 27,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "fat": {
+      "actualCount": 5,
+      "expectedCount": 5,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    },
+    "ros": {
+      "actualCount": 7,
+      "expectedCount": 7,
+      "match": true,
+      "actualAtDifference": null,
+      "expectedAtDifference": null
+    }
+  },
+  "csv": {
+    "benchExport": {
+      "hasBom": true,
+      "heading": [
+        "Equipment Category",
+        "Typical Lead Time",
+        "Approx Days"
+      ],
+      "rows": 12,
+      "first": [
+        "Power transformer",
+        "36\u201378 weeks",
+        "252\u2013546"
+      ],
+      "last": [
+        "Fire & life-safety",
+        "16\u201330 weeks",
+        "112\u2013210"
+      ]
+    },
+    "lookExport": {
+      "hasBom": true,
+      "heading": [
+        "Package",
+        "Discipline",
+        "PO Plan",
+        "In (days)",
+        "Status"
+      ],
+      "rows": 51,
+      "first": [
+        "EICA Unistrut Support",
+        "Instrument, Control & Automation (ICA)",
+        "2026-12-17",
+        "6",
+        "Not Start"
+      ],
+      "last": [
+        "Portable Analyser",
+        "Instrument, Control & Automation (ICA)",
+        "2027-03-06",
+        "85",
+        "Requisition in Progress"
+      ],
+      "workbook": {
+        "actualCount": 51,
+        "expectedCount": 51,
+        "match": true,
+        "actualAtDifference": null,
+        "expectedAtDifference": null
+      }
+    },
+    "ovlExport": {
+      "hasBom": true,
+      "heading": [
+        "Package",
+        "Discipline",
+        "Overdue Stage",
+        "Plan",
+        "Forecast",
+        "Overdue (days)",
+        "Status"
+      ],
+      "rows": 97,
+      "first": [
+        "Structure Steel Installation Contractor",
+        "Project Management",
+        "MR Issue",
+        "2025-12-03",
+        "",
+        "373",
+        "Not Start"
+      ],
+      "last": [
+        "Surge Protection Device",
+        "Instrument, Control & Automation (ICA)",
+        "MR Issue",
+        "2026-12-09",
+        "",
+        "2",
+        "Requisition in Progress"
+      ],
+      "workbook": {
+        "actualCount": 97,
+        "expectedCount": 97,
+        "match": true,
+        "actualAtDifference": null,
+        "expectedAtDifference": null
+      }
+    },
+    "vExport": {
+      "hasBom": true,
+      "heading": [
+        "Severity",
+        "Rule",
+        "Package",
+        "Field",
+        "Value",
+        "Message"
+      ],
+      "rows": 101,
+      "first": [
+        "warning",
+        "V-05",
+        "\u2014",
+        "Criticality",
+        "4 / 129",
+        "Criticality empty on 4 package(s) \u2014 the inspection view stays empty"
+      ],
+      "last": [
+        "warning",
+        "V-26",
+        "MR-E-0129",
+        "PO Number",
+        "17 Jul 2026",
+        "PO Actual date is set but PO Number is blank"
+      ]
+    },
+    "vrefExport": {
+      "hasBom": true,
+      "heading": [
+        "Severity",
+        "Code",
+        "Group",
+        "Description",
+        "Count"
+      ],
+      "rows": 4,
+      "first": [
+        "warning",
+        "V-05",
+        "Criticality",
+        "Criticality must be one of the listed values; empty count is reported separately",
+        "1"
+      ],
+      "last": [
+        "warning",
+        "V-26",
+        "PO / Procurement",
+        "PO Actual date is set but the PO Number is blank",
+        "19"
+      ]
+    }
+  },
+  "benchmark": {
+    "referenceRows": 12,
+    "dayConversionsMatch": true,
+    "worksheetRows": 112,
+    "worksheetMatches": 0
+  },
+  "validation": {
+    "counts": {
+      "V-05": 1,
+      "V-08": 81,
+      "V-26": 19
+    },
+    "severity": {
+      "warning": 101
+    },
+    "v26Matches": true,
+    "v08Expected": 81,
+    "severityByRule": {
+      "V-08": [
+        "warning"
+      ],
+      "V-26": [
+        "warning"
+      ],
+      "V-05": [
+        "warning"
+      ]
+    }
+  },
+  "xlsx": {
+    "filtered-workbook": {
+      "sheetCount": 10,
+      "sheets": {
+        "Overdue by Stage": {
+          "heading": [
+            "",
+            "Package",
+            "Discipline",
+            "Overdue Stage",
+            "Plan",
+            "Forecast",
+            "Overdue",
+            "Status"
+          ],
+          "bodyRows": 12,
+          "first": [
+            "\u25b8",
+            "Electrical Consultant",
+            "Design Management",
+            "MR Issue",
+            "14 Feb 2026",
+            "\u2014",
+            "300 d",
+            "PO Issued, Prepare Vendor Data Submission"
+          ]
+        },
+        "Overdue by Stage_2": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "14 Feb 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_3": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "16 Mar 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_4": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "15 May 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_5": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "15 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_6": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_7": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Lead Time Benchmark \u2014 2026 Indu": {
+          "heading": [
+            "Equipment Category",
+            "Typical Lead Time",
+            "Approx Days"
+          ],
+          "bodyRows": 12,
+          "first": [
+            "Power transformer",
+            "36\u201378 weeks",
+            "252\u2013546"
+          ]
+        },
+        "Validation Rules": {
+          "heading": [
+            "Sev",
+            "Code",
+            "Group",
+            "Description",
+            "Count"
+          ],
+          "bodyRows": 4,
+          "first": [
+            "",
+            "V-05",
+            "Criticality",
+            "Criticality must be one of the listed values; empty count is reported separately",
+            "1"
+          ]
+        },
+        "Validation Issues": {
+          "heading": [
+            "Sev",
+            "Rule",
+            "Package",
+            "Field",
+            "Value",
+            "Message"
+          ],
+          "bodyRows": 101,
+          "first": [
+            "",
+            "V-05",
+            "\u2014",
+            "Criticality",
+            "4 / 129",
+            "Criticality empty on 4 package(s) \u2014 the inspection view stays empty"
+          ]
+        }
+      }
+    },
+    "menu-xlsx": {
+      "sheetCount": 102,
+      "sheets": {
+        "PO Look-Ahead": {
+          "heading": [
+            "Package",
+            "Discipline",
+            "PO Plan",
+            "In (days)",
+            "Status"
+          ],
+          "bodyRows": 51,
+          "first": [
+            "EICA Unistrut Support",
+            "Instrument, Control & Automation (ICA)",
+            "17 Dec 2026",
+            "6",
+            "Not Start"
+          ]
+        },
+        "Overdue by Stage": {
+          "heading": [
+            "",
+            "Package",
+            "Discipline",
+            "Overdue Stage",
+            "Plan",
+            "Forecast",
+            "Overdue",
+            "Status"
+          ],
+          "bodyRows": 194,
+          "first": [
+            "\u25b8",
+            "Structure Steel Installation Contractor",
+            "Project Management",
+            "MR Issue",
+            "03 Dec 2025",
+            "\u2014",
+            "373 d",
+            "Not Start"
+          ]
+        },
+        "Overdue by Stage_3": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "03 Dec 2025",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_4": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "03 Feb 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_5": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "14 Feb 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_6": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "12 Mar 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_7": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "16 Mar 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_8": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "07 May 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_9": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "15 May 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_10": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Jun 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_11": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "09 Jun 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_12": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "16 Jun 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_13": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "29 Jun 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_14": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_15": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "05 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_16": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "15 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_17": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "26 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_18": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "26 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_19": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "26 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_20": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "27 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_21": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Jul 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_22": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_23": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_24": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_25": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_26": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_27": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_28": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "18 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_29": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "18 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_30": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "21 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_31": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "27 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_32": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "27 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_33": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "27 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_34": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "31 Aug 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_35": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_36": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_37": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_38": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_39": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "09 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_40": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "17 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_41": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_42": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_43": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "29 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_44": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "29 Sept 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_45": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_46": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_47": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "01 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_48": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_49": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_50": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_51": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_52": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_53": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_54": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_55": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_56": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_57": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "04 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_58": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_59": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_60": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_61": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_62": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_63": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_64": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "08 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_65": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "18 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_66": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "18 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_67": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "21 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_68": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "22 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_69": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "22 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_70": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "22 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_71": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "25 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_72": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "25 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_73": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "25 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_74": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "27 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_75": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "28 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_76": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "31 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_77": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "31 Oct 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_78": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_79": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_80": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "02 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_81": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "15 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_82": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "16 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_83": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "16 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_84": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "19 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_85": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "19 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_86": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "20 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_87": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_88": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_89": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_90": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "24 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_91": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_92": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_93": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_94": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_95": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_96": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "30 Nov 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_97": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "06 Dec 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_98": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "06 Dec 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Overdue by Stage_99": {
+          "heading": [
+            "Stage",
+            "Plan",
+            "Forecast",
+            "Actual",
+            "Flag"
+          ],
+          "bodyRows": 5,
+          "first": [
+            "MR",
+            "09 Dec 2026",
+            "\u2014",
+            "\u2014",
+            "\u26a0 overdue"
+          ]
+        },
+        "Lead Time Benchmark \u2014 2026 Indu": {
+          "heading": [
+            "Equipment Category",
+            "Typical Lead Time",
+            "Approx Days"
+          ],
+          "bodyRows": 12,
+          "first": [
+            "Power transformer",
+            "36\u201378 weeks",
+            "252\u2013546"
+          ]
+        },
+        "Validation Rules": {
+          "heading": [
+            "Sev",
+            "Code",
+            "Group",
+            "Description",
+            "Count"
+          ],
+          "bodyRows": 4,
+          "first": [
+            "",
+            "V-05",
+            "Criticality",
+            "Criticality must be one of the listed values; empty count is reported separately",
+            "1"
+          ]
+        },
+        "Validation Issues": {
+          "heading": [
+            "Sev",
+            "Rule",
+            "Package",
+            "Field",
+            "Value",
+            "Message"
+          ],
+          "bodyRows": 101,
+          "first": [
+            "",
+            "V-05",
+            "\u2014",
+            "Criticality",
+            "4 / 129",
+            "Criticality empty on 4 package(s) \u2014 the inspection view stays empty"
+          ]
+        }
+      }
+    }
+  },
+  "images": {
+    "clipboard-contrast.png": [
+      2368,
+      628
+    ],
+    "clipboard-dark.png": [
+      2368,
+      628
+    ],
+    "clipboard-light.png": [
+      2368,
+      628
+    ],
+    "clipboard-ocean.png": [
+      2368,
+      628
+    ],
+    "clipboard-presentation.png": [
+      2368,
+      628
+    ],
+    "clipboard-sky.png": [
+      2368,
+      628
+    ],
+    "po-contrast.png": [
+      2368,
+      628
+    ],
+    "po-dark.png": [
+      2368,
+      628
+    ],
+    "po-light.png": [
+      2368,
+      628
+    ],
+    "po-ocean.png": [
+      2368,
+      628
+    ],
+    "po-presentation.png": [
+      2368,
+      628
+    ],
+    "po-sky.png": [
+      2368,
+      628
+    ]
+  },
+  "print": {
+    "print-contrast.pdf": 4,
+    "print-dark.pdf": 4,
+    "print-light.pdf": 4,
+    "print-ocean.pdf": 4,
+    "print-presentation.pdf": 4,
+    "print-sky.pdf": 4
+  },
+  "ruleTrace": {
+    "V-01": {
+      "workplanTrigger": "Row in range has no Package Title",
+      "workplanSeverity": "info",
+      "workplanMessage": "Rows inside the data range with a blank Package Title are skipped",
+      "workbookQtoV": [
+        "Rows inside the data range with a blank Package Title are skipped",
+        "info",
+        "Structure / Rows",
+        "system",
+        "Row in range has no Package Title"
+      ],
+      "pipelineLines": [
+        523
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-02": {
+      "workplanTrigger": "Date field is a number but not in the Excel date range (40000\u201370000)",
+      "workplanSeverity": "error",
+      "workplanMessage": "Value is a number but not a real Excel date",
+      "workbookQtoV": [
+        "Value is a number but not a real Excel date",
+        "error",
+        "Dates",
+        "data",
+        "Date field is a number but not in the Excel date range (40000\u201370000)"
+      ],
+      "pipelineLines": [
+        444,
+        449
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-03": {
+      "workplanTrigger": "Date field is text that cannot be parsed",
+      "workplanSeverity": "error",
+      "workplanMessage": "Text value cannot be read as a date",
+      "workbookQtoV": [
+        "Text value cannot be read as a date",
+        "error",
+        "Dates",
+        "data",
+        "Date field is text that cannot be parsed"
+      ],
+      "pipelineLines": [
+        450
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-04": {
+      "workplanTrigger": "Quantity or Lead Time is non-numeric",
+      "workplanSeverity": "error",
+      "workplanMessage": "Value is not numeric",
+      "workbookQtoV": [
+        "Value is not numeric",
+        "error",
+        "Values / Numeric",
+        "data",
+        "Quantity or Lead Time is non-numeric"
+      ],
+      "pipelineLines": [
+        438,
+        441
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-05": {
+      "workplanTrigger": "Criticality not in the Code sheet (code or description); aggregate blank count",
+      "workplanSeverity": "error / warning",
+      "workplanMessage": "Criticality must be one of the listed values; empty count is reported separately",
+      "workbookQtoV": [
+        "Criticality must be one of the listed values; empty count is reported separately",
+        "error / warning",
+        "Criticality",
+        "data",
+        "Criticality not in the Code sheet (code or description); aggregate blank count"
+      ],
+      "pipelineLines": [
+        431,
+        435,
+        509
+      ],
+      "baselineCount": 1,
+      "observedSeverity": [
+        "warning"
+      ]
+    },
+    "V-06": {
+      "workplanTrigger": "Discipline not in the Code sheet list",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Discipline not found in the Code sheet list",
+      "workbookQtoV": [
+        "Discipline not found in the Code sheet list",
+        "warning",
+        "Discipline",
+        "data",
+        "Discipline not in the Code sheet list"
+      ],
+      "pipelineLines": [
+        417,
+        420
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-07": {
+      "workplanTrigger": "Status not in the Code sheet list (code or description)",
+      "workplanSeverity": "error",
+      "workplanMessage": "Status not found in the Code sheet list",
+      "workbookQtoV": [
+        "Status not found in the Code sheet list",
+        "error",
+        "Status",
+        "data",
+        "Status not in the Code sheet list (code or description)"
+      ],
+      "pipelineLines": [
+        412,
+        415
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-08": {
+      "workplanTrigger": "Stage plan out of sequence (e.g., MR Plan > PO Plan)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Stage plan dates are out of sequence",
+      "workbookQtoV": [
+        "Stage plan dates are out of sequence",
+        "warning",
+        "Dates / Stages",
+        "data",
+        "Stage plan out of sequence (e.g., MR Plan > PO Plan)"
+      ],
+      "pipelineLines": [
+        454,
+        457
+      ],
+      "baselineCount": 81,
+      "observedSeverity": [
+        "warning"
+      ]
+    },
+    "V-09": {
+      "workplanTrigger": "Actual date present but the matching Plan is empty",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Actual date entered but the Plan is empty",
+      "workbookQtoV": [
+        "Actual date entered but the Plan is empty",
+        "warning",
+        "Dates / Stages",
+        "data",
+        "Actual date present but the matching Plan is empty"
+      ],
+      "pipelineLines": [
+        460,
+        461
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-10": {
+      "workplanTrigger": "Actual date later than today (the as-of date)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Actual date is later than today",
+      "workbookQtoV": [
+        "Actual date is later than today",
+        "warning",
+        "Dates / Stages",
+        "data",
+        "Actual date later than today (the as-of date)"
+      ],
+      "pipelineLines": [
+        463,
+        464
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-11": {
+      "workplanTrigger": "Duplicate Package No.",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Duplicate Package No. \u2014 appears N times",
+      "workbookQtoV": [
+        "Duplicate Package No. \u2014 appears N times",
+        "warning",
+        "Identity",
+        "data",
+        "Duplicate Package No."
+      ],
+      "pipelineLines": [
+        507
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-12": {
+      "workplanTrigger": "Same engineer written differently (whitespace / slash-spacing variants)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Same engineer written different ways \u2014 counted as N separate people",
+      "workbookQtoV": [
+        "Same engineer written different ways \u2014 counted as N separate people",
+        "warning",
+        "Engineer",
+        "data",
+        "Same engineer written differently (whitespace / slash-spacing variants)"
+      ],
+      "pipelineLines": [
+        508
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-13": {
+      "workplanTrigger": "PPP rows with a Title beyond List End Row",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Rows after List End Row contain a Package Title but are excluded",
+      "workbookQtoV": [
+        "Rows after List End Row contain a Package Title but are excluded",
+        "warning",
+        "Structure / Rows",
+        "system",
+        "PPP rows with a Title beyond List End Row"
+      ],
+      "pipelineLines": [
+        521
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-14": {
+      "workplanTrigger": "Lead time missing on more than 50% of packages",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Lead time missing on N packages (X%)",
+      "workbookQtoV": [
+        "Lead time missing on N packages (X%)",
+        "warning",
+        "Lead time",
+        "data",
+        "Lead time missing on more than 50% of packages"
+      ],
+      "pipelineLines": [
+        510
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-15": {
+      "workplanTrigger": "Code-sheet config / Data-Type mismatch (Header / List End / Start / Type)",
+      "workplanSeverity": "error / warning",
+      "workplanMessage": "Header Row, List End Row, Project Start Date or Data Type issue",
+      "workbookQtoV": [
+        "Header Row, List End Row, Project Start Date or Data Type issue",
+        "error / warning",
+        "Config / Code sheet",
+        "system",
+        "Code-sheet config / Data-Type mismatch (Header / List End / Start / Type)"
+      ],
+      "pipelineLines": [
+        378,
+        379,
+        380,
+        385,
+        386
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-16": {
+      "workplanTrigger": "Code sheet column C empty (no Data Types)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Column C has no Data Type values \u2014 fell back to built-in",
+      "workbookQtoV": [
+        "Column C has no Data Type values \u2014 fell back to built-in",
+        "warning",
+        "Config / Code sheet",
+        "system",
+        "Code sheet column C empty (no Data Types)"
+      ],
+      "pipelineLines": [
+        381
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-17": {
+      "workplanTrigger": "Item Category not in the Code sheet list",
+      "workplanSeverity": "info",
+      "workplanMessage": "Item Category not found in the Code sheet list (reference only)",
+      "workbookQtoV": [
+        "Item Category not found in the Code sheet list (reference only)",
+        "info",
+        "Category",
+        "data",
+        "Item Category not in the Code sheet list"
+      ],
+      "pipelineLines": [
+        422,
+        425
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-18": {
+      "workplanTrigger": "A lookup block absent from Code row 1, or its code column empty",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Lookup block not found in row 1",
+      "workbookQtoV": [
+        "Lookup block not found in row 1",
+        "warning",
+        "Config / Lookup",
+        "system",
+        "A lookup block absent from Code row 1, or its code column empty"
+      ],
+      "pipelineLines": [
+        388
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-19": {
+      "workplanTrigger": "PPP Header Row cell at the title column is blank",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Header Row has no value in the Package Title column",
+      "workbookQtoV": [
+        "Header Row has no value in the Package Title column",
+        "warning",
+        "Config / Code sheet",
+        "system",
+        "PPP Header Row cell at the title column is blank"
+      ],
+      "pipelineLines": [
+        530
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-20": {
+      "workplanTrigger": "Expected data rows exceed actual parsed rows",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Expected N data rows but only M had content",
+      "workbookQtoV": [
+        "Expected N data rows but only M had content",
+        "warning",
+        "Structure / Rows",
+        "system",
+        "Expected data rows exceed actual parsed rows"
+      ],
+      "pipelineLines": [
+        539
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-21": {
+      "workplanTrigger": "A rule code has no row in the Code!Q:R Error table",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Rule code has no row in the Code sheet Error table",
+      "workbookQtoV": [
+        "Rule code has no row in the Code sheet Error table",
+        "warning",
+        "Config / Workbook",
+        "system",
+        "A rule code has no row in the Code!Q:R Error table"
+      ],
+      "pipelineLines": [
+        551,
+        555
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-22": {
+      "workplanTrigger": "A lookup block's CODE column is empty while its description column has values",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Lookup code column is empty \u2014 values cannot be cross-checked",
+      "workbookQtoV": [
+        "Lookup code column is empty \u2014 values cannot be cross-checked",
+        "warning",
+        "Config / Lookup",
+        "system",
+        "A lookup block's CODE column is empty while its description column has values"
+      ],
+      "pipelineLines": [
+        399
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-23": {
+      "workplanTrigger": "Execution progress = 0 (no Actual dates in any stage, any package)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "No Actual dates entered in any stage for any package",
+      "workbookQtoV": [
+        "No Actual dates entered in any stage for any package",
+        "warning",
+        "Progress / Execution",
+        "data",
+        "Execution progress = 0 (no Actual dates in any stage, any package)"
+      ],
+      "pipelineLines": [
+        511
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-24": {
+      "workplanTrigger": "Engineer unassigned / blank",
+      "workplanSeverity": "warning",
+      "workplanMessage": "Package has no Design Engineer",
+      "workbookQtoV": [
+        "Package has no Design Engineer",
+        "warning",
+        "Engineer",
+        "data",
+        "Engineer unassigned / blank"
+      ],
+      "pipelineLines": [
+        427,
+        429
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-25": {
+      "workplanTrigger": "Plan-date inconsistency (MR Plan sparse vs PO Plan present)",
+      "workplanSeverity": "warning",
+      "workplanMessage": "MR Plan entered for few packages while PO Plan present for many",
+      "workbookQtoV": [
+        "MR Plan entered for few packages while PO Plan present for many",
+        "warning",
+        "Dates / Stages",
+        "data",
+        "Plan-date inconsistency (MR Plan sparse vs PO Plan present)"
+      ],
+      "pipelineLines": [
+        512
+      ],
+      "baselineCount": 0,
+      "observedSeverity": []
+    },
+    "V-26": {
+      "workplanTrigger": "PO Actual date is set but PO Number is blank",
+      "workplanSeverity": "warning",
+      "workplanMessage": "PO Actual date is set but the PO Number is blank",
+      "workbookQtoV": [
+        "PO Actual date is set but the PO Number is blank",
+        "warning",
+        "PO / Procurement",
+        "data",
+        "PO Actual date is set but PO Number is blank"
+      ],
+      "pipelineLines": [
+        466,
+        474
+      ],
+      "baselineCount": 19,
+      "observedSeverity": [
+        "warning"
+      ]
+    }
+  },
+  "workingHashes": {
+    "Procurement-Dashboard.html": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831",
+    "TWRP C3B2 - Procurement Package Plan.xlsx": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1"
+  }
+}

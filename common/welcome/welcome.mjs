@@ -1,3 +1,4 @@
+// Revision 1.5.0 | 2026-12-09 | Codex | I162: allow automatic loading for multiple workbooks.
 // common/welcome/welcome.mjs
 // Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
 // phaseMinMs before it resolves, so each load phase gets its own visible hold instead of sharing the
@@ -72,8 +73,9 @@ export const CommonWelcome = (() => {
       cfg.files.forEach((f, i) => { if (!f.key || !f.name || !f.dashboardTitle) e.push(`files[${i}] needs key, name and dashboardTitle`); });
       if (new Set(cfg.files.map(f => f.key)).size !== cfg.files.length) e.push('files[].key must be unique');
       if (new Set(cfg.files.map(f => f.dashboardTitle)).size !== cfg.files.length) e.push('files[].dashboardTitle must be unique');
-      const want = cfg.files.length === 1 ? 'auto' : 'confirm';
-      if (cfg.mode !== want) e.push(`mode must be "${want}" for ${cfg.files.length} file(s)`);
+      if (cfg.mode !== 'auto' && !(cfg.mode === 'confirm' && cfg.files.length >= 2)) {
+        e.push('mode must be "auto", or "confirm" with at least two files');
+      }
     }
     if (cfg.successHoldMs !== undefined && !(Number.isInteger(cfg.successHoldMs) && cfg.successHoldMs >= 0 && cfg.successHoldMs <= HOLD_MAX)) e.push(`successHoldMs must be an integer 0–${HOLD_MAX}`);
     if (cfg.doneDwellMs !== undefined && !(Number.isInteger(cfg.doneDwellMs) && cfg.doneDwellMs >= 0 && cfg.doneDwellMs <= DWELL_MAX)) e.push(`doneDwellMs must be an integer 0–${DWELL_MAX}`);
@@ -115,7 +117,7 @@ export const CommonWelcome = (() => {
   /**
    * Decide what a picked set of files does to the slots (§3.7.5 rev 1.110, C-04). Pure; exported for tests.
    * A file goes only to the slot of its own type (by Dashboard Title). A failed file marks a slot only
-   * when its type is known and that slot is not already accepted (in auto mode: the one slot). Every
+   * when its type is known and that slot is not already accepted (in a one-file configuration: the only slot). Every
    * other failed or unrequired file is ignored and listed in the summary; it never changes a slot.
    * @param {object} cfg welcome configuration
    * @param {{file:{name:string}, r:{ok:boolean, dashboardTitle?:string, projectTitle?:string, reason?:string}}[]} results
@@ -169,7 +171,7 @@ export const CommonWelcome = (() => {
     const status = (lvl, msg) => { try { h.onStatus?.(lvl, 'CommonWelcome: ' + msg); } catch { /* never block */ } };
     if (problems.length) { status('error', 'invalid config — ' + problems.join('; ')); throw new Error('CommonWelcome config: ' + problems.join('; ')); }
     const L = { ...DEFAULT_LABELS, ...(cfg.labels || {}) };
-    const N = cfg.files.length, multi = N > 1;
+    const N = cfg.files.length, multi = N > 1, confirm = cfg.mode === 'confirm';
     const phases = cfg.phases?.length ? cfg.phases : ['Reading the workbook', 'Checking the data', 'Building the dashboard'];
     const hold = cfg.successHoldMs ?? HOLD_DEFAULT;
     const dwell = cfg.doneDwellMs ?? DWELL_DEFAULT;
@@ -185,7 +187,7 @@ export const CommonWelcome = (() => {
     const many = (one, more) => multi ? more : one;
     const themePickerHtml = cfg.themePicker ? `<div class="cw-theme"><button type="button" class="cw-theme-btn" aria-haspopup="true" aria-expanded="false"><span class="cw-theme-dot" aria-hidden="true"></span><span class="cw-theme-label">${esc(L.theme)}</span></button><div class="cw-theme-menu" role="menu" hidden></div></div>` : '';
     root.innerHTML = `<div class="cw-screen" role="main">
-      <div class="cw-center"><section class="cw-card ${multi ? 'is-confirm' : 'is-auto'}" aria-labelledby="cw-title">
+      <div class="cw-center"><section class="cw-card ${confirm ? 'is-confirm' : 'is-auto'}" aria-labelledby="cw-title">
         <header class="cw-topbar">
           <div class="cw-brand">${cfg.logo?.src ? `<img class="cw-logo" src="${esc(cfg.logo.src)}" alt="${esc(cfg.logo.alt || '')}">` : ''}
             ${cfg.brand?.name ? `<span class="cw-brand-t"><b>${esc(cfg.brand.name)}</b>${cfg.brand.tagline ? `<small>${esc(cfg.brand.tagline)}</small>` : ''}</span>` : ''}</div>
@@ -220,9 +222,9 @@ export const CommonWelcome = (() => {
       const n = acceptedCount(s), busy = s.view === 'loading', after = s.view === 'ready' || s.view === 'done';
       // left panel: three steps, the same in every mode (§3.7.6 rev 1.111)
       const checking = Object.values(s.slots).some(x => x.state === 'checking');
-      const step = after || busy ? 3 : multi ? (n === N ? 3 : (n > 0 || checking ? 2 : 1)) : (checking || n > 0 ? 2 : 1);
+      const step = after || busy ? 3 : confirm ? (n === N ? 3 : (n > 0 || checking ? 2 : 1)) : (checking || n > 0 ? 2 : 1);
       const steps = [[many(L.stepA, fill(L.stepAMany, { n: N })), many(L.stepAText, fill(L.stepATextMany, { n: N }))],
-        [L.stepB, L.stepBText], [L.stepC, many(L.stepCText, L.stepCTextMany)]];
+        [L.stepB, L.stepBText], [L.stepC, confirm ? L.stepCTextMany : many(L.stepCText, 'It opens as soon as all workbooks pass the checks.')]];
       $('.cw-steps').innerHTML = steps.map(([t, d], i) => {
         const k = i + 1, c = (k < step || (k === 3 && s.view === 'done')) ? 'is-done' : k === step ? 'is-now' : '';
         return `<li class="cw-step ${c}"${c === 'is-now' ? ' aria-current="step"' : ''}><span class="cw-step-n" aria-hidden="true">${c === 'is-done' ? '✓' : k}</span><span><b>${esc(t)}</b><span class="cw-step-d">${esc(d)}</span></span></li>`;
@@ -236,7 +238,7 @@ export const CommonWelcome = (() => {
             return `<li class="cw-phase ${c}"><span class="cw-phase-d" aria-hidden="true">${c === 'is-done' ? '✓' : ''}</span>${esc(p)}${c === 'is-running' ? '…' : ''}</li>`;
           }).join('')}</ol>
           ${after ? `<div class="cw-ready" role="status"><span class="cw-ready-ic" aria-hidden="true">✓</span><div><b>${esc(L.ready)}</b><div class="cw-ready-s">${s.view === 'done' ? esc(L.doneNote) : esc(fill(L.openingIn, { s: (hold / 1000).toFixed(1) }))}</div></div>
-            <button type="button" class="btn cw-open"${s.view === 'done' ? ' disabled' : ''}>${esc(L.openNow)}</button></div>` : ''}
+            ${hold > 0 ? `<button type="button" class="btn cw-open"${s.view === 'done' ? ' disabled' : ''}>${esc(L.openNow)}</button>` : ''}</div>` : ''}
           <div class="cw-bar"><i style="width:${after ? 100 : Math.round(Math.max(0, at) / phases.length * 100)}%"></i></div></div>`;
       } else {
         const err = !!s.alert;
@@ -262,10 +264,10 @@ export const CommonWelcome = (() => {
           <ul>${s.ignored.map(x => `<li><b>${esc(x.file)}</b> — ${esc(x.reason)}</li>`).join('')}</ul></div>` : '';
       // action row: Open dashboard (confirm mode) becomes primary only when every file is ready (§3.7.6 rev 1.111)
       const canOpen = n === N && !(s.alert && !s.retry) && !busy && !after;
-      $('.cw-act').innerHTML = multi
+      $('.cw-act').innerHTML = confirm
         ? `<button type="button" class="btn cw-load${canOpen ? ' btn-primary' : ''}" ${canOpen ? '' : 'disabled'}>${esc(busy ? L.loading : after ? L.opening : s.retry ? L.loadAgain : n < N ? `${L.load} (${n} of ${N})` : L.load)} <span aria-hidden="true">→</span></button>`
         : '';
-      $('.cw-act-t').textContent = busy || after ? L.actBusy : n === N ? L.actReady : many(L.actAuto, fill(L.actMany, { N }));
+      $('.cw-act-t').textContent = busy || after ? L.actBusy : confirm ? (n === N ? L.actReady : fill(L.actMany, { N })) : L.actAuto;
       if (busy) root.querySelectorAll('button').forEach(b => { if (!b.classList.contains('cw-help')) b.disabled = true; });
     }
 
@@ -297,11 +299,17 @@ export const CommonWelcome = (() => {
      * own type; unrequired or untyped files go to the ignored summary; set errors go to the alert.
      * @param {File[]} picked
      */
-    async function accept(picked) {
+    let pendingPick = Promise.resolve();
+    function accept(picked) {
+      const next = pendingPick.then(() => acceptPick(picked));
+      pendingPick = next.catch(error => status('error', error.message));
+      return next;
+    }
+
+    async function acceptPick(picked) {
       if (!picked.length || s.view !== 'slots') return;
       let extra = [];
       if (!multi && picked.length > 1) { extra = picked.slice(1).map(f => ({ file: f.name, reason: L.onlyOne })); picked = picked.slice(0, 1); }
-      const beforeSlots = { ...s.slots }, beforeFiles = { ...files };
       if (!multi) set({ type: 'checking', keys: [cfg.files[0].key] });
       const results = [];
       for (const file of picked) {
@@ -309,19 +317,17 @@ export const CommonWelcome = (() => {
         try { r = await h.inspect(file); } catch (e) { r = { ok: false, reason: L.unreadable + (e?.message ? ' ' + e.message : '') }; }
         results.push({ file, r: r || { ok: false, reason: L.unreadable } });
       }
+      if (s.view !== 'slots') return;
+      const beforeSlots = { ...s.slots };
       const p = plan(cfg, results, beforeSlots, L);
       popOpen = false;
       if (p.setError) { set({ type: 'restore', slots: beforeSlots, alert: p.setError }); status('warning', 'set error: ' + p.setError); return; }
-      for (const k of Object.keys(files)) delete files[k];
-      Object.assign(files, beforeFiles, p.accepted);
+      Object.assign(files, p.accepted);
       for (const k of Object.keys(p.slots)) if (p.slots[k].state !== 'accepted') delete files[k];
       const ignored = [...p.ignored, ...extra];
       set({ type: 'restore', slots: p.slots, alert: '', ignored, picked: p.picked + extra.length, used: p.used });
       ignored.forEach(x => status('warning', `ignored: ${x.file} — ${x.reason}`));
-      if (!multi && p.slots[cfg.files[0].key].state === 'accepted') {
-        await new Promise(r => (typeof requestAnimationFrame === 'function'
-          ? requestAnimationFrame(() => requestAnimationFrame(r))
-          : setTimeout(r, 0)));
+      if (!confirm && p.used > 0 && acceptedCount(s) === N) {
         await load();
       }
     }

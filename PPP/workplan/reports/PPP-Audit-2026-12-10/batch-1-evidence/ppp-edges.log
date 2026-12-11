@@ -1,0 +1,39 @@
+========================================================================
+A. blank and error are the same absent state
+========================================================================
+  PASS  a blank text cell is undefined, not an empty string  (status 1, criticality 4, supplier 85)
+  PASS  no baseline formula token is counted
+  PASS  no baseline W-FORMULA warning
+========================================================================
+B. an error token behaves exactly like a blank
+========================================================================
+  PASS  found the first package plan column  (col 17)
+  PASS  the token becomes undefined
+  PASS  the raw cell is preserved for audit
+  PASS  one column carries the token count  (["mrPlan"])
+  PASS  the count is N of total with a label and a column  ({"mrPlan":{"n":1,"total":129,"label":"MR Plan Date","col":"R"}})
+  PASS  S3 emits one fatal W-FORMULA for that column
+  PASS  the notice names the label, the column, N of total and the recovery  ("MR Plan Date" (col R): 1 of 129 cells hold a formula-error token. Fix the source cells in Excel, then reload.)
+  PASS  W-FORMULA is not a validation issue
+========================================================================
+C. absent rows are excluded from counts
+========================================================================
+  PASS  the package set is unchanged  (129 vs 129)
+  PASS  a date token does not change the status denominator  (128 -> 128)
+  PASS  a token status is not counted as a status  (128 -> 127)
+  PASS  the token status appears in no chart category
+========================================================================
+D. contract labels are read, not fixed positions
+========================================================================
+  PASS  the workbook has a Package Title mapping  (Column-C)
+  PASS  found the discipline column  (col 1)
+  PASS  the new mapping drives the title field  ("Design Management")
+  PASS  the parsed column is the mapped one  (titleCol 1 expected 1)
+========================================================================
+E. validation counts
+========================================================================
+  PASS  the counts match the issues  ({"error":0,"warning":102,"info":0})
+  PASS  total equals the issue count  (102)
+  PASS  the report keeps one W-26 warning per issued package without a PO Number
+
+SUMMARY: 22 passed, 0 failed

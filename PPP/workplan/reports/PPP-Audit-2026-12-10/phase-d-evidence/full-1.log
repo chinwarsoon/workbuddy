@@ -1,0 +1,524 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 1: universal structure ─────────────────────────────────
+  PASS HTML document declares viewport sizing
+  PASS HTML does not depend on repository common assets
+  PASS dashboard defines stable shell zone markers
+  PASS content declares filter-area and body zones
+  PASS dashboard CSS is project-local
+  PASS dashboard ships a project-local module, linked or inlined
+  PASS dashboard refers to local or root-relative assets
+  PASS actions do not use div or td role=button
+  PASS configured source directory exists
+  PASS 51 common-version meta present
+  FAIL 51 common-version equals manifest (or pin) html 1.5.5 / want 1.6.0
+  PASS 51 no literal common/ text in the delivered HTML
+  SKIP 55 typography (not configured)
+  PASS 55 PPP shared --font-ui stack is inlined
+  PASS 55 PPP all 13 role-size tokens exist
+  PASS 55 PPP role sizes use --font-scale
+  PASS 55 PPP tick role stays fixed
+  PASS 55 PPP font scale has three steps
+  PASS 55 PPP font-scale Settings control exists
+  PASS 55 PPP font token is inlined from the shared source
+  PASS 55 PPP no font alias or font shorthand
+  PASS 55 PPP font-family declarations use shared tokens
+  PASS 55 PPP chart text colours resolve from tokens
+  PASS 55 PPP SVG text names the shared font
+  PASS PPP status bar reads chrome tokens and the meta role
+  PASS PPP status bar has left and right groups
+
+── Tier 2: dashboard shell ─────────────────────────────────────
+  INFO: shell visible = true (workbook loaded)
+  PASS shell zone titlebar exists
+  PASS shell zone titlebar is visible
+  PASS shell zone menubar exists
+  PASS shell zone menubar is visible
+  PASS shell zone left-sidebar exists
+  PASS shell zone left-sidebar is visible
+  PASS shell zone content exists
+  PASS shell zone content is visible
+  PASS shell zone statusbar exists
+  PASS shell zone statusbar is visible
+  PASS title bar sits at the viewport top, spans the width, and has a positive height
+  PASS menu bar sits directly below the title bar, spans the width, and has a positive height
+  PASS status bar is full-width and anchored to the viewport bottom, with a positive height
+  PASS left sidebar and content share one row below the menu bar
+  PASS left sidebar width is between 140 and 320 px
+  PASS content area has flexible positive width
+  PASS left sidebar and content end at the status bar
+  PASS HTML and body fill viewport with page scrolling disabled
+  PASS content zones filter-area and body exist
+  PASS content zones appear filter-area → body
+  PASS warning area stays inside content width
+  PASS sidebar collapse controls are present
+  PASS sidebar resize handles are present
+  SKIP sidebar toggle behavior — not enabled for this dashboard or shell is hidden
+
+── Assertion 55: PPP typography roles ─────────────────────────
+  PASS 55 PPP display role computes 22 / 1.1 / 700
+  PASS 55 PPP caption role computes 10 / 1.3 / uppercase / tracked
+  PASS 55 PPP section-heading role computes 13 / 1.2 / 600
+  PASS 55 PPP card-title role computes 13 / 1.2 / 700
+  PASS 55 PPP control role computes 12 / 1.2 / 600
+  PASS 55 PPP body role computes 13
+  PASS 55 PPP tick role computes 11 / 1 / 600
+  PASS 55 PPP font-scale control scales roles, not ticks, and keeps line-height ratios
+
+── Tier 3: data + filter verification ──────────────────────────
+  PASS KPI totalPlanned: DOM 129 = pipeline 129
+  SKIP KPI submitted (no selector configured)
+  SKIP KPI overdueFirst (no selector configured)
+  PASS configured filter: DOM 5 = pipeline 5
+  SKIP validation issue count (no selector configured)
+  SKIP W-FORMULA banner check (no formula errors in workbook)
+  SKIP W-FORMULA banner strip count
+  PASS status bar shows selected file and version
+  PASS status bar shows version, update date and copyright
+  PASS global filter strip shows a summary
+  PASS export menu carries the full workbook item
+  PASS load workbook action is wired
+  PASS sidebar toggle collapses and restores a parked width
+  PASS full workbook export downloads a valid XLSX
+  PASS reload shows only the welcome page
+  PASS dashboard shell returns after a fresh load
+  PASS c1 dual-handle track carries the data-c1period contract
+  PASS c1 svg follows the host width (no fixed pixel width)
+  PASS c1 period text uses the Month – Month format
+  PASS c1 handles carry aria-valuetext
+  PASS c1 time bar carries one tick per reporting month
+  PASS c1 y axis uses the nice-number standard (at most 8 labels)
+  PASS c1 6M preset selects six months ending at to
+  PASS c1 manual handle move clears the stored preset
+  PASS c1 time bar keeps a 2px gap to the chart top
+  PASS c1 input updates only the track visuals; change repaints once
+  PASS c1 help copy names the track handles, not From / To sliders
+  PASS seg tokens resolve from the :root group (--seg-h, --tool-gap, B2.1 colours)
+  PASS seg active chip fills --navy with white text
+  PASS seg inactive chip hovers --surface2 with --blue text
+  PASS seg active chip keeps its fill on hover
+  PASS seg focus ring sits inside at offset -2px
+  PASS c1 print hides the tool row, track and chip group
+  PASS c1 print keeps the period text
+  PASS c1 chart draws one tokenised area fill per cumulative series
+  PASS c1 chart has one board border and one plot-zone border, no duplicates
+  PASS c1 domain ends exactly one month after the last data month
+  PASS c1 bar values are vertical, rotated 90° bottom-to-top
+  PASS c1 crosshair band activates on hover with the snap line
+  PASS c1 hit bands sit behind marks and reference guides are pointer-transparent
+  PASS c1 keyboard focus activates the month band and centre line
+  PASS c1 scroll clears BOTH the band and the centre line
+  PASS c1 Escape clears transient crosshair state
+  PASS c1 PNG/Copy strips transient crosshair state
+
+── Tier 4: layout geometry (I-90 / I-89) ──────────────────
+  SKIP I-89 sample geometry (no samplePath configured)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (schedule) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live schedule table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live schedule table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live schedule table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live schedule table#1 [ds-table]: row heights uniform (12/51 rows, 0 collapsed)
+  PASS I-90 live schedule table#1 [ds-table]: every row = 40px
+  PASS I-90 live schedule table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live schedule table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live schedule: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (overdue) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live overdue table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live overdue table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live overdue table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live overdue table#1 [ds-table]: row heights uniform (12/776 rows, 679 collapsed)
+  PASS I-90 live overdue table#1 [ds-table]: every row = 40px
+  PASS I-90 live overdue table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live overdue table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live overdue: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (quality) — 4 visible table(s) of 107 in DOM
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live quality table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live quality table#1 [ds-table]: row heights uniform (4/4 rows, 0 collapsed)
+  PASS I-90 live quality table#1 [ds-table]: every row = 40px
+  PASS I-90 live quality table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live quality table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#3 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#3 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live quality table#3 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live quality table#3 [ds-table]: row heights uniform (12/101 rows, 0 collapsed)
+  PASS I-90 live quality table#3 [ds-table]: every row = 40px
+  PASS I-90 live quality table#3 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live quality table#3 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (reference) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live reference table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live reference table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live reference table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live reference table#1 [ds-table]: row heights uniform (12/12 rows, 0 collapsed)
+  PASS I-90 live reference table#1 [ds-table]: every row = 40px
+  PASS I-90 live reference table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live reference table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live reference: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4c: table chrome (compulsory) ───────────────────────
+  INFO: 1 panel title(s) via ".panel-head h2, h2", 1 table(s) with a header
+  PASS table title colour: all 1 titles resolve to ONE colour
+  PASS table title colour: the shared colour is opaque (not transparent)
+  PASS table title metrics: all 1 titles share one font size and weight
+  FAIL I-161: every body table uses the shared --ds-zebra colour token=rgb(249, 251, 253) tables=0 values=
+  PASS sticky headers #0: declared header fragment is not sticky (pinned cells excepted), has no scroller, pairs with a body
+  SKIP sticky headers: scroll proof (no scrollable table scroller)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header sits flush against its body (no gap)
+  PASS split-header #0 [ds-table ds-head vheadtab]: one rounded container — card has radius, inner scroller none
+  PASS split-header #0 [ds-table ds-head vheadtab]: one visible outer border on the table wrapper
+  PASS split-header #0 [ds-table ds-head vheadtab]: outer corners are rounded, not right-angled
+  PASS split-header #0 [ds-table ds-head vheadtab]: column rule paints in place (cell is a containing block, ::after is a 1px absolute rule)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header alignment matches its data column (paired by position)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header columns align with body columns
+  PASS split-header #0 [ds-table ds-head vheadtab]: header width equals its body's width plus the scrollbar gutter
+  PASS split-header #0 [ds-table ds-head vheadtab]: columns fit the display area (no horizontal overflow)
+  SKIP split-header #2: header follows horizontal scroll — body does not scroll sideways
+  SKIP table layout rules (alignment / sort glyph / sizing) — not enabled for this dashboard
+  SKIP §5 KPI grid breakpoints (not configured)
+  SKIP Tier 5 C1 chart (no c1 config)
+  SKIP Tier 5 C3 chart (no c3 config)
+
+── Tier 5: §7.2.16 table hover crosshair (I129) ──
+  PASS schedule: every visible table opts into the shared crosshair
+  PASS schedule: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS schedule: split headers and bodies share logical column ids
+  PASS schedule: one row and one intersection cell are highlighted
+  PASS schedule: the logical column and its header are highlighted
+  PASS schedule: column pairing uses ONE shared data-col-id
+  PASS schedule: the intersection cell has a stronger ring and structural CSS survives
+  PASS schedule: the intersection ring is 2px, not 1px
+  PASS schedule: the active column header has bold text (rev 1.98)
+  PASS schedule: a sticky row header is highlighted with bold text and the medium tier (rev 1.98)
+  PASS schedule: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS schedule: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP schedule: pinned-cell tint check (no visible pinned data cell)
+  PASS schedule: body row headers in the hovered column stay border-free (§7.2.16)
+  PASS schedule: touch tap activates the shared crosshair
+  PASS schedule: print neutralises the transient crosshair
+  PASS schedule: Escape clears every transient class
+  PASS schedule: leaving the table clears every transient class
+  PASS overdue: every visible table opts into the shared crosshair
+  PASS overdue: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS overdue: split headers and bodies share logical column ids
+  PASS overdue: one row and one intersection cell are highlighted
+  PASS overdue: the logical column and its header are highlighted
+  PASS overdue: column pairing uses ONE shared data-col-id
+  PASS overdue: the intersection cell has a stronger ring and structural CSS survives
+  PASS overdue: the intersection ring is 2px, not 1px
+  PASS overdue: the active column header has bold text (rev 1.98)
+  SKIP overdue: row-head check (no th[scope="row"] in the active row)
+  PASS overdue: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS overdue: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP overdue: pinned-cell tint check (no visible pinned data cell)
+  SKIP overdue: body-row-header border-free check (no visible tbody row-header cell)
+  PASS overdue: touch tap activates the shared crosshair
+  PASS overdue: print neutralises the transient crosshair
+  PASS overdue: Escape clears every transient class
+  PASS overdue: leaving the table clears every transient class
+  PASS quality: every visible table opts into the shared crosshair
+  PASS quality: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS quality: split headers and bodies share logical column ids
+  PASS quality: one row and one intersection cell are highlighted
+  PASS quality: the logical column and its header are highlighted
+  PASS quality: column pairing uses ONE shared data-col-id
+  PASS quality: the intersection cell has a stronger ring and structural CSS survives
+  PASS quality: the intersection ring is 2px, not 1px
+  PASS quality: the active column header has bold text (rev 1.98)
+  SKIP quality: row-head check (no th[scope="row"] in the active row)
+  PASS quality: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS quality: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  PASS quality: a pinned cell layers the strong tint over its own fill (rev 1.116)
+  SKIP quality: body-row-header border-free check (no visible tbody row-header cell)
+  PASS quality: touch tap activates the shared crosshair
+  PASS quality: print neutralises the transient crosshair
+  PASS quality: Escape clears every transient class
+  PASS quality: leaving the table clears every transient class
+  PASS reference: every visible table opts into the shared crosshair
+  PASS reference: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS reference: split headers and bodies share logical column ids
+  PASS reference: one row and one intersection cell are highlighted
+  PASS reference: the logical column and its header are highlighted
+  PASS reference: column pairing uses ONE shared data-col-id
+  PASS reference: the intersection cell has a stronger ring and structural CSS survives
+  PASS reference: the intersection ring is 2px, not 1px
+  PASS reference: the active column header has bold text (rev 1.98)
+  PASS reference: a sticky row header is highlighted with bold text and the medium tier (rev 1.98)
+  PASS reference: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS reference: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP reference: pinned-cell tint check (no visible pinned data cell)
+  PASS reference: body row headers in the hovered column stay border-free (§7.2.16)
+  PASS reference: touch tap activates the shared crosshair
+  PASS reference: print neutralises the transient crosshair
+  PASS reference: Escape clears every transient class
+  PASS reference: leaving the table clears every transient class
+  PASS The crosshair is measured on multiple pages and table families
+  SKIP Tier 6 hover window (§4.6) — no hover config for this dashboard
+
+── Tier 7: §3.7 welcome page (rev 1.113, assertions 43–53) ──────
+  PASS 43 one slot per configured file
+  PASS 43 no project text on the welcome
+  PASS 44 one heading and one instruction
+  PASS 44 no lead-in label
+  PASS 44 footer inside the task panel with the current year
+  PASS 44 Help button in the top bar
+  PASS 44 guide panel shows three steps, one current
+  PASS 45 Choose control inside the drop area
+  PASS 45 Choose control is a native button
+  PASS 45 drop area is a named group, not focusable
+  PASS 45 columns split 1 : 1.618 ± 2 %
+  PASS 45 card has no fixed aspect ratio
+  PASS 45 Choose button has its own visible border
+  PASS 45 drop box hides overflow (fixed size)
+  PASS 46 welcome screen fixed with overflow:auto
+  PASS 46 page does not scroll
+  PASS 46 full-page drag shows the overlay
+  PASS 47 auto mode has no Open button
+  PASS 47 at most one primary button
+  PASS 47 Choose is primary while a file is not ready
+  PASS 53 file count 1–6
+  PASS 53 two-column slots exactly for 4–6 files
+  PASS 53 check list holds at most 5 lines
+  PASS 53 doneDwellMs 0–10000
+  PASS 48 set-error area is role="alert"
+  PASS 48 slot list is aria-live
+  PASS 49 reduced-motion rule present
+  PASS 57 welcome logo renders
+  PASS 57 welcome description renders
+  PASS 57 welcome check list renders
+  PASS 59 welcome footer version matches
+  PASS 58 theme button uses the shared font stack
+  PASS 58 theme menu uses the shared font stack
+  SKIP 48 extra-file pick (no welcome.extraFile)
+  PASS 49 load phases render on the welcome (aria-busy)
+  PASS 49 buttons disabled while loading
+  PASS 49 success hold shows the ready status
+  PASS 49 Open now is enabled and focused during the hold
+  PASS 49 Open now uses the shared button geometry
+  PASS 52 card height constant through load and hold
+  PASS 50 inlined welcome CSS found
+  PASS 50 welcome CSS has no literal colour
+  PASS 50 welcome CSS has no min-height override
+  PASS 50 welcome text controls use the shared font stack
+  PASS 50 welcome typography uses the §6 role scale
+  PASS 50 welcome button base is governing
+  PASS 50 test hook does not classify by file name
+  Tier 8: workbook already loaded; reuse current dashboard state.
+
+── Tier 8: §18.4 theme system — AA contrast per theme ──────────────
+  PASS 56 no near-white literal text on chrome
+  PASS 56 semantic banner and toast pairs are matched
+  PASS 56 no fixed SVG text fills
+  PASS light: Body text (--text on --surface) >= 4.5:1
+  PASS light: Link (--link on --surface) >= 4.5:1
+  PASS light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS light: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS light: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS light: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS light: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS light: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS light: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL light: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS dark: Body text (--text on --surface) >= 4.5:1
+  PASS dark: Link (--link on --surface) >= 4.5:1
+  PASS dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS dark: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS dark: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS dark: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS dark: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL dark: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS sky: Body text (--text on --surface) >= 4.5:1
+  PASS sky: Link (--link on --surface) >= 4.5:1
+  PASS sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS sky: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS sky: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS sky: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS sky: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL sky: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS ocean: Body text (--text on --surface) >= 4.5:1
+  PASS ocean: Link (--link on --surface) >= 4.5:1
+  PASS ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS ocean: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS ocean: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS ocean: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS ocean: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL ocean: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS presentation: Body text (--text on --surface) >= 4.5:1
+  PASS presentation: Link (--link on --surface) >= 4.5:1
+  PASS presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS presentation: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS presentation: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS presentation: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS presentation: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL presentation: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS contrast: Body text (--text on --surface) >= 4.5:1
+  PASS contrast: Link (--link on --surface) >= 4.5:1
+  PASS contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS contrast: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS contrast: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS contrast: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS contrast: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL contrast: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS 54 welcome top bar exposes a theme picker
+
+── Assertion 27: Settings layout control ───────────────
+  PASS 27 no layout control in menu bar
+  PASS 27 no layout control in content area
+  PASS 27 no Settings layout select when not offered
+
+════════════════════════════════════════════════════════════
+RESULT: 366 passed, 8 failed, 0 advisory warnings, 72 skipped
+════════════════════════════════════════════════════════════

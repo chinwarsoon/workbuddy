@@ -2065,3 +2065,7 @@ No product file or `harness-layout` file is in scope.
 
 **Rollback.** Reverse the record edits, regenerate both audit logs, and delete the I-183 re-audit.
 No product file or generated HTML is in scope.
+
+### Shared welcome version pin
+
+The current standalone uses common set 1.5.5 for the Sub I162 rollout.

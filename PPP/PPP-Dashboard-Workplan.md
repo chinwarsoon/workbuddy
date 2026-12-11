@@ -2,8 +2,8 @@
 
 > **Project**: Procurement Package Plan (PPP) Interactive Dashboard
 > **Document ID**: PPP-WP-001
-> **Version**: 1.84
-> **Date**: 2026-12-04
+> **Version**: 1.88
+> **Date**: 2026-12-11
 > **Owner**: PPP developer (dashboard) / Procurement (data)
 > **Status**: Maintenance. P8-P8.6 complete: chart and KPI detail, five-page routing (Overview, PO Schedule, Overdue, Data Quality, Reference), full validation list split into Rules and Issues panels, snap line, notice area below the menu bar, 14 px panel separation, responsive reflow, spec-compliant filter and search controls with a column picker, hard contrast. 292 assertions; harness Tiers 1-4 pass.
 > **Supersedes**: `archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md` (verbatim copy of Rev 1.48).
@@ -56,7 +56,11 @@ The PPP Dashboard is a **standalone, offline-first, browser-based interactive da
 ## 2. Revision History
 
 | Rev | Date | Author | Changes |
-|-----|------|--------|---------|
+|------|------|--------|---------|
+| **1.88** | **2026-12-11** | Codex | Closed I-162 and I-163. Applied the KPI breakpoints and adjusted the PO Schedule to fit narrow panels. [Batch 3 retest](workplan/reports/PPP-Audit-2026-12-10/12-batch-3-layout-retest.md) |
+| **1.87** | **2026-12-11** | Codex | I-161 resolved. The All tables XLSX name follows the project slug and local date rule. See the [filename retest](workplan/reports/PPP-Audit-2026-12-10/11-h08-download-name-retest.md). |
+| **1.86** | **2026-12-11** | Codex | I-160 resolved. The XLSX reader preserves recognized native cached errors for W-FORMULA diagnostics. See the [batch 2 retest](workplan/reports/PPP-Audit-2026-12-10/10-batch-2-retest.md). |
+| **1.85** | **2026-12-11** | Codex | I-157–I-159 resolved. Menu CSVs share the panel handlers. XLSX uses complete table view data. Empty category selection shows zero packages. See the [batch 1 retest](workplan/reports/PPP-Audit-2026-12-10/09-batch-1-retest.md). |
 | 0.1 | 2026-08-?? | — | Initial prototype: basic PPP parsing, status/discipline charts |
 | 0.5 | 2026-09-01 | — | Added Code sheet contract (Data Types in column C), validation engine, KPIs |
 | 0.8 | 2026-09-10 | — | Stage Plan Coverage, PO Monthly, Look-Ahead, Delays, Benchmark table |
@@ -483,8 +487,9 @@ for the same series over the selected period.
 - **Period text (I-126)**: `Month – Month` formatted labels at the end of the time bar row.
 - **Y axis (I-127/I-128)**: nice-number ticks per §4.2 rev 1.64 (at most `min(7, floor(H/40))`
   intervals, ≤ 8 labels); the caption is rotated −90°, bold 700, `--text2`.
-- **Responsive (I-130)**: the SVG uses `width:100%` with a fixed viewBox height; the ResizeObserver
-  redraws at every host width. Both handles carry `aria-label` and `aria-valuetext` (I-131).
+- **Responsive (I-130)**: the SVG uses `width:100%` and reserves more height when the legend wraps.
+  The plot height stays steady as the ResizeObserver responds to width changes. The
+  time bar stays below the tool row and wraps below 1280 px. Both handles carry `aria-label` and `aria-valuetext` (I-131).
 - **Drag and repaint (I-134)**: `input` updates only the track visuals — fill, tick states, period
   text, both `aria-valuetext` values and the chip states; `change` performs the ONE full repaint.
 - **Row gaps (I-135)**: 10px tool row → time bar row, 2px time bar row → chart top (§4.2 rev 1.102).
@@ -1613,3 +1618,7 @@ would do the same way is the spec's business.
 
 ---
 
+
+### Shared welcome version pin
+
+The current standalone uses common set 1.5.5 for the Sub I162 rollout.

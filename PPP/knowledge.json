@@ -795,9 +795,87 @@
       "details": "Welcome 1.4.5 maps every text size to a §6 role and --font-scale in both PPP and MDL; font stacks resolve --font-ui / --font-mono directly."
     }
   ],
-  "total_issues_resolved": 63,
+  "total_issues_resolved": 65,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.64.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Closed H-05/I-162 and H-06/I-163. The KPI grid follows the 6/3/2 breakpoints and 210 px minimum. The Schedule time bar stays below the tool row. Chart labels and legend fit the tested widths and exports. Delivery 1.59.4 retains common 1.5.5. See TL091 through TL094 and PPP Batch 3 layout retest."
+    },
+    {
+      "version": "1.63.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "I-161 and H-08 resolved. All-tables XLSX uses the project metadata slug, local date and workbook purpose. Four browser downloads verified title and code fallback on two dates. Delivery 1.59.3 retains common 1.5.5. See TL087 through TL090."
+    },
+    {
+      "version": "1.62.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "I-160 resolved. Native cached Excel error tokens reach the pipeline before normalization. Offline Chromium verified one fatal PO Forecast W-FORMULA notice for the error and none for the blank. KPIs and chart values matched. Delivery 1.59.2 uses common 1.5.5. See TL083 through TL086."
+    },
+    {
+      "version": "1.61.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "I-157 through I-159 resolved. Shared menu and panel CSV handlers, complete per-table XLSX export, and zero-package empty selection verified. Delivery revision 1.59.1 retains common 1.5.5. PPP suites 319 passed. See PPP-AUDIT-BATCH-1 and TL079 through TL082."
+    },
+    {
+      "version": "1.60.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "PPP audit phases A through H are complete. Readiness verdict FAIL with four High findings: menu CSV actions, XLSX scope, empty category selection, and cached formula-error warning. Offline delivery and independent procurement reconciliation passed. See PPP-AUDIT-H-001, TL078, and U104 through U107."
+    },
+    {
+      "version": "1.59.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Phase G audit complete. Inventoried 236 files and reconciled 77 canonical issue statuses. Recorded stale documents, missing issue fields and references, layout folder gaps, and seven cleanup proposals. See PPP-AUDIT-G-001, TL077 and U100 through U103."
+    },
+    {
+      "version": "1.58.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Phase F complete with findings. Independent workbook checks matched six KPIs, 22 PO chart months, and the tested look-ahead and overdue rows. Two top-menu CSV actions raise JavaScript errors, cached Excel errors do not raise W-FORMULA, and schedule labels overlap at tablet and mobile widths. See PPP-AUDIT-F-001, TL072 through TL076, and U096 through U099."
+    },
+    {
+      "version": "1.57.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Phase E classified all 56 UI assertions: 14 pass, 6 fail, 28 partial, 8 not applicable. The failures concern KPI dimensions, category behavior, XLSX scope and naming, and I-156. See PPP-AUDIT-E-001, TL068 through TL071, and U092 through U095."
+    },
+    {
+      "version": "1.56.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Phase D audit complete. Three PPP layout runs each gave 366 passed, eight failed, zero advisories, and 72 skipped. Browser evidence confirms the welcome Help loading issue I-156, the zebra navigation gap, and success-toast contrast after transitions. See PPP-AUDIT-D-001, TL056 through TL067, and U088 through U091."
+    },
+    {
+      "version": "1.55.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Phase C passed with 310 PPP checks, 258 shared checks, and 18 PPP pipeline harness checks. Chromium completed on retry after a sandbox launch failure. I-156 remains open for welcome Help during loading. See PPP-AUDIT-C-001, TL047 through TL055, and U084 through U087."
+    },
+    {
+      "version": "1.54.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Aligned the Phase B closure records. B3 PPP inputs matched Phase A and five shared inputs matched frozen commit 8d1a376. B1b compared 11 files with Phase A and the retained HTML with H1/H2. Recorded in report rev 1.2, audit workplan rev 1.6, TL045 and TL046, and U080 through U083."
+    },
+    {
+      "version": "1.53.0",
+      "date": "2026-12-11",
+      "author": "CodeBuddy (AI)",
+      "summary": "Phase B closure: B1b direct build on the retained H1/H2 bytes exited 0 and produced H4 equal to H1. Eleven files matched Phase A: six PPP files and five shared files. The twelfth file was the already-built HTML and matched H1/H2, as B1b required. Lint check repeated with captured zero diagnostics; earlier result labelled an operator observation. Report PPP-AUDIT-B-001 rev 1.1, workplan rev 1.5, TL046 and U079. Instance version unchanged at 1.0.0."
+    },
+    {
+      "version": "1.52.0",
+      "date": "2026-12-11",
+      "author": "CodeBuddy (AI)",
+      "summary": "Phase B audit complete: two working 1.6.0 builds matched (repeatability for those inputs only); HEAD 1.5.5 inputs reproduced the delivered HTML hash byte for byte; offline file:// load passed with six KPIs, status bar, zero external requests and zero console errors. Report PPP-AUDIT-B-001; workplan rev 1.4; TL045 and U078."
+    },
     {
       "version": "1.51.0",
       "date": "2026-12-04",

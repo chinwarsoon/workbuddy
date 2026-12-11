@@ -1,0 +1,41 @@
+========================================================================
+A. artifact shape (spec §3.9)
+========================================================================
+  PASS  the file exists and is not empty  (336242 bytes)
+  PASS  exactly one script block  (1)
+  PASS  the script is inline (no src)
+  PASS  no ES import statement in the script
+  PASS  no dynamic import or fetch
+  PASS  no local href/src reference  (none)
+  PASS  no external http(s) reference except the SVG namespace  (none)
+  PASS  no CDN font or stylesheet
+  PASS  no module script tag
+  PASS  the built script parses
+========================================================================
+B. built artifact renders the same KPI values as the source pipeline
+========================================================================
+  PASS  the built page renders six KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  built KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129  vs  129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  the built status bar is written
+  PASS  the built validation panel reports the same warning count
+  PASS  the built page keeps #dash visible after load
+========================================================================
+C. file:// browser check (Chromium)
+========================================================================
+node:internal/modules/run_main:129
+    triggerUncaughtException(
+    ^
+
+browserType.launch: spawn EPERM
+Call log:
+[2m  - <launching> C:\Users\qinghua.song\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\QINGHU~1.SON\AppData\Local\Temp\playwright_chromiumdev_profile-fRq8VV --remote-debugging-pipe --no-startup-window[22m
+
+    at C:\Users\qinghua.song\DSAI\workbuddy\PPP\test\test_build.mjs:122:34 {
+  log: [
+    '  - <launching> C:\\Users\\qinghua.song\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1248\\chrome-headless-shell-win64\\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\QINGHU~1.SON\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-fRq8VV --remote-debugging-pipe --no-startup-window'
+  ],
+  name: 'Error',
+  code: 'EPERM'
+}
+
+Node.js v20.18.0

@@ -1,0 +1,84 @@
+{
+  "filter": {
+    "before": "129",
+    "after": "129",
+    "checked": 0,
+    "panelOpen": true,
+    "closedOnEscape": false
+  },
+  "kpi": [
+    {
+      "width": 880,
+      "columns": 2,
+      "minimumCardWidth": 320,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 881,
+      "columns": 3,
+      "minimumCardWidth": 210.328125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1100,
+      "columns": 3,
+      "minimumCardWidth": 283.328125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1101,
+      "columns": 6,
+      "minimumCardWidth": 136.828125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1440,
+      "columns": 6,
+      "minimumCardWidth": 193.328125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1559,
+      "columns": 6,
+      "minimumCardWidth": 213.15625,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1560,
+      "columns": 6,
+      "minimumCardWidth": 213.328125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    },
+    {
+      "width": 1920,
+      "columns": 6,
+      "minimumCardWidth": 273.328125,
+      "maxCardHeight": 72,
+      "documentOverflow": 0
+    }
+  ],
+  "xlsx": "TWRP C3B2 - all tables.xlsx",
+  "xlsxToast": "Workbook exported: 102 worksheets.",
+  "sheetCount": 102,
+  "sheetSamples": [
+    "PO Look-Ahead",
+    "Overdue by Stage",
+    "Overdue by Stage_3",
+    "Overdue by Stage_4",
+    "Overdue by Stage_5",
+    "Overdue by Stage_98",
+    "Overdue by Stage_99",
+    "Lead Time Benchmark — 2026 Indu",
+    "Validation Rules",
+    "Validation Issues"
+  ],
+  "csv": "TWRP-C3B2_benchmark_2026-12-11.csv",
+  "csvBom": "efbbbf"
+}

@@ -1,0 +1,102 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  Tier 8: loading workbook for theme checks…
+  Tier 8: workbook loaded; start theme sweep.
+
+── Tier 8: §18.4 theme system — AA contrast per theme ──────────────
+  PASS 56 no near-white literal text on chrome
+  PASS 56 semantic banner and toast pairs are matched
+  PASS 56 no fixed SVG text fills
+  PASS light: Body text (--text on --surface) >= 4.5:1
+  PASS light: Link (--link on --surface) >= 4.5:1
+  PASS light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS light: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS light: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS light: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS light: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS light: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS light: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL light: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS dark: Body text (--text on --surface) >= 4.5:1
+  PASS dark: Link (--link on --surface) >= 4.5:1
+  PASS dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS dark: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS dark: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS dark: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS dark: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL dark: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS sky: Body text (--text on --surface) >= 4.5:1
+  PASS sky: Link (--link on --surface) >= 4.5:1
+  PASS sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS sky: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS sky: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS sky: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS sky: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL sky: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS ocean: Body text (--text on --surface) >= 4.5:1
+  PASS ocean: Link (--link on --surface) >= 4.5:1
+  PASS ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS ocean: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS ocean: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS ocean: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS ocean: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL ocean: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS presentation: Body text (--text on --surface) >= 4.5:1
+  PASS presentation: Link (--link on --surface) >= 4.5:1
+  PASS presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS presentation: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS presentation: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS presentation: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS presentation: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL presentation: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS contrast: Body text (--text on --surface) >= 4.5:1
+  PASS contrast: Link (--link on --surface) >= 4.5:1
+  PASS contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS contrast: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS contrast: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS contrast: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS contrast: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  FAIL contrast: 56 computed text contrast >= 4.5:1 [{"selector":"#toast","label":"","ratio":1,"ok":false}]
+  PASS 54 welcome top bar exposes a theme picker
+
+── Assertion 27: Settings layout control ───────────────
+  PASS 27 no layout control in menu bar
+  PASS 27 no layout control in content area
+  PASS 27 no Settings layout select when not offered
+
+════════════════════════════════════════════════════════════
+RESULT: 79 passed, 6 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

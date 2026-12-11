@@ -1,0 +1,94 @@
+[
+  {
+    "name": "ppp-units",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP",
+    "command": [
+      "node",
+      "test/test_units.mjs"
+    ],
+    "start": "2026-12-11T12:30:43+08:00",
+    "finish": "2026-12-11T12:30:43+08:00",
+    "exit": 0
+  },
+  {
+    "name": "ppp-pipeline",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP",
+    "command": [
+      "node",
+      "test/test_pipeline.mjs"
+    ],
+    "start": "2026-12-11T12:30:43+08:00",
+    "finish": "2026-12-11T12:30:43+08:00",
+    "exit": 0
+  },
+  {
+    "name": "ppp-edges",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP",
+    "command": [
+      "node",
+      "test/test_edges.mjs"
+    ],
+    "start": "2026-12-11T12:30:43+08:00",
+    "finish": "2026-12-11T12:30:44+08:00",
+    "exit": 0
+  },
+  {
+    "name": "ppp-build",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP",
+    "command": [
+      "node",
+      "test/test_build.mjs"
+    ],
+    "start": "2026-12-11T12:30:44+08:00",
+    "finish": "2026-12-11T12:30:44+08:00",
+    "exit": 1
+  },
+  {
+    "name": "ppp-panels",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP",
+    "command": [
+      "node",
+      "test/test_panels.mjs"
+    ],
+    "start": "2026-12-11T12:30:44+08:00",
+    "finish": "2026-12-11T12:30:45+08:00",
+    "exit": 0
+  },
+  {
+    "name": "common-tokens",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy",
+    "command": [
+      "node",
+      "common/test/tokens.test.mjs"
+    ],
+    "start": "2026-12-11T12:30:45+08:00",
+    "finish": "2026-12-11T12:30:46+08:00",
+    "exit": 0
+  },
+  {
+    "name": "common-welcome",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy",
+    "command": [
+      "node",
+      "common/test/welcome.test.mjs"
+    ],
+    "start": "2026-12-11T12:30:46+08:00",
+    "finish": "2026-12-11T12:30:47+08:00",
+    "exit": 0
+  },
+  {
+    "name": "ppp-pipeline-harness",
+    "cwd": "C:\\Users\\qinghua.song\\DSAI\\workbuddy",
+    "command": [
+      "node",
+      "harness-pipeline/harness.mjs",
+      "--subproject",
+      "ppp",
+      "--report",
+      "C:\\Users\\qinghua.song\\DSAI\\workbuddy\\PPP\\workplan\\reports\\PPP-Audit-2026-12-10\\phase-c-evidence\\pipeline-results.json"
+    ],
+    "start": "2026-12-11T12:30:47+08:00",
+    "finish": "2026-12-11T12:30:47+08:00",
+    "exit": 0
+  }
+]

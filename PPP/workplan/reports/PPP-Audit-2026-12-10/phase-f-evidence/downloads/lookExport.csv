@@ -1,0 +1,64 @@
+﻿"Package","Discipline","PO Plan","In (days)","Status"
+"EICA Unistrut Support","Instrument, Control & Automation (ICA)","2026-12-17","6","Not Start"
+"Local Display","Instrument, Control & Automation (ICA)","2026-12-20","9","Pending Vendor Approval"
+"Level Transmitter Radar (Non-Contacting)
+Level Transmitter – RF Admittance
+Level Switch – Conductive Probe
+Level Switch – Tuning Fork","Instrument, Control & Automation (ICA)","2026-12-21","10","Pending Vendor Approval"
+"Level Switch - Ultrasonic","Instrument, Control & Automation (ICA)","2026-12-21","10","Requisition in Progress"
+"Level Gauge - Magnetic
+Level Switch for Magnetic Level Gauge","Instrument, Control & Automation (ICA)","2026-12-21","10","Requisition in Progress"
+"Thermal Mass Flowmeter
+Thermal Flow Switch","Instrument, Control & Automation (ICA)","2026-12-24","13","Pending Vendor Approval"
+"Flowmeter - Electromagnetic","Instrument, Control & Automation (ICA)","2026-12-24","13","Requisition in Progress"
+"Flowmeter - Open Channel Ultrasonic","Instrument, Control & Automation (ICA)","2026-12-24","13","Requisition in Progress"
+"VDB","Electrical","2026-12-26","15",""
+"Automatic Lubircation System (ALS)","Mechanical","2026-12-30","19","Not Start"
+"Safety Shower and Eye Wash","Mechanical","2026-12-30","19","Not Start"
+"Pressure Relief Valve","Piping","2026-12-30","19","Requisition in Progress"
+"Pressure Reducing Valve - Metal","Piping","2026-12-30","19","Requisition in Progress"
+"Pressure Sustaning Valve - Metal","Piping","2026-12-30","19","Requisition in Progress"
+"Plastic Valve (Ball, Check, Back Pressure)","Piping","2026-12-30","19","Requisition in Progress"
+"Mechanical Installation Contractor","Project Management","2027-01-01","21","Not Start"
+"Electrical Installation Contractor","Project Management","2027-01-01","21","Not Start"
+"ICA Installation Contractor","Project Management","2027-01-01","21","Not Start"
+"Instrument Stanchion Support","Instrument, Control & Automation (ICA)","2027-01-14","34","Not Start"
+"Piping Secondary Support (MS)","Piping","2027-01-15","35","Not Start"
+"Total Solid Analyser","Instrument, Control & Automation (ICA)","2027-01-15","35","Pending Vendor Approval"
+"ICA Junction Box","Instrument, Control & Automation (ICA)","2027-01-18","38","Not Start"
+"Solenoid Valve","Instrument, Control & Automation (ICA)","2027-01-18","38","Requisition in Progress"
+"Hydrogen Sulfide Gas Detector
+Carbon Monoxide Gas Detector
+Flammable (LEL) Gas Detector","Instrument, Control & Automation (ICA)","2027-01-23","43","Pending Vendor Approval"
+"Turbidity Analyser
+Ammonia Analyser
+Total Suspended Solid (MLSS) Analyser
+Nitrate / Nitrite Analyser","Instrument, Control & Automation (ICA)","2027-01-23","43","Pending Vendor Approval"
+"Orthophosphate Analyser
+Conductivity Analyser","Instrument, Control & Automation (ICA)","2027-01-23","43","Pending Vendor Approval"
+"Auto Sampler","Instrument, Control & Automation (ICA)","2027-01-23","43","Pending Vendor Approval"
+"Pressure Gauge","Instrument, Control & Automation (ICA)","2027-01-29","49","Pending Vendor Approval"
+"Pressure Transmitter","Instrument, Control & Automation (ICA)","2027-01-29","49","Pending Vendor Approval"
+"Pressure Switch","Instrument, Control & Automation (ICA)","2027-01-29","49","Pending Vendor Approval"
+"Differential Pressure Transmitter","Instrument, Control & Automation (ICA)","2027-01-29","49","Pending Vendor Approval"
+"Temperature Transmitter c/w RTD","Instrument, Control & Automation (ICA)","2027-01-29","49","Pending Vendor Approval"
+"Temperature Switch c/w RTD","Instrument, Control & Automation (ICA)","2027-01-29","49","Requisition in Progress"
+"Structure Steel Installation Contractor","Project Management","2027-02-01","52","Not Start"
+"LCP Panel","Instrument, Control & Automation (ICA)","2027-02-04","55","Not Start"
+"Rotameter c/w Flow (Reed) Switch","Instrument, Control & Automation (ICA)","2027-02-04","55","Requisition in Progress"
+"Surge Protection Device","Instrument, Control & Automation (ICA)","2027-02-07","58","Requisition in Progress"
+"Instrument Tubing System","Instrument, Control & Automation (ICA)","2027-02-14","65","Not Start"
+"Fire Protection System","Building Services","2027-02-14","65","Requisition in Progress"
+"ACMV System","Building Services","2027-02-14","65","Requisition in Progress"
+"Air Damper","Building Services","2027-02-14","65","Not Start"
+"Travellng Band Screen (Fine Screen and MBR Fine Screen)","Mechanical","2027-02-17","68","Requisition in Progress"
+"pH Analyser
+Dissolved Oxygen Analyser","Instrument, Control & Automation (ICA)","2027-02-20","71","Pending Vendor Approval"
+"ORP Analyser","Instrument, Control & Automation (ICA)","2027-02-20","71","Pending Vendor Approval"
+"Vibration Transmitter","Instrument, Control & Automation (ICA)","2027-02-20","71","Requisition in Progress"
+"RIO Panel Component","Instrument, Control & Automation (ICA)","2027-02-28","79","Not Start"
+"GI grating","Civil","2027-03-01","80","Not Start"
+"Stainless Steel Piping","Piping","2027-03-01","80","Not Start"
+"CSEL Piping","Piping","2027-03-01","80","Not Start"
+"Low Point Leak Detector","Instrument, Control & Automation (ICA)","2027-03-06","85","Pending Vendor Approval"
+"Portable Analyser","Instrument, Control & Automation (ICA)","2027-03-06","85","Requisition in Progress"

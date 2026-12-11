@@ -1,0 +1,244 @@
+{
+  "kpiLayouts": [
+    {
+      "width": 430,
+      "open": false,
+      "columns": 2,
+      "min": 210,
+      "gridOverflow": 54,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 430,
+      "open": true,
+      "columns": 2,
+      "min": 210,
+      "gridOverflow": 214,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 880,
+      "open": false,
+      "columns": 2,
+      "min": 400,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 880,
+      "open": true,
+      "columns": 2,
+      "min": 320,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 881,
+      "open": false,
+      "columns": 3,
+      "min": 263.65625,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 881,
+      "open": true,
+      "columns": 3,
+      "min": 210.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1024,
+      "open": false,
+      "columns": 3,
+      "min": 311.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1024,
+      "open": true,
+      "columns": 3,
+      "min": 258,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1559,
+      "open": false,
+      "columns": 3,
+      "min": 489.65625,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1559,
+      "open": true,
+      "columns": 3,
+      "min": 436.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1560,
+      "open": false,
+      "columns": 6,
+      "min": 240,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1560,
+      "open": true,
+      "columns": 6,
+      "min": 213.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    }
+  ],
+  "scheduleLayouts": [
+    {
+      "width": 430,
+      "preset": "All",
+      "months": 22,
+      "ticks": 3,
+      "overlap": 0,
+      "legendRows": 6,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 430,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 2,
+      "overlap": 0,
+      "legendRows": 6,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1024,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 2,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1024,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 2,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1279,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1279,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1280,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1280,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1560,
+      "preset": "All",
+      "months": 22,
+      "ticks": 22,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1560,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    }
+  ]
+}

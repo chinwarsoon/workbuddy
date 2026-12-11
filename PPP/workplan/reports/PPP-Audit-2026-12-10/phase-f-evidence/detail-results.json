@@ -1,0 +1,165 @@
+{
+  "started": "2026-12-11T05:55:48.930Z",
+  "toast": {
+    "light": {
+      "info": {
+        "ratio": 7.0316381873224,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 5.888420024832668,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 6.245659899018902,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 5.8469992143628895,
+        "opacity": "1"
+      }
+    },
+    "dark": {
+      "info": {
+        "ratio": 6.51352153539286,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 7.41207871291499,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 7.3378556491858955,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 8.118495252154016,
+        "opacity": "1"
+      }
+    },
+    "sky": {
+      "info": {
+        "ratio": 6.26706078200733,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 5.459200244022144,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 6.1323472343640635,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 5.077388757802086,
+        "opacity": "1"
+      }
+    },
+    "ocean": {
+      "info": {
+        "ratio": 7.606552608090927,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 7.643243449741205,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 8.324923202327229,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 8.193043046456381,
+        "opacity": "1"
+      }
+    },
+    "presentation": {
+      "info": {
+        "ratio": 9.835730132093401,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 9.652622738686459,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 8.280804589962415,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 9.839037166109293,
+        "opacity": "1"
+      }
+    },
+    "contrast": {
+      "info": {
+        "ratio": 12.761931186780762,
+        "opacity": "1"
+      },
+      "warning": {
+        "ratio": 9.119267804596085,
+        "opacity": "1"
+      },
+      "error": {
+        "ratio": 8.595570158758273,
+        "opacity": "1"
+      },
+      "success": {
+        "ratio": 10.23715127066353,
+        "opacity": "1"
+      }
+    }
+  },
+  "chartLabels": {
+    "430": {
+      "ticks": 22,
+      "adjacentOverlaps": 21,
+      "width": 182,
+      "parentWidth": 190
+    },
+    "1024": {
+      "ticks": 22,
+      "adjacentOverlaps": 21,
+      "width": 760,
+      "parentWidth": 768
+    },
+    "1440": {
+      "ticks": 22,
+      "adjacentOverlaps": 0,
+      "width": 1176,
+      "parentWidth": 1184
+    }
+  },
+  "kpi": {
+    "focused": true,
+    "shown": true,
+    "liveText": "Total PackagesValue129Of packages129 of 129Share100%Every package in the current filter.",
+    "descriptions": [
+      {
+        "name": "Total Packages: 129",
+        "text": " Total Packages   Value  129    Of packages  129 of 129    Share  100%    Every package in the current filter.  "
+      },
+      {
+        "name": "Started (≠ Not Start): 69%",
+        "text": " Started (≠ Not Start)   Value  69%    Of packages  88 of 128    Share  69%    At least one procurement stage is started; packages with a blank status are excluded from the share.  "
+      },
+      {
+        "name": "PO Issued: 19",
+        "text": " PO Issued   Value  19    Of packages  19 of 129    Share  15%    A PO Actual date exists, which is the only evidence that a PO is issued.  "
+      },
+      {
+        "name": "Delivered / RI: 0%",
+        "text": " Delivered / RI   Value  0%    Of packages  0 of 129    Share  0%    Status is Delivered or Receive Inspection.  "
+      },
+      {
+        "name": "Lead-time estimated: 129/129",
+        "text": " Lead-time estimated   Value  129/129    Of packages  129 of 129    Share  100%    An estimated lead time is recorded for the package.  "
+      },
+      {
+        "name": "Engineer assigned: 129/129",
+        "text": " Engineer assigned   Value  129/129    Of packages  129 of 129    Share  100%    An engineer name is recorded for the package.  "
+      }
+    ]
+  },
+  "finished": "2026-12-11T05:56:03.570Z"
+}

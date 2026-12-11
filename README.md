@@ -49,7 +49,6 @@
 | `README.md` | Repository introduction (this file) |
 | `git-sync.bat` | Windows review-first sync helper |
 | `git-workflow-guide.md` | Git clone, commit, pull and push guide |
-| `repo_issue_log.md` | Repository-wide issue log |
 
 ## Git workflow
 
@@ -63,6 +62,8 @@
 - `.bat` files use `CRLF`.
 - The rule is in `.gitattributes`.
 
-## Repo-wide issues
+## Repository records
 
-- See `repo_issue_log.md`.
+- [Issue log](docs/repository/issues/issue_log.md)
+- [Workplans](docs/repository/plans/)
+- [Verification reports](docs/repository/reports/)

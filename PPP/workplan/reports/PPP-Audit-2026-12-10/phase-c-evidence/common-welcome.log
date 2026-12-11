@@ -1,0 +1,81 @@
+PASS  valid auto config
+PASS  valid confirm config
+PASS  auto with 2 files is valid
+PASS  confirm with 1 file is rejected
+PASS  duplicate file keys rejected
+PASS  non-data logo rejected (§3.9)
+PASS  6 files accepted (§3.7.2 rev 1.110)
+PASS  7 files rejected (max 6)
+PASS  duplicate dashboardTitle rejected
+PASS  successHoldMs 0 and 10000 accepted
+PASS  checks[] with 6 entries rejected
+PASS  checks[] with 3 entries and a description accepted
+PASS  successHoldMs 10001 / -1 / 1.5 rejected
+PASS  doneDwellMs 0 / 3000 / 10000 accepted
+PASS  doneDwellMs 10001 / -1 / 1.5 rejected
+PASS  accept sets one slot only
+PASS  file error stays on its slot; other slot stays accepted
+PASS  phase moves to loading view
+PASS  fail returns to slots with alert and retry
+PASS  reducer does not mutate input
+PASS  ready state after load (success hold)
+PASS  done after ready
+PASS  5 picked: 2 used, both slots accepted
+PASS  5 picked: 3 ignored, listed with reasons
+PASS  untyped failure never marks another slot (C-04)
+PASS  typed failure marks its own slot only
+PASS  two files of one type give a set error
+PASS  project mismatch gives a set error
+PASS  a failed file never replaces an accepted slot
+PASS  auto mode: a failed file marks the one slot
+PASS  plan does not mutate the input slots
+PASS  reasons are raw text (escaped once, at output)
+PASS  module holds no project title / file name
+PASS  no div/td role=button (Tier 1)
+PASS  drop area is a named group
+PASS  drop area is not in the tab order
+PASS  no key handler opens the file picker (C-03)
+PASS  Choose control is a native button
+PASS  success hold has an Open now button and role=status
+PASS  done step waits doneDwellMs before the opener
+PASS  top bar holds the Help button
+PASS  left guide panel has title, steps and checks
+PASS  right panel order: intro → box → list header → slots → actions → footer
+PASS  file list is outside the drop box
+PASS  Choose is primary until every file is ready
+PASS  Open dashboard is primary only when every file is ready
+PASS  the current step is marked aria-current
+PASS  CSS has no hex colour
+PASS  CSS has no rgb()/hsl() literal
+PASS  CSS has no min-height override
+PASS  CSS classes use the .cw- prefix
+PASS  card width token defined
+PASS  screen is fixed with overflow:auto (§3.7.1)
+PASS  card has no aspect-ratio (§3.7.1)
+PASS  drop box has no aspect-ratio (height from --welcome-drop-h)
+PASS  reduced motion is respected (§3.7.7)
+PASS  drop box and stage share one fixed-height row (§3.7.1 rev 1.111)
+PASS  card height is fixed by the columns (600 px row fits 1280 × 720)
+PASS  columns split 1 : 1.618
+PASS  columns stack below 900 px
+PASS  file list scrolls inside its row only
+PASS  4–6 files use two columns
+PASS  layout tokens defined
+PASS  action row uses the small gap
+PASS  Choose button is styled by the module (visible on every project)
+PASS  guide colors come from shared theme tokens
+PASS  welcome text and chips use theme text tokens
+PASS  welcome primary buttons use --btn-bg
+PASS  welcome text controls use --font-ui directly
+PASS  welcome overlay uses the verified guide pair
+PASS  short-viewport exception releases the card height
+PASS  phaseMinMs holds all three phases for ~300 ms
+PASS  version from manifest
+PASS  inlined JS has no import / export
+PASS  inlined JS parses
+PASS  inlined JS defines only CommonWelcome at top level
+PASS  inlined CSS carries the module header
+PASS  two exports fail the build
+PASS  unknown module fails the build
+
+79 passed / 0 failed

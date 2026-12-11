@@ -1,0 +1,88 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  SKIP Tier 5 C1 chart (no c1 config)
+  SKIP Tier 5 C3 chart (no c3 config)
+
+── Tier 5: §7.2.16 table hover crosshair (I129) ──
+  PASS schedule: every visible table opts into the shared crosshair
+  PASS schedule: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS schedule: split headers and bodies share logical column ids
+  PASS schedule: one row and one intersection cell are highlighted
+  PASS schedule: the logical column and its header are highlighted
+  PASS schedule: column pairing uses ONE shared data-col-id
+  PASS schedule: the intersection cell has a stronger ring and structural CSS survives
+  PASS schedule: the intersection ring is 2px, not 1px
+  PASS schedule: the active column header has bold text (rev 1.98)
+  PASS schedule: a sticky row header is highlighted with bold text and the medium tier (rev 1.98)
+  PASS schedule: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS schedule: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP schedule: pinned-cell tint check (no visible pinned data cell)
+  PASS schedule: body row headers in the hovered column stay border-free (§7.2.16)
+  PASS schedule: touch tap activates the shared crosshair
+  PASS schedule: print neutralises the transient crosshair
+  PASS schedule: Escape clears every transient class
+  PASS schedule: leaving the table clears every transient class
+  PASS overdue: every visible table opts into the shared crosshair
+  PASS overdue: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS overdue: split headers and bodies share logical column ids
+  PASS overdue: one row and one intersection cell are highlighted
+  PASS overdue: the logical column and its header are highlighted
+  PASS overdue: column pairing uses ONE shared data-col-id
+  PASS overdue: the intersection cell has a stronger ring and structural CSS survives
+  PASS overdue: the intersection ring is 2px, not 1px
+  PASS overdue: the active column header has bold text (rev 1.98)
+  SKIP overdue: row-head check (no th[scope="row"] in the active row)
+  PASS overdue: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS overdue: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP overdue: pinned-cell tint check (no visible pinned data cell)
+  SKIP overdue: body-row-header border-free check (no visible tbody row-header cell)
+  PASS overdue: touch tap activates the shared crosshair
+  PASS overdue: print neutralises the transient crosshair
+  PASS overdue: Escape clears every transient class
+  PASS overdue: leaving the table clears every transient class
+  PASS quality: every visible table opts into the shared crosshair
+  PASS quality: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS quality: split headers and bodies share logical column ids
+  PASS quality: one row and one intersection cell are highlighted
+  PASS quality: the logical column and its header are highlighted
+  PASS quality: column pairing uses ONE shared data-col-id
+  PASS quality: the intersection cell has a stronger ring and structural CSS survives
+  PASS quality: the intersection ring is 2px, not 1px
+  PASS quality: the active column header has bold text (rev 1.98)
+  SKIP quality: row-head check (no th[scope="row"] in the active row)
+  PASS quality: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS quality: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  PASS quality: a pinned cell layers the strong tint over its own fill (rev 1.116)
+  SKIP quality: body-row-header border-free check (no visible tbody row-header cell)
+  PASS quality: touch tap activates the shared crosshair
+  PASS quality: print neutralises the transient crosshair
+  PASS quality: Escape clears every transient class
+  PASS quality: leaving the table clears every transient class
+  PASS reference: every visible table opts into the shared crosshair
+  PASS reference: every visible C1 month cell keeps data-c1col AND the shared id
+  PASS reference: split headers and bodies share logical column ids
+  PASS reference: one row and one intersection cell are highlighted
+  PASS reference: the logical column and its header are highlighted
+  PASS reference: column pairing uses ONE shared data-col-id
+  PASS reference: the intersection cell has a stronger ring and structural CSS survives
+  PASS reference: the intersection ring is 2px, not 1px
+  PASS reference: the active column header has bold text (rev 1.98)
+  PASS reference: a sticky row header is highlighted with bold text and the medium tier (rev 1.98)
+  PASS reference: the intersection tint is genuinely translucent, not an opaque fill (rev 1.98)
+  PASS reference: ArrowRight moves the crosshair to the next data cell (rev 1.116)
+  SKIP reference: pinned-cell tint check (no visible pinned data cell)
+  PASS reference: body row headers in the hovered column stay border-free (§7.2.16)
+  PASS reference: touch tap activates the shared crosshair
+  PASS reference: print neutralises the transient crosshair
+  PASS reference: Escape clears every transient class
+  PASS reference: leaving the table clears every transient class
+  PASS The crosshair is measured on multiple pages and table families
+
+════════════════════════════════════════════════════════════
+RESULT: 66 passed, 0 failed, 0 advisory warnings, 9 skipped
+════════════════════════════════════════════════════════════

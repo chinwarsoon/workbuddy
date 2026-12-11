@@ -1,0 +1,60 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 7: §3.7 welcome page (rev 1.113, assertions 43–53) ──────
+  PASS 43 one slot per configured file
+  PASS 43 no project text on the welcome
+  PASS 44 one heading and one instruction
+  PASS 44 no lead-in label
+  PASS 44 footer inside the task panel with the current year
+  PASS 44 Help button in the top bar
+  PASS 44 guide panel shows three steps, one current
+  PASS 45 Choose control inside the drop area
+  PASS 45 Choose control is a native button
+  PASS 45 drop area is a named group, not focusable
+  PASS 45 columns split 1 : 1.618 ± 2 %
+  PASS 45 card has no fixed aspect ratio
+  PASS 45 Choose button has its own visible border
+  PASS 45 drop box hides overflow (fixed size)
+  PASS 46 welcome screen fixed with overflow:auto
+  PASS 46 page does not scroll
+  PASS 46 full-page drag shows the overlay
+  PASS 47 auto mode has no Open button
+  PASS 47 at most one primary button
+  PASS 47 Choose is primary while a file is not ready
+  PASS 53 file count 1–6
+  PASS 53 two-column slots exactly for 4–6 files
+  PASS 53 check list holds at most 5 lines
+  PASS 53 doneDwellMs 0–10000
+  PASS 48 set-error area is role="alert"
+  PASS 48 slot list is aria-live
+  PASS 49 reduced-motion rule present
+  PASS 57 welcome logo renders
+  PASS 57 welcome description renders
+  PASS 57 welcome check list renders
+  PASS 59 welcome footer version matches
+  PASS 58 theme button uses the shared font stack
+  PASS 58 theme menu uses the shared font stack
+  SKIP 48 extra-file pick (no welcome.extraFile)
+  PASS 49 load phases render on the welcome (aria-busy)
+  PASS 49 buttons disabled while loading
+  PASS 49 success hold shows the ready status
+  PASS 49 Open now is enabled and focused during the hold
+  PASS 49 Open now uses the shared button geometry
+  PASS 52 card height constant through load and hold
+  PASS 50 inlined welcome CSS found
+  PASS 50 welcome CSS has no literal colour
+  PASS 50 welcome CSS has no min-height override
+  PASS 50 welcome text controls use the shared font stack
+  PASS 50 welcome typography uses the §6 role scale
+  PASS 50 welcome button base is governing
+  PASS 50 test hook does not classify by file name
+
+════════════════════════════════════════════════════════════
+RESULT: 46 passed, 0 failed, 0 advisory warnings, 1 skipped
+════════════════════════════════════════════════════════════

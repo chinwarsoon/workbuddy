@@ -1,3 +1,5 @@
+// Revision 0.3 | 2026-12-10 | CodeBuddy (AI) | I164 — prove SUB uses the PPP and UI spec default success hold of 1500 ms with a 0 ms done dwell.
+// Revision 0.2 | 2026-12-10 | CodeBuddy (AI) | I163 — prove the Load Workbook action reopens a fresh welcome controller and rebinds the test hooks.
 // Revision 0.1 | 2026-12-04 | Codex | Add Sub regression checks for the shared welcome config, Code-sheet workbook identities, six themes, role tokens, SVG font stack and standalone bundle.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,11 +12,12 @@ const sharedTokens = fs.readFileSync(new URL('../../common/tokens/tokens.css', i
 const source = fs.readFileSync(new URL('../engine/dashboard.css', import.meta.url), 'utf8');
 const js = fs.readFileSync(new URL('../engine/dashboard.js', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../TWRP C3B2 - Document Submittal Dashboard.html', import.meta.url), 'utf8');
+const harness = fs.readFileSync(new URL('../../harness-layout/checks/sub.mjs', import.meta.url), 'utf8');
 
-test('Sub welcome config matches both Code-sheet workbook types and confirm mode', async () => {
+test('Sub welcome config matches both Code-sheet workbook types and automatic mode', async () => {
   const { CommonWelcome } = await import('../../common/welcome/welcome.mjs');
   assert.deepEqual(CommonWelcome.validateConfig(config.welcome), []);
-  assert.equal(config.welcome.mode, 'confirm');
+  assert.equal(config.welcome.mode, 'auto');
   assert.deepEqual(config.welcome.files.map(x => x.dashboardTitle), [contract.mdl.dashboardTitle, contract.submittalLog.dashboardTitle]);
   assert.equal(config.welcome.themePicker.themes.length, 6);
 });
@@ -25,6 +28,30 @@ test('Sub standalone inlines the current shared version and has no old welcome',
   assert.match(html, /id="welcome-screen" class="welcome-screen"/);
   assert.doesNotMatch(html, /class="onboarding"|id="welcome-load"|id="welcomeErr"/);
   assert.doesNotMatch(html, /href="\.\.\/common\/|src="\.\.\/common\//);
+});
+
+test('I164 — SUB uses the PPP and UI spec default success hold', () => {
+  assert.equal(config.welcome.successHoldMs, 1500);
+  assert.equal(config.welcome.doneDwellMs, 0);
+  assert.match(harness, /successHoldMs:\s*1500/);
+  assert.match(harness, /doneDwellMs:\s*0/);
+  assert.match(html, /"successHoldMs":1500/);
+  assert.match(html, /"doneDwellMs":0/);
+  assert.doesNotMatch(html, /"successHoldMs":0/);
+});
+
+test('I163 — Load Workbook reopens a fresh welcome controller', () => {
+  assert.match(js, /const welcomeHandlers = \{/);
+  assert.match(js, /function wireWelcomeHooks\(\)/);
+  assert.match(js, /function reopenWelcome\(\)/);
+  assert.match(js, /welcomeController\?\.destroy\(\)/);
+  assert.match(js, /CommonWelcome\.render\(\$\('#welcome-screen'\), uiHelp\.welcome, welcomeHandlers\)/);
+  assert.match(js, /wireWelcomeHooks\(\);\s*files = \{ mdl: null, log: null \}/);
+  assert.match(js, /document\.body\.classList\.remove\('loaded'\)/);
+  assert.match(js, /target\.id === 'load-button-menu'\)\s*reopenWelcome\(\);/);
+  assert.doesNotMatch(js, /target\.id === 'load-button-menu'\)\s*\{\s*if \(files\.mdl && files\.log\)/);
+  assert.match(html, /function reopenWelcome\(\)/);
+  assert.match(html, /target\.id === 'load-button-menu'\)\s*reopenWelcome\(\);/);
 });
 
 test('Sub theme and font sources use shared tokens', () => {

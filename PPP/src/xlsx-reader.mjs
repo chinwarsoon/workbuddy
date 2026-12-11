@@ -1,5 +1,8 @@
 /* PPP xlsx-reader - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.1 - 2026-12-11 - Codex: I-160. Preserve cached Excel errors for pipeline diagnostics.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged. */
+
+import { isExcelError } from './pipeline.mjs';
 
 /* ============== offline XLSX parser (no CDN, no library) ============== */
 function colToIndex(ref){ const letters=ref.match(/[A-Z]+/)[0]; let n=0; for(const ch of letters) n=n*26+(ch.charCodeAt(0)-64); return n-1; }
@@ -34,7 +37,12 @@ function parseSheet(xml, shared){
       let val=null; const type=typeM?typeM[1]:null;
       if(type==='s'){ const vM=/<v>(\d+)<\/v>/.exec(cbody); if(vM) val=shared[parseInt(vM[1],10)] ?? ''; }
       else if(type==='inlineStr'){ const tM=/<t[^>]*>([\s\S]*?)<\/t>/.exec(cbody); val=tM?tM[1]:''; }
-      else if(type==='e'){ val=null; }
+      else if(type==='e'){
+        // S2 counts recognized cached errors before it normalizes them to absent.
+        const cached=/<v>([^<]*)<\/v>/.exec(cbody);
+        const token=cached?unescXml(cached[1]):null;
+        if(isExcelError(token)) val=token;
+      }
       else {
         /* A number cell may carry a cached <v> AND, when it is a formula, an <f>.
            We read ONLY <v> (the last cached result Excel wrote) and deliberately

@@ -1,0 +1,145 @@
+{
+  "welcomeObserved": [
+    {
+      "enabledHelp": true,
+      "disabledButtons": [
+        "Light",
+        "✕"
+      ]
+    },
+    {
+      "enabledHelp": true,
+      "disabledButtons": [
+        "Light",
+        "✕"
+      ]
+    },
+    {
+      "enabledHelp": true,
+      "disabledButtons": [
+        "Light",
+        "✕"
+      ]
+    }
+  ],
+  "genericNavigation": 0,
+  "pppNavigation": [
+    "overview",
+    "schedule",
+    "overdue",
+    "quality",
+    "reference"
+  ],
+  "zebra": [
+    {
+      "page": "overview",
+      "tables": []
+    },
+    {
+      "page": "schedule",
+      "tables": [
+        {
+          "panel": "lookPanel",
+          "expected": "rgb(249, 251, 253)",
+          "actual": "rgb(249, 251, 253)",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "page": "overdue",
+      "tables": [
+        {
+          "panel": "ovlPanel",
+          "expected": "rgb(249, 251, 253)",
+          "actual": "rgb(255, 255, 255)",
+          "matches": false
+        }
+      ]
+    },
+    {
+      "page": "quality",
+      "tables": [
+        {
+          "panel": "vrefPanel",
+          "expected": "rgb(249, 251, 253)",
+          "actual": "rgb(249, 251, 253)",
+          "matches": true
+        },
+        {
+          "panel": "vissPanel",
+          "expected": "rgb(249, 251, 253)",
+          "actual": "rgb(249, 251, 253)",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "page": "reference",
+      "tables": [
+        {
+          "panel": "benchPanel",
+          "expected": "rgb(249, 251, 253)",
+          "actual": "rgb(249, 251, 253)",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "toast": [
+    {
+      "theme": "light",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(27, 107, 46)",
+      "background": "rgb(231, 245, 234)",
+      "opacity": "1",
+      "ratio": 5.8469992143628895
+    },
+    {
+      "theme": "dark",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(57, 134, 75)",
+      "background": "rgb(115, 137, 124)",
+      "opacity": "1",
+      "ratio": 1.1947811592511595
+    },
+    {
+      "theme": "sky",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(48, 129, 75)",
+      "background": "rgb(199, 220, 208)",
+      "opacity": "1",
+      "ratio": 3.3375894137942743
+    },
+    {
+      "theme": "ocean",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(71, 155, 103)",
+      "background": "rgb(60, 96, 82)",
+      "opacity": "1",
+      "ratio": 2.0596133492668005
+    },
+    {
+      "theme": "presentation",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(96, 178, 125)",
+      "background": "rgb(36, 58, 40)",
+      "opacity": "1",
+      "ratio": 4.770450708016978
+    },
+    {
+      "theme": "contrast",
+      "text": "Workbook exported: 102 worksheets.",
+      "className": "toast show toast-success",
+      "foreground": "rgb(78, 152, 101)",
+      "background": "rgb(169, 185, 173)",
+      "opacity": "1",
+      "ratio": 1.704107150135502
+    }
+  ]
+}

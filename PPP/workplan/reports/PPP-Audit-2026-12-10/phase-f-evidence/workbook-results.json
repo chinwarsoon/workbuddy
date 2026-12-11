@@ -1,0 +1,2570 @@
+{
+  "asOf": "2026-12-11",
+  "workbookSha256": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1",
+  "codeRowRange": [
+    1,
+    300
+  ],
+  "counts": {
+    "packages": 129,
+    "started": 88,
+    "withStatus": 128,
+    "issued": 19,
+    "delivered": 0,
+    "lead": 129,
+    "engineers": 129
+  },
+  "kpi": [
+    "129",
+    "69%",
+    "19",
+    "0%",
+    "129/129",
+    "129/129"
+  ],
+  "status": {
+    "PO Issued, Prepare Vendor Data Submission": 18,
+    "Requisition in Progress": 43,
+    "Not Start": 40,
+    "Pending Vendor Approval": 26,
+    "Pending PO Confirmation": 1
+  },
+  "categoryCounts": {
+    "Design Consultancy Service": 7,
+    "Construction Work Package": 9,
+    "Equipment Package": 12,
+    "Misc. Mech Item": 2,
+    "Static Equipment": 4,
+    "Rotating Equipment": 5,
+    "Piping SP": 5,
+    "Valve": 12,
+    "Piping Bulk": 11,
+    "Electrical Equipment": 3,
+    "EICA Panels": 11,
+    "Cable": 2,
+    "EICA Bulk": 7,
+    "Cable Tray and Ladder": 1,
+    "Instrument": 33,
+    "Building Service Work Package": 5
+  },
+  "sample": {
+    "Package Title": "CSA Consultant",
+    "Package No.": "MR-D-0001",
+    "Discipline": "Design Management"
+  },
+  "months": {
+    "2026-03": [
+      0,
+      0,
+      0
+    ],
+    "2026-04": [
+      2,
+      2,
+      2
+    ],
+    "2026-05": [
+      2,
+      2,
+      0
+    ],
+    "2026-06": [
+      0,
+      0,
+      2
+    ],
+    "2026-07": [
+      2,
+      0,
+      6
+    ],
+    "2026-08": [
+      6,
+      4,
+      2
+    ],
+    "2026-09": [
+      7,
+      3,
+      5
+    ],
+    "2026-10": [
+      7,
+      3,
+      2
+    ],
+    "2026-11": [
+      15,
+      23,
+      0
+    ],
+    "2026-12": [
+      33,
+      36,
+      0
+    ],
+    "2027-01": [
+      19,
+      21,
+      0
+    ],
+    "2027-02": [
+      13,
+      13,
+      0
+    ],
+    "2027-03": [
+      14,
+      13,
+      0
+    ],
+    "2027-04": [
+      5,
+      4,
+      0
+    ],
+    "2027-05": [
+      0,
+      0,
+      0
+    ],
+    "2027-06": [
+      3,
+      3,
+      0
+    ],
+    "2027-07": [
+      0,
+      0,
+      0
+    ],
+    "2027-08": [
+      1,
+      1,
+      0
+    ],
+    "2027-09": [
+      0,
+      0,
+      0
+    ],
+    "2027-10": [
+      0,
+      0,
+      0
+    ],
+    "2027-11": [
+      0,
+      1,
+      0
+    ],
+    "2027-12": [
+      0,
+      0,
+      0
+    ]
+  },
+  "cumulative": {
+    "2026-03": [
+      0,
+      0,
+      0
+    ],
+    "2026-04": [
+      2,
+      2,
+      2
+    ],
+    "2026-05": [
+      4,
+      4,
+      2
+    ],
+    "2026-06": [
+      4,
+      4,
+      4
+    ],
+    "2026-07": [
+      6,
+      4,
+      10
+    ],
+    "2026-08": [
+      12,
+      8,
+      12
+    ],
+    "2026-09": [
+      19,
+      11,
+      17
+    ],
+    "2026-10": [
+      26,
+      14,
+      19
+    ],
+    "2026-11": [
+      41,
+      37,
+      19
+    ],
+    "2026-12": [
+      74,
+      73,
+      19
+    ],
+    "2027-01": [
+      93,
+      94,
+      19
+    ],
+    "2027-02": [
+      106,
+      107,
+      19
+    ],
+    "2027-03": [
+      120,
+      120,
+      19
+    ],
+    "2027-04": [
+      125,
+      124,
+      19
+    ],
+    "2027-05": [
+      125,
+      124,
+      19
+    ],
+    "2027-06": [
+      128,
+      127,
+      19
+    ],
+    "2027-07": [
+      128,
+      127,
+      19
+    ],
+    "2027-08": [
+      129,
+      128,
+      19
+    ],
+    "2027-09": [
+      129,
+      128,
+      19
+    ],
+    "2027-10": [
+      129,
+      128,
+      19
+    ],
+    "2027-11": [
+      129,
+      129,
+      19
+    ],
+    "2027-12": [
+      129,
+      129,
+      19
+    ]
+  },
+  "look": {
+    "1": [
+      [
+        "EICA Unistrut Support",
+        "2026-12-17",
+        6
+      ],
+      [
+        "Local Display",
+        "2026-12-20",
+        9
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "VDB",
+        "2026-12-26",
+        15
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "ICA Installation Contractor",
+        "2027-01-01",
+        21
+      ]
+    ],
+    "2": [
+      [
+        "EICA Unistrut Support",
+        "2026-12-17",
+        6
+      ],
+      [
+        "Local Display",
+        "2026-12-20",
+        9
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "VDB",
+        "2026-12-26",
+        15
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "ICA Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Instrument Stanchion Support",
+        "2027-01-14",
+        34
+      ],
+      [
+        "Piping Secondary Support (MS)",
+        "2027-01-15",
+        35
+      ],
+      [
+        "Total Solid Analyser",
+        "2027-01-15",
+        35
+      ],
+      [
+        "ICA Junction Box",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Solenoid Valve",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Orthophosphate Analyser\nConductivity Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Auto Sampler",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Pressure Gauge",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Switch",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Differential Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Transmitter c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Switch c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Structure Steel Installation Contractor",
+        "2027-02-01",
+        52
+      ],
+      [
+        "LCP Panel",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Rotameter c/w Flow (Reed) Switch",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Surge Protection Device",
+        "2027-02-07",
+        58
+      ]
+    ],
+    "3": [
+      [
+        "EICA Unistrut Support",
+        "2026-12-17",
+        6
+      ],
+      [
+        "Local Display",
+        "2026-12-20",
+        9
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "VDB",
+        "2026-12-26",
+        15
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "ICA Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Instrument Stanchion Support",
+        "2027-01-14",
+        34
+      ],
+      [
+        "Piping Secondary Support (MS)",
+        "2027-01-15",
+        35
+      ],
+      [
+        "Total Solid Analyser",
+        "2027-01-15",
+        35
+      ],
+      [
+        "ICA Junction Box",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Solenoid Valve",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Orthophosphate Analyser\nConductivity Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Auto Sampler",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Pressure Gauge",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Switch",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Differential Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Transmitter c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Switch c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Structure Steel Installation Contractor",
+        "2027-02-01",
+        52
+      ],
+      [
+        "LCP Panel",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Rotameter c/w Flow (Reed) Switch",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Surge Protection Device",
+        "2027-02-07",
+        58
+      ],
+      [
+        "Instrument Tubing System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Fire Protection System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "ACMV System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Air Damper",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+        "2027-02-17",
+        68
+      ],
+      [
+        "pH Analyser\nDissolved Oxygen Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "ORP Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "Vibration Transmitter",
+        "2027-02-20",
+        71
+      ],
+      [
+        "RIO Panel Component",
+        "2027-02-28",
+        79
+      ],
+      [
+        "GI grating",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Stainless Steel Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "CSEL Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Low Point Leak Detector",
+        "2027-03-06",
+        85
+      ],
+      [
+        "Portable Analyser",
+        "2027-03-06",
+        85
+      ]
+    ],
+    "4": [
+      [
+        "EICA Unistrut Support",
+        "2026-12-17",
+        6
+      ],
+      [
+        "Local Display",
+        "2026-12-20",
+        9
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "VDB",
+        "2026-12-26",
+        15
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "ICA Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Instrument Stanchion Support",
+        "2027-01-14",
+        34
+      ],
+      [
+        "Piping Secondary Support (MS)",
+        "2027-01-15",
+        35
+      ],
+      [
+        "Total Solid Analyser",
+        "2027-01-15",
+        35
+      ],
+      [
+        "ICA Junction Box",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Solenoid Valve",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Orthophosphate Analyser\nConductivity Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Auto Sampler",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Pressure Gauge",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Switch",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Differential Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Transmitter c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Switch c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Structure Steel Installation Contractor",
+        "2027-02-01",
+        52
+      ],
+      [
+        "LCP Panel",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Rotameter c/w Flow (Reed) Switch",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Surge Protection Device",
+        "2027-02-07",
+        58
+      ],
+      [
+        "Instrument Tubing System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Fire Protection System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "ACMV System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Air Damper",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+        "2027-02-17",
+        68
+      ],
+      [
+        "pH Analyser\nDissolved Oxygen Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "ORP Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "Vibration Transmitter",
+        "2027-02-20",
+        71
+      ],
+      [
+        "RIO Panel Component",
+        "2027-02-28",
+        79
+      ],
+      [
+        "GI grating",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Stainless Steel Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "CSEL Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Low Point Leak Detector",
+        "2027-03-06",
+        85
+      ],
+      [
+        "Portable Analyser",
+        "2027-03-06",
+        85
+      ],
+      [
+        "ICA Nameplate",
+        "2027-03-15",
+        94
+      ],
+      [
+        "EICA Labelling",
+        "2027-03-15",
+        94
+      ],
+      [
+        "Cable Gland",
+        "2027-03-16",
+        95
+      ],
+      [
+        "Room Temperature Sensor",
+        "2027-03-16",
+        95
+      ],
+      [
+        "BMS",
+        "2027-03-16",
+        95
+      ],
+      [
+        "Weight Transmitter",
+        "2027-03-20",
+        99
+      ],
+      [
+        "Motion Switch",
+        "2027-03-20",
+        99
+      ],
+      [
+        "PST System",
+        "2027-03-31",
+        110
+      ],
+      [
+        "RIO Panel Rack and Component Installation",
+        "2027-03-31",
+        110
+      ],
+      [
+        "PVC and cPVC Piping",
+        "2027-04-02",
+        112
+      ],
+      [
+        "Chemical Valve Box",
+        "2027-04-02",
+        112
+      ],
+      [
+        "Limit Switch",
+        "2027-04-03",
+        113
+      ]
+    ],
+    "6": [
+      [
+        "EICA Unistrut Support",
+        "2026-12-17",
+        6
+      ],
+      [
+        "Local Display",
+        "2026-12-20",
+        9
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-12-21",
+        10
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-12-24",
+        13
+      ],
+      [
+        "VDB",
+        "2026-12-26",
+        15
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-12-30",
+        19
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "ICA Installation Contractor",
+        "2027-01-01",
+        21
+      ],
+      [
+        "Instrument Stanchion Support",
+        "2027-01-14",
+        34
+      ],
+      [
+        "Piping Secondary Support (MS)",
+        "2027-01-15",
+        35
+      ],
+      [
+        "Total Solid Analyser",
+        "2027-01-15",
+        35
+      ],
+      [
+        "ICA Junction Box",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Solenoid Valve",
+        "2027-01-18",
+        38
+      ],
+      [
+        "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Orthophosphate Analyser\nConductivity Analyser",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Auto Sampler",
+        "2027-01-23",
+        43
+      ],
+      [
+        "Pressure Gauge",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Pressure Switch",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Differential Pressure Transmitter",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Transmitter c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Temperature Switch c/w RTD",
+        "2027-01-29",
+        49
+      ],
+      [
+        "Structure Steel Installation Contractor",
+        "2027-02-01",
+        52
+      ],
+      [
+        "LCP Panel",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Rotameter c/w Flow (Reed) Switch",
+        "2027-02-04",
+        55
+      ],
+      [
+        "Surge Protection Device",
+        "2027-02-07",
+        58
+      ],
+      [
+        "Instrument Tubing System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Fire Protection System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "ACMV System",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Air Damper",
+        "2027-02-14",
+        65
+      ],
+      [
+        "Travellng Band Screen (Fine Screen and MBR Fine Screen)",
+        "2027-02-17",
+        68
+      ],
+      [
+        "pH Analyser\nDissolved Oxygen Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "ORP Analyser",
+        "2027-02-20",
+        71
+      ],
+      [
+        "Vibration Transmitter",
+        "2027-02-20",
+        71
+      ],
+      [
+        "RIO Panel Component",
+        "2027-02-28",
+        79
+      ],
+      [
+        "GI grating",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Stainless Steel Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "CSEL Piping",
+        "2027-03-01",
+        80
+      ],
+      [
+        "Low Point Leak Detector",
+        "2027-03-06",
+        85
+      ],
+      [
+        "Portable Analyser",
+        "2027-03-06",
+        85
+      ],
+      [
+        "ICA Nameplate",
+        "2027-03-15",
+        94
+      ],
+      [
+        "EICA Labelling",
+        "2027-03-15",
+        94
+      ],
+      [
+        "Cable Gland",
+        "2027-03-16",
+        95
+      ],
+      [
+        "Room Temperature Sensor",
+        "2027-03-16",
+        95
+      ],
+      [
+        "BMS",
+        "2027-03-16",
+        95
+      ],
+      [
+        "Weight Transmitter",
+        "2027-03-20",
+        99
+      ],
+      [
+        "Motion Switch",
+        "2027-03-20",
+        99
+      ],
+      [
+        "PST System",
+        "2027-03-31",
+        110
+      ],
+      [
+        "RIO Panel Rack and Component Installation",
+        "2027-03-31",
+        110
+      ],
+      [
+        "PVC and cPVC Piping",
+        "2027-04-02",
+        112
+      ],
+      [
+        "Chemical Valve Box",
+        "2027-04-02",
+        112
+      ],
+      [
+        "Limit Switch",
+        "2027-04-03",
+        113
+      ],
+      [
+        "Truck Position Sensor",
+        "2027-04-20",
+        130
+      ],
+      [
+        "Aluminium Railing, Ladder and Cover",
+        "2027-06-01",
+        172
+      ]
+    ]
+  },
+  "overdue": {
+    "mr": [
+      [
+        "Structure Steel Installation Contractor",
+        "2025-12-03",
+        373
+      ],
+      [
+        "Transformer",
+        "2026-02-03",
+        311
+      ],
+      [
+        "Electrical Consultant",
+        "2026-02-14",
+        300
+      ],
+      [
+        "HVSG Panel and 6.6kV DOL STARTER",
+        "2026-03-12",
+        274
+      ],
+      [
+        "BIM Consultant",
+        "2026-03-16",
+        270
+      ],
+      [
+        "ESSB (Combined in LVSG Package)",
+        "2026-05-07",
+        218
+      ],
+      [
+        "M&E Consultant (Building Service)",
+        "2026-05-15",
+        210
+      ],
+      [
+        "Penstock",
+        "2026-06-04",
+        190
+      ],
+      [
+        "High Speed Turbo Blower",
+        "2026-06-09",
+        185
+      ],
+      [
+        "Tank PVC Lining Installation Contractor",
+        "2026-06-16",
+        178
+      ],
+      [
+        "Diffusers",
+        "2026-06-29",
+        165
+      ],
+      [
+        "Surge Vessel and Accumulator",
+        "2026-07-02",
+        162
+      ],
+      [
+        "Static Mixer",
+        "2026-07-05",
+        159
+      ],
+      [
+        "CSA Consultant",
+        "2026-07-15",
+        149
+      ],
+      [
+        "Intermediate Screen, Conveyor system, and Grit Classifier",
+        "2026-07-26",
+        138
+      ],
+      [
+        "Scum and Grease Removal System",
+        "2026-07-26",
+        138
+      ],
+      [
+        "FRP Tank Cover",
+        "2026-07-26",
+        138
+      ],
+      [
+        "LVSG, MCC, LV VFD, Harmonic Filter, Lighting DB, Fire DB, Lifting Rack for ACB",
+        "2026-07-27",
+        137
+      ],
+      [
+        "Integrally Geared (Single-Stage Centrifugal) Blower",
+        "2026-07-30",
+        134
+      ],
+      [
+        "CFD analysis/ hydraulic modelling / surge analysis",
+        "2026-08-01",
+        132
+      ],
+      [
+        "Pressure Relief Valve",
+        "2026-08-01",
+        132
+      ],
+      [
+        "Pressure Reducing Valve - Metal",
+        "2026-08-01",
+        132
+      ],
+      [
+        "Pressure Sustaning Valve - Metal",
+        "2026-08-01",
+        132
+      ],
+      [
+        "Plastic Valve (Ball, Check, Back Pressure)",
+        "2026-08-01",
+        132
+      ],
+      [
+        "Condensate Drain",
+        "2026-08-01",
+        132
+      ],
+      [
+        "6.6kV DOL STARTER (Combined in HVSG package)",
+        "2026-08-18",
+        115
+      ],
+      [
+        "MDB (Combined in LVSG Package)",
+        "2026-08-18",
+        115
+      ],
+      [
+        "Emergency Generator",
+        "2026-08-21",
+        112
+      ],
+      [
+        "PC Pump",
+        "2026-08-27",
+        106
+      ],
+      [
+        "Double Disc Centrifugal Pump",
+        "2026-08-27",
+        106
+      ],
+      [
+        "Chemical Dosing Pump",
+        "2026-08-27",
+        106
+      ],
+      [
+        "Hose Point and Hose Reel",
+        "2026-08-31",
+        102
+      ],
+      [
+        "HAZOP and ALMOP Consultant",
+        "2026-09-02",
+        100
+      ],
+      [
+        "Structure Steel Fabricator",
+        "2026-09-02",
+        100
+      ],
+      [
+        "Concrete Work Contractor",
+        "2026-09-02",
+        100
+      ],
+      [
+        "PLC Panel",
+        "2026-09-04",
+        98
+      ],
+      [
+        "Ejector",
+        "2026-09-09",
+        93
+      ],
+      [
+        "Hopper and Hopper slide gate",
+        "2026-09-17",
+        85
+      ],
+      [
+        "MV, LV, and Earthing Cable",
+        "2026-09-24",
+        78
+      ],
+      [
+        "Level Switch Sludge Blanket \u2013 Ultrasonic",
+        "2026-09-24",
+        78
+      ],
+      [
+        "Toxicity Analyser",
+        "2026-09-29",
+        73
+      ],
+      [
+        "Volatile Organic Compound (VOC) Gas Analyser",
+        "2026-09-29",
+        73
+      ],
+      [
+        "Compressed Air System",
+        "2026-10-01",
+        71
+      ],
+      [
+        "Centrifugal Pump",
+        "2026-10-01",
+        71
+      ],
+      [
+        "Spray Nozzle",
+        "2026-10-01",
+        71
+      ],
+      [
+        "Cable Raceway",
+        "2026-10-02",
+        70
+      ],
+      [
+        "DI and DIPU Piping",
+        "2026-10-04",
+        68
+      ],
+      [
+        "FRP Piping",
+        "2026-10-04",
+        68
+      ],
+      [
+        "HDPE Piping",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Chemical Valve Box",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Piping Gasket",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Piping Standard/Primary Support",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Piping Bolts and Nuts",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Piping SP Items (to be separated)",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Piping Secondary Support (Unistrut)",
+        "2026-10-04",
+        68
+      ],
+      [
+        "Metal Knife Gate Valve (Manual and On-off)",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Metal Ball Valves (Manual and On-off)",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Metal Butterfly Valves (Manual and On-off)",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Metal Gate, Check, Globe Valves (Manual and On-off)",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Air Release Valve",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Aeration Control Valve ",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Instrument, Control, and Communication Cable",
+        "2026-10-08",
+        64
+      ],
+      [
+        "Hyperbolic Mixers",
+        "2026-10-18",
+        54
+      ],
+      [
+        "EICA Unistrut Support",
+        "2026-10-18",
+        54
+      ],
+      [
+        "Local Display",
+        "2026-10-21",
+        51
+      ],
+      [
+        "Level Transmitter Radar (Non-Contacting)\nLevel Transmitter \u2013 RF Admittance\nLevel Switch \u2013 Conductive Probe\nLevel Switch \u2013 Tuning Fork",
+        "2026-10-22",
+        50
+      ],
+      [
+        "Level Switch - Ultrasonic",
+        "2026-10-22",
+        50
+      ],
+      [
+        "Level Gauge - Magnetic\nLevel Switch for Magnetic Level Gauge",
+        "2026-10-22",
+        50
+      ],
+      [
+        "Thermal Mass Flowmeter\nThermal Flow Switch",
+        "2026-10-25",
+        47
+      ],
+      [
+        "Flowmeter - Electromagnetic",
+        "2026-10-25",
+        47
+      ],
+      [
+        "Flowmeter - Open Channel Ultrasonic",
+        "2026-10-25",
+        47
+      ],
+      [
+        "VDB",
+        "2026-10-27",
+        45
+      ],
+      [
+        "MFS Membrane",
+        "2026-10-28",
+        44
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-10-31",
+        41
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-10-31",
+        41
+      ],
+      [
+        "Mechanical Installation Contractor",
+        "2026-11-02",
+        39
+      ],
+      [
+        "Electrical Installation Contractor",
+        "2026-11-02",
+        39
+      ],
+      [
+        "ICA Installation Contractor",
+        "2026-11-02",
+        39
+      ],
+      [
+        "Instrument Stanchion Support",
+        "2026-11-15",
+        26
+      ],
+      [
+        "Piping Secondary Support (MS)",
+        "2026-11-16",
+        25
+      ],
+      [
+        "Total Solid Analyser",
+        "2026-11-16",
+        25
+      ],
+      [
+        "ICA Junction Box",
+        "2026-11-19",
+        22
+      ],
+      [
+        "Solenoid Valve",
+        "2026-11-19",
+        22
+      ],
+      [
+        "Lighting and Small Power",
+        "2026-11-20",
+        21
+      ],
+      [
+        "Hydrogen Sulfide Gas Detector\nCarbon Monoxide Gas Detector\nFlammable (LEL) Gas Detector",
+        "2026-11-24",
+        17
+      ],
+      [
+        "Turbidity Analyser\nAmmonia Analyser\nTotal Suspended Solid (MLSS) Analyser\nNitrate / Nitrite Analyser",
+        "2026-11-24",
+        17
+      ],
+      [
+        "Orthophosphate Analyser\nConductivity Analyser",
+        "2026-11-24",
+        17
+      ],
+      [
+        "Auto Sampler",
+        "2026-11-24",
+        17
+      ],
+      [
+        "Pressure Gauge",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Pressure Transmitter",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Pressure Switch",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Differential Pressure Transmitter",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Temperature Transmitter c/w RTD",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Temperature Switch c/w RTD",
+        "2026-11-30",
+        11
+      ],
+      [
+        "LCP Panel",
+        "2026-12-06",
+        5
+      ],
+      [
+        "Rotameter c/w Flow (Reed) Switch",
+        "2026-12-06",
+        5
+      ],
+      [
+        "Surge Protection Device",
+        "2026-12-09",
+        2
+      ]
+    ],
+    "po": [
+      [
+        "M&E Consultant (Building Service)",
+        "2026-07-15",
+        149
+      ],
+      [
+        "Penstock",
+        "2026-08-03",
+        130
+      ],
+      [
+        "High Speed Turbo Blower",
+        "2026-08-08",
+        125
+      ],
+      [
+        "Static Mixer",
+        "2026-09-03",
+        99
+      ],
+      [
+        "FRP Tank Cover",
+        "2026-09-24",
+        78
+      ],
+      [
+        "Integrally Geared (Single-Stage Centrifugal) Blower",
+        "2026-09-28",
+        74
+      ],
+      [
+        "CFD analysis/ hydraulic modelling / surge analysis",
+        "2026-09-30",
+        72
+      ],
+      [
+        "PC Pump",
+        "2026-10-26",
+        46
+      ],
+      [
+        "Double Disc Centrifugal Pump",
+        "2026-10-26",
+        46
+      ],
+      [
+        "Chemical Dosing Pump",
+        "2026-10-26",
+        46
+      ],
+      [
+        "Hose Point and Hose Reel",
+        "2026-10-30",
+        42
+      ],
+      [
+        "HAZOP and ALMOP Consultant",
+        "2026-11-01",
+        40
+      ],
+      [
+        "Structure Steel Fabricator",
+        "2026-11-01",
+        40
+      ],
+      [
+        "Concrete Work Contractor",
+        "2026-11-01",
+        40
+      ],
+      [
+        "PLC Panel",
+        "2026-11-03",
+        38
+      ],
+      [
+        "Ejector",
+        "2026-11-08",
+        33
+      ],
+      [
+        "Hopper and Hopper slide gate",
+        "2026-11-16",
+        25
+      ],
+      [
+        "MV, LV, and Earthing Cable",
+        "2026-11-23",
+        18
+      ],
+      [
+        "Level Switch Sludge Blanket \u2013 Ultrasonic",
+        "2026-11-23",
+        18
+      ],
+      [
+        "Lifting Equipment",
+        "2026-11-26",
+        15
+      ],
+      [
+        "Toxicity Analyser",
+        "2026-11-28",
+        13
+      ],
+      [
+        "Volatile Organic Compound (VOC) Gas Analyser",
+        "2026-11-28",
+        13
+      ],
+      [
+        "Compressed Air System",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Centrifugal Pump",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Spray Nozzle",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Condensate Drain",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Cable Raceway",
+        "2026-12-01",
+        10
+      ],
+      [
+        "DI and DIPU Piping",
+        "2026-12-03",
+        8
+      ],
+      [
+        "FRP Piping",
+        "2026-12-03",
+        8
+      ],
+      [
+        "HDPE Piping",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Piping Gasket",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Piping Standard/Primary Support",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Piping Bolts and Nuts",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Piping SP Items (to be separated)",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Piping Secondary Support (Unistrut)",
+        "2026-12-03",
+        8
+      ],
+      [
+        "Metal Knife Gate Valve (Manual and On-off)",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Metal Ball Valves (Manual and On-off)",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Metal Butterfly Valves (Manual and On-off)",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Metal Gate, Check, Globe Valves (Manual and On-off)",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Air Release Valve",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Aeration Control Valve ",
+        "2026-12-07",
+        4
+      ],
+      [
+        "Instrument, Control, and Communication Cable",
+        "2026-12-07",
+        4
+      ]
+    ],
+    "vd": [
+      [
+        "Penstock",
+        "2026-07-04",
+        160
+      ],
+      [
+        "Diffusers",
+        "2026-07-29",
+        135
+      ],
+      [
+        "Static Mixer",
+        "2026-08-04",
+        129
+      ],
+      [
+        "Scum and Grease Removal System",
+        "2026-08-25",
+        108
+      ],
+      [
+        "FRP Tank Cover",
+        "2026-08-25",
+        108
+      ],
+      [
+        "Integrally Geared (Single-Stage Centrifugal) Blower",
+        "2026-08-29",
+        104
+      ],
+      [
+        "PC Pump",
+        "2026-09-26",
+        76
+      ],
+      [
+        "Double Disc Centrifugal Pump",
+        "2026-09-26",
+        76
+      ],
+      [
+        "Chemical Dosing Pump",
+        "2026-09-26",
+        76
+      ],
+      [
+        "Hose Point and Hose Reel",
+        "2026-09-30",
+        72
+      ],
+      [
+        "RIO Panel Component",
+        "2026-09-30",
+        72
+      ],
+      [
+        "RIO Panel Rack and Component Installation",
+        "2026-09-30",
+        72
+      ],
+      [
+        "Hopper and Hopper slide gate",
+        "2026-10-17",
+        55
+      ],
+      [
+        "Lifting Equipment",
+        "2026-10-27",
+        45
+      ],
+      [
+        "Compressed Air System",
+        "2026-10-31",
+        41
+      ],
+      [
+        "Centrifugal Pump",
+        "2026-10-31",
+        41
+      ],
+      [
+        "Spray Nozzle",
+        "2026-10-31",
+        41
+      ],
+      [
+        "Metal Knife Gate Valve (Manual and On-off)",
+        "2026-11-07",
+        34
+      ],
+      [
+        "Metal Ball Valves (Manual and On-off)",
+        "2026-11-07",
+        34
+      ],
+      [
+        "Metal Butterfly Valves (Manual and On-off)",
+        "2026-11-07",
+        34
+      ],
+      [
+        "Metal Gate, Check, Globe Valves (Manual and On-off)",
+        "2026-11-07",
+        34
+      ],
+      [
+        "Air Release Valve",
+        "2026-11-07",
+        34
+      ],
+      [
+        "Aeration Control Valve ",
+        "2026-11-07",
+        34
+      ],
+      [
+        "CFD analysis/ hydraulic modelling / surge analysis",
+        "2026-11-29",
+        12
+      ],
+      [
+        "Automatic Lubircation System (ALS)",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Safety Shower and Eye Wash",
+        "2026-11-30",
+        11
+      ],
+      [
+        "PLC Panel",
+        "2026-12-03",
+        8
+      ]
+    ],
+    "fat": [
+      [
+        "CFD analysis/ hydraulic modelling / surge analysis",
+        "2026-09-30",
+        72
+      ],
+      [
+        "Surge Vessel and Accumulator",
+        "2026-11-04",
+        37
+      ],
+      [
+        "Hose Point and Hose Reel",
+        "2026-11-29",
+        12
+      ],
+      [
+        "Condensate Drain",
+        "2026-11-30",
+        11
+      ],
+      [
+        "Ejector",
+        "2026-12-08",
+        3
+      ]
+    ],
+    "ros": [
+      [
+        "Electrical Consultant",
+        "2026-05-15",
+        210
+      ],
+      [
+        "BIM Consultant",
+        "2026-06-15",
+        179
+      ],
+      [
+        "M&E Consultant (Building Service)",
+        "2026-08-15",
+        118
+      ],
+      [
+        "CSA Consultant",
+        "2026-09-15",
+        87
+      ],
+      [
+        "Tank PVC Lining Installation Contractor",
+        "2026-09-15",
+        87
+      ],
+      [
+        "CFD analysis/ hydraulic modelling / surge analysis",
+        "2026-10-30",
+        42
+      ],
+      [
+        "Surge Vessel and Accumulator",
+        "2026-12-04",
+        7
+      ]
+    ]
+  },
+  "rules": {
+    "V-01": [
+      "Rows inside the data range with a blank Package Title are skipped",
+      "info",
+      "Structure / Rows",
+      "system",
+      "Row in range has no Package Title"
+    ],
+    "V-02": [
+      "Value is a number but not a real Excel date",
+      "error",
+      "Dates",
+      "data",
+      "Date field is a number but not in the Excel date range (40000\u201370000)"
+    ],
+    "V-03": [
+      "Text value cannot be read as a date",
+      "error",
+      "Dates",
+      "data",
+      "Date field is text that cannot be parsed"
+    ],
+    "V-04": [
+      "Value is not numeric",
+      "error",
+      "Values / Numeric",
+      "data",
+      "Quantity or Lead Time is non-numeric"
+    ],
+    "V-05": [
+      "Criticality must be one of the listed values; empty count is reported separately",
+      "error / warning",
+      "Criticality",
+      "data",
+      "Criticality not in the Code sheet (code or description); aggregate blank count"
+    ],
+    "V-06": [
+      "Discipline not found in the Code sheet list",
+      "warning",
+      "Discipline",
+      "data",
+      "Discipline not in the Code sheet list"
+    ],
+    "V-07": [
+      "Status not found in the Code sheet list",
+      "error",
+      "Status",
+      "data",
+      "Status not in the Code sheet list (code or description)"
+    ],
+    "V-08": [
+      "Stage plan dates are out of sequence",
+      "warning",
+      "Dates / Stages",
+      "data",
+      "Stage plan out of sequence (e.g., MR Plan > PO Plan)"
+    ],
+    "V-09": [
+      "Actual date entered but the Plan is empty",
+      "warning",
+      "Dates / Stages",
+      "data",
+      "Actual date present but the matching Plan is empty"
+    ],
+    "V-10": [
+      "Actual date is later than today",
+      "warning",
+      "Dates / Stages",
+      "data",
+      "Actual date later than today (the as-of date)"
+    ],
+    "V-11": [
+      "Duplicate Package No. \u2014 appears N times",
+      "warning",
+      "Identity",
+      "data",
+      "Duplicate Package No."
+    ],
+    "V-12": [
+      "Same engineer written different ways \u2014 counted as N separate people",
+      "warning",
+      "Engineer",
+      "data",
+      "Same engineer written differently (whitespace / slash-spacing variants)"
+    ],
+    "V-13": [
+      "Rows after List End Row contain a Package Title but are excluded",
+      "warning",
+      "Structure / Rows",
+      "system",
+      "PPP rows with a Title beyond List End Row"
+    ],
+    "V-14": [
+      "Lead time missing on N packages (X%)",
+      "warning",
+      "Lead time",
+      "data",
+      "Lead time missing on more than 50% of packages"
+    ],
+    "V-15": [
+      "Header Row, List End Row, Project Start Date or Data Type issue",
+      "error / warning",
+      "Config / Code sheet",
+      "system",
+      "Code-sheet config / Data-Type mismatch (Header / List End / Start / Type)"
+    ],
+    "V-16": [
+      "Column C has no Data Type values \u2014 fell back to built-in",
+      "warning",
+      "Config / Code sheet",
+      "system",
+      "Code sheet column C empty (no Data Types)"
+    ],
+    "V-17": [
+      "Item Category not found in the Code sheet list (reference only)",
+      "info",
+      "Category",
+      "data",
+      "Item Category not in the Code sheet list"
+    ],
+    "V-18": [
+      "Lookup block not found in row 1",
+      "warning",
+      "Config / Lookup",
+      "system",
+      "A lookup block absent from Code row 1, or its code column empty"
+    ],
+    "V-19": [
+      "Header Row has no value in the Package Title column",
+      "warning",
+      "Config / Code sheet",
+      "system",
+      "PPP Header Row cell at the title column is blank"
+    ],
+    "V-20": [
+      "Expected N data rows but only M had content",
+      "warning",
+      "Structure / Rows",
+      "system",
+      "Expected data rows exceed actual parsed rows"
+    ],
+    "V-21": [
+      "Rule code has no row in the Code sheet Error table",
+      "warning",
+      "Config / Workbook",
+      "system",
+      "A rule code has no row in the Code!Q:R Error table"
+    ],
+    "V-22": [
+      "Lookup code column is empty \u2014 values cannot be cross-checked",
+      "warning",
+      "Config / Lookup",
+      "system",
+      "A lookup block's CODE column is empty while its description column has values"
+    ],
+    "V-23": [
+      "No Actual dates entered in any stage for any package",
+      "warning",
+      "Progress / Execution",
+      "data",
+      "Execution progress = 0 (no Actual dates in any stage, any package)"
+    ],
+    "V-24": [
+      "Package has no Design Engineer",
+      "warning",
+      "Engineer",
+      "data",
+      "Engineer unassigned / blank"
+    ],
+    "V-25": [
+      "MR Plan entered for few packages while PO Plan present for many",
+      "warning",
+      "Dates / Stages",
+      "data",
+      "Plan-date inconsistency (MR Plan sparse vs PO Plan present)"
+    ],
+    "V-26": [
+      "PO Actual date is set but the PO Number is blank",
+      "warning",
+      "PO / Procurement",
+      "data",
+      "PO Actual date is set but PO Number is blank"
+    ]
+  },
+  "expectedV08": 81,
+  "expectedV26Ids": [
+    "MR-D-0001",
+    "MR-D-0005",
+    "MR-D-0006",
+    "MR-PM-0007",
+    "MR-PR-0019",
+    "MR-PR-0022",
+    "MR-M-0024",
+    "MR-M-0002",
+    "MR-M-0031",
+    "MR-M-0033",
+    "MR-E-0065",
+    "MR-E-0066",
+    "MR-E-0067",
+    "MR-E-0068",
+    "MR-E-0070",
+    "MR-E-0071",
+    "MR-E-0072",
+    "MR-E-0074",
+    "MR-E-0129"
+  ],
+  "benchmarkWorkbookRows": 112
+}

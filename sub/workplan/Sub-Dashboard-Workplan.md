@@ -2,6 +2,11 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 3.46 | 2026-12-11 | CodeBuddy (AI) | Closeout documentation update. Logged six UI spec review findings as I165–I170. See U076 and TEST-064. |
+| 3.45 | 2026-12-10 | CodeBuddy (AI) | Completed I164. SUB now uses the PPP and UI spec default success hold. See `Sub-Success-Hold-Workplan.md` and TEST-062. |
+| 3.44 | 2026-12-10 | CodeBuddy (AI) | Completed I163. Menu-bar Load Workbook now reopens a fresh welcome controller. See `Sub-Welcome-Reload-Fix-Workplan.md` and TEST-061. |
+| 3.43 | 2026-12-09 | Codex | Completed WEL-H04 for I162 under spec 1.127. See TEST-060. |
+| 3.42 | 2026-12-09 | Codex | Resolved I159, I160, and I161. See U071 and TEST-059. |
 | 3.41 | 2026-12-05 | Codex | **Welcome, theme, and font work complete.** Tasks WEL-S01–WEL-S11, THEME-S01–THEME-S05, and FONT-S01–FONT-S04 are done. Welcome and theme contrast checks pass. The full harness retains unrelated failures recorded in TEST-058. Issues I154, I155, I157, and I158 are resolved; I156 remains open. |
 | 3.40 | 2026-12-04 | Codex | **Welcome, theme, and font compliance planned.** The Sub workplan now lists the current welcome requirements and splits theme adoption (`I157`) from typography (`I158`). The issue log records the welcome evidence and separate theme and font issues. No other project files changed. |
 | 3.39 | 2026-12-04 | Codex | **Framework workplan refreshed.** The opening now defines dashboard scope, current state, phase control, and record ownership. The stale shell and welcome summary is corrected. The missing C4 phase report and the Sub theme and font adoption are tracked as open work (`I156`, `I157`). Related log records are updated. No product files changed. |
@@ -167,13 +172,24 @@
 
 > **Project**: TWRP C3B2 — Document Submittal Log Interactive Dashboard
 > **Document ID**: SUB-WP-001
-> **Version**: 3.39 (workplan revision)
-> **Date**: 2026-12-04
-> **Status**: Framework workplan. The dashboard shell and data pipeline are in use. The welcome and shared theme adoption remain open. C4 implementation is complete; its phase report remains open as `I156`. See the issue, update, and test logs for current records.
+> **Version**: 3.46 (workplan revision)
+> **Date**: 2026-12-11
+> **Status**: Closeout documentation complete. Six UI spec review findings are open as `I165`–`I170`. The dashboard shell and data pipeline are in use. See the issue, update, and test logs for current records.
 > **Objective**: Keep one approved plan for the Sub dashboard scope, architecture, phases, and acceptance gates.
 > **Scope**: This plan covers the Sub dashboard from workbook intake through the standalone HTML, release checks, and future phases. It defines the project baseline, phase order, acceptance gates, and links to detailed records.
 > **Reference**: Follow `AGENTS.md` and `Dashboard-UI-Design-Spec.md`. Use the shared design plans for shared modules.
 > **Writing standard**: this document follows ASD-STE100 Issue 9 for its prose.
+
+## 0A. Closeout review tasks
+
+| Task | Issue | Scope | Status |
+|---|---|---|---|
+| UI-COMP-01 | I165 | Align `.kpi-grid` with 1559 px and 880 px breakpoints and add the harness `kpiGrid` check. | PLANNED |
+| UI-COMP-02 | I166 | Add the `contrast` option to the reachable Settings theme select. | PLANNED |
+| UI-COMP-03 | I167 | Restore the active page label to 16 px / 600 / 1.2. | PLANNED |
+| UI-COMP-04 | I168 | Set the main `.panel-grid` gap to 14 px through `--panel-gap`. | PLANNED |
+| UI-COMP-05 | I169 | Use the §6 display role token for the KPI value and define `--slate`. | PLANNED |
+| UI-COMP-06 | I170 | Correct the stale shell and welcome statements in §4.0 and §4.3. | PLANNED |
 
 ---
 
@@ -224,8 +240,8 @@ status count. The latest update and test records are `U069` and `TEST-057`.
 |---|---|---|---|---|
 | I120 | Study separate bar scaling for late C1 periods | Investigation | DEFERRED_STUDY | C1 follow-up |
 | I136 | Implement the approved plot-to-table gap rule | UI | APPROVED | C3 follow-up |
-| I154 | Fix workbook classification in the test hook | Code | OPEN | Welcome W5 |
-| I155 | Adopt the shared welcome page | UI | OPEN | Welcome W5 |
+| I154 | Fix workbook classification in the test hook | Code | RESOLVED | Welcome W5 |
+| I155 | Adopt the shared welcome page | UI | RESOLVED | Welcome W5 |
 | I156 | File the required C4 phase report | Docs | OPEN | C4 close-out |
 | I157 | Adopt the six shared themes and theme tokens | UI | OPEN | Theme follow-up |
 | I158 | Align Sub text with the shared font and type scale | Typography | OPEN | Typography follow-up |
@@ -1934,7 +1950,7 @@ the files; step 2 is the `Load dashboard` click (owner decision D4, 2026-11-25).
 **Timeline:** Implementation and verification completed 2026-12-05.
 
 **Dependencies:** Shared theme and typography adoption (`I157`, `I158`) completed with this phase.
-The Sub build inlines shared tokens 1.5.5 before the welcome module.
+At phase completion the Sub build inlined common set 1.5.5. I162 later adopted common set 1.6.0.
 
 | ID | Category | Status | Work | Pass condition |
 |---|---|---|---|---|
@@ -1994,3 +2010,9 @@ inline styles, SVG, and the shared welcome page. A `fontScale` Settings control 
 | FONT-S02 | [Code] | ✅ DONE | Use the shared `--font-ui` stack in CSS, inline styles, and SVG text. Remove the duplicate local font-stack declaration. | Every font declaration resolves the shared token. |
 | FONT-S03 | [Code] | ✅ DONE | Align Sub text with the thirteen §6 roles and their background-pairing rules. Keep tick labels at fixed size. | Each role follows the spec. Text-color and background pairs pass contrast checks in all six themes. |
 | FONT-S04 | [Testing] | ✅ DONE | Add role and contrast checks, run project checks, rebuild the standalone HTML, and file a phase report. | Typography, contrast, standalone, and regression checks pass or link to open issues. |
+
+## Welcome follow-up completion
+
+WEL-H01 clarified workbook Help. WEL-H02 removed the optional brand. WEL-H03 set the display size to 22 px. See TEST-059.
+
+WEL-H04 enables automatic loading for the validated two-workbook set. Tier 7 verified file selection, invalid-pick recovery, automatic opening and focus transfer.

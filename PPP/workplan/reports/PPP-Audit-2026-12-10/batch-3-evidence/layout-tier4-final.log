@@ -1,0 +1,196 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 4: layout geometry (I-90 / I-89) ──────────────────
+  SKIP I-89 sample geometry (no samplePath configured)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (schedule) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live schedule table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live schedule table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live schedule table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live schedule table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live schedule table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live schedule table#1 [ds-table]: row heights uniform (12/51 rows, 0 collapsed)
+  PASS I-90 live schedule table#1 [ds-table]: every row = 40px
+  PASS I-90 live schedule table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live schedule table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live schedule: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (overdue) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live overdue table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live overdue table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live overdue table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live overdue table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live overdue table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live overdue table#1 [ds-table]: row heights uniform (12/776 rows, 679 collapsed)
+  PASS I-90 live overdue table#1 [ds-table]: every row = 40px
+  PASS I-90 live overdue table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live overdue table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live overdue: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (quality) — 4 visible table(s) of 107 in DOM
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live quality table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live quality table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live quality table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live quality table#1 [ds-table]: row heights uniform (4/4 rows, 0 collapsed)
+  PASS I-90 live quality table#1 [ds-table]: every row = 40px
+  PASS I-90 live quality table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live quality table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live quality table#2 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live quality table#2 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality table#3 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live quality table#3 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live quality table#3 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live quality table#3 [ds-table]: row heights uniform (12/101 rows, 0 collapsed)
+  PASS I-90 live quality table#3 [ds-table]: every row = 40px
+  PASS I-90 live quality table#3 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live quality table#3 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live quality: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4d: control text contrast (§5.1 / §A1) ─────────────
+  PASS every visible control is rendered, labelled, and has readable text (contrast ≥ 3:1)
+
+── Tier 4e: warning button title stable (§7.1 / I-107) ────────
+  PASS warning button title is stable ("Warnings", not "Show/Hide warnings")
+
+── Tier 4f: search popover one-row + long field (§3.1) ───────
+  SKIP search popover layout (no #searchPanel)
+
+── Tier 4g: matrix header column rules (§7.2.2) ────────────
+  SKIP matrix header column rules (no #matrixHead)
+  INFO: I-90 live (reference) — 2 visible table(s) of 107 in DOM
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: <colgroup> cols = rendered columns
+  PASS I-90 live reference table#0 [ds-table ds-head vheadtab]: header height = 40px
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: row heights (no rendered <tbody> rows)
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: cell truncation (no body cell — header fragment)
+  SKIP I-90 live reference table#0 [ds-table ds-head vheadtab]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live reference table#1 [ds-table]: table-layout:fixed (I-90 RC-1)
+  PASS I-90 live reference table#1 [ds-table]: <colgroup> cols = rendered columns
+  SKIP I-90 live reference table#1 [ds-table]: header height (body half of a split pair)
+  PASS I-90 live reference table#1 [ds-table]: row heights uniform (12/12 rows, 0 collapsed)
+  PASS I-90 live reference table#1 [ds-table]: every row = 40px
+  PASS I-90 live reference table#1 [ds-table]: cell truncation (ellipsis/hidden)
+  SKIP I-90 live reference table#1 [ds-table]: windowing (below the 500-row threshold — whole body rendered)
+  PASS I-90 live reference: ONE row metric across all tables (I-90 core)
+
+── Tier 4b: L3 capabilities (I-95 / I-96) ──────────────────
+  PASS I-95: every configured grid table pins two columns with position:sticky (D38)
+  PASS I-95: pinned cells carry an OPAQUE background (no bleed-through)
+  PASS I-95: pinned column 1 at left:0, column 2 offset by the first column width
+  PASS I-95: resize grips present on every table header (D36)
+  SKIP I-95: chooser for subdoc (button not found)
+  SKIP I-95: chooser for issue (button not found)
+  SKIP I-95: column resize (no grip found)
+  SKIP I-96: windowing (no windowed table on this view)
+
+── Tier 4c: table chrome (compulsory) ───────────────────────
+  INFO: 1 panel title(s) via ".panel-head h2, h2", 1 table(s) with a header
+  PASS table title colour: all 1 titles resolve to ONE colour
+  PASS table title colour: the shared colour is opaque (not transparent)
+  PASS table title metrics: all 1 titles share one font size and weight
+  FAIL I-161: every body table uses the shared --ds-zebra colour token=rgb(249, 251, 253) tables=0 values=
+  PASS sticky headers #0: declared header fragment is not sticky (pinned cells excepted), has no scroller, pairs with a body
+  SKIP sticky headers: scroll proof (no scrollable table scroller)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header sits flush against its body (no gap)
+  PASS split-header #0 [ds-table ds-head vheadtab]: one rounded container — card has radius, inner scroller none
+  PASS split-header #0 [ds-table ds-head vheadtab]: one visible outer border on the table wrapper
+  PASS split-header #0 [ds-table ds-head vheadtab]: outer corners are rounded, not right-angled
+  PASS split-header #0 [ds-table ds-head vheadtab]: column rule paints in place (cell is a containing block, ::after is a 1px absolute rule)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header alignment matches its data column (paired by position)
+  PASS split-header #0 [ds-table ds-head vheadtab]: header columns align with body columns
+  PASS split-header #0 [ds-table ds-head vheadtab]: header width equals its body's width plus the scrollbar gutter
+  PASS split-header #0 [ds-table ds-head vheadtab]: columns fit the display area (no horizontal overflow)
+  SKIP split-header #2: header follows horizontal scroll — body does not scroll sideways
+  SKIP table layout rules (alignment / sort glyph / sizing) — not enabled for this dashboard
+  SKIP §5 KPI grid breakpoints (not configured)
+
+════════════════════════════════════════════════════════════
+RESULT: 81 passed, 1 failed, 0 advisory warnings, 54 skipped
+════════════════════════════════════════════════════════════

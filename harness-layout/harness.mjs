@@ -1,3 +1,5 @@
+// Revision 1.78 | 2026-12-11 | Codex | PPP I-161 checks the dated workbook download name in Tier 3.
+// Revision 1.77 | 2026-12-10 | Codex | I010 checks automatic loading through two real workbook drops.
 // Revision 1.76 | 2026-12-08 | CodeBuddy (AI) | Harness I001 — the bundled spec is a layout-only extract. The root spec stays the authority and byte-identical sync is retired.
 // Revision 1.75 | 2026-12-08 | CodeBuddy (AI) | Harness I009 / D-03 — Tier 8 loads the workbook when run alone and skips with an explicit reason when no workbook is available.
 // Revision 1.74 | 2026-12-08 | CodeBuddy (AI) | MDL I-179 — Tier 4h adds a config-gated KPI grid breakpoint and 210 px card width check under spec rev 1.125.
@@ -138,7 +140,7 @@
 
 import { chromium } from 'playwright';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -798,8 +800,8 @@ async function runTier3(page, cfg, workbookPath) {
   }
   if (cfg.fullExport) {
     // PPP I-119 — menu bar contract. Spec §4 assertion 31: the top-menu Export workbook carries
-    // one worksheet per table across all data pages; spec I145: the file name prefixes the
-    // Project Title. The menu-bar Load action must be wired (it reopens the welcome), and the
+    // one worksheet per table across all data pages; assertion 32 requires a dated project slug.
+    // The menu-bar Load action must be wired (it reopens the welcome), and the
     // sidebar toggle must collapse the bar even when a resizer-set inline width exists.
     ok('export menu carries the full workbook item', await page.locator('#exportMenu [data-export=xlsx]').count() > 0);
     ok('load workbook action is wired', await page.evaluate(() => typeof document.getElementById('loadBtn').onclick === 'function'));
@@ -811,6 +813,11 @@ async function runTier3(page, cfg, workbookPath) {
     await page.waitForTimeout(350);
     ok('sidebar toggle collapses and restores a parked width', w0 > 100 && w1 < 10, `w0=${w0} w1=${w1}`);
     try {
+      const localDate = () => page.evaluate(() => {
+        const now = new Date();
+        return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(value => String(value).padStart(2, '0')).join('-');
+      });
+      const before = await localDate();
       const [dl] = await Promise.all([
         page.waitForEvent('download', { timeout: 30000 }),
         (async () => { await page.click('#exportBtn'); await page.click('#exportMenu [data-export=xlsx]'); })(),
@@ -818,9 +825,12 @@ async function runTier3(page, cfg, workbookPath) {
       const fname = dl.suggestedFilename();
       const buf = readFileSync(await dl.path());
       const zipOk = buf.length > 1000 && buf[0] === 0x50 && buf[1] === 0x4b;
-      const projTitle = await page.locator('#projTitle').textContent().catch(() => '');
-      ok('full workbook export downloads a valid XLSX', zipOk && fname.includes(projTitle.trim()) && fname.endsWith('.xlsx'),
-        `file=${fname} bytes=${buf.length} zip=${zipOk}`);
+      const project = model.project;
+      const slugify = value => String(value ?? '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const slug = slugify(project.metadataTitle ?? project.title) || slugify(project.code) || 'project';
+      const acceptable = [before, await localDate()].map(date => `${slug}_All-Tables_${date}.xlsx`);
+      ok('full workbook export downloads a valid XLSX', zipOk && acceptable.includes(fname),
+        `file=${fname} expected=${acceptable[0]} bytes=${buf.length} zip=${zipOk}`);
     } catch (e) {
       ok('full workbook export downloads a valid XLSX', false, e.message.split('\n')[0]);
     }
@@ -4369,7 +4379,7 @@ async function lintWelcome(page, cfg, workbookPath) {
     const r = await page.evaluate(() => ({ sum: document.querySelector('.cw-sum')?.dataset.ignored || null,
       states: [...document.querySelectorAll('.cw-slot')].map(x => (x.className.match(/is-(\w+)/) || [])[1]),
       h: document.querySelector('.cw-card')?.getBoundingClientRect().height || 0 }));
-    ok('48 unrequired file changes no slot', w.mode === 'auto' ? r.states.every(s => s === 'rejected' || s === 'needed') : r.states.every(s => s === 'needed'), r.states.join(','));
+    ok('48 unrequired file changes no slot', w.files === 1 ? r.states.every(s => s === 'rejected' || s === 'needed') : r.states.every(s => s === 'needed'), r.states.join(','));
     ok('52 card height unchanged after a failed pick', Math.abs(r.h - m.cardH) <= 1, `${m.cardH} → ${r.h}`);
     await page.goto(dashboardUrl(cfg));
   } else skipped('48 extra-file pick (no welcome.extraFile)');
@@ -4390,7 +4400,20 @@ async function lintWelcome(page, cfg, workbookPath) {
         }
       }).observe(document.body, { subtree: true, childList: true, attributes: true });
     });
-    try { await injectWorkbook(page, workbookPath, cfg); } catch (e) { console.log('  INFO: Tier 7 load —', e.message.split('\n')[0]); }
+    if (w.mode === 'auto' && w.files === 2 && cfg.companionWorkbook) {
+      await page.setInputFiles('.cw-input', workbookPath);
+      await page.locator('.cw-slot.is-accepted').first().waitFor();
+      ok('47 first workbook stays selected while the other is needed',
+        await page.locator('.cw-slot.is-accepted').count() === 1 && await page.locator('.cw-slot.is-needed').count() === 1);
+      await page.setInputFiles('.cw-input', { name: 'invalid.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('invalid') });
+      await page.locator('.cw-sum').waitFor();
+      ok('48 rejected pick keeps the accepted workbook and prevents loading',
+        await page.locator('.cw-slot.is-accepted').count() === 1 && !(await page.locator('body.loaded').count()));
+      await page.setInputFiles('.cw-input', cfg.companionWorkbook);
+      await page.locator('body.loaded').waitFor();
+    } else {
+      try { await injectWorkbook(page, workbookPath, cfg); } catch (e) { console.log('  INFO: Tier 7 load —', e.message.split('\n')[0]); }
+    }
     await page.waitForTimeout(250);
     const seen = await page.evaluate(() => {
       const o = document.querySelector('.cw-open');
@@ -4400,17 +4423,45 @@ async function lintWelcome(page, cfg, workbookPath) {
     });
     ok('49 load phases render on the welcome (aria-busy)', seen.busy);
     ok('49 buttons disabled while loading', seen.allDisabled);
-    ok('49 success hold shows the ready status', seen.ready);
-    ok('49 Open now is enabled and focused during the hold', seen.openOk);
-    const o = seen.openStyle;
-    ok('49 Open now uses the shared button geometry', !!o && o.minHeight === '32px'
-      && o.paddingTop === '7px' && o.paddingRight === '14px' && o.radius === '6px'
-      && o.fontSize === '12px' && Math.abs(parseFloat(o.lineHeight) / parseFloat(o.fontSize) - 1.2) < 0.05
-      && o.family.includes('Segoe UI') && o.weight === '600'
-      && ['inline-flex', 'flex'].includes(o.display), JSON.stringify(o));
+    if (w.successHoldMs === 0) {
+      const opened = await page.evaluate(() => document.activeElement === document.querySelector('.panel-head h2'));
+      ok('49 dashboard opens with focus on its heading and no success countdown', opened && !seen.openOk && !seen.openStyle);
+    } else {
+      ok('49 success hold shows the ready status', seen.ready);
+      ok('49 Open now is enabled and focused during the hold', seen.openOk);
+      const o = seen.openStyle;
+      ok('49 Open now uses the shared button geometry', !!o && o.minHeight === '32px'
+        && o.paddingTop === '7px' && o.paddingRight === '14px' && o.radius === '6px'
+        && o.fontSize === '12px' && Math.abs(parseFloat(o.lineHeight) / parseFloat(o.fontSize) - 1.2) < 0.05
+        && o.family.includes('Segoe UI') && o.weight === '600'
+        && ['inline-flex', 'flex'].includes(o.display), JSON.stringify(o));
+    }
     const hs = seen.heights.filter(v => v > 0);
     ok('52 card height constant through load and hold', hs.length > 0 && hs.every(v => Math.abs(v - m.cardH) <= 1), `min ${Math.min(...hs)} / max ${Math.max(...hs)} / empty ${m.cardH}`);
   } else skipped('49 load phases (loadCheck off or no workbook)');
+  // 2026-12-10 | Codex | Phase 3 P3.2: verify real workbook payloads on the body drop route.
+  if (w.loadCheck && w.mode === 'auto' && w.files === 2 && workbookPath && cfg.companionWorkbook) {
+    await page.goto(dashboardUrl(cfg));
+    for (const [index, file] of [workbookPath, cfg.companionWorkbook].entries()) {
+      const payload = { name: basename(file), data: readFileSync(file).toString('base64') };
+      await page.evaluate(({ name, data }) => {
+        const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([bytes], name));
+        document.body.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+      }, payload);
+      if (index === 0) {
+        await page.locator('.cw-slot.is-accepted').first().waitFor();
+        ok('47 first body drop accepts one workbook and keeps the welcome open',
+          await page.locator('.cw-slot.is-accepted').count() === 1
+          && await page.locator('.cw-slot.is-needed').count() === 1
+          && !(await page.locator('body.loaded').count()));
+      }
+    }
+    await page.locator('body.loaded').waitFor();
+    ok('47 second body drop opens the dashboard and focuses its heading',
+      await page.evaluate(() => document.activeElement === document.querySelector('.panel-head h2')));
+  }
   // 50 — static rules on the delivered HTML
   const html = readFileSync(cfg.htmlPath, 'utf8');
   const block = (html.match(/\/\* ===== (?:common|shared)\/welcome\/welcome\.css[\s\S]*?(?=\/\* ===== (?:common|shared)\/|\/\* ===== sub\/engine\/dashboard\.css|<\/style>)/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');

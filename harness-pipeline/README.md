@@ -1,5 +1,10 @@
 # harness-pipeline — Tier 1: pipeline + design conformance harness
 
+| Revision | Date | Author | Summary |
+|---|---|---|---|
+| 0.3 | 2026-12-10 | Codex | Document the local Phase 4 readiness pilot and exit codes. |
+| 0.2 | 2026-12-10 | Codex | Document the validated aggregate verdict and I002 regression tests. |
+
 `harness-pipeline` is **Layer 1** of the `Dashboard-UI-Design-Spec.md §8` two-layer
 check model:
 
@@ -150,41 +155,27 @@ npm run test:all      # harness --all
 npm run test:ppp / test:mdl / test:actionlog / test:english / test:sub
 ```
 
-The per-subproject runner prints a block + `TIER 1 TOTAL` and writes `test_output/tier1.json`,
-exiting `1` on any FAIL. The orchestrator (`run.mjs`) spawns `harness.mjs --all`, reads
-`test_output/tier1.json`, prints one combined verdict table, and exits `1` if any sub-project FAILs
-(MANUAL does **not** block the gate — it is reported with a reason, never silently passed).
+### Aggregate report and exit status
 
-### Current status
+From the repository root, run `node harness-pipeline/run.mjs`. The wrapper requests a new report for each invocation. It checks every discovered project, every configured assertion ID, the outcome counts and the child exit status before publishing `harness-pipeline/test_output/tier1.json`. A failed or incomplete invocation exits nonzero. A previous file can remain on disk after an error. Use the invocation's exit and output when citing evidence.
 
-```
-→ ppp:        17 pass, 0 fail, 1 manual   (RUN — real src/pipeline.mjs)
-→ mdl:        17 pass, 0 fail, 3 manual   (RUN — real src/pipeline.mjs)
-→ sub:        19 pass, 0 fail, 2 manual   (RUN — real sub/engine/pipeline.js)
-→ actionlog:  14 pass, 0 fail, 3 manual   (RUN — reference src/pipeline.mjs scaffold)
-→ english:    13 pass, 0 fail, 3 manual   (RUN — reference src/pipeline.mjs scaffold)
-   TIER 1 TOTAL: 80 pass, 0 fail, 12 manual
-```
+A verified report with assertion failures exits 1. Manual checks remain visible and produce a MANUAL verdict when the automated checks pass. The direct project runner also supports `--subproject` and writes a report for its selected scope.
 
-All five sub-projects RUN. The only MANUAL items (12 total) are **design-behavior assertions**
-(deriveView / scurveAxisMode / errBanner id) that need `render.mjs` and are owned by
-`harness-layout` (Tier 2) — by design, the pipeline harness never re-tests layout.
+Run `node --test harness-pipeline/test/run.test.mjs` for the I002 verdict regression tests. For measured project coverage, including the fixture-only checks for ActionTracker and English Learning, see the [Phase 1 baseline](../docs/repository/reports/codex-cli/Codex-CLI-Phase-1-2026-12-10.md).
 
-> **Reference scaffolds:** `action-log/src/pipeline.mjs` and `english-learning/src/pipeline.mjs`
-> are REFERENCE implementations of the Tier-1 contract so the harness can RUN today for these
-> SPA / PWA sub-projects. They carry a `⚠️ REPLACE THIS` header — swap them for the real
-> ActionTracker / PWA pipeline logic (the single-file SPA / offline PWA should import the same
-> exports). The harness needs no change when you do.
+### Release-readiness pilot
+
+From the repository root run `node harness-pipeline/release-readiness.mjs`. It prints a Markdown report with Git state, fresh pipeline and layout results, the runner regression, prose lint, active document checks, and issue records. It cites browser evidence from the Phase 3 report. Exit 1 means selected evidence failed or could not be verified. Exit 2 means the selected commands ran without a failure and an owner still needs to review the issue disposition, browser evidence, and release scope.
 
 ---
 
 ## Integration with the AI test engineer
 
-`harness-pipeline` is **Tier 1 — run first**. The `AGENTS.md` regression entry wires it
-as the initial gate before any edit:
+`harness-pipeline` provides the first layer of dashboard verification. Select the
+remaining checks for the owning project and deliverable:
 
 ```bash
-node ../harness-pipeline/harness.mjs --all   # Tier 1 (pipeline + design) across all sub-projects
+node ../harness-pipeline/run.mjs             # Tier 1 (pipeline + design) across configured projects
 node test/run-regression.mjs                 # Tier 3 (data V-01..V-26) for PPP
 node ../harness-layout/harness.mjs --all     # Tier 2 (layout) — owned upstream
 ```

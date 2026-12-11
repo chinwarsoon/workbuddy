@@ -6,10 +6,12 @@
  * 3. Open the file from file:// in Chromium when playwright is available, load the workbook and
  *    compare the rendered KPI values with the same ground truth.
  * Run: node test/test_build.mjs
+ * Revision 1.5 - 2026-12-11 - Codex: Verify Batch 3 KPI and Schedule reflow and exports.
  * Revision 1.0 - 2026-10-30 - opencode (AI): first build layer (P4).
  * Revision 1.1 - 2026-11-01 - opencode (AI): P6.3. Asserts the 72 px two-line KPI card and the canonical .btn-secondary CSV actions.
  * Revision 1.2 - 2026-12-04 - CodeBuddy (AI): I-143 — five-page routing, a Reference-page check,
  *   and two separate validation panels replace the old four-page and stacked-card assertions.
+ * Revision 1.4 - 2026-12-11 - Codex: I-157 to I-159. Check menu CSV parity, XLSX scope and empty selection.
  * Revision 1.3 - 2026-12-04 - CodeBuddy (AI): P10-04…P10-09 — static reference checks inspect
  *   markup only; the VM stub runs CommonWelcome; the browser loads .cw-input; six themes and the
  *   ppp-theme key are asserted; the submit colour follows the active accent token.
@@ -122,6 +124,7 @@ if (!chromium) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
+    await page.context().setOffline(true);
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     await page.goto(pathToFileURL(HTML).href);
@@ -397,6 +400,166 @@ if (!chromium) {
       Number(byField.all) > 0 && Number(byField.disc) > 0 && Number(byField.status) === 0 && Number(byField.disc) <= Number(byField.all),
       JSON.stringify(byField));
     await page.click('.sb-item[data-page="overview"]');
+
+    /* Test both entry points and reopen the actual workbook produced by the browser. */
+    const downloaded = async selector => {
+      const [file] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click(selector)]);
+      return fs.readFileSync(await file.path());
+    };
+    const menuDownload = async kind => {
+      await page.click('#exportBtn');
+      return downloaded(`#exportMenu [data-export="${kind}"]`);
+    };
+    await page.click('.sb-item[data-page="schedule"]');
+    const lookCsv = await downloaded('#lookExport');
+    ok('I-157: menu Look-ahead matches the panel CSV', (await menuDownload('look')).equals(lookCsv));
+    await page.click('.sb-item[data-page="quality"]');
+    await page.selectOption('#vCodeFilter', 'V-26');
+    const issuesCsv = await downloaded('#vExport');
+    ok('I-157: menu Validation matches the rule-filtered panel CSV', (await menuDownload('val')).equals(issuesCsv));
+    await page.click('#vCols');
+    const xlsx = await menuDownload('xlsx');
+    const sheets = await parseXlsx(xlsx.buffer.slice(xlsx.byteOffset, xlsx.byteOffset + xlsx.byteLength));
+    const issueRows = sheets['Validation Issues'] || [];
+    const overdueRows = sheets['Overdue by Stage'] || [];
+    ok('I-158: XLSX has five top-level table sheets', Object.keys(sheets).length === 5, Object.keys(sheets).join(', '));
+    ok('I-158: XLSX retains all issue columns and the current rule filter',
+      issueRows.length > 1 && issueRows[0].slice(0, 6).join(',') === 'Severity,Rule,Package,Field,Value,Message'
+      && issueRows.slice(1).every(row => row[1] === 'V-26'));
+    ok('I-158: XLSX contains complete overdue data without detail rows',
+      overdueRows.length === gt.panels.overdue.rows.length + 1 && overdueRows.slice(1).every(row => row[1]));
+    await page.click('.sb-item[data-page="overview"]');
+    const evidence = process.env.PPP_BATCH_3_EVIDENCE;
+    if (evidence) fs.mkdirSync(evidence, { recursive: true });
+    const initialViewport = page.viewportSize();
+    const sidebar = page.locator('#navSidebar');
+    const kpiLayouts = [];
+    for (const width of [430, 880, 881, 1024, 1559, 1560]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const open of [false, true]) {
+        if (await sidebar.evaluate(node => !node.classList.contains('collapsed')) !== open) {
+          await page.click('#sbToggle');
+        }
+        const layout = await page.locator('#kpis').evaluate(async grid => {
+          await Promise.all(document.getElementById('navSidebar').getAnimations().map(animation => animation.finished));
+          const widths = Array.from(grid.children, card => card.getBoundingClientRect().width);
+          const content = document.querySelector('.content-body');
+          return {
+            columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+            min: Math.min(...widths),
+            gridOverflow: grid.scrollWidth - grid.clientWidth,
+            pageOverflow: document.documentElement.scrollWidth - innerWidth,
+            contentOverflow: content.scrollWidth - content.clientWidth,
+          };
+        });
+        kpiLayouts.push({ width, open, ...layout });
+      }
+    }
+    ok('H-05: KPI thresholds and card width with both sidebar states',
+      kpiLayouts.every(item => item.columns === (item.width >= 1560 ? 6 : item.width >= 881 ? 3 : 2)
+        && item.min >= 210 && item.pageOverflow <= 0 && item.contentOverflow <= 1), JSON.stringify(kpiLayouts));
+    await page.click('.sb-item[data-page="schedule"]');
+    await page.evaluate(() => {
+      const original = XMLSerializer.prototype.serializeToString;
+      XMLSerializer.prototype.serializeToString = function (node) {
+        if (node.id === 'svg-po') {
+          window.pppScheduleExport = {
+            fonts: [...node.querySelectorAll('text')].every(label => label.style.fontFamily && /^\d+(\.\d+)?px$/.test(label.style.fontSize)),
+            legends: node.querySelectorAll('.po-legend-label').length,
+            transient: node.querySelectorAll('.sc-hover-band,.chart-snap,.po-band').length,
+          };
+        }
+        return original.call(this, node);
+      };
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+        async write([item]) {
+          window.pppCopiedPng = [...new Uint8Array(await (await item.getType('image/png')).arrayBuffer())];
+        },
+      } });
+    });
+    const scheduleLayouts = [];
+    const sampleThemes = { 430: 'light', 1024: 'dark', 1560: 'contrast' };
+    for (const width of [430, 1024, 1279, 1280, 1560]) {
+      await page.setViewportSize({ width, height: 900 });
+      const theme = sampleThemes[width];
+      if (theme) {
+        await page.click('#settingsBtn');
+        await page.click('[data-theme-opt="' + theme + '"]');
+        await page.getByRole('button', { name: 'Close settings' }).click();
+      }
+      for (const preset of ['All', '6M']) {
+        await page.click('#poWin [data-c1preset="' + preset + '"]');
+        const layout = await page.locator('#svg-po').evaluate(svg => {
+          const bounds = node => node.getBoundingClientRect();
+          const board = bounds(document.querySelector('#scPanel .c-card'));
+          const tools = bounds(document.querySelector('#scPanel .chart-actions'));
+          const timebar = document.querySelector('#poWin');
+          const ticks = [...svg.querySelectorAll('.chart-tick[data-tip]')].map(bounds);
+          const legend = [...svg.querySelectorAll('.po-legend-label')].map(bounds);
+          const chart = bounds(svg);
+          const within = (items, area) => items.every(item => item.left >= area.left - 1 && item.right <= area.right + 1
+            && item.top >= area.top - 1 && item.bottom <= area.bottom + 1);
+          return {
+            months: svg.querySelectorAll('.po-band').length,
+            ticks: ticks.length,
+            overlap: ticks.slice(1).filter((tick, i) => tick.left < ticks[i].right).length,
+            legendRows: new Set(legend.map(rect => rect.top)).size,
+            legendFits: legend.length === 6 && within(legend, chart),
+            toolsFit: within([...document.querySelectorAll('#scPanel .chart-actions button')].map(bounds), board),
+            controlsFit: within([...timebar.querySelectorAll('button,input,.c1-period-text')].map(bounds), board),
+            below: bounds(timebar).top >= tools.bottom + 9,
+            wrap: getComputedStyle(timebar).flexWrap,
+          };
+        });
+        scheduleLayouts.push({ width, preset, ...layout });
+        if (theme) {
+          const picture = await downloaded('#scPanel [data-act="dl"]');
+          await page.evaluate(() => { window.pppCopiedPng = null; });
+          await page.click('#scPanel [data-act="copy"]');
+          await page.waitForFunction(() => window.pppCopiedPng);
+          const { fonts, legends, transient, copy } = await page.evaluate(() =>
+            ({ ...window.pppScheduleExport, copy: window.pppCopiedPng }));
+          ok('H-06: PNG and Copy ' + width + ' px ' + preset,
+            picture.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' && Buffer.from(copy).equals(picture)
+              && fonts && legends === 6 && transient === 0);
+          if (evidence) {
+            fs.writeFileSync(path.join(evidence, 'schedule-' + width + '-' + preset + '.png'), picture);
+            await page.locator('#scPanel .c-card').screenshot({
+              path: path.join(evidence, 'screen-' + width + '-' + preset + '.png'),
+              style: '#toast{visibility:hidden}',
+            });
+          }
+          await page.emulateMedia({ media: 'print' });
+          ok('H-06: print keeps period text with no controls ' + width + ' px ' + preset,
+            await page.locator('#poWinMsg').isVisible() && !await page.locator('#poWin .seg').isVisible()
+              && !await page.locator('#poWin .c1-ts-body').isVisible() && !await page.locator('#poBarsBtn').isVisible());
+          if (evidence) await page.pdf({ path: path.join(evidence, 'print-' + width + '-' + preset + '.pdf'), format: 'A4', landscape: true });
+          await page.emulateMedia({ media: 'screen' });
+        }
+      }
+    }
+    ok('H-06: PO Schedule chart and controls fit across the viewport samples',
+      scheduleLayouts.every(item => item.ticks > 0 && item.overlap === 0 && item.legendFits && item.toolsFit
+        && item.controlsFit && item.below && item.wrap === (item.width < 1280 ? 'wrap' : 'nowrap')
+        && item.months === (item.preset === 'All' ? gt.panels.po.months.length : 6)), JSON.stringify(scheduleLayouts));
+    if (evidence) fs.writeFileSync(path.join(evidence, 'layout-results.json'), JSON.stringify({ kpiLayouts, scheduleLayouts }, null, 2) + '\n');
+    await page.setViewportSize(initialViewport);
+    await page.click('.sb-item[data-page="overview"]');
+    await page.click('#tfBtn');
+    await page.locator('#tfAll').uncheck();
+    ok('I-159: no checked categories gives zero packages and an active summary',
+      await page.locator('#kpis .kpi .v').first().innerText() === '0'
+      && (await page.locator('#filterArea').innerText()).includes('0 of'));
+    await page.keyboard.press('Escape');
+    ok('I-159: Escape closes the category panel and returns focus',
+      await page.locator('#tfBtn').getAttribute('aria-expanded') === 'false'
+      && await page.locator('#tfBtn').evaluate(node => node === document.activeElement));
+    const emptyXlsx = await menuDownload('xlsx');
+    const emptySheets = await parseXlsx(emptyXlsx.buffer.slice(emptyXlsx.byteOffset, emptyXlsx.byteOffset + emptyXlsx.byteLength));
+    ok('I-158/I-159: empty selection omits package tables but keeps reference sheets',
+      Object.keys(emptySheets).some(name => name.startsWith('Lead Time Benchmark'))
+      && !['PO Look-Ahead','Overdue by Stage','Validation Issues'].some(name => name in emptySheets));
+    ok('I-157: no browser errors during exports and filtering', errors.length === 0, errors.join(' | '));
   } finally { await browser.close(); }
 }
 

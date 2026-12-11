@@ -1,0 +1,12 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = C:\Users\qinghua.song\DSAI\workbuddy\Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  SKIP Tier 6 hover window (§4.6) — no hover config for this dashboard
+
+════════════════════════════════════════════════════════════
+RESULT: 0 passed, 0 failed, 0 advisory warnings, 1 skipped
+════════════════════════════════════════════════════════════

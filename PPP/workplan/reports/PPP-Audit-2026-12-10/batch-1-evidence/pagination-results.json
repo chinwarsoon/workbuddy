@@ -1,0 +1,16 @@
+{
+  "total": 469,
+  "pages": 3,
+  "currentPage": 2,
+  "rendered": 200,
+  "exported": 469,
+  "exportedHeaders": [
+    "Severity",
+    "Rule",
+    "Package",
+    "Field",
+    "Value",
+    "Message"
+  ],
+  "collapsedHasIssueSheet": false
+}

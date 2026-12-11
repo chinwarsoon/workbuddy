@@ -1,0 +1,219 @@
+========================================================================
+LOAD
+========================================================================
+METRICS registry : removed (replaced by interactive charts per dashboard §16.7-F)
+HTML exports ok : STATE=true parseXlsx=function
+
+========================================================================
+DATA PIPELINE (real .xlsx)
+========================================================================
+sheets          : Dashboard[rows=1], Code[rows=41], PPP[rows=130], Benchmark[rows=113]
+project title   : TWRP C3B2
+client / code   : PUB / C3B2
+as-of date      : undefined
+packages        : 129
+codeInfo        : hasTypes=true types=32 fields=32
+lookupMeta:
+  discipline      col=F    n=19   title="Discipline Description"
+  criticality     col=I    n=5    title="Criticality"
+  status          col=L    n=11   title="Package Status"
+  category        col=O    n=19   title="Item Category"
+
+========================================================================
+CODE SHEET CONTRACT + COLUMN MAPPING
+========================================================================
+--- Code sheet row 1: non-empty headers (lookup-block titles) ---
+   col A   : "Project Metadata Title"
+   col B   : "Project Metadata Values"
+   col C   : "Project Metadata Data Type"
+   col E   : "Discipline Code"
+   col F   : "Discipline Description"
+   col H   : "Criticality Code"
+   col I   : "Criticality"
+   col K   : "Status Code"
+   col L   : "Package Status"
+   col N   : "Category Code"
+   col O   : "Item Category"
+   col Q   : "Error Code"
+   col R   : "Error Description"
+   col S   : "Severity"
+   col T   : "Group"
+   col U   : "Kind"
+   col V   : "Trigger Check"
+--- stage field -> Code!B column mapping ---
+   mrPlan=R   mrForecast=S   mrActual=T
+   poPlan=U   poForecast=V   poActual=W
+   vdPlan=X   vdForecast=Y   vdActual=Z
+   fatPlan=AA   fatForecast=AB   fatActual=AC
+   rosPlan=AD   rosForecast=AE   rosActual=AF
+--- lookup code-column mapping (I-51) ---
+   discipline   descCol=F    codeCol=E    codeValues=19  e.g. ["A","B","C"]
+   criticality  descCol=I    codeCol=H    codeValues=5   e.g. ["0","1","2"]
+   status       descCol=L    codeCol=K    codeValues=11  e.g. ["NS","DEL","MR"]
+   category     descCol=O    codeCol=N    codeValues=19  e.g. ["BSW","CAB","CTL"]
+--- Error table (I-11) — Code!Q:R, code -> rule wording ---
+   entries = 26   codeCol=Q  descCol=R
+   first 3 : [["V-01","Rows inside the data range with a blank Package Title are skipped"],["V-02","Value is a number but not a real Excel date"],["V-03","Text value cannot be read as a date"]]
+   V-19    : "Header Row has no value in the Package Title column"
+   V-20    : "Expected N data rows but only M had content"
+--- distinct (VD Plan | FAT Plan) pairs, top 8 ---
+    28 x   undefined  |  undefined
+     6 x   2026-11-06  |  2027-04-05
+     6 x   2027-03-29  |  2027-02-12
+     4 x   2027-02-27  |  2026-12-29
+     4 x   2027-03-23  |  2027-04-14
+     4 x   2027-04-14  |  2027-03-15
+     3 x   2026-09-25  |  2027-02-12
+     3 x   2027-02-18  |  2027-02-12
+
+========================================================================
+VALIDATION ENGINE
+========================================================================
+issues          : 102
+by rule         : V-05=1  V-08=81  V-20=1  V-26=19
+by severity     : warning=102
+
+--- issue detail (grouped by rule) ---
+  V-05  x1  [warning]  field="Criticality"
+      "—"  value="4 / 129"  Criticality empty on 4 package(s) — the inspection view stays empty
+  V-08  x81  [warning]  field="PO → VD Plan"
+      "MR-M-0016"  value="28 Sept 2026 > 29 Aug 2026"  Stage plan dates are out of sequence
+      "MR-M-0017"  value="30 Nov 2026 > 31 Oct 2026"  Stage plan dates are out of sequence
+      "MR-M-0018"  value="31 Mar 2027 > 01 Mar 2027"  Stage plan dates are out of sequence
+      … 78 more
+  V-20  x1  [warning]  field="PPP row count"
+      "—"  value="129 of 299"  Expected 299 data rows (Header Row 1 to List End Row 300) but only 129 rows had content — 170 row(s) were completely blank and ignored
+  V-26  x19  [warning]  field="PO Number"
+      "MR-D-0001"  value="30 Sept 2026"  PO Actual date is set but PO Number is blank
+      "MR-D-0005"  value="01 Jul 2026"  PO Actual date is set but PO Number is blank
+      "MR-D-0006"  value="13 Apr 2026"  PO Actual date is set but PO Number is blank
+      … 16 more
+
+--- Code sheet meta as read by the app ---
+  Project Title  = "TWRP C3B2"
+  Project Code   = "C3B2"
+  Client         = "PUB"
+  AsOf Date      = undefined
+  Header Row     = 1
+  List End Row   = 300
+  headerRowDefault? false   lastRowDefault? false
+  derived headerRow=0  lastRow=299  (0-based)
+  ppp grid rows   = 130   skipped(no title) = 0
+  dateFields      = 15: mrPlan,mrForecast,mrActual,poPlan,poForecast,poActual…
+  hasTypes=true typeCount=32
+  note: Code!List End Row = 300 is a template bound, but only 129 rows are populated
+        -> this is what makes V-20 fire on every load (tracked as I-50)
+
+--- I-81: V-26 PO Number required once PO Actual is set ---
+
+--- I-11 rule wording (from Code!Q:R) ---
+  V-05   "Criticality must be one of the listed values; empty count is reported se"
+  V-08   "Stage plan dates are out of sequence"
+  V-20   "Expected N data rows but only M had content"
+  V-26   "PO Actual date is set but the PO Number is blank"
+
+--- I-11 fallback: V-08 removed from the Error table ---
+  warning V-21 value="V-08"
+  errors in report: 0   issues: 103
+
+--- I-25: V-12 engineer-variant detection ---
+  warning V-12 value="Dilip/Siva  |  Dilip / Siva"  Same engineer written different ways — counted as 2 separate people in the Engineer chart. Align the spelling in Excel.
+
+========================================================================
+RENDER (full buildDashboard with DOM stubs)
+========================================================================
+elements written: 17
+non-empty writes: tfPanel(2905) vref(2689) vrefChips(111) vchips(245) vCodeFilter(171) vPager(226) errBanner(189) vtable(53609) kpis(4155) charts(33196) poChart(120450) lookahead(9386) ovlFilter(401) ovlList(199441) benchTable(1880) statusBar(233) filterArea(76)
+elements with NO content: statusChart, discipline, engineer, criticality, leadtime, stage, delays, dq
+substantial renders (chart-sized): 13
+
+--- Code sheet map as rendered in the Validation Rules help ---
+  Code sheet: 32 field mapping(s) read from A/B · Data Type (C): 32 value(s) · Error table: col R · code col Q · 26 code(s) · sev col S · group col T
+  Discipline Description: col F (19) · code col E (19) · Criticality: col I (5) · code col H (5) · Package Status: col L (11) · code col K (11) · Item Category: col O (19) · code col N (19)
+
+--- Rule reference as rendered by renderRuleRef() ---
+  SevCodeGroupDescriptionCountV-05  CriticalityCriticality must be one of the listed values; empty count is reported separately1V-08  Dates / StagesStage plan dates are out of sequence81V-20  Structure / RowsExpected N data rows but only M had content0V-26  PO / ProcurementPO Actual date is set but the PO Number is blank19
+
+--- I-66: Error-table Kind/Trigger read from the Code sheet (Code!U:V) ---
+
+--- I-26: pie slice cap and export target ---
+
+--- V-22: empty code column while description populated ---
+  warning V-22 field=Code!H value="empty"  Code column "H" for Criticality is empty while the description column has 5 values — packages keyed by code cannot be validated.
+
+========================================================================
+RESULT
+========================================================================
+  PASS  script evaluated + export hook reached
+  PASS  CHART geometry present
+  PASS  parseXlsx returned sheets
+  PASS  buildModel returned {model,vctx}
+  PASS  >=100 packages parsed  (129)
+  PASS  all 4 documented lookup blocks located
+  PASS  Rev 1.28: "PO Number" is registered and maps to PPP column M  (poNo -> M (expected M/12); packages with poNo=129/129)
+  PASS  I-51: category code column is located and its count is tracked separately from the description count  (codeN=19 actual=19 descCount=19)
+  PASS  I-51/I-49: desc and code counts are tracked independently — all four blocks aligned (codeN === n)  (discipline:desc=19/code=19  criticality:desc=5/code=5  status:desc=11/code=11  category:desc=19/code=19)
+  PASS  I-51: category.codeCol points at Category Code (N), not Item Category (O)  (got "N" (N = Category Code, O = Item Category))
+  PASS  I-51: category desc column still resolves to Item Category (O)  (got "O")
+  PASS  I-49: statusCategory dropped from the contract (not required by the business)  (lookupMeta blocks now: discipline, criticality, status, category)
+  PASS  I-49: every surviving lookup block declares both a desc and a code column  (all resolved)
+  PASS  I-11: Code!Q:R is read into model.errorTable as a code -> wording map  (26 entries)
+  PASS  I-11: Error table located by row-1 header text (Error Code=Q, Error Description=R)  (codeCol=Q descCol=R)
+  PASS  I-11: V-19 / V-20 are now documented in the workbook table (I-52 closed)  (V-19=yes V-20=yes)
+  PASS  validate returned a report
+  PASS  every populated row in the grid became a package (none dropped or invented)  (parsed 129; grid 130 rows - 1 header - 0 blank-title = 129)
+  PASS  no silent header/last-row fallback used  (headerRowDefault=false lastRowDefault=false)
+  PASS  headerRow derived as 1-based row 1 -> 0  (headerRow=0)
+  PASS  every fired rule code matches the V-nn contract
+  PASS  every issue carries severity + message
+  PASS  no undefined values leaked into messages
+  PASS  I-49: V-18 no longer fires (no phantom Status Category block demanded)
+  PASS  report carries zero error-severity issues (validation never blocks the dashboard)  (errors=0)
+  PASS  I-50: V-20 stays a warning, never an error (accepted: List End Row 300 = template bound)  (warning)
+  PASS  I-81: V-26 fires on every issued package with a blank PO Number, and only those  (V-26=19 expected=19)
+  PASS  I-81: V-26 is warning severity and never blocks the dashboard  (sev=warning errors=0)
+  PASS  I-81: V-26 does not fire when the PO Number is present  (false positives: 0)
+  PASS  I-11: every issue carries a .desc string (never undefined)  (0 issue(s) missing .desc)
+  PASS  I-11: every fired code resolves a wording from the Error table  (all documented)
+  PASS  I-11: no V-21 on the current workbook (every fired code IS documented)
+  PASS  I-11: an undocumented code emits exactly ONE V-21 warning naming it  (1 issue(s) sev=warning value=["V-08"])
+  PASS  I-11: the undocumented code still carries its built-in message (fallback works)  (81 V-08 issue(s) kept their message)
+  PASS  I-11: V-21 never escalates to error severity or fail the report  (errors=0 sev=warning)
+  PASS  I-11: V-21 does not name itself (a rule must not audit its own documentation)  (V-08)
+  PASS  I-11: a wholly missing Error-table block warns once and says so  (1 issue(s) — No "Error Code" / "Error Description" block was found in Code row 1 — every rule falls back to the wording built into the dashboard.)
+  PASS  I-11: with no Error table at all every issue still has a message  (0 missing message(s))
+  PASS  I-25: V-12 now fires on spellings that differ only in slash/spacing  (1 V-12 issue(s) — value=["Dilip/Siva  |  Dilip / Siva"])
+  PASS  I-25: V-12 keeps every distinct raw spelling in its report line  (Dilip/Siva  |  Dilip / Siva)
+  PASS  I-25: V-12 is warning severity (a spelling issue must not block)  (sev=warning errors=0)
+  PASS  I-25: V-12 does NOT merge genuinely different engineers (Kenny ≠ Kenny/Franklin)  (correctly kept separate)
+  PASS  I-25: current workbook has no engineer-variant collision  (0 V-12 issue(s) on the shipped workbook)
+  PASS  buildDashboard completed without throwing
+  PASS  charts produced output  (13)
+  PASS  I-49: rendered Code sheet map no longer lists Status Category
+  PASS  renderCodeMap surfaces the code-column location  (5 block(s) report a code column)
+  PASS  I-51: each code column shows its OWN code-count (no borrowed description count)  (code col E: shown=19 expected=19  code col H: shown=5 expected=5  code col K: shown=11 expected=11  code col N: shown=19 expected=19)
+  PASS  I-51: the borrowed "· NN values" format never recurs  (none)
+  PASS  I-51: every code column clause carries a count or an explicit (empty)  (clauses=4 cols=4 :: code col E (19) code col H (5) code col K (11) code col N (19))
+  PASS  I-51: populated code columns render their own counts (discipline E, criticality H, status K)  (code col E: ok  code col H: ok  code col K: ok)
+  PASS  renderCodeMap reports no missing block on the current workbook  (none)
+  PASS  I-11: the Code sheet map reports where the Error table lives  (Error table: col R · code col Q · 26 code(s) · sev col S · group col T)
+  PASS  I-11: rule reference shows the Error-table wording for each fired rule  (V-08 wording from Error table (source of truth per I-65) = "Stage plan dates are out of sequence")
+  PASS  I-11: rule reference is deduplicated — V-08 appears once, not 119 times  (1 occurrence(s))
+  PASS  I-66: errorKind map built from Code!U (Kind column)  (26 entries)
+  PASS  I-66: errorTrigger map built from Code!V (Trigger Check column)  (26 entries)
+  PASS  I-66: errorKind['V-08'] sourced from the worksheet (not hard-coded)  (V-08 kind = "data")
+  PASS  I-66: every validation issue carries a sheet-derived kind (system|data)  (102 issues)
+  PASS  I-66: every validation issue carries a sheet-derived trigger string  (102 issues)
+  PASS  I-26: the pie slice cap is a CHART token, not a literal buried in svgPie()  (CHART.pie.topN=8)
+  PASS  I-26(b): svgHBar emits the requested id — the bar-mode export target DOES exist  (<svg id="svg-eng" role="img" aria-label="bar chart" xmlns="http:)
+  PASS  I-26(b): svgPie emits the same id, so one button serves both modes  (<svg id="svg-eng" role="img" aria-label="pie chart" xmlns="http:)
+  PASS  I-26(a): at or under the cap nothing is merged into Other  (8 item(s), no Other)
+  PASS  I-26(a): over the cap the tail collapses into exactly one Other slice  (9 item(s))
+  PASS  I-26(a): the Other slice carries the names it swallowed (otherLabels)  (["Eng-8","Eng-9"])
+  PASS  I-26(a): the merged names reach the rendered SVG (tooltip, not visible copy)  (all listed)
+  PASS  I-26(a): the visible Other label text is UNCHANGED — no copy edits without approval  (Other (2 categories))
+  PASS  V-22: flags exactly the block whose code column is empty while description is populated  (1 V-22 issue(s) — Code!H)
+  PASS  V-22: does NOT fire when both description and code columns are empty (V-18 covers that)  (none)
+  PASS  V-22: current workbook fires no V-22 (all code columns populated)  (none)
+
+SUMMARY: 71 passed, 0 failed

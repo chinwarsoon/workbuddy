@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-11T07:41:06.215Z",
+  "error": {
+    "warnings": [
+      "⛔ W-FORMULA \"PO Forecast Date\" (col V): 1 of 129 cells hold a formula-error token. Fix the source cells in Excel, then reload."
+    ],
+    "fatal": 1,
+    "kpis": [
+      "129",
+      "69%",
+      "18",
+      "0%",
+      "129/129",
+      "129/129"
+    ],
+    "errors": [],
+    "external": [],
+    "chartPointCount": 92
+  },
+  "blank": {
+    "warnings": [],
+    "fatal": 0,
+    "kpis": [
+      "129",
+      "69%",
+      "18",
+      "0%",
+      "129/129",
+      "129/129"
+    ],
+    "errors": [],
+    "external": [],
+    "chartPointCount": 92
+  },
+  "sameKpis": true,
+  "sameChart": true,
+  "passed": true,
+  "finished": "2026-12-11T07:41:12.798Z"
+}

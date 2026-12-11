@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.5.0 | 2026-12-09 | Codex | I162 adds automatic multi-file loading in welcome 1.5.0 and common 1.6.0. MDL and PPP remain pinned to 1.5.5. See U030 and Sub TEST-060. |
 | 0.7 | 2026-12-05 | Codex | **Sub adoption complete.** W5 closed after Sub adopted CommonWelcome, passed Tier 7, and recorded the project close-out in workplan 3.41 and issue log 1.68. |
 | 1.4.3 | 2026-12-04 | CodeBuddy (AI) | **PPP I-153 strict-font close-out.** Welcome 1.4.6 and common manifest 1.5.5: `.cw-count` and `.cw-lh-n` now use `var(--font-ui)` directly, matching §6 rev 1.120. No `font-family:var(--font-mono)` remains in the shared welcome. Common welcome **79 / 0**; PPP harness **367 / 7 / 71** three times; MDL **431 / 2 / 2 advisory / 43** with the two pre-existing shell-zone failures. See common U028 and PPP TL043. |
 | 1.4.2 | 2026-12-04 | CodeBuddy (AI) | **Common C-15 DONE; shared welcome typography.** Welcome 1.4.5 maps every text size to a §6 role and `--font-scale`, with direct `--font-ui` / `--font-mono` declarations. Harness 1.70 checks the role expressions in both adopters; common welcome 79 / 0. PPP and MDL rebuilt at 332,911 / 449,598 bytes. See common U027 and PPP TL041. |
@@ -128,7 +129,7 @@ then each dashboard, then the harness.
 | Key | MDL | PPP | Sub |
 |---|---|---|---|
 | `files` | 1 (Master Document List) | 1 (Procurement Package Plan) | 2 (Master Document List, Document Submittal Log) |
-| `mode` | `auto` | `auto` | `confirm` |
+| `mode` | `auto` | `auto` | `auto` |
 | `phases` | Reading, Checking, Building | Reading, Checking, Building | Reading, Checking, Building |
 | Step indicator | No | No | Yes (2 steps) |
 | Load button | No | No | Yes |
@@ -237,3 +238,7 @@ and after the previous phase closes.
 - `sub/engine/dashboard.js` — `acceptSelection()`, `rejectSelection()`, `readAndBuild()`, `updateFiles()`, `window._loadFile`
 - `sub/engine/dashboard.css` — `.welcome-screen`, `.onboarding`, `.welcome-err`
 - Review mockup `welcome-mockup.html` rev 0.4 (session artifact, 2026-11-25; not in the repository)
+
+### I162 automatic loading
+
+Spec 1.127 permits automatic loading with several files. Sub uses automatic mode for two workbooks and a zero success hold. Shared welcome 1.5.0 also supports confirmation for dashboards that require file review.

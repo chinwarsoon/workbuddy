@@ -1,0 +1,154 @@
+========================================================================
+Panel 1 - KPI cards
+========================================================================
+  PASS  six cards, same values as deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  labels match
+  PASS  §5: no KPI sub-status line is rendered
+  PASS  §5: the status class names the strip colour  (class="kpi ok",class="kpi warn",class="kpi warn",class="kpi ok",class="kpi ok")
+  PASS  §4.6: every KPI card carries a detail payload  (6)
+  PASS  §4.6: the KPI payload states value, denominator, share and definition
+========================================================================
+Panel 2 - interactive charts (all breakdowns)
+========================================================================
+  PASS  packages/status: every label is drawn  (11 items)
+  PASS  packages/status: every count is drawn  (40,0,43,26,1,18,0,0,0,0,0)
+  PASS  packages/status: every point carries a detail payload  (44)
+  PASS  packages/discipline: every label is drawn  (10 items)
+  PASS  packages/discipline: every count is drawn  (48,25,23,11,7,6,5,2,1,1)
+  PASS  packages/discipline: every point carries a detail payload  (40)
+  PASS  packages/itemCategory: every label is drawn  (16 items)
+  PASS  packages/itemCategory: every count is drawn  (33,12,12,11,11,9,7,7,5,5,5,4,3,2,2,1)
+  PASS  packages/itemCategory: every point carries a detail payload  (64)
+  PASS  packages/criticality: every label is drawn  (5 items)
+  PASS  packages/criticality: every count is drawn  (15,0,1,1,108)
+  PASS  packages/criticality: every point carries a detail payload  (20)
+  PASS  packages/engineer: every label is drawn  (13 items)
+  PASS  packages/engineer: every count is drawn  (49,24,13,13,8,6,6,4,2,1,1,1,1)
+  PASS  packages/engineer: every point carries a detail payload  (52)
+  PASS  packages/supplierBuyerPE: every label is drawn  (31 items)
+  PASS  packages/supplierBuyerPE: every count is drawn  (6,6,3,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)
+  PASS  packages/supplierBuyerPE: every point carries a detail payload  (124)
+  PASS  packages/stageOverdue: every label is drawn  (5 items)
+  PASS  packages/stageOverdue: every count is drawn  (97,42,27,5,7)
+  PASS  packages/stageOverdue: every point carries a detail payload  (20)
+  PASS  packages/scheduleHealth: every label is drawn  (3 items)
+  PASS  packages/scheduleHealth: every count is drawn  (17,12,100)
+  PASS  packages/scheduleHealth: every point carries a detail payload  (12)
+  PASS  data/dqByRule: every label is drawn  (4 items)
+  PASS  data/dqByRule: every count is drawn  (81,19,1,1)
+  PASS  data/dqByRule: every point carries a detail payload  (16)
+  PASS  data/dqByPackage: every label is drawn  (20 items)
+  PASS  data/dqByPackage: every count is drawn  (2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1)
+  PASS  data/dqByPackage: every point carries a detail payload  (80)
+  PASS  data/dqByDiscipline: every label is drawn  (8 items)
+  PASS  data/dqByDiscipline: every count is drawn  (36,26,13,12,5,4,3,1)
+  PASS  data/dqByDiscipline: every point carries a detail payload  (32)
+========================================================================
+Panel 3 - PO combined chart and window
+========================================================================
+  PASS  Po chart draws the window months  (47)
+  PASS  planned bars equal pNew up to the last plan date  (0,2,2,0,2,6,7,7,15,33,19,13,14,5,0,3,0,1)
+  PASS  forecast bars equal fNew up to the last forecast date
+  PASS  actual bars equal aNew up to the last actual month
+  PASS  the window caption names the months  (Mar 2026 – Dec 2027)
+  PASS  cumulative actual runs to today
+  PASS  §4.6: the PO chart carries one hover band per visible month  (22 vs 22)
+  PASS  §4.6: every PO band carries a snap position and a payload
+  PASS  §4.6: the PO chart carries one snap line
+========================================================================
+Panel 4 - PO look-ahead
+========================================================================
+  PASS  rows match the derived list  (51 vs 51)
+  PASS  order is earliest first
+  PASS  the on-screen window matches the view  (PO Plan from 11 Dec 2026 to 11 Mar 2027 (51 packages))
+  PASS  all five columns are present
+========================================================================
+Panel 5 - overdue by stage
+========================================================================
+  PASS  the selected stage row count matches  (97 vs 97)
+  PASS  the count line names every stage  (Overdue by stage — MR Issue 97 · PO Issue 42 · VD Approval 27 · FAT 5 · ROS 7  ·  showing MR Issue (97 rows))
+  PASS  the drill-down grid is present for a row
+  PASS  §4.4: each drill row has a real button with aria-expanded and aria-controls
+  PASS  §4.4: the detail row uses .sub / .sub-inner, not .ovl-detail
+  PASS  §4.3: the overdue table uses the split header
+  PASS  switching stage re-derives the rows  (97)
+  PASS  an almost-empty stage still selects
+========================================================================
+Panel 1 - benchmark
+========================================================================
+  PASS  twelve reference rows  (12)
+  PASS  §4.3: the benchmark table uses the split header
+========================================================================
+Panels 1 and 2 - validation rules and issues
+========================================================================
+  PASS  rules chip row carries the catalogue and fired counts  (Loaded rules 11 Fired rules 4)
+  PASS  issues chip row carries all count families  (All issues 101 Shown issues 101 Error 0 Warning 101 Info 0)
+  PASS  the Shown issues hook is unique
+  PASS  every issue row renders in one page  (101 vs 101)
+  PASS  severity is a fixed-size icon in both tables
+  PASS  the two leading issue columns are pinned
+  PASS  the rule reference lists each fired rule once
+  PASS  the W-FORMULA notice is not in the rule reference
+  PASS  §4.5: the rules table uses the split header and Count column
+  PASS  §4.5: the issue table uses the split header
+  PASS  §4.5: the pager reports one page for the current data
+  PASS  §4.3: the look-ahead table uses the split header
+========================================================================
+Pagination and CSV scope
+========================================================================
+  PASS  §4.3: a 250-row list materialises 200 rows on page 1
+  PASS  §4.3: page 2 carries the remaining 50 rows
+  PASS  rule CSV carries every fired rule and its count
+  PASS  CSV names follow PROJECT_purpose_DATE  (TWRP-C3B2_benchmark_2026-12-11.csv)
+========================================================================
+Page routing and panel placement
+========================================================================
+  PASS  Reference is a sidebar page with a title label
+  PASS  the benchmark panel lives on the Reference page
+  PASS  rules and issues are separate panels on Data Quality
+  PASS  both validation panels have a chip row and a tool row
+  PASS  neither validation panel renders a card title
+  PASS  the benchmark CSV sits in the right action group with no row-count text
+  PASS  pchip tokens are defined in every theme
+  PASS  the shared token module is inlined at build time, not hand-maintained in PPP CSS
+  PASS  font scale offers three steps and is applied on load and repaint
+  PASS  chart ticks stay at the fixed --fs-tick role size
+  PASS  print bar values keep the rotated body-role label
+  PASS  print routing shows the Reference page
+========================================================================
+Filters - type, stage, window, horizon
+========================================================================
+  PASS  a category with a partial set exists  (Building Service Work Package)
+  PASS  type filter: KPI total follows the view  (5)
+  PASS  type filter: look-ahead follows the view
+  PASS  type filter: overdue follows the view
+  PASS  empty filter: zero active rows
+  PASS  empty filter: no NaN in the KPI row  (0 Total Packages 0% Started (≠ Not Start) 0 PO Issued 0% Delivered / RI 0/0 Lead-time estimated 0/0 Engineer assigned)
+  PASS  empty filter: status bar carries no duplicated counts
+  PASS  empty filter: look-ahead states the empty case
+  PASS  search: All columns spans every searchable field  (25 vs 23)
+  PASS  search: a chosen column narrows the match  (title=2 status=0)
+  PASS  search: discipline matches its column value  (23)
+  PASS  horizon 6m re-derives the list  (51 -> 65)
+  PASS  PO window change repaints and keeps the view window  (May 2026 – Nov 2027)
+========================================================================
+CSV exports
+========================================================================
+  PASS  look-ahead CSV header  (Package,Discipline,PO Plan,In (days),Status)
+  PASS  look-ahead CSV row count matches the table  (51 vs 51)
+  PASS  look-ahead CSV first row matches the list
+  PASS  look-ahead CSV quotes every field
+  PASS  validation CSV header  (Severity,Rule,Package,Field,Value,Message)
+  PASS  validation CSV row count matches the report
+  PASS  overdue CSV header  (Package,Discipline,Overdue Stage,Plan,Forecast,Overdue (days),Status)
+  PASS  overdue CSV row count matches the table
+  PASS  benchmark CSV header  (Equipment Category,Typical Lead Time,Approx Days)
+  PASS  benchmark CSV row count is 12
+========================================================================
+W-FORMULA banner state (error state)
+========================================================================
+  PASS  a token shows a fatal W-FORMULA strip  (⚠️ V-20 Expected 299 data rows (Header Row 1 to List End Row 300) but only 129 rows had co)
+  PASS  the dashboard stays visible
+  PASS  the token is not a validation issue
+
+SUMMARY: 116 passed, 0 failed

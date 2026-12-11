@@ -7,6 +7,7 @@
 // assertions RUN so the heterogeneous localStorage adapter is proven to integrate cleanly.
 //
 // Import: import { buildModel, isExcelError, deriveView } from '../../english-learning/src/pipeline.mjs'
+// Revision 0.2 | 2026-12-10 | Codex | I002: point to the active project workplan.
 import { elMakeStorage } from '../lib/fixtures.mjs';
 
 export default {
@@ -14,7 +15,7 @@ export default {
   title: 'english-learning (offline PWA) — pipeline + design (Tier 1)',
   pipelineSrc: 'english-learning/src/pipeline.mjs',
   renderSrc: 'english-learning/src/render.mjs',
-  workplan: 'english-learning/English-Workplan.md',
+  workplan: 'english-learning/WORKPLAN.md',
   specSections: ['§3.8', '§3.8.4', '§4.2', '§3.5', '§8'],
   fixtures: { makeWorkbook: elMakeStorage },
 

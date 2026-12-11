@@ -1,0 +1,28 @@
+
+==============================================================================
+TIER 1 — PPP Procurement Dashboard — pipeline + design (Tier 1)
+  workplan : PPP/PPP-Dashboard-Workplan.md | spec: §3.8, §3.8.4, §4.2, §3.5, §8
+==============================================================================
+  PASS    A1 model built with 1 package  (pkgs=1)
+  PASS    A1 valid data → 0 issues  (total=0)
+  PASS    A2 package discipline read from row  (Civil)
+  PASS    A2 unknown discipline → V-06 fires (lookup is dynamic)  (V-06=true)
+  PASS    A3 isExcelError("#VALUE!") === true
+  PASS    A3 isExcelError("Civil") === false
+  PASS    A4 EXCEL_ERROR_TOKENS is a non-empty array  (10 tokens)
+  PASS    A4 includes #VALUE! / #REF! / #DIV/0!  (#NULL!,#DIV/0!,#VALUE!,#REF!,#NAME?,#N/A,#NUM!,#GETTING_DATA,#SPILL!,#CALC!)
+  PASS    A5 statusCanon("NS") === "Not Started"  (Not Started)
+  PASS    A5 statusCanon("PO Issued") === "PO Issued"  (PO Issued)
+  PASS    A6 empty → throws (no silent NaN/crash)
+  PASS    A7 all 2000 packages parsed  (pkgs=2000)
+  PASS    A7 validate < 5s  (56ms)
+  PASS    A7 no spurious error issues  (errors=0)
+  PASS    C1 isExcelError("#REF!")
+  PASS    C1 isExcelError("#N/A")
+  PASS    C1 isExcelError("#DIV/0!")
+  PASS    B1 deriveView returns kpis array of 6  (len=6)
+  → ppp: 18 pass, 0 fail, 0 manual
+
+==============================================================================
+TIER 1 TOTAL: 18 pass, 0 fail, 0 manual
+==============================================================================

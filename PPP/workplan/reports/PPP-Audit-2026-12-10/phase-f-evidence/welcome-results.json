@@ -1,0 +1,46 @@
+{
+  "started": "2026-12-11T05:53:13.032Z",
+  "invalid": {
+    "rejected": true,
+    "rejection": "he dashboard\nIt opens as soon as the file passes the check.\nWHAT THE CHECK LOOKS FOR\nThe file is a readable Excel workbook (.xlsx / .xlsm)\nIts Code sheet has the Dashboard Title \"Procurement Package Plan\"\nCSV exports are rejected because they carry no Code sheet\nStart with your workbook\n\nAdd the workbook; the dashboard opens once it passes the check.\n\n0 of 1 file\n⇪\nDrop your workbook here\nor\nChoose file\n.xlsx / .xlsm only\nYOUR FILES\n0 of 1 ready\n!\nProcurement Package Plan\n✗ \"invalid.xlsx\" could not be read as an Excel workbook. File is not a valid .xlsx (ZIP).\n✕\n\nWorks fully offline — your data never leaves this browser\nRev 1.59 · © 2026 UESH",
+    "reason": "Procurement Package Plan — \"invalid.xlsx\" could not be read as an Excel workbook. File is not a valid .xlsx (ZIP).",
+    "recovered": "File: renamed-ppp.xlsx\nPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026"
+  },
+  "missingCode": {
+    "rejected": true,
+    "rejection": "s soon as the file passes the check.\nWHAT THE CHECK LOOKS FOR\nThe file is a readable Excel workbook (.xlsx / .xlsm)\nIts Code sheet has the Dashboard Title \"Procurement Package Plan\"\nCSV exports are rejected because they carry no Code sheet\nStart with your workbook\n\nAdd the workbook; the dashboard opens once it passes the check.\n\n0 of 1 file\n⇪\nDrop your workbook here\nor\nChoose file\n.xlsx / .xlsm only\nYOUR FILES\n0 of 1 ready\n!\nProcurement Package Plan\n✗ \"missing-code.xlsx\" could not be read as an Excel workbook. Code sheet missing \"Package Title\" column mapping.\n✕\n\nWorks fully offline — your data never leaves this browser\nRev 1.59 · © 2026 UESH",
+    "reason": "Procurement Package Plan — \"missing-code.xlsx\" could not be read as an Excel workbook. Code sheet missing \"Package Title\" column mapping.",
+    "recovered": "File: renamed-ppp.xlsx\nPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026"
+  },
+  "emptyPackages": {
+    "rejected": true,
+    "rejection": "file passes the check.\nWHAT THE CHECK LOOKS FOR\nThe file is a readable Excel workbook (.xlsx / .xlsm)\nIts Code sheet has the Dashboard Title \"Procurement Package Plan\"\nCSV exports are rejected because they carry no Code sheet\nStart with your workbook\n\nAdd the workbook; the dashboard opens once it passes the check.\n\n0 of 1 file\n⇪\nDrop your workbook here\nor\nChoose file\n.xlsx / .xlsm only\nYOUR FILES\n0 of 1 ready\n!\nProcurement Package Plan\n✗ \"empty-packages.xlsx\" could not be read as an Excel workbook. No packages with a Package Title found in the specified range.\n✕\n\nWorks fully offline — your data never leaves this browser\nRev 1.59 · © 2026 UESH",
+    "reason": "Procurement Package Plan — \"empty-packages.xlsx\" could not be read as an Excel workbook. No packages with a Package Title found in the specified range.",
+    "recovered": "File: renamed-ppp.xlsx\nPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026"
+  },
+  "dropAndReload": {
+    "autoDrop": "File: renamed-ppp.xlsx\nPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026",
+    "reopened": {
+      "shellVisible": false,
+      "pickerVisible": true
+    },
+    "reloaded": "File: TWRP C3B2 - Procurement Package Plan.xlsx\nPPP Dashboard v1.59 · Updated 11 Dec 2026 · © UESH 2026"
+  },
+  "boundariesAndFormulaError": {
+    "banner": "⚠️ V-20 Expected 299 data rows (Header Row 1 to List End Row 300) but only 129 rows had content — 170 row(s) were completely blank and ignored",
+    "sample": [
+      [
+        "HAZOP and ALMOP Consultant",
+        "11 Dec 2026",
+        "0"
+      ],
+      [
+        "M&E Consultant (Building Service)",
+        "11 Mar 2027",
+        "90"
+      ]
+    ],
+    "look": "PO Plan from 11 Dec 2026 to 11 Mar 2027 (53 packages)"
+  },
+  "finished": "2026-12-11T05:53:34.739Z"
+}

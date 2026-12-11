@@ -1,0 +1,1921 @@
+{
+  "start": "2026-12-11T14:15:34+08:00",
+  "finish": "2026-12-11T14:15:51+08:00",
+  "standardFolders": {
+    "archive": true,
+    "config": true,
+    "data": false,
+    "output": false,
+    "test": true,
+    "ui": false,
+    "engine": false,
+    "log": true,
+    "docs": false,
+    "workplan": true
+  },
+  "topLevel": [
+    ".backup",
+    ".workbuddy",
+    "PPP-Dashboard-Workplan.md",
+    "Procurement-Dashboard.html",
+    "TWRP C3B2 - Procurement Package Plan.xlsx",
+    "arch",
+    "archive",
+    "asset",
+    "build.mjs",
+    "codecheck.md",
+    "config",
+    "embed_logo.cjs",
+    "knowledge.json",
+    "log",
+    "src",
+    "test",
+    "test_output",
+    "workplan"
+  ],
+  "inventory": [
+    {
+      "path": "PPP/.backup/build.mjs.20261201-160937.bak",
+      "bytes": 2338,
+      "git": "tracked",
+      "sha256": "ca24ce73597b3d239bf3146d4a7c2274f5666f99f91c30ae9a4ea30de35cd863"
+    },
+    {
+      "path": "PPP/.backup/issue_log.md.20261201-155327.bak",
+      "bytes": 44674,
+      "git": "tracked",
+      "sha256": "65ca90722c5d9e22299b5e3402cbcdf87558bd5674d3979418a20365fcb38ed2"
+    },
+    {
+      "path": "PPP/.backup/knowledge.json.20261201-155505.bak",
+      "bytes": 38926,
+      "git": "tracked",
+      "sha256": "bbffaf4641f69da4767b21f934dfddb659fb3daa220b128c061e000dccecad37"
+    },
+    {
+      "path": "PPP/.backup/PPP-Dashboard-Workplan.md.20261201-155603.bak",
+      "bytes": 154788,
+      "git": "tracked",
+      "sha256": "2838a2d16fd139cf3bc61c9e5a8abb5deafa7335eadf8bb8efb0a6b5c006f89d"
+    },
+    {
+      "path": "PPP/.backup/ppp.mjs.20261201-163059.bak",
+      "bytes": 4432,
+      "git": "tracked",
+      "sha256": "0827d262d2373917ea61b6e0786474455849b22a9a39086a64f5c80c8e4e5b76"
+    },
+    {
+      "path": "PPP/.backup/Procurement-Dashboard.html.20261201-154240.bak",
+      "bytes": 221021,
+      "git": "tracked",
+      "sha256": "97b2c1d8608ce7a026da0ea489922e6902ea2eb158a6fd56e3f09cee28156eb4"
+    },
+    {
+      "path": "PPP/.backup/Procurement-Dashboard.html.20261201-155428.pre-header-fix.bak",
+      "bytes": 223653,
+      "git": "tracked",
+      "sha256": "9779c85e18363c8f4e53a2b77657364e7f48ba054bf0019d0026326e0c6bd00a"
+    },
+    {
+      "path": "PPP/.backup/Procurement-Dashboard.html.20261201-162329.pre-markup-removal.bak",
+      "bytes": 224173,
+      "git": "tracked",
+      "sha256": "18b00b71942f61d91db5bebe330e8d646c347217e7172685ba57759e875d5e81"
+    },
+    {
+      "path": "PPP/.backup/render.mjs.20261201-155933.bak",
+      "bytes": 114903,
+      "git": "tracked",
+      "sha256": "d24d2128956a06b3509e9d60a26e3d29328141b491ff465953e937b6f5b97937"
+    },
+    {
+      "path": "PPP/.backup/update_log.md.20261201-155402.bak",
+      "bytes": 26753,
+      "git": "tracked",
+      "sha256": "83db665c04e14a7801006a9a426e68c351dd097426fed07444617cb54e332f78"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 16786,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 5242,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 44311,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 7676,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 916,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 1603,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/.workbuddy/(local file)",
+      "bytes": 16896,
+      "git": "ignored"
+    },
+    {
+      "path": "PPP/arch/parse_excel.py",
+      "bytes": 4554,
+      "git": "tracked",
+      "sha256": "7c787fdfe3c3527164bb6b2a08348afe2c550118e54c42499665b125f3c44f0c"
+    },
+    {
+      "path": "PPP/arch/PPP_Dashboard.html",
+      "bytes": 16091,
+      "git": "tracked",
+      "sha256": "fa92d92f445aaa37d3b9edd2c59ed30512f67aa8370b143e0927df695ce03ae6"
+    },
+    {
+      "path": "PPP/arch/Procurement-Dashboard-workplan.md",
+      "bytes": 10674,
+      "git": "tracked",
+      "sha256": "76e79807c610227eeaf80fdb4cb973002421e7cf849a9218438d4c46f1c710dd"
+    },
+    {
+      "path": "PPP/arch/test_parser.js",
+      "bytes": 5548,
+      "git": "tracked",
+      "sha256": "dad19c62d74db43e8764a8cc6f2e3ef28bfd383df028c49c35701f5513d052b2"
+    },
+    {
+      "path": "PPP/arch/WORKPLAN.md",
+      "bytes": 22085,
+      "git": "tracked",
+      "sha256": "b8fe58f01d7c6bc65e7a5f6f7e992c4ff9aacae89c8f02bbae8f182185e50e73"
+    },
+    {
+      "path": "PPP/archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md",
+      "bytes": 142433,
+      "git": "tracked",
+      "sha256": "04190a02dc174fa3d7dce743045627d7e3dc2285f25dd915a11ea9acb57027f9"
+    },
+    {
+      "path": "PPP/archive/welcome-markup-css_pre-I103_2026-12-01.md",
+      "bytes": 10865,
+      "git": "tracked",
+      "sha256": "c05a5f2cd93503bf3b9bebcc47f2bcd6558462ab20285b5d386436d41667a2f7"
+    },
+    {
+      "path": "PPP/asset/logo.jpg",
+      "bytes": 5205,
+      "git": "tracked",
+      "sha256": "f7af5ddfb6e393692ee7801657ebf44f3955af68e2cab6d0a6289cbd2efafa27"
+    },
+    {
+      "path": "PPP/build.mjs",
+      "bytes": 8409,
+      "git": "tracked",
+      "sha256": "f19f246f309de358fbb34ef21779231d26222f97963010284588e6c7200914ca"
+    },
+    {
+      "path": "PPP/codecheck.md",
+      "bytes": 380,
+      "git": "tracked",
+      "sha256": "3ea7ee2d6f9e5dee2b7ab99c21c6937cd387d58be82df0afc711ce7141859e2c"
+    },
+    {
+      "path": "PPP/config/ui_help.json",
+      "bytes": 1794,
+      "git": "tracked",
+      "sha256": "b5679a49be0284b947f2c0dae7795c6ee59f3024335e29a0e74ada773a6c8eef"
+    },
+    {
+      "path": "PPP/embed_logo.cjs",
+      "bytes": 524,
+      "git": "tracked",
+      "sha256": "7f451712bb78a59ab337856077c38ebfa8fc5af80876657e65e3b49ea589e655"
+    },
+    {
+      "path": "PPP/knowledge.json",
+      "bytes": 68888,
+      "git": "tracked",
+      "sha256": "139e07b7b86f0061c22be696495b53177831e8855796736d3d015e6ab943c1a0"
+    },
+    {
+      "path": "PPP/log/issue_log.md",
+      "bytes": 97506,
+      "git": "tracked",
+      "sha256": "1e2fcb9616a24e7d4da637189178874615635fe6d8386c79237c56d79fb5cdb2"
+    },
+    {
+      "path": "PPP/log/test_log.md",
+      "bytes": 40257,
+      "git": "tracked",
+      "sha256": "c9e4eebfc4bf9512cdace313ef66bf1059bc52b515a10c8fc80f61fad6ad658e"
+    },
+    {
+      "path": "PPP/log/update_log.md",
+      "bytes": 43295,
+      "git": "tracked",
+      "sha256": "dbb861f379e1e759c049ebcd7b29348f32324d675bdb9996f1305b6b75b1208c"
+    },
+    {
+      "path": "PPP/PPP-Dashboard-Workplan.md",
+      "bytes": 177409,
+      "git": "tracked",
+      "sha256": "0efac5eae25b76c1109c76768d0c24c90161212ae6b247b68f944e2aba7888e7"
+    },
+    {
+      "path": "PPP/Procurement-Dashboard.html",
+      "bytes": 337089,
+      "git": "tracked",
+      "sha256": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831"
+    },
+    {
+      "path": "PPP/src/pipeline.mjs",
+      "bytes": 35379,
+      "git": "tracked",
+      "sha256": "1d7d976ec7ebc3ca4ca6418c72a7d83a4a6971fa71d4658cccc3906b318ab2d6"
+    },
+    {
+      "path": "PPP/src/render.mjs",
+      "bytes": 152307,
+      "git": "tracked",
+      "sha256": "47be44d7c81f3db847f2f61640279d2f92b4fc9f085ffe0cda9eb9eb691957dc"
+    },
+    {
+      "path": "PPP/src/xlsx-reader.mjs",
+      "bytes": 7097,
+      "git": "tracked",
+      "sha256": "9e7bd0dc22532c0e12beadcd41b0a85d7e909133567a265481566b2b49c80cda"
+    },
+    {
+      "path": "PPP/test/check_compress.py",
+      "bytes": 342,
+      "git": "tracked",
+      "sha256": "0bd39c1052c9984c81feec754f73a0e970c882b673c860446fdb5862b56d1f2a"
+    },
+    {
+      "path": "PPP/test/check_eocd.py",
+      "bytes": 2004,
+      "git": "tracked",
+      "sha256": "5fadd99d8c2b3ebdbc65188cf3c8194cd07cf8f5ba6d72ff908446c1f3dbc7e9"
+    },
+    {
+      "path": "PPP/test/check_fixed.py",
+      "bytes": 1708,
+      "git": "tracked",
+      "sha256": "4321f1e90ae9b03f00caa374992fbcc19890bbfa8a576d28ee6b0867feb9add8"
+    },
+    {
+      "path": "PPP/test/check_ss.py",
+      "bytes": 469,
+      "git": "tracked",
+      "sha256": "32db04bdd483d86dca569f0ef4e9de69ba00be302fbf11a1d929db336f5a9cc6"
+    },
+    {
+      "path": "PPP/test/check_wb.py",
+      "bytes": 251,
+      "git": "tracked",
+      "sha256": "b37d5a39c3d9b928e72354397f572afe96fa41345f866ceca8cc68699c89da13"
+    },
+    {
+      "path": "PPP/test/check_xlsx.py",
+      "bytes": 1046,
+      "git": "tracked",
+      "sha256": "389f276d418b57d8c1451754e09d9fc2f7102e419f29d7640c6ea5ca7a2551fb"
+    },
+    {
+      "path": "PPP/test/test_build.mjs",
+      "bytes": 29509,
+      "git": "tracked",
+      "sha256": "16be08f805afd55c999bb367b2680e9bb57cac27cc7b45caac830af70fea8ee1"
+    },
+    {
+      "path": "PPP/test/test_edges.mjs",
+      "bytes": 7023,
+      "git": "tracked",
+      "sha256": "533a1c6ba0423c3f3565104991b569f9387a79aedeeafee9bd9701b01b5b2455"
+    },
+    {
+      "path": "PPP/test/test_panels.mjs",
+      "bytes": 26025,
+      "git": "tracked",
+      "sha256": "803227ae32b3bbde0031bc27cdde36614469bd6b3c55788342f6e87af7a8b747"
+    },
+    {
+      "path": "PPP/test/test_parse.py",
+      "bytes": 1523,
+      "git": "tracked",
+      "sha256": "8a07a2bb09b94fe14da37e2dbddebbfb26d54c4775301953c9637e372d6c2573"
+    },
+    {
+      "path": "PPP/test/test_pipeline.mjs",
+      "bytes": 34491,
+      "git": "tracked",
+      "sha256": "f2c0f9d2765d850413d856f82ca5654c1faa3ec5c154eb0388e735f7b3789845"
+    },
+    {
+      "path": "PPP/test/test_units.mjs",
+      "bytes": 4584,
+      "git": "tracked",
+      "sha256": "f7fe71344cbc4c6d1a70421224edf4affddcbf5e917c1b274fe54624de7045e0"
+    },
+    {
+      "path": "PPP/test_output/mdl_welcome_reference.png",
+      "bytes": 65866,
+      "git": "tracked",
+      "sha256": "7928c2606f02efa679d2c1228cbfb7d4ab6d26c579bd1f3c9070ccd71d5fd857"
+    },
+    {
+      "path": "PPP/test_output/phase-b/common/build/inline-common.mjs",
+      "bytes": 3220,
+      "git": "untracked",
+      "sha256": "4457cdabca214dbda0ad7b7264df05f4a3b91b8b54e8d2dd834fa4827d210ee3"
+    },
+    {
+      "path": "PPP/test_output/phase-b/common/manifest.json",
+      "bytes": 6571,
+      "git": "untracked",
+      "sha256": "571825fde352cfc35a91fb6b2a30c12f8558ad986019ceffe77fe7196d4cedec"
+    },
+    {
+      "path": "PPP/test_output/phase-b/common/tokens/tokens.css",
+      "bytes": 14774,
+      "git": "untracked",
+      "sha256": "3aa924a70bde60e8948a6a24c66cfb97d29083bc81e33dee1c8533566599a361"
+    },
+    {
+      "path": "PPP/test_output/phase-b/common/welcome/welcome.css",
+      "bytes": 17610,
+      "git": "untracked",
+      "sha256": "d7db1a64e16b39fe42d2a1e5bb219d78e2149e8bab8ffcfd4213dc29fd1dbedc"
+    },
+    {
+      "path": "PPP/test_output/phase-b/common/welcome/welcome.mjs",
+      "bytes": 33680,
+      "git": "untracked",
+      "sha256": "373cb7247e8d86be0d6eb93d964a15a77ebd1d75715285c9fad70956f7df1861"
+    },
+    {
+      "path": "PPP/test_output/phase-b/offline-check.mjs",
+      "bytes": 2996,
+      "git": "untracked",
+      "sha256": "419c32db95441ad3471605d74de7746613976557466303a6010921fa50906cb3"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/asset/logo.jpg",
+      "bytes": 5205,
+      "git": "untracked",
+      "sha256": "f7af5ddfb6e393692ee7801657ebf44f3955af68e2cab6d0a6289cbd2efafa27"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/build.mjs",
+      "bytes": 8409,
+      "git": "untracked",
+      "sha256": "f19f246f309de358fbb34ef21779231d26222f97963010284588e6c7200914ca"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/config/ui_help.json",
+      "bytes": 1794,
+      "git": "untracked",
+      "sha256": "b5679a49be0284b947f2c0dae7795c6ee59f3024335e29a0e74ada773a6c8eef"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/Procurement-Dashboard.html",
+      "bytes": 337345,
+      "git": "untracked",
+      "sha256": "cd9dd3124c411d2ba8684630f9efa7d809f36febe88f5815812ca8de1a7ba8ea"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/src/pipeline.mjs",
+      "bytes": 35379,
+      "git": "untracked",
+      "sha256": "1d7d976ec7ebc3ca4ca6418c72a7d83a4a6971fa71d4658cccc3906b318ab2d6"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/src/render.mjs",
+      "bytes": 152307,
+      "git": "untracked",
+      "sha256": "47be44d7c81f3db847f2f61640279d2f92b4fc9f085ffe0cda9eb9eb691957dc"
+    },
+    {
+      "path": "PPP/test_output/phase-b/project/src/xlsx-reader.mjs",
+      "bytes": 7097,
+      "git": "untracked",
+      "sha256": "9e7bd0dc22532c0e12beadcd41b0a85d7e909133567a265481566b2b49c80cda"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/common/build/inline-common.mjs",
+      "bytes": 3220,
+      "git": "untracked",
+      "sha256": "4457cdabca214dbda0ad7b7264df05f4a3b91b8b54e8d2dd834fa4827d210ee3"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/common/manifest.json",
+      "bytes": 6274,
+      "git": "untracked",
+      "sha256": "4d77a9a18870713f13af35af74a8e8c8cf45ab2e884633c5ccd411c09f27f526"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/common/tokens/tokens.css",
+      "bytes": 14663,
+      "git": "untracked",
+      "sha256": "880352fc5639e0104f1977fc886761786d6130cce6d93771b22f2b3e47f72e1f"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/common/welcome/welcome.css",
+      "bytes": 17452,
+      "git": "untracked",
+      "sha256": "f1caf604c008760433c2f61d98a5e06f22fc5938ed04c9e50b63678995aab9ae"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/common/welcome/welcome.mjs",
+      "bytes": 32986,
+      "git": "untracked",
+      "sha256": "3a733c1c7b8779622d1a924053ef711c6731220c1016a27cb898498a796a9ca6"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/asset/logo.jpg",
+      "bytes": 5205,
+      "git": "untracked",
+      "sha256": "f7af5ddfb6e393692ee7801657ebf44f3955af68e2cab6d0a6289cbd2efafa27"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/build.mjs",
+      "bytes": 8409,
+      "git": "untracked",
+      "sha256": "f19f246f309de358fbb34ef21779231d26222f97963010284588e6c7200914ca"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/config/ui_help.json",
+      "bytes": 1794,
+      "git": "untracked",
+      "sha256": "b5679a49be0284b947f2c0dae7795c6ee59f3024335e29a0e74ada773a6c8eef"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/Procurement-Dashboard.html",
+      "bytes": 337089,
+      "git": "untracked",
+      "sha256": "d768e4d72452d57e91a7de35fed96745cd3d2e64ac4a89953a4d687780a11831"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/src/pipeline.mjs",
+      "bytes": 35379,
+      "git": "untracked",
+      "sha256": "1d7d976ec7ebc3ca4ca6418c72a7d83a4a6971fa71d4658cccc3906b318ab2d6"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/src/render.mjs",
+      "bytes": 152307,
+      "git": "untracked",
+      "sha256": "47be44d7c81f3db847f2f61640279d2f92b4fc9f085ffe0cda9eb9eb691957dc"
+    },
+    {
+      "path": "PPP/test_output/phase-b/repro/project/src/xlsx-reader.mjs",
+      "bytes": 7097,
+      "git": "untracked",
+      "sha256": "9e7bd0dc22532c0e12beadcd41b0a85d7e909133567a265481566b2b49c80cda"
+    },
+    {
+      "path": "PPP/test_output/ppp_after.html",
+      "bytes": 265643,
+      "git": "tracked",
+      "sha256": "8b41f5c5b39bdd2805a50ba068903f9d1ce7fb14c4f42b8ff2e87b5f0f4164f9"
+    },
+    {
+      "path": "PPP/test_output/ppp_before.html",
+      "bytes": 265637,
+      "git": "tracked",
+      "sha256": "92a3d145faa40a6e255c2b8b91741212af955ce27386d268940f6a2010b376f4"
+    },
+    {
+      "path": "PPP/test_output/ppp_run1.html",
+      "bytes": 265599,
+      "git": "tracked",
+      "sha256": "99bf59794e781f9181fbd9be183a46e8d0cc945e3b410889207e5fa934ab879a"
+    },
+    {
+      "path": "PPP/test_output/ppp_run2.html",
+      "bytes": 265599,
+      "git": "tracked",
+      "sha256": "99bf59794e781f9181fbd9be183a46e8d0cc945e3b410889207e5fa934ab879a"
+    },
+    {
+      "path": "PPP/test_output/ppp_welcome_review.png",
+      "bytes": 51672,
+      "git": "tracked",
+      "sha256": "922c687287bf3c7f5f8a00c947abeab6628aeafe9947d5425ad6267effa7d28c"
+    },
+    {
+      "path": "PPP/TWRP C3B2 - Procurement Package Plan.xlsx",
+      "bytes": 63002,
+      "git": "tracked",
+      "sha256": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1"
+    },
+    {
+      "path": "PPP/workplan/PPP-Project-Audit-Workplan.md",
+      "bytes": 31120,
+      "git": "untracked",
+      "sha256": "7dfc1911dae0ffbb1e415cbd43b2383739c5a14161a2e3037e125dde4aa8c82d"
+    },
+    {
+      "path": "PPP/workplan/reports/P1_pipeline_extraction_report.md",
+      "bytes": 3753,
+      "git": "tracked",
+      "sha256": "467010c66afa642c181b50abd7f6efbe05c9eb7edb4983173c80a214728d3ca3"
+    },
+    {
+      "path": "PPP/workplan/reports/P2_derive_report.md",
+      "bytes": 5164,
+      "git": "tracked",
+      "sha256": "ac1efbe0aec7565dc136f02adc0351900e9d45a5e29785731a6d3374cff11b11"
+    },
+    {
+      "path": "PPP/workplan/reports/P3_normalization_report.md",
+      "bytes": 5020,
+      "git": "tracked",
+      "sha256": "afe6bc900e88159da8f146335b888ea9899503e040403eb10e33349f9dddf985"
+    },
+    {
+      "path": "PPP/workplan/reports/P4_test_suite_report.md",
+      "bytes": 6177,
+      "git": "tracked",
+      "sha256": "5ed6df525a8e254a8b3a30ed2cc106f997f18d89426a3915505bd821da247eb5"
+    },
+    {
+      "path": "PPP/workplan/reports/P5_closeout_report.md",
+      "bytes": 4827,
+      "git": "tracked",
+      "sha256": "bb3737c4d2b64139ede3a705b9cd2380867cbe3a63807fb6203f6187e341fef7"
+    },
+    {
+      "path": "PPP/workplan/reports/P6_1_shell_report.md",
+      "bytes": 5314,
+      "git": "tracked",
+      "sha256": "ba681a384883898166a818f9093a6de39acc499070fd0bfbe86a9c05df50e1dc"
+    },
+    {
+      "path": "PPP/workplan/reports/P6_2_panels_report.md",
+      "bytes": 7392,
+      "git": "tracked",
+      "sha256": "aecfd466925e21074ff499073318a2cf8c7c735e5dd165851164486113b20e87"
+    },
+    {
+      "path": "PPP/workplan/reports/P6_3_kpi_report.md",
+      "bytes": 6197,
+      "git": "tracked",
+      "sha256": "032535a2c9804e3b22e637db1d5acf2b34965197c6c05bb3992512cfe15602d7"
+    },
+    {
+      "path": "PPP/workplan/reports/P6_4_conformance_report.md",
+      "bytes": 5335,
+      "git": "tracked",
+      "sha256": "f06411e236547960949ea5b6b3c7382644d0e971ec4f284557231d6a34457cb3"
+    },
+    {
+      "path": "PPP/workplan/reports/P7_split_header_report.md",
+      "bytes": 5771,
+      "git": "tracked",
+      "sha256": "e1084b97f6b64e02a503bf7d1ca34674f903caa4f87ded8fecab48fe87fed09f"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_1_hover_fix_report.md",
+      "bytes": 2529,
+      "git": "tracked",
+      "sha256": "3b835a6977d2987b55a85cf4980e2fbe17f843abd9040ef15e9fbee552d85057"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_2_warning_sticky_report.md",
+      "bytes": 2360,
+      "git": "tracked",
+      "sha256": "684ca94186f944e2f3a5a6fc7e0c767a19994847146a5dcb82b9e4a452afc63f"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_3_panel_gaps_report.md",
+      "bytes": 2358,
+      "git": "tracked",
+      "sha256": "1f760aad8a410ebd690305df4dfcd94618d050c743c51ff2f563f3b629cd8127"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_4_responsive_report.md",
+      "bytes": 2873,
+      "git": "tracked",
+      "sha256": "e6e6c95a876d8128356e27c0dd0ae5f902554179eb85c8755ac3fd403f66db41"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_5_filter_search_report.md",
+      "bytes": 2950,
+      "git": "tracked",
+      "sha256": "212559c01632154c028a5f062f7a8041463c1d62a62b047b1b8868d3765f1c86"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_6_search_column_report.md",
+      "bytes": 2848,
+      "git": "tracked",
+      "sha256": "f7415714d23a6746335d1919a0c256d1442dc43c4e2c540c2da828abac438039"
+    },
+    {
+      "path": "PPP/workplan/reports/P8_ui_followup_report.md",
+      "bytes": 4959,
+      "git": "tracked",
+      "sha256": "bc050e7323f6746abf5152e74520e6d83f7d168d7c88ca86d82fd93520da8235"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/01-baseline.md",
+      "bytes": 10266,
+      "git": "untracked",
+      "sha256": "62d67710037c5287c9ab78bf3bdd04ddb8a90ee06b611d196d0ca22cef43c581"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/02-build-and-offline.md",
+      "bytes": 11205,
+      "git": "untracked",
+      "sha256": "4b02934772e97b4a1f5d4a1f8ad419c8c7f7e29523811465c7ca0f9ce7222bbf"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/03-suite-results.md",
+      "bytes": 3880,
+      "git": "untracked",
+      "sha256": "b978c4f6d4eabd826eda2bbac1c992cc3a586daa90c7d45a445c6fa287d4929c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/04-harness-results.md",
+      "bytes": 6296,
+      "git": "untracked",
+      "sha256": "87c18f476dcf527ea119be5e913d4e337953d019a929fee94fa38dee6ea9dcdd"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/04-skip-register.md",
+      "bytes": 10446,
+      "git": "untracked",
+      "sha256": "702d87c8f9af4659c0da6495f1559b71c739db1b3a5fa2c57d6641983fc0c0de"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/05-spec-matrix.md",
+      "bytes": 17078,
+      "git": "untracked",
+      "sha256": "7723e8a43cd875be6b69b5eba3219d4adde21bf825d9fef3e38bd03e2f87cf44"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/06-procurement-and-browser.md",
+      "bytes": 8953,
+      "git": "untracked",
+      "sha256": "2afd6a9e44ca70ccb5a118641ea7b96e26fe681101ea308e55b6561f031bed18"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-1-1.6.0.log",
+      "bytes": 304,
+      "git": "untracked",
+      "sha256": "999670c3b627de37e71069ee3db3cbf3db24b9da1957f94aaff6770fc8a613f7"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-1-hashes.txt",
+      "bytes": 152,
+      "git": "untracked",
+      "sha256": "9ce21303872f92114ead8421a27f4d218dedefa0740fbbc5646ec687a9dbc79b"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-2-1.6.0.log",
+      "bytes": 304,
+      "git": "untracked",
+      "sha256": "999670c3b627de37e71069ee3db3cbf3db24b9da1957f94aaff6770fc8a613f7"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-2-hashes.txt",
+      "bytes": 152,
+      "git": "untracked",
+      "sha256": "563824b925849250e7c0a787208357cf266b987b51f68a93997a32276fec1b6c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-3-1.5.5.log",
+      "bytes": 316,
+      "git": "untracked",
+      "sha256": "a155bc6cfd3c3d56f31e67177b2392c6a17ad0692e1a630cbbf8204eee492e80"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-3-hashes.txt",
+      "bytes": 238,
+      "git": "untracked",
+      "sha256": "8191c745fa8b0681241a42777f0457417c29e0b1ea6c083bd258472b35cfb3e4"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-4-hashes.txt",
+      "bytes": 620,
+      "git": "untracked",
+      "sha256": "33b0612243861b531706c6440eb030a402166086986cafda2f7ab2c2e3b94393"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-4-idempotence.log",
+      "bytes": 304,
+      "git": "untracked",
+      "sha256": "999670c3b627de37e71069ee3db3cbf3db24b9da1957f94aaff6770fc8a613f7"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/lint-evidence.txt",
+      "bytes": 951,
+      "git": "untracked",
+      "sha256": "5c2648b52e5af4c6c8873a4ec050f94ca0b39670a0d3b0dc47c30b733287ef0e"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/offline-check.json",
+      "bytes": 1151,
+      "git": "untracked",
+      "sha256": "9fd7031895395f804a88928227d123cc4a6559eaf613d08ac68d07497e9517bb"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/offline-check.log",
+      "bytes": 882,
+      "git": "untracked",
+      "sha256": "59c7038e4afeb02d5dc956dfd71530cd7afdb43811eaad3f9eff91f8b48aa273"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/offline-loaded.png",
+      "bytes": 69467,
+      "git": "untracked",
+      "sha256": "1ff21f914c1c7824fe661ead56dfab5d768a933bec0d803f8b223b1e6efbb5fa"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/common-tokens.log",
+      "bytes": 15814,
+      "git": "untracked",
+      "sha256": "8de243f05cf5de89d0b5f7ef70182c10ed37fb80ed0ccaae2945a4175e8643f0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/common-welcome.log",
+      "bytes": 3494,
+      "git": "untracked",
+      "sha256": "48535a694402c764d7ee3fed824a6b184617855e69d5d68664713a3cd020e638"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/pipeline-results.json",
+      "bytes": 3423,
+      "git": "untracked",
+      "sha256": "87074c97d84b79e41ee3b9518ae0ccdc664bdade1bf9fdc1c114ae4d84c188ca"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-build-retry.log",
+      "bytes": 6312,
+      "git": "untracked",
+      "sha256": "b5a3ec9c8f305ea99b5c35a2688aac226277b3c5ea14898b046249d38bc8cfe9"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-build.log",
+      "bytes": 5496,
+      "git": "untracked",
+      "sha256": "0717427882b4070d99ff52019f99fb02e7dd3e2494a16274196b3a9ebf94d0bb"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-edges.log",
+      "bytes": 2435,
+      "git": "untracked",
+      "sha256": "d34e3c51b7b30e10d597ff26faa94ea8cbd74da4c565812dfc1b0d57fd8b2ccb"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-panels.log",
+      "bytes": 9865,
+      "git": "untracked",
+      "sha256": "a1783ead5b0c15a67d0b8a816a4730bbec9f9f2bc15ed0f5160b6a3c80ff0155"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-pipeline-harness.log",
+      "bytes": 1547,
+      "git": "untracked",
+      "sha256": "ffd0c7ff792ca1fad78e6f7ec93f4d7c4350a5358442644c51c23c0bbf9743a0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-pipeline.log",
+      "bytes": 14835,
+      "git": "untracked",
+      "sha256": "fd5f389351e659a616f12d1300be58c898f99365b7562789e414d2f125769aa5"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/ppp-units.log",
+      "bytes": 2774,
+      "git": "untracked",
+      "sha256": "464f64bc282e5642be3e3cb01ea7a6d80a919c56c81e3e26bf142501cacdb85a"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-c-evidence/runs.json",
+      "bytes": 2398,
+      "git": "untracked",
+      "sha256": "903d5d2d8a6aebe686444577aaa957a87b0a1f6bd2f7dac318174564cb79f83e"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/browser-probe-settled.json",
+      "bytes": 3818,
+      "git": "untracked",
+      "sha256": "d0c99827fcfca7a94d78bdda5e6085a94373c5a65f0b11119c5b981692dc7505"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/browser-probe.json",
+      "bytes": 3297,
+      "git": "untracked",
+      "sha256": "8f5bab7a37d112c4f9e7e722723015f32590508a3c16edb96bacc8bc8c9253e1"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/browser-probe.mjs",
+      "bytes": 5111,
+      "git": "untracked",
+      "sha256": "d5463a29b38f2cb1384defc531cb2fd72a18cc7ec3de48ad57e47b3ea9967bd2"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-1.log",
+      "bytes": 34232,
+      "git": "untracked",
+      "sha256": "4f8b74838f7b86e54c43c3cc4eda9919c851e112ad993c81e5275d8589b842b0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-2.log",
+      "bytes": 34232,
+      "git": "untracked",
+      "sha256": "4f8b74838f7b86e54c43c3cc4eda9919c851e112ad993c81e5275d8589b842b0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-3.log",
+      "bytes": 34232,
+      "git": "untracked",
+      "sha256": "4f8b74838f7b86e54c43c3cc4eda9919c851e112ad993c81e5275d8589b842b0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/runs.json",
+      "bytes": 5152,
+      "git": "untracked",
+      "sha256": "3288ac020a97f188b1eeaa27c14d986622f96634f2f2cf4c3b686b3d1406e5bb"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-1.log",
+      "bytes": 2551,
+      "git": "untracked",
+      "sha256": "9fe45dc4d2cb6fc87a70d00518dc22de56072e014ee740f40ba7e2ad5251f448"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-2.log",
+      "bytes": 3125,
+      "git": "untracked",
+      "sha256": "7865ed3d00a3bc3aa63510e90ba05ef72d5e0abc9eddb685b0109c7d9f95d680"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-3.log",
+      "bytes": 3694,
+      "git": "untracked",
+      "sha256": "1fa3c8c97dfe182105b7c44f6132b21b238ab3034215cc2e4eb04c1141fd9aad"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-4.log",
+      "bytes": 14662,
+      "git": "untracked",
+      "sha256": "77bb0836bb8886641ab859902ec5e954d855a981bc0cabf2a0a194d2b3ef46f6"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-5.log",
+      "bytes": 6404,
+      "git": "untracked",
+      "sha256": "8b6ea9f5382af7c429e615f791a750789ca2037901991cc5096c07f19351a0f6"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-6.log",
+      "bytes": 1200,
+      "git": "untracked",
+      "sha256": "4287db391779c82c8a1ce897aa2e3a3a086d3963b0f21e7645f8996d084ccdc7"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-7.log",
+      "bytes": 3287,
+      "git": "untracked",
+      "sha256": "67705ec3ff3ace18c188152bb901af3831be8975167e172acc2e6c4d9b65d446"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/tier-8.log",
+      "bytes": 7223,
+      "git": "untracked",
+      "sha256": "7df19025ea072c5a6966df52540a2e2f489aab989fab4eab85619493cfda4714"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-e-evidence/conformance-probe.json",
+      "bytes": 1788,
+      "git": "untracked",
+      "sha256": "bb23800819f7b1cdc3a4409758f8395e4b3e4c6a5e7b32730cb7b13d85c7602b"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-e-evidence/conformance-probe.mjs",
+      "bytes": 3193,
+      "git": "untracked",
+      "sha256": "96e64b294ae12474767ec8d5004141fe7a1eff288b2bbe774be2b2f615065086"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/browser-check.mjs",
+      "bytes": 17554,
+      "git": "untracked",
+      "sha256": "e8aef6c032d235c42e375d63d4b62e9ef86a84c494cbcd5615fb338bd5dd1c69"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/browser-results.json",
+      "bytes": 137206,
+      "git": "untracked",
+      "sha256": "4d83b05f66267657b44415815dfdb8bf435c75a99847d815ac5492d62d877eb1"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/date-boundaries.xlsx",
+      "bytes": 53476,
+      "git": "untracked",
+      "sha256": "76b4bd0e8d93183147a65cab71d49bf581198e4f6bcb75f0d35f1dea591f1c9c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/detail-check.mjs",
+      "bytes": 4025,
+      "git": "untracked",
+      "sha256": "e489a4b4eb8ccb25a6240afd767ad6a6a06f38c480518af7739554137bbf7351"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/detail-results.json",
+      "bytes": 4132,
+      "git": "untracked",
+      "sha256": "d3f2da7b2cd11cabce7e67d9f58a422b49f661e8e3a511f04ff8b96014f9a751"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/benchExport.csv",
+      "bytes": 615,
+      "git": "untracked",
+      "sha256": "0e7fd3025bbbf0940e59c7960cc6958535e6a2eefbf444c8ce76075ca2ff3ed4"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-contrast.png",
+      "bytes": 203513,
+      "git": "untracked",
+      "sha256": "57a51e37608772b3d25cc170595d07fa142f8fbc40a4f3002ea5634098bcf531"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-dark.png",
+      "bytes": 211847,
+      "git": "untracked",
+      "sha256": "8c2334409db4cea3438e62b7d9595af73ab43d084eb6dd3aa3918b56afef2840"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-light.png",
+      "bytes": 223922,
+      "git": "untracked",
+      "sha256": "46ef5f64c5290ffd89ca1947bc00fc58ecaa8b5e439eb9963d5a545b1f8862ea"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-ocean.png",
+      "bytes": 214667,
+      "git": "untracked",
+      "sha256": "cf301793a685d59e91b275ec08c2037090902ab2edc682cd2b7e1de929e35d8c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-presentation.png",
+      "bytes": 225075,
+      "git": "untracked",
+      "sha256": "b4bf6f144d97655352cdc7e0873706c1f4ca53589f21f9790380cb33bbd0f997"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-sky.png",
+      "bytes": 210483,
+      "git": "untracked",
+      "sha256": "96958623fe9264e98f54d98d4840d59079bf3ba09497d91a007f5e25c4ce4c36"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/filtered-workbook.xlsx",
+      "bytes": 86683,
+      "git": "untracked",
+      "sha256": "0f61c400d60e15f1d538170dc7cc1be1fa36e8c04773bf1fc137d67577e4a104"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/lookExport.csv",
+      "bytes": 5365,
+      "git": "untracked",
+      "sha256": "b3783fcf3655d42d66b80ca22166486adec9d40b61811921fd0335dc203720bb"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/menu-xlsx.xlsx",
+      "bytes": 481771,
+      "git": "untracked",
+      "sha256": "5f33ab30bfb76a229fe8507a761baca83e4949a661af3554fdab7c2f83967eaa"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/ovlExport.csv",
+      "bytes": 10993,
+      "git": "untracked",
+      "sha256": "bec172e4718ceb63fc1dce9ec937083d0a542f467363d0d74c9e25fdcb4835ce"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-contrast.png",
+      "bytes": 203513,
+      "git": "untracked",
+      "sha256": "57a51e37608772b3d25cc170595d07fa142f8fbc40a4f3002ea5634098bcf531"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-dark.png",
+      "bytes": 211847,
+      "git": "untracked",
+      "sha256": "8c2334409db4cea3438e62b7d9595af73ab43d084eb6dd3aa3918b56afef2840"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-light.png",
+      "bytes": 223922,
+      "git": "untracked",
+      "sha256": "46ef5f64c5290ffd89ca1947bc00fc58ecaa8b5e439eb9963d5a545b1f8862ea"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-ocean.png",
+      "bytes": 214667,
+      "git": "untracked",
+      "sha256": "cf301793a685d59e91b275ec08c2037090902ab2edc682cd2b7e1de929e35d8c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-presentation.png",
+      "bytes": 225075,
+      "git": "untracked",
+      "sha256": "b4bf6f144d97655352cdc7e0873706c1f4ca53589f21f9790380cb33bbd0f997"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-sky.png",
+      "bytes": 210483,
+      "git": "untracked",
+      "sha256": "96958623fe9264e98f54d98d4840d59079bf3ba09497d91a007f5e25c4ce4c36"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-contrast.pdf",
+      "bytes": 173329,
+      "git": "untracked",
+      "sha256": "6df5269cefaa656d192006e6e28251ecdf6676c516f226a60c07c526e4dc810c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-dark.pdf",
+      "bytes": 185326,
+      "git": "untracked",
+      "sha256": "bce8833ac9ac15879d4aa8a450fb60ce550f86d8a967d9d18b7c82208290751a"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-light.pdf",
+      "bytes": 185249,
+      "git": "untracked",
+      "sha256": "28c31bcfd8b44b60f32c3d0834c030891fcf70fa2fecde009223479623f1ce26"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-ocean.pdf",
+      "bytes": 173511,
+      "git": "untracked",
+      "sha256": "2541de7a33ff9d8796f0815568624ae1e71df0cdcf5f4a218106c9055b8614c0"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-presentation.pdf",
+      "bytes": 185277,
+      "git": "untracked",
+      "sha256": "de0032267c24fe084f3e2eb655f76da8bd5b9d16fda780a9e573b7f481f5924a"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/print-sky.pdf",
+      "bytes": 173406,
+      "git": "untracked",
+      "sha256": "45569ce576a31950ffd10992c00114e3cc901086cf847d7bff8274381cf97d05"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/vExport.csv",
+      "bytes": 11449,
+      "git": "untracked",
+      "sha256": "11a45e663a7611f0895998d3ebdf2211915567c56ca10ed636b4b2ea2411ce15"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/vrefExport.csv",
+      "bytes": 428,
+      "git": "untracked",
+      "sha256": "2c19f9ab9674e1aab7a1b72bd02efb5a0231a2938e4551a0f6a8c0b60966a97a"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/empty-packages.xlsx",
+      "bytes": 52455,
+      "git": "untracked",
+      "sha256": "cdfc496706a5814c6ae941aac2db2c47c88c5c8a8c6ab1ae7a2a5706a4cfe4e1"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/missing-code.xlsx",
+      "bytes": 53437,
+      "git": "untracked",
+      "sha256": "e55846364ecdcc19bb67726419b1e3f9e144ed836cfa41d6e6706731e4b76dfa"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/reconcile.py",
+      "bytes": 7104,
+      "git": "untracked",
+      "sha256": "c4649bcf77ca59087fcaadc2673f4036ec65b40c222f206fffe09d320d825fb3"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/reconciliation.json",
+      "bytes": 64876,
+      "git": "untracked",
+      "sha256": "2b5f5dd3671e2e3ffce9dfe81178fc5dd58cdcc720c92802bb5e18770c7d8119"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/desktop-overdue.png",
+      "bytes": 89482,
+      "git": "untracked",
+      "sha256": "fd9963ab3c7fa358e26f3bb6faaa33bcd003ed4452f2412a467c4382cf3e63a6"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/desktop-overview.png",
+      "bytes": 82397,
+      "git": "untracked",
+      "sha256": "f8674228392fbc82a9ea7f44f512a1c9beebcd04948067c49c62a1d60d18a5d9"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/desktop-quality.png",
+      "bytes": 95702,
+      "git": "untracked",
+      "sha256": "5b9f47f27f2d053c2b247ebb55aace68b5249e3cac8f624717ca58b7d9f4701b"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/desktop-reference.png",
+      "bytes": 70564,
+      "git": "untracked",
+      "sha256": "c327b24073e5bd9ade282f56343b060f77a7a9aa3ddaa2fe6264953ab68a4118"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/desktop-schedule.png",
+      "bytes": 122928,
+      "git": "untracked",
+      "sha256": "91cdd4c4f2c0830843bac4dad3cb5332b518c33011c8310f609e73dad3009298"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/mobile-overdue.png",
+      "bytes": 48583,
+      "git": "untracked",
+      "sha256": "b097c68052174701c242edb6d449720ca938a49014758fb490efd5cda292a5f5"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/mobile-overview.png",
+      "bytes": 54527,
+      "git": "untracked",
+      "sha256": "689dd94ee96f9db003d5ccbfe5edde0e65170bce095b91de33220dd17a01c91b"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/mobile-quality.png",
+      "bytes": 55444,
+      "git": "untracked",
+      "sha256": "530bdf8fdc4405f3dd0a4d2d706094ba0801d67b49e4fe909a5721e21d6a3a6a"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/mobile-reference.png",
+      "bytes": 50614,
+      "git": "untracked",
+      "sha256": "65827257bcf7830ed1cceda7a7b08fa04846db42537f2f9d950185dc8377e40c"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/mobile-schedule.png",
+      "bytes": 56932,
+      "git": "untracked",
+      "sha256": "572ef09807251342abb328e0c01c147ee0d61d6c49b3f0606434a4e4e7571dc4"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/tablet-overdue.png",
+      "bytes": 76042,
+      "git": "untracked",
+      "sha256": "677ea0e354715a1b8d4227e3a3d3584ea26d083c4dbc262e58afb439e360abb6"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/tablet-overview.png",
+      "bytes": 73352,
+      "git": "untracked",
+      "sha256": "c6e557bd12e6a918cfd1fdf414d08c8dcddab9c6fb8f84a0dff6b75cefeafa3d"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/tablet-quality.png",
+      "bytes": 83426,
+      "git": "untracked",
+      "sha256": "6e232fd150938adc65fb56194a8e363dfceabee46f30507678e5a5104cb4de6d"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/tablet-reference.png",
+      "bytes": 64011,
+      "git": "untracked",
+      "sha256": "39e049e5e43c5d5c96e5d668d33355a2ddda57d5448b4782922a746761bf61ba"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/tablet-schedule.png",
+      "bytes": 98027,
+      "git": "untracked",
+      "sha256": "7d9c86fbf422dc40fc5d82e0c86f7398116ff4c4038911130f5da2b5cb488970"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-contrast.png",
+      "bytes": 111722,
+      "git": "untracked",
+      "sha256": "3c69193f8cefe5267304ac422f889ea7265a8ac7003f26d6a417ee9309962a57"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-dark.png",
+      "bytes": 118313,
+      "git": "untracked",
+      "sha256": "c181379f66ac249cc32c9f455429e158e44e4ff1b4f60aac8fa7939cc952a526"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-light.png",
+      "bytes": 118130,
+      "git": "untracked",
+      "sha256": "05548caecec85038c165f249144a10d4ca6ecfba3912072e5742605d8a4ea0aa"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-ocean.png",
+      "bytes": 114297,
+      "git": "untracked",
+      "sha256": "5e3c9a5894bf92acb4e4a3475880a904a57e157ff49c10312e662079f5f191bf"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-presentation.png",
+      "bytes": 116287,
+      "git": "untracked",
+      "sha256": "fe050f5c7d3240598376de0ad2c6e8df779764b0532f026a1a630d09e3c1dad8"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/screenshots/theme-sky.png",
+      "bytes": 115387,
+      "git": "untracked",
+      "sha256": "5121a9f082f6b2c5c7a098ff6e2bac15bf0844bec8fcb05c844cc82a3df3b7cf"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/welcome-check.mjs",
+      "bytes": 4146,
+      "git": "untracked",
+      "sha256": "c447ae2cea2df0358b7a6424fb665a973a1dd6bc79f91f6ea18e1ef89bb4758d"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/welcome-results.json",
+      "bytes": 3943,
+      "git": "untracked",
+      "sha256": "87e8de847554b86251ad364d8c1fe8e24773b7a7e945adaea1e1dc51ad7223a5"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/workbook-check.py",
+      "bytes": 7224,
+      "git": "untracked",
+      "sha256": "17fc3e4707aa711122a0965550fec06bdebb64a4ca19913535fc4a2e1a602d73"
+    },
+    {
+      "path": "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/workbook-results.json",
+      "bytes": 49219,
+      "git": "untracked",
+      "sha256": "08d74ae6a9bdd998b6f0a15fed66ba2a12350f85199c11c29f19d160f5c00fe3"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_1_1280.png",
+      "bytes": 75361,
+      "git": "tracked",
+      "sha256": "e396dabc37fc5db0fab99e339a58640cd58f4baa69b45b01c825e6c2a87a5557"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_1_1440.png",
+      "bytes": 81495,
+      "git": "tracked",
+      "sha256": "75ce1722c1d791167f13c958214ca1f3d06ccf599cfd7e106d2eba7f0f499885"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_1_1440_dark.png",
+      "bytes": 87572,
+      "git": "tracked",
+      "sha256": "8401fd175cac63bd050830a7e5bd8b87872e7501ce07f3334fb379ada80bb853"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_2_1440.png",
+      "bytes": 82778,
+      "git": "tracked",
+      "sha256": "a692e93d10c15515dbae0c3fcf2841dbfe0c92bf99b0d856f5c1c41e85c22d0d"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_2_1440_dark.png",
+      "bytes": 113888,
+      "git": "tracked",
+      "sha256": "5b8f1774d14e5da766d05d114b2f13070fa72b3ca321128c657f23763bcc6926"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_3_1440.png",
+      "bytes": 77728,
+      "git": "tracked",
+      "sha256": "b036205154cff09ab9dbb79e2ddbc3667cb1f5a8643f7e60d3e2714bff0ccf09"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_3_1440_dark.png",
+      "bytes": 89813,
+      "git": "tracked",
+      "sha256": "08dfcd52557ec35ec2542c0760ea0def9f6e4e3e774700e1dbb5ca2f51e4e6d1"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1280_presentation.png",
+      "bytes": 41911,
+      "git": "tracked",
+      "sha256": "c4efaa75a0e22a5edbe40bd41e6814f73806ae046e35aa76211d62d65e46187b"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1440_dark.png",
+      "bytes": 76954,
+      "git": "tracked",
+      "sha256": "44fbf852b52b8277f003879ffa670b040584f076b5290573c953f4e000595dac"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1440_light.png",
+      "bytes": 77728,
+      "git": "tracked",
+      "sha256": "b036205154cff09ab9dbb79e2ddbc3667cb1f5a8643f7e60d3e2714bff0ccf09"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1440_ocean.png",
+      "bytes": 78915,
+      "git": "tracked",
+      "sha256": "e91d0281fb97235d7397518a9670fe6fb55f0720902a3e40df620711232180a2"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1440_presentation.png",
+      "bytes": 77597,
+      "git": "tracked",
+      "sha256": "04f39bb128bed889ec914aa38c6e28fe5c46594cb1cffe447219e2099c4d34ad"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p6_4_1440_sky.png",
+      "bytes": 80371,
+      "git": "tracked",
+      "sha256": "c1ce939d1dd1c949e3814e8db15b62d4cda4898f4098983dd8f61a0e50c1018e"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p7_1280_dark.png",
+      "bytes": 71930,
+      "git": "tracked",
+      "sha256": "5e099b8e2679419587cd7318396b23ab33579456c29da75519a88e44e5f56578"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p7_1440_dark.png",
+      "bytes": 76954,
+      "git": "tracked",
+      "sha256": "44fbf852b52b8277f003879ffa670b040584f076b5290573c953f4e000595dac"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p7_1440_light.png",
+      "bytes": 77728,
+      "git": "tracked",
+      "sha256": "b036205154cff09ab9dbb79e2ddbc3667cb1f5a8643f7e60d3e2714bff0ccf09"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_1_po_snap.png",
+      "bytes": 101223,
+      "git": "tracked",
+      "sha256": "c81b08e3c9b5bb579031b9755ea5fd5d04d8356c434e5181c20fea0563bf1175"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_2_warning_bar.png",
+      "bytes": 66746,
+      "git": "tracked",
+      "sha256": "9c996bd0444d91572fa388c9accc2623bc2eef8306349c8945e4a3df6543863c"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_3_panel_gaps.png",
+      "bytes": 73147,
+      "git": "tracked",
+      "sha256": "c92d719206577cb8f969c278576c5dc3ccee9250c4f6b1710669cdec6dd7f3f0"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_4_narrow.png",
+      "bytes": 74924,
+      "git": "tracked",
+      "sha256": "754f676a71bf05cf6ca13230a8a4c442f8a065a5376299698b8278cc1a39edd4"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_5_filter_panel.png",
+      "bytes": 89734,
+      "git": "tracked",
+      "sha256": "e77bb2cbc78cf329ccef677c469c144e0237648657f123edcd84f9ff1d668ce5"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_5_filter_search.png",
+      "bytes": 78450,
+      "git": "tracked",
+      "sha256": "28ec82786f8d5892bed60a5a4dcefb251dc6e4b8602c473bdb12a02371b74f20"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_6_search_column.png",
+      "bytes": 78714,
+      "git": "tracked",
+      "sha256": "8da490f03096dc15f0eb2a8a7d9454f4af57e2d8dd0d2c330d981226b55a7c9b"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_overdue.png",
+      "bytes": 86099,
+      "git": "tracked",
+      "sha256": "d28f3e45789ad4d2243ceab05347785c73053de53da0ac7d1d30b41f4a304b3b"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_overview_chart_tip.png",
+      "bytes": 76552,
+      "git": "tracked",
+      "sha256": "9cce084e63ae6c6f973a2cb86e3bcaf306f049697dab1d78801b9b93619bd5aa"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_overview_dark.png",
+      "bytes": 72920,
+      "git": "tracked",
+      "sha256": "dd3205dfd7bdfd822902b14ded7b127ac895a63444b28b2a6bcc5b06b6cec216"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_overview_kpi_tip.png",
+      "bytes": 81179,
+      "git": "tracked",
+      "sha256": "8f48de1e81bb13d206c6726fdf59fb4b74b2bac1ef402621c353170fbb502ac1"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_quality.png",
+      "bytes": 81523,
+      "git": "tracked",
+      "sha256": "cabad5ecfbfffc2f8ca142e737d0f436edc90ae84436abdece20db0ceb1b3c9d"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_quality_dark.png",
+      "bytes": 78838,
+      "git": "tracked",
+      "sha256": "1bb5780a08ff2247453eda2ff726610d3753f144404af96158ba087ffc88e7e1"
+    },
+    {
+      "path": "PPP/workplan/reports/screenshots/p8_schedule.png",
+      "bytes": 103020,
+      "git": "tracked",
+      "sha256": "67b3408150320633edf5217ce60cc4c029985c813834107d4f13f3047c099069"
+    }
+  ],
+  "duplicateContent": [
+    [
+      "PPP/asset/logo.jpg",
+      "PPP/test_output/phase-b/project/asset/logo.jpg",
+      "PPP/test_output/phase-b/repro/project/asset/logo.jpg"
+    ],
+    [
+      "PPP/build.mjs",
+      "PPP/test_output/phase-b/project/build.mjs",
+      "PPP/test_output/phase-b/repro/project/build.mjs"
+    ],
+    [
+      "PPP/config/ui_help.json",
+      "PPP/test_output/phase-b/project/config/ui_help.json",
+      "PPP/test_output/phase-b/repro/project/config/ui_help.json"
+    ],
+    [
+      "PPP/Procurement-Dashboard.html",
+      "PPP/test_output/phase-b/repro/project/Procurement-Dashboard.html"
+    ],
+    [
+      "PPP/src/pipeline.mjs",
+      "PPP/test_output/phase-b/project/src/pipeline.mjs",
+      "PPP/test_output/phase-b/repro/project/src/pipeline.mjs"
+    ],
+    [
+      "PPP/src/render.mjs",
+      "PPP/test_output/phase-b/project/src/render.mjs",
+      "PPP/test_output/phase-b/repro/project/src/render.mjs"
+    ],
+    [
+      "PPP/src/xlsx-reader.mjs",
+      "PPP/test_output/phase-b/project/src/xlsx-reader.mjs",
+      "PPP/test_output/phase-b/repro/project/src/xlsx-reader.mjs"
+    ],
+    [
+      "PPP/test_output/phase-b/common/build/inline-common.mjs",
+      "PPP/test_output/phase-b/repro/common/build/inline-common.mjs"
+    ],
+    [
+      "PPP/test_output/ppp_run1.html",
+      "PPP/test_output/ppp_run2.html"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-1-1.6.0.log",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-2-1.6.0.log",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-b-evidence/build-4-idempotence.log"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-1.log",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-2.log",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-d-evidence/full-3.log"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-contrast.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-contrast.png"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-dark.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-dark.png"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-light.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-light.png"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-ocean.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-ocean.png"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-presentation.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-presentation.png"
+    ],
+    [
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/clipboard-sky.png",
+      "PPP/workplan/reports/PPP-Audit-2026-12-10/phase-f-evidence/downloads/po-sky.png"
+    ],
+    [
+      "PPP/workplan/reports/screenshots/p6_3_1440.png",
+      "PPP/workplan/reports/screenshots/p6_4_1440_light.png",
+      "PPP/workplan/reports/screenshots/p7_1440_light.png"
+    ],
+    [
+      "PPP/workplan/reports/screenshots/p6_4_1440_dark.png",
+      "PPP/workplan/reports/screenshots/p7_1440_dark.png"
+    ]
+  ],
+  "incomingTrackedReferences": {
+    "developerWorkplan": [
+      "MDL/Arch/MDL-Dashboard-Workplan.md",
+      "MDL/Arch/mdl-issues.md",
+      "MDL/log/issue_log.md",
+      "MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md",
+      "PPP/codecheck.md",
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md",
+      "PPP/workplan/reports/P1_pipeline_extraction_report.md",
+      "PPP/workplan/reports/P2_derive_report.md",
+      "PPP/workplan/reports/P3_normalization_report.md",
+      "PPP/workplan/reports/P4_test_suite_report.md",
+      "PPP/workplan/reports/P5_closeout_report.md",
+      "PPP/workplan/reports/P6_1_shell_report.md",
+      "PPP/workplan/reports/P6_2_panels_report.md",
+      "PPP/workplan/reports/P6_3_kpi_report.md",
+      "PPP/workplan/reports/P6_4_conformance_report.md",
+      "PPP/workplan/reports/P7_split_header_report.md",
+      "PPP/workplan/reports/P8_1_hover_fix_report.md",
+      "PPP/workplan/reports/P8_2_warning_sticky_report.md",
+      "PPP/workplan/reports/P8_3_panel_gaps_report.md",
+      "PPP/workplan/reports/P8_4_responsive_report.md",
+      "PPP/workplan/reports/P8_5_filter_search_report.md",
+      "PPP/workplan/reports/P8_6_search_column_report.md",
+      "PPP/workplan/reports/P8_ui_followup_report.md",
+      "common/workplan/Welcome-Page-Workplan.md",
+      "harness-pipeline/README.md",
+      "harness-pipeline/archive/harness-pipeline-add.patch",
+      "harness-pipeline/archive/root-duplicate-README.md",
+      "harness-pipeline/checks/ppp.mjs"
+    ],
+    "html": [
+      "MDL/Arch/mdl-issues.md",
+      "MDL/MDL-Dashboard-Workplan.md",
+      "MDL/log/issue_log.md",
+      "MDL/test/test_grid.mjs",
+      "MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md",
+      "PPP/PPP-Dashboard-Workplan.md",
+      "PPP/Procurement-Dashboard.html",
+      "PPP/arch/Procurement-Dashboard-workplan.md",
+      "PPP/arch/WORKPLAN.md",
+      "PPP/archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md",
+      "PPP/archive/welcome-markup-css_pre-I103_2026-12-01.md",
+      "PPP/build.mjs",
+      "PPP/embed_logo.cjs",
+      "PPP/knowledge.json",
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md",
+      "PPP/src/pipeline.mjs",
+      "PPP/src/render.mjs",
+      "PPP/src/xlsx-reader.mjs",
+      "PPP/test/test_build.mjs",
+      "PPP/test/test_panels.mjs",
+      "PPP/test_output/ppp_after.html",
+      "PPP/test_output/ppp_before.html",
+      "PPP/test_output/ppp_run1.html",
+      "PPP/test_output/ppp_run2.html",
+      "PPP/workplan/reports/P1_pipeline_extraction_report.md",
+      "PPP/workplan/reports/P2_derive_report.md",
+      "PPP/workplan/reports/P3_normalization_report.md",
+      "README.md",
+      "harness-layout/checks/ppp.mjs",
+      "sub/log/issue_log.md",
+      "sub/workplan/Sub-Dashboard-Workplan.md"
+    ],
+    "workbook": [
+      "PPP/arch/PPP_Dashboard.html",
+      "PPP/arch/WORKPLAN.md",
+      "PPP/arch/parse_excel.py",
+      "PPP/arch/test_parser.js",
+      "PPP/knowledge.json",
+      "PPP/log/update_log.md",
+      "PPP/test/check_compress.py",
+      "PPP/test/check_eocd.py",
+      "PPP/test/check_ss.py",
+      "PPP/test/check_wb.py",
+      "PPP/test/check_xlsx.py",
+      "PPP/test/test_build.mjs",
+      "PPP/test/test_edges.mjs",
+      "PPP/test/test_panels.mjs",
+      "PPP/test/test_parse.py",
+      "PPP/test/test_pipeline.mjs",
+      "harness-layout/checks/ppp.mjs"
+    ],
+    "source": [
+      "MDL/Arch/mdl-issues.md",
+      "MDL/Arch/sample-curve-head-review-2026-11-23.html",
+      "MDL/Arch/sample-data-tables.html",
+      "MDL/MDL-Dashboard-Workplan.md",
+      "MDL/archive/I-164-welcome-snippets-2026-11-26.txt",
+      "MDL/knowledge.json",
+      "MDL/log/issue_log.md",
+      "MDL/log/test_log.md",
+      "MDL/log/update_log.md",
+      "MDL/test/test_pipeline.mjs",
+      "MDL/workplan/MDL-I119-I120-I172-Fix-Workplan.md",
+      "MDL/workplan/MDL-I136-Issue-Progress-Workplan.md",
+      "MDL/workplan/MDL-I95-I96-L3-Grid-Workplan.md",
+      "MDL/workplan/MDL-Project-Audit-Workplan.md",
+      "MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md",
+      "MDL/workplan/reports/MDL-Audit-2026-12-04/08-final-audit-report.md",
+      "MDL/workplan/reports/MDL-E01-2026-12-09/re-audit.md",
+      "MDL/workplan/reports/MDL-I122-Vertical-Scroll-Report-2026-11-20.md",
+      "MDL/workplan/reports/MDL-I136-Issue-Progress-Report-2026-11-22.md",
+      "MDL/workplan/reports/MDL-I179-2026-12-08/re-audit.md",
+      "MDL/workplan/reports/MDL-I95-I96-L3-Grid-Report-2026-10-17.md",
+      "MDL/workplan/reports/MDL-Rev196-Shell-Report-2026-11-20.md",
+      "PPP/PPP-Dashboard-Workplan.md",
+      "PPP/archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md",
+      "PPP/build.mjs",
+      "PPP/knowledge.json",
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md",
+      "PPP/test/test_build.mjs",
+      "PPP/test/test_edges.mjs",
+      "PPP/test/test_panels.mjs",
+      "PPP/test/test_pipeline.mjs",
+      "PPP/test/test_units.mjs",
+      "PPP/workplan/reports/P1_pipeline_extraction_report.md",
+      "PPP/workplan/reports/P2_derive_report.md",
+      "PPP/workplan/reports/P3_normalization_report.md",
+      "PPP/workplan/reports/P4_test_suite_report.md",
+      "PPP/workplan/reports/P7_split_header_report.md",
+      "common/workplan/Welcome-Page-Workplan.md",
+      "harness-layout/SKILL.md",
+      "harness-layout/checks/mdl.mjs",
+      "harness-pipeline/README.md",
+      "harness-pipeline/archive/harness-pipeline-add.patch",
+      "harness-pipeline/archive/root-duplicate-README.md",
+      "harness-pipeline/checks/actionlog.mjs",
+      "harness-pipeline/checks/english.mjs",
+      "harness-pipeline/checks/mdl.mjs",
+      "harness-pipeline/checks/ppp.mjs",
+      "harness-pipeline/docs/PIPELINE-DESIGN-STANDARD.md",
+      "harness-pipeline/docs/pipeline-workflow-coverage.html",
+      "sub/TWRP C3B2 - Document Submittal Dashboard.html",
+      "sub/archive/Sub-Dashboard-Workplan.orig.md",
+      "sub/archive/Welcome-Page-Workplan_v0.5_2026-11-26.md",
+      "sub/engine/xlsx-reader.js"
+    ],
+    "buildAndAssets": [
+      "MDL/Arch/MDL_Dashboard_Mockup.html",
+      "MDL/Arch/embed_logo.cjs",
+      "MDL/workplan/reports/MDL-Audit-2026-12-04/01-baseline.md",
+      "PPP/build.mjs",
+      "PPP/embed_logo.cjs",
+      "PPP/knowledge.json",
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md",
+      "harness-layout/harness.mjs",
+      "sub/archive/Welcome-Page-Workplan_v0.5_2026-11-26.md",
+      "sub/build/standalone.mjs",
+      "sub/knowledge.json",
+      "sub/workplan/Sub-Dashboard-Workplan.md"
+    ],
+    "retiredNote": [
+      "PPP/PPP-Dashboard-Workplan.md",
+      "PPP/archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md"
+    ],
+    "legacyArchive": [
+      "MDL/Arch/MDL-Dashboard-Workplan.md",
+      "MDL/MDL-Dashboard-Workplan.md",
+      "PPP/arch/WORKPLAN.md"
+    ],
+    "backup": [
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md"
+    ],
+    "archiveSnapshots": [
+      "PPP/PPP-Dashboard-Workplan.md",
+      "PPP/Procurement-Dashboard.html",
+      "PPP/log/issue_log.md",
+      "PPP/log/update_log.md",
+      "PPP/test_output/ppp_after.html",
+      "PPP/test_output/ppp_before.html",
+      "PPP/test_output/ppp_run1.html",
+      "PPP/test_output/ppp_run2.html"
+    ],
+    "audit": [
+      "PPP/log/test_log.md",
+      "PPP/log/update_log.md"
+    ]
+  },
+  "missingAuditLinkTargets": {},
+  "statusTotals": {
+    "OPEN": 1,
+    "IN_PROGRESS": 0,
+    "DEFERRED": 0,
+    "DEFERRED_STUDY": 0,
+    "DEFERRED_REVIEW": 0,
+    "WONT_IMPLEMENT": 1,
+    "OPEN_PARTIAL": 0,
+    "APPROVED": 0,
+    "RESOLVED": 56,
+    "ALIGNED": 19
+  },
+  "canonicalCount": 77,
+  "legacyCount": 42,
+  "duplicateIssueIDs": {},
+  "absentNumericIssueIDs": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    79
+  ],
+  "canonicalRowsWithOtherThanTenPipes": [
+    {
+      "id": "I-140",
+      "line": 32,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-141",
+      "line": 33,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-145",
+      "line": 34,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-146",
+      "line": 35,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-144",
+      "line": 36,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-143",
+      "line": 37,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    },
+    {
+      "id": "I-142",
+      "line": 38,
+      "status": "RESOLVED",
+      "pipes": 9,
+      "updates": [],
+      "tests": []
+    }
+  ],
+  "closedRowsWithoutUpdateID": [
+    "I-132",
+    "I-133",
+    "I-134",
+    "I-135",
+    "I-136",
+    "I-140",
+    "I-141",
+    "I-145",
+    "I-146",
+    "I-144",
+    "I-143",
+    "I-142",
+    "I-139",
+    "I-138",
+    "I-137",
+    "I-147",
+    "I-148",
+    "I-149",
+    "I-150",
+    "I-151",
+    "I-152",
+    "I-153",
+    "I-154",
+    "I-155",
+    "I-131",
+    "I-130",
+    "I-129",
+    "I-128",
+    "I-127",
+    "I-126",
+    "I-125",
+    "I-124",
+    "I-123",
+    "I-122",
+    "I-121",
+    "I-104",
+    "I-101"
+  ],
+  "closedRowsWithoutTestID": [
+    "I-132",
+    "I-133",
+    "I-134",
+    "I-135",
+    "I-136",
+    "I-140",
+    "I-141",
+    "I-145",
+    "I-146",
+    "I-144",
+    "I-143",
+    "I-142",
+    "I-139",
+    "I-138",
+    "I-137",
+    "I-147",
+    "I-148",
+    "I-149",
+    "I-150",
+    "I-151",
+    "I-152",
+    "I-153",
+    "I-154",
+    "I-155",
+    "I-131",
+    "I-130",
+    "I-129",
+    "I-128",
+    "I-127",
+    "I-126",
+    "I-125",
+    "I-124",
+    "I-123",
+    "I-122",
+    "I-121",
+    "I-112",
+    "I-101"
+  ],
+  "unknownUpdateReferences": [],
+  "unknownTestReferences": [],
+  "duplicateLogIDs": {
+    "U": [],
+    "TL": []
+  },
+  "knowledge": {
+    "instanceVersion": "1.0.0",
+    "projectVersion": "1.59",
+    "fileRevision": "1.58.0",
+    "knownIssuesContainsI156": false
+  }
+}

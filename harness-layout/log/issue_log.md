@@ -35,7 +35,7 @@
 ## Status summary
 
 | Code | Count |
-| `OPEN` | 0 |
+| `OPEN` | 1 |
 | `IN_PROGRESS` | 0 |
 | `DEFERRED` | 0 |
 | `DEFERRED_STUDY` | 0 |
@@ -43,15 +43,16 @@
 | `WONT_IMPLEMENT` | 0 |
 | `OPEN_PARTIAL` | 0 |
 | `APPROVED` | 0 |
-| `RESOLVED` | 5 |
+| `RESOLVED` | 6 |
 | `ALIGNED` | 4 |
-| **Grand total** | **9** |
+| **Grand total** | **11** |
 
 **Recount 2026-11-06:** I005 added (`RESOLVED`, I-96 windowing check) → 5 rows, 4 `RESOLVED`, 1 `OPEN`.
 **Recount 2026-12-06:** I007 added and aligned (Tier 1 shell-zone check) → 6 rows, 4 `RESOLVED`, 1 `OPEN`, 1 `ALIGNED`.
 **Recount 2026-12-08:** I008 and I009 approved (D-02 chart hover, D-03 Tier 8 isolation) and I006 restored to the totals → 9 rows, 1 `OPEN`, 5 `RESOLVED`, 2 `APPROVED`, 1 `ALIGNED`.
 **Recount 2026-12-08:** I008 and I009 aligned after validation → 9 rows, 1 `OPEN`, 5 `RESOLVED`, 3 `ALIGNED`.
 **Recount 2026-12-08:** I001 aligned after the layout-extract trim → 9 rows, 5 `RESOLVED`, 4 `ALIGNED`, 0 `OPEN`.
+**Recount 2026-12-11:** I011 added (Tier 7 Help-button check) → 11 rows, 1 `OPEN`, 6 `RESOLVED`, 4 `ALIGNED`.
 
 ## Priority resolution sequence
 
@@ -64,6 +65,9 @@
 | 6 | I007 | Tier 1 shell check rejects runtime shell assignments | 🟡 Medium | `ALIGNED` |
 | 7 | I008 | MDL Tier 6 has no chart-board hover configuration | 🟡 Medium | `ALIGNED` |
 | 8 | I009 | Tier 8 fails when run alone because the workbook is not loaded | 🟡 Medium | `ALIGNED` |
+
+| 9 | I010 | Tier 7 gap for Sub workbook drops | 🟡 Medium | `RESOLVED` |
+| 10 | I011 | Tier 7 excludes the Help button from the disabled check | 🟡 Medium | `OPEN` |
 
 ## Issues
 
@@ -78,3 +82,5 @@
 | I007 | 2026-12-06 | — | 🟡 Medium | Tier 1 shell check rejects runtime shell assignments | Tier 1 checked only literal `data-shell` attributes in the written HTML. The MDL page creates `statusbar`, `filter-area` and `body` at runtime with `dataset.shell`. Two stable Tier 1 failures resulted although browser tiers passed. Not a visible product defect. | `ALIGNED` | T11.44.3 | U049: harness 1.73 accepts a static attribute or a runtime assignment. Verified in MDL TL053: Tier 1 20 / 0 and three full runs at 435 / 0 / 2 advisory / 41. See MDL I-177. |
 | I008 | 2026-12-08 | — | 🟡 Medium | MDL Tier 6 has no chart-board hover configuration | MDL audit finding D-02. `checks/mdl.mjs` set `hover.boards: []`, so Tier 6 only found generic hover hosts. It never asserted the §4.6 floating window on the Issue Progress chart, although the product binds `.curve-c1-plot` to `#curveChartTip` with `role="tooltip"` and `aria-describedby`. Not a product defect. Owner approved the fix on 2026-12-08. | `ALIGNED` | U051 | `checks/mdl.mjs` rev 1.11 adds one board: `.curve-card .curve-c1-plot` with `snap: true` and `cursor: 'crosshair'`. Tier 6 alone now passes 65 / 0 / 0 / 0, up from 43 / 0. Three full runs pass 466 / 0 / 2 advisory / 41. |
 | I009 | 2026-12-08 | — | 🟡 Medium | Tier 8 fails when run alone because the workbook is not loaded | MDL audit finding D-03. Tier 8 relied on earlier tiers to load the workbook. A standalone `node harness.mjs --dashboard mdl --tier 8` run measured no rendered elements and failed 79 checks, while the same checks passed in the full sequence. Owner approved the fix on 2026-12-08. | `ALIGNED` | U051 | `harness.mjs` rev 1.75 adds `ensureLoadedForTier8` and passes `workbookPath` in dispatch. Tier 8 alone now passes 90 / 0 / 0 / 0, up from 6 / 79. Three full runs pass 466 / 0 / 2 advisory / 41. |
+| I010 | 2026-12-10 | Codex CLI Phase 3 | 🟡 Medium | Tier 7 gap for Sub workbook drops | The picker test used both valid workbooks. The drag overlay test used an empty payload. Neither measured automatic loading through the page-body drop handler. | `RESOLVED` | P3.2 | Updates: U053 — Close: Added two real-workbook drop assertions. Sub Tier 7 passed 48 checks and skipped one optional fixture. See the [Phase 3 report](../../docs/repository/reports/codex-cli/Codex-CLI-Phase-3-2026-12-10.md). Approved: 2026-12-10 by owner for Phase 3. |
+| I011 | 2026-12-11 | — | 🟡 Medium | Tier 7 excludes the Help button from the disabled check | Assertion 49 in `harness.mjs` checks `.cw-screen button:not(.cw-help)`, so the green result does not prove spec §3.7.7, which requires all welcome buttons disabled during load. Related to common C-17 and PPP I-156. | `OPEN` | — | — |

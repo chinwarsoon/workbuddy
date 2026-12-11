@@ -1,3 +1,4 @@
+// Revision 1.24 | 2026-12-10 | CodeBuddy (AI) | I164 — align the Tier 7 welcome hold with the UI spec default and PPP: successHoldMs 1500, doneDwellMs 0.
 // Revision 1.23 | 2026-12-04 | Codex | UI spec §§6, 8.2 / I158 — enable the shared role checks and state explicitly that Sub does not require the MDL-only fontScale Settings control.
 // Revision 1.22 | 2026-12-04 | Codex | Enable Tier 7 welcome checks, Tier 8 six-theme checks and shared typography checks for Sub.
 // Revision 1.21 | 2026-11-14 | CodeBuddy (AI) | I133 / spec rev 1.76 — the C3 Breakdown chart moved from Overview to the new `Breakdown` page (three independent panels). `buttonHeights.pages` and `c1.tableCrosshair.pages` gain `Breakdown` between `Overview` and `Submittals`. The stale `c3.boardSelector` / `.c3-board` selectors stay unchanged as the known separate defect. No existing assertion was weakened.
@@ -299,7 +300,8 @@ export default {
     kpi: { name: 'KPI card', selector: '.kpi-card', snap: false, cursor: 'help' },
   },
   welcome: {
-    mode: 'confirm',
+    mode: 'auto',
+    successHoldMs: 1500,
     files: 2,
     doneDwellMs: 0,
     forbiddenText: ['TWRP C3B2'],

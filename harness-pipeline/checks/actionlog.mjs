@@ -1,4 +1,5 @@
 // checks/actionlog.mjs — Tier-1 pipeline + design config for action-log (ActionTracker SPA).
+// Revision 0.2 | 2026-12-10 | Codex | I002: point to the active combined workplan and issue register.
 //
 // action-log is a single-file index.html SPA: its "pipeline" is the client-side state
 // module, not an XLSX importer. The harness loads it once it is extracted to
@@ -14,7 +15,7 @@ export default {
   title: 'action-log (ActionTracker) — pipeline + design (Tier 1)',
   pipelineSrc: 'action-log/src/pipeline.mjs',
   renderSrc: 'action-log/src/render.mjs',
-  workplan: 'action-log/ActionTracker-Workplan.md',
+  workplan: 'action-log/project_action_log_workplan.md',
   specSections: ['§3.8', '§3.8.4', '§4.2', '§3.5', '§8'],
   fixtures: { makeWorkbook: alMakeState },
 

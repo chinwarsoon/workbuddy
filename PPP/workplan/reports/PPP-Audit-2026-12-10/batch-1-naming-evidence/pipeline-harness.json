@@ -1,0 +1,143 @@
+{
+  "ppp": {
+    "pass": 18,
+    "fail": 0,
+    "manual": 0,
+    "workplan": "PPP/PPP-Dashboard-Workplan.md",
+    "specSections": [
+      "§3.8",
+      "§3.8.4",
+      "§4.2",
+      "§3.5",
+      "§8"
+    ],
+    "results": [
+      {
+        "name": "A1 model built with 1 package",
+        "pass": true,
+        "manual": false,
+        "detail": "pkgs=1",
+        "assertionId": "A1"
+      },
+      {
+        "name": "A1 valid data → 0 issues",
+        "pass": true,
+        "manual": false,
+        "detail": "total=0",
+        "assertionId": "A1"
+      },
+      {
+        "name": "A2 package discipline read from row",
+        "pass": true,
+        "manual": false,
+        "detail": "Civil",
+        "assertionId": "A2"
+      },
+      {
+        "name": "A2 unknown discipline → V-06 fires (lookup is dynamic)",
+        "pass": true,
+        "manual": false,
+        "detail": "V-06=true",
+        "assertionId": "A2"
+      },
+      {
+        "name": "A3 isExcelError(\"#VALUE!\") === true",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "A3"
+      },
+      {
+        "name": "A3 isExcelError(\"Civil\") === false",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "A3"
+      },
+      {
+        "name": "A4 EXCEL_ERROR_TOKENS is a non-empty array",
+        "pass": true,
+        "manual": false,
+        "detail": "10 tokens",
+        "assertionId": "A4"
+      },
+      {
+        "name": "A4 includes #VALUE! / #REF! / #DIV/0!",
+        "pass": true,
+        "manual": false,
+        "detail": "#NULL!,#DIV/0!,#VALUE!,#REF!,#NAME?,#N/A,#NUM!,#GETTING_DATA,#SPILL!,#CALC!",
+        "assertionId": "A4"
+      },
+      {
+        "name": "A5 statusCanon(\"NS\") === \"Not Started\"",
+        "pass": true,
+        "manual": false,
+        "detail": "Not Started",
+        "assertionId": "A5"
+      },
+      {
+        "name": "A5 statusCanon(\"PO Issued\") === \"PO Issued\"",
+        "pass": true,
+        "manual": false,
+        "detail": "PO Issued",
+        "assertionId": "A5"
+      },
+      {
+        "name": "A6 empty → throws (no silent NaN/crash)",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "A6"
+      },
+      {
+        "name": "A7 all 2000 packages parsed",
+        "pass": true,
+        "manual": false,
+        "detail": "pkgs=2000",
+        "assertionId": "A7"
+      },
+      {
+        "name": "A7 validate < 5s",
+        "pass": true,
+        "manual": false,
+        "detail": "162ms",
+        "assertionId": "A7"
+      },
+      {
+        "name": "A7 no spurious error issues",
+        "pass": true,
+        "manual": false,
+        "detail": "errors=0",
+        "assertionId": "A7"
+      },
+      {
+        "name": "C1 isExcelError(\"#REF!\")",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "C1"
+      },
+      {
+        "name": "C1 isExcelError(\"#N/A\")",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "C1"
+      },
+      {
+        "name": "C1 isExcelError(\"#DIV/0!\")",
+        "pass": true,
+        "manual": false,
+        "detail": "",
+        "assertionId": "C1"
+      },
+      {
+        "name": "B1 deriveView returns kpis array of 6",
+        "pass": true,
+        "manual": false,
+        "detail": "len=6",
+        "assertionId": "B1"
+      }
+    ]
+  }
+}

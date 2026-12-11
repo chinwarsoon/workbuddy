@@ -1,8 +1,16 @@
 {
-  "version": "0.4",
+  "version": "0.8",
   "title": "Submittal Dashboard UI help",
   "description": "Labels and user help for the project-local dashboard.",
   "revisionHistory": [
+    {"revision": "0.8", "date": "2026-12-10", "author": "CodeBuddy (AI)", "summary": "I164: use the PPP and UI spec default success hold of 1500 ms with a 0 ms done dwell."},
+    {"revision": "0.7", "date": "2026-12-09", "author": "Codex", "summary": "I162 automatic workbook loading."},
+    {
+      "revision": "0.6",
+      "date": "2026-12-09",
+      "author": "Codex",
+      "summary": "I159 and I160: clarify workbook Help and remove welcome brand text."
+    },
     {
       "revision": "0.5",
       "date": "2026-12-04",
@@ -36,7 +44,7 @@
   ],
   "filePanel": {
     "title": "Workbook files",
-    "instructions": "Select the Master Document List and the Document Submittal Log for each load.",
+    "instructions": "Select two workbooks. On the Code sheet, the Dashboard Title must be Master Document List in one workbook and Document Submittal Log in the other. Both Code sheets must have the same Project Title.",
     "requiredFiles": [
       {
         "id": "mdl",
@@ -90,8 +98,8 @@
   },
   "welcome": {
     "title": "Document Submittal Dashboard",
-    "instruction": "Choose the Master Document List and Document Submittal Log. The dashboard checks both workbooks before it loads.",
-    "mode": "confirm",
+    "instruction": "Choose the Master Document List and Document Submittal Log. The dashboard opens automatically when both workbooks pass the checks.",
+    "mode": "auto",
     "files": [
       {
         "key": "mdl",
@@ -112,17 +120,13 @@
     "phaseMinMs": 300,
     "successHoldMs": 1500,
     "doneDwellMs": 0,
-    "help": "Choose the two required workbooks. Each workbook must contain a Code sheet with its Dashboard Title and both files must have the same Project Title.",
+    "help": "What file do I need?",
     "description": "Load the two project workbooks to review planned documents, submissions, approvals, and review delays.",
     "checks": [
       "Code sheet dashboard title",
       "Project title matches in both files",
       "Workbook data and required fields"
     ],
-    "brand": {
-      "name": "UESH",
-      "tagline": "Document control"
-    },
     "footer": {
       "privacy": "Works offline. Your data stays in this browser.",
       "version": "Sub Dashboard",

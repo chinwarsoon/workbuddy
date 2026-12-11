@@ -25,7 +25,7 @@ const two = { ...one, title: 'Document Submittal Dashboard', mode: 'confirm',
 // --- config validation (§3.7.2)
 ok('valid auto config', CommonWelcome.validateConfig(one).length === 0);
 ok('valid confirm config', CommonWelcome.validateConfig(two).length === 0);
-ok('auto with 2 files is rejected', CommonWelcome.validateConfig({ ...two, mode: 'auto' }).length > 0);
+ok('auto with 2 files is valid', CommonWelcome.validateConfig({ ...two, mode: 'auto' }).length === 0);
 ok('confirm with 1 file is rejected', CommonWelcome.validateConfig({ ...one, mode: 'confirm' }).length > 0);
 ok('duplicate file keys rejected', CommonWelcome.validateConfig({ ...two, files: [two.files[0], two.files[0]] }).length > 0);
 ok('non-data logo rejected (§3.9)', CommonWelcome.validateConfig({ ...one, logo: { src: 'logo.png' } }).length > 0);
