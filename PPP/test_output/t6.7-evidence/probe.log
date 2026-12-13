@@ -1,0 +1,8 @@
+file:///mnt/c/Users/frank/WorkBuddy/workbuddy/PPP/test_output/t6.7-evidence/probe.mjs:87
+if (!selectedCategory) throw new Error('No category has both packages and the V-26 rule option.');
+                             ^
+
+Error: No category has both packages and the V-26 rule option.
+    at file:///mnt/c/Users/frank/WorkBuddy/workbuddy/PPP/test_output/t6.7-evidence/probe.mjs:87:30
+
+Node.js v20.20.2

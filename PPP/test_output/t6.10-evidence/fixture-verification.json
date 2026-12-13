@@ -1,0 +1,21 @@
+{
+  "revision": "1.0",
+  "date": "2026-12-12",
+  "author": "Codex",
+  "summary": "Verified the synthetic PPP performance register.",
+  "fixture": "test_output/t6.10-evidence/PPP-Mock-Performance-Register-2000.xlsx",
+  "sha256": "1e9ffa42b72a5a1a234ad13c143e8f13885df2cb5ccb40703a7d83e45c9c4ffc",
+  "packageCount": 2000,
+  "uniquePackageIds": 2000,
+  "categories": 8,
+  "issuedPOs": 755,
+  "recordedPOForecasts": 1334,
+  "validationErrors": 0,
+  "intentionalV26Warnings": 376,
+  "browser": {
+    "packageKpi": 2000,
+    "validationIssues": 376,
+    "issuePages": 2,
+    "pageErrors": []
+  }
+}

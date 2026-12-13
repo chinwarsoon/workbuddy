@@ -1,0 +1,245 @@
+{
+  "keyboardPickerNamed": 1,
+  "chartFocus": {
+    "focused": true,
+    "tooltip": true,
+    "marks": [
+      "inline",
+      "inline"
+    ],
+    "outline": [
+      "none",
+      "3px"
+    ]
+  },
+  "escapeHidesTip": true,
+  "keyboardDrill": true,
+  "keyboardClose": true,
+  "halfWidth": {
+    "overview": {
+      "pageOverflow": 0,
+      "scrollWidth": 480,
+      "width": 480,
+      "content": [
+        160,
+        640
+      ],
+      "banner": [
+        160,
+        640
+      ]
+    },
+    "schedule": {
+      "pageOverflow": 0,
+      "scrollWidth": 480,
+      "width": 480,
+      "content": [
+        160,
+        640
+      ],
+      "banner": [
+        160,
+        640
+      ]
+    },
+    "overdue": {
+      "pageOverflow": 0,
+      "scrollWidth": 480,
+      "width": 480,
+      "content": [
+        160,
+        640
+      ],
+      "banner": [
+        160,
+        640
+      ]
+    },
+    "quality": {
+      "pageOverflow": 0,
+      "scrollWidth": 480,
+      "width": 480,
+      "content": [
+        160,
+        640
+      ],
+      "banner": [
+        160,
+        640
+      ]
+    },
+    "reference": {
+      "pageOverflow": 0,
+      "scrollWidth": 480,
+      "width": 480,
+      "content": [
+        160,
+        640
+      ],
+      "banner": [
+        160,
+        640
+      ]
+    }
+  },
+  "schedule": [
+    {
+      "width": 430,
+      "preset": "All",
+      "ticks": 3,
+      "collisions": [
+        [
+          "Mar 2026",
+          "Dec 2026"
+        ]
+      ]
+    },
+    {
+      "width": 430,
+      "preset": "6M",
+      "ticks": 2,
+      "collisions": []
+    },
+    {
+      "width": 640,
+      "preset": "All",
+      "ticks": 6,
+      "collisions": []
+    },
+    {
+      "width": 640,
+      "preset": "6M",
+      "ticks": 6,
+      "collisions": [
+        [
+          "Aug 2027",
+          "Sep 2027"
+        ],
+        [
+          "Sep 2027",
+          "Oct 2027"
+        ],
+        [
+          "Oct 2027",
+          "Nov 2027"
+        ],
+        [
+          "Nov 2027",
+          "Dec 2027"
+        ]
+      ]
+    },
+    {
+      "width": 1560,
+      "preset": "All",
+      "ticks": 22,
+      "collisions": [
+        [
+          "Mar 2026",
+          "Apr 2026"
+        ],
+        [
+          "Apr 2026",
+          "May 2026"
+        ],
+        [
+          "May 2026",
+          "Jun 2026"
+        ],
+        [
+          "Aug 2026",
+          "Sep 2026"
+        ],
+        [
+          "Sep 2026",
+          "Oct 2026"
+        ],
+        [
+          "Oct 2026",
+          "Nov 2026"
+        ],
+        [
+          "Nov 2026",
+          "Dec 2026"
+        ],
+        [
+          "Dec 2026",
+          "Jan 2027"
+        ],
+        [
+          "Feb 2027",
+          "Mar 2027"
+        ],
+        [
+          "Mar 2027",
+          "Apr 2027"
+        ],
+        [
+          "Apr 2027",
+          "May 2027"
+        ],
+        [
+          "May 2027",
+          "Jun 2027"
+        ],
+        [
+          "Aug 2027",
+          "Sep 2027"
+        ],
+        [
+          "Sep 2027",
+          "Oct 2027"
+        ],
+        [
+          "Oct 2027",
+          "Nov 2027"
+        ],
+        [
+          "Nov 2027",
+          "Dec 2027"
+        ]
+      ]
+    },
+    {
+      "width": 1560,
+      "preset": "6M",
+      "ticks": 6,
+      "collisions": []
+    }
+  ],
+  "emptyCsv": {
+    "schedule": {
+      "visible": true,
+      "hiddenAttribute": null,
+      "tableRows": 0,
+      "empty": [
+        "No POs planned in the next 3 months."
+      ]
+    },
+    "overdue": {
+      "visible": true,
+      "hiddenAttribute": null,
+      "tableRows": 0,
+      "empty": [
+        "No overdue packages for MR Issue."
+      ]
+    },
+    "quality": {
+      "visible": true,
+      "hiddenAttribute": "",
+      "tableRows": 0,
+      "empty": [
+        "No data issues."
+      ]
+    }
+  },
+  "narrowTouchNav": {
+    "x": 12,
+    "y": 214.28125,
+    "width": 430,
+    "hit": "filterArea",
+    "reachable": false
+  },
+  "touchDrill": true,
+  "touchChartTip": true
+}

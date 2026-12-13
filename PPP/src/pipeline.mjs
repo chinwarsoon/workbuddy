@@ -1,4 +1,5 @@
 /* PPP pipeline - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.4 - 2026-12-12 - Codex: I-183 and I-185. Verify calendar dates and retain source rows on issues.
    Revision 1.3 - 2026-12-11 - Codex: I-161. Keep the Code sheet title for export naming.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged.
    Revision 1.1 - 2026-10-30 - opencode (AI): P2. STAGES, todayMidnight, stageDue and
@@ -154,6 +155,13 @@ function readLookupMap(grid,codeCol,descCol,start){
 }
 
 /* ============== utils ============== */
+/** Build a local date from written calendar components, or return null on rollover. */
+function checkedCalendarDate(year, month, day){
+  const date=new Date(0);
+  date.setFullYear(year,month-1,day);
+  date.setHours(0,0,0,0);
+  return date.getFullYear()===year && date.getMonth()===month-1 && date.getDate()===day ? date : null;
+}
 export function toDate(v){
   if(v==null||v==='') return null;
   // (1) Excel serial number — epoch 1899-12-30. The canonical conversion is (serial - 25569):
@@ -170,9 +178,18 @@ export function toDate(v){
     const t=v.trim();
     // bare Excel serial stored as TEXT (e.g. "46218") — still a date, parse it as a serial.
     if(/^\d{5}(\.\d+)?$/.test(t)){ const n=parseFloat(t); if(n>40000&&n<70000){ const d=new Date((n-25569)*86400000); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); } return null; }
-    const m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
-    if(m) return new Date(+m[1], (+m[2])-1, +m[3]);
-    const d=new Date(t); if(isNaN(d)) return null; return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const m=/^(\d{4})([-/])(\d{1,2})\2(\d{1,2})(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s?(?:Z|[+-]\d{2}:?\d{2}))?)?$/i.exec(t);
+    if(m) return checkedCalendarDate(+m[1],+m[3],+m[4]);
+    const short=/^(\d{1,2})([-/])(\d{1,2})\2(\d{4})$/.exec(t);
+    if(short) return checkedCalendarDate(+short[4],+short[1],+short[3]);
+    const d=new Date(t); if(isNaN(d)) return null;
+    const writtenYearFirst=/^(\d{4})([-/])(\d{1,2})\2(\d{1,2})(?!\d)/.exec(t);
+    if(writtenYearFirst) return checkedCalendarDate(+writtenYearFirst[1],+writtenYearFirst[3],+writtenYearFirst[4]);
+    const writtenShort=/^(\d{1,2})([-/])(\d{1,2})\2(?:\d{4}|\d{2})(?!\d)/.exec(t);
+    if(writtenShort && d.getDate()!==Number(writtenShort[3])) return null;
+    const namedDay=/\b(?:[a-z]{3,9}\s+(\d{1,2})|(\d{1,2})[\s-]+[a-z]{3,9})(?:[\s,-]+)\d{4}\b/i.exec(t);
+    if(namedDay && d.getDate()!==Number(namedDay[1]||namedDay[2])) return null;
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   }
   // (3) already a Date — normalize to its LOCAL calendar-day midnight.
   if(v instanceof Date) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
@@ -366,10 +383,10 @@ export function validate(pkgs, ctx){
   const ruleText=code=>{ const t=errTable[String(code)]; return t==null?'':String(t).trim(); };
   const normSev=s=>{ const w=String(s==null?'':s).trim().toLowerCase(); return (w==='error'||w==='warning'||w==='info')?w:null; };
   const normKind=k=>{ const w=String(k==null?'':k).trim().toLowerCase(); return (w==='system'||w==='data')?w:null; };
-  const add=(sev,code,pkg,field,value,msg)=>{
+  const add=(sev,code,pkg,field,value,msg,sourceRows)=>{
     const s=normSev(errSev[String(code)])||sev;   // worksheet Severity is the single source of truth (I-11/I-65)
     const k=normKind(errKind[String(code)])||((pkg==null||pkg==='—')?'system':'data'); // worksheet Kind is the single source of truth (I-66)
-    issues.push({sev:s,code,pkg:pkg||'—',field:field||'—',value:value==null?'':String(value),msg,desc:ruleText(code),group:String(errGroup[String(code)]||'').trim(),kind:k,trigger:String(errTrigger[String(code)]||'').trim()});
+    issues.push({sev:s,code,pkg:pkg||'—',field:field||'—',value:value==null?'':String(value),msg,desc:ruleText(code),group:String(errGroup[String(code)]||'').trim(),kind:k,trigger:String(errTrigger[String(code)]||'').trim(),...(sourceRows&&{sourceRows})});
   };
   const T=pkgs.length;
   const L=ctx.lookups||{};
@@ -402,7 +419,7 @@ export function validate(pkgs, ctx){
           'Code column "'+v.codeCol+'" for '+v.title+' is empty while the description column has '+v.n+' values — packages keyed by code cannot be validated.');
   });
 
-  const noCount={}, noRaw={}; const personVariants={};
+  const packageNumbers=new Map(); const personVariants={};
   let ltMissing=0, critBlank=0; let anyActual=0, mrPlanCount=0, poPlanCount=0;
   /* Per-package validation rules (I-32): each rule is self-contained — it
      receives the package, its display id, the validation context and the issue
@@ -480,7 +497,11 @@ export function validate(pkgs, ctx){
   pkgs.forEach(p=>{
     const id = p.id;
     /* I-46: normalise the duplicate-detection key; keep the raw value for display */
-    if(p.packageNo){ const nk=norm(p.packageNo); noCount[nk]=(noCount[nk]||0)+1; if(noRaw[nk]==null) noRaw[nk]=p.packageNo; }
+    if(p.packageNo){
+      const key=norm(p.packageNo);
+      if(!packageNumbers.has(key)) packageNumbers.set(key,[]);
+      packageNumbers.get(key).push(p);
+    }
 
     if(p.criticality==null||p.criticality==='') critBlank++;
     if(p.leadTime==null) ltMissing++;
@@ -503,10 +524,17 @@ export function validate(pkgs, ctx){
       (personVariants[key]=personVariants[key]||new Set()).add(shown);
     }
 
-    RULES.forEach(r=>r.run(p,id,ctx,add));
+    const sourceRows=p._row==null?undefined:[p._row];
+    const addRowIssue=(...args)=>add(...args,sourceRows);
+    RULES.forEach(r=>r.run(p,id,ctx,addRowIssue));
   });
 
-  Object.entries(noCount).forEach(([k,v])=>{ if(v>1) add('warning','V-11',noRaw[k],'Package No.',noRaw[k],'Duplicate Package No. — appears '+v+' times'); });
+  packageNumbers.forEach(matches=>{
+    if(matches.length<2) return;
+    const number=matches[0].packageNo;
+    const sourceRows=matches.map(pkg=>pkg._row).filter(row=>row!=null);
+    add('warning','V-11',number,'Package No.',number,'Duplicate Package No. — appears '+matches.length+' times',sourceRows.length?sourceRows:undefined);
+  });
   Object.values(personVariants).forEach(s=>{ if(s.size>1) add('warning','V-12','—','Design Engineer',Array.from(s).join('  |  '),'Same engineer written different ways — counted as '+s.size+' separate people in the Engineer chart. Align the spelling in Excel.'); });
   if(critBlank>0) add('warning','V-05','—','Criticality',critBlank+' / '+T,'Criticality empty on '+critBlank+' package(s) — the inspection view stays empty');
   if(T && ltMissing > T*0.5) add('warning','V-14','—','Estimate Lead Time',ltMissing+' / '+T,'Lead time missing on '+ltMissing+' packages ('+Math.round(ltMissing/T*100)+'%)');

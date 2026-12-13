@@ -6,6 +6,9 @@
 - Log format: canonical — 9-field record (§26.2), five ordered sections (§26.11)
 - Created: 2026-10-31
 - Owner: pending
+- Revision 1.14 (2026-12-12, Codex). Recorded I185 theme-control fix for MDL Welcome CTA contrast.
+- Revision 1.13 (2026-12-12, Codex). Recorded I012 assertion 56 contrast coverage fix.
+- Revision 1.12 (2026-12-11, Codex). Recorded I011 closure for the patched shared Welcome version.
 
 ## Legend
 
@@ -35,7 +38,7 @@
 ## Status summary
 
 | Code | Count |
-| `OPEN` | 1 |
+| `OPEN` | 0 |
 | `IN_PROGRESS` | 0 |
 | `DEFERRED` | 0 |
 | `DEFERRED_STUDY` | 0 |
@@ -43,7 +46,7 @@
 | `WONT_IMPLEMENT` | 0 |
 | `OPEN_PARTIAL` | 0 |
 | `APPROVED` | 0 |
-| `RESOLVED` | 6 |
+| `RESOLVED` | 7 |
 | `ALIGNED` | 4 |
 | **Grand total** | **11** |
 
@@ -52,7 +55,7 @@
 **Recount 2026-12-08:** I008 and I009 approved (D-02 chart hover, D-03 Tier 8 isolation) and I006 restored to the totals → 9 rows, 1 `OPEN`, 5 `RESOLVED`, 2 `APPROVED`, 1 `ALIGNED`.
 **Recount 2026-12-08:** I008 and I009 aligned after validation → 9 rows, 1 `OPEN`, 5 `RESOLVED`, 3 `ALIGNED`.
 **Recount 2026-12-08:** I001 aligned after the layout-extract trim → 9 rows, 5 `RESOLVED`, 4 `ALIGNED`, 0 `OPEN`.
-**Recount 2026-12-11:** I011 added (Tier 7 Help-button check) → 11 rows, 1 `OPEN`, 6 `RESOLVED`, 4 `ALIGNED`.
+**Recount 2026-12-12:** I185 added (MDL Welcome CTA contrast) → 13 rows, 0 `OPEN`, 7 `RESOLVED`, 6 `ALIGNED`. The prior 2026-12-11 recount listed one stale `OPEN` row.
 
 ## Priority resolution sequence
 
@@ -67,7 +70,9 @@
 | 8 | I009 | Tier 8 fails when run alone because the workbook is not loaded | 🟡 Medium | `ALIGNED` |
 
 | 9 | I010 | Tier 7 gap for Sub workbook drops | 🟡 Medium | `RESOLVED` |
-| 10 | I011 | Tier 7 excludes the Help button from the disabled check | 🟡 Medium | `OPEN` |
+| 10 | I011 | Tier 7 excludes the Help button from the disabled check | 🟡 Medium | `RESOLVED` |
+| 11 | I012 | Assertion 56 contrast coverage omits required regions | 🟡 Medium | `ALIGNED` |
+| 12 | I185 | MDL Welcome CTA contrast fails in ocean and presentation | 🟡 Medium | `ALIGNED` |
 
 ## Issues
 
@@ -83,4 +88,6 @@
 | I008 | 2026-12-08 | — | 🟡 Medium | MDL Tier 6 has no chart-board hover configuration | MDL audit finding D-02. `checks/mdl.mjs` set `hover.boards: []`, so Tier 6 only found generic hover hosts. It never asserted the §4.6 floating window on the Issue Progress chart, although the product binds `.curve-c1-plot` to `#curveChartTip` with `role="tooltip"` and `aria-describedby`. Not a product defect. Owner approved the fix on 2026-12-08. | `ALIGNED` | U051 | `checks/mdl.mjs` rev 1.11 adds one board: `.curve-card .curve-c1-plot` with `snap: true` and `cursor: 'crosshair'`. Tier 6 alone now passes 65 / 0 / 0 / 0, up from 43 / 0. Three full runs pass 466 / 0 / 2 advisory / 41. |
 | I009 | 2026-12-08 | — | 🟡 Medium | Tier 8 fails when run alone because the workbook is not loaded | MDL audit finding D-03. Tier 8 relied on earlier tiers to load the workbook. A standalone `node harness.mjs --dashboard mdl --tier 8` run measured no rendered elements and failed 79 checks, while the same checks passed in the full sequence. Owner approved the fix on 2026-12-08. | `ALIGNED` | U051 | `harness.mjs` rev 1.75 adds `ensureLoadedForTier8` and passes `workbookPath` in dispatch. Tier 8 alone now passes 90 / 0 / 0 / 0, up from 6 / 79. Three full runs pass 466 / 0 / 2 advisory / 41. |
 | I010 | 2026-12-10 | Codex CLI Phase 3 | 🟡 Medium | Tier 7 gap for Sub workbook drops | The picker test used both valid workbooks. The drag overlay test used an empty payload. Neither measured automatic loading through the page-body drop handler. | `RESOLVED` | P3.2 | Updates: U053 — Close: Added two real-workbook drop assertions. Sub Tier 7 passed 48 checks and skipped one optional fixture. See the [Phase 3 report](../../docs/repository/reports/codex-cli/Codex-CLI-Phase-3-2026-12-10.md). Approved: 2026-12-10 by owner for Phase 3. |
-| I011 | 2026-12-11 | — | 🟡 Medium | Tier 7 excludes the Help button from the disabled check | Assertion 49 in `harness.mjs` checks `.cw-screen button:not(.cw-help)`, so the green result does not prove spec §3.7.7, which requires all welcome buttons disabled during load. Related to common C-17 and PPP I-156. | `OPEN` | — | — |
+| I011 | 2026-12-11 | — | 🟡 Medium | Tier 7 excludes the Help button from the disabled check | Assertion 49 in `harness.mjs` checks `.cw-screen button:not(.cw-help)`, so the green result does not prove spec §3.7.7, which requires all welcome buttons disabled during load. Related to common C-17 and PPP I-156. | `RESOLVED` | B4.1 | Updates: U055 — Tests: PPP TL107 — Close: Tier 7 checks Help on the patched PPP delivery and identifies retained versions without the patch. — Approved: 2026-12-11 by owner |
+| I012 | 2026-12-12 | I-170 review | 🟡 Medium | Assertion 56 contrast coverage omits required regions | `checks/ppp.mjs` replaced the specification's computed-contrast selectors with a shorter list. The PPP adapter omitted title subtitle, status text, SVG and chart text, and welcome text. The harness could report a green Tier 8 while those required regions had no coverage. Owner approved the fix on 2026-12-12. | `ALIGNED` | U060–U062 | Close: Harness 1.80 measures configured dashboard and Welcome selectors in all six themes, opens the Welcome screen through a configured hook, restores the DOM after each theme, and asserts coverage counts. PPP adapter 1.20 supplies the required selectors and the schedule route. Tier 8 alone passed 157 checks. Three full PPP runs passed 459 with 71 skips. MDL full run passed 478 with 42 skips. The Sub full run could not start because the local server at 127.0.0.1:8765 was absent, before Tier 2. — Approved: 2026-12-12 by owner |
+| I185 | 2026-12-12 | I-170 review / I182 | 🟡 Medium | MDL Welcome CTA contrast fails in ocean and presentation | After the common 1.6.2 pin, MDL Tier 8 measured the Welcome primary button at 3.51:1 in ocean, 2.85:1 in presentation and 4.19:1 in contrast. Dataset-only theme changes did not invoke MDL's Welcome theme control. | `ALIGNED` | U063–U065 | Close: Harness 1.83 calls a configured theme control and waits 350 ms for colour transitions. MDL adapter 1.14 supplies `[data-theme-key="{theme}"]`. MDL full harness passed 480 with zero failures and 42 skips. PPP full harness passed 461 with zero failures and 71 skips. Sub Tier 7 remains blocked by the absent local server. — Approved: 2026-12-12 by owner |

@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.68 | 2026-12-12 | Codex | TEST-065 records the Sub rebuild with common 1.6.2 and Welcome 1.5.2. Tier 7 could not start because the local server at 127.0.0.1:8765 was absent. Hash `f5978f1d1325c46777f0236a56fb117cc92870b7efcf273e02b2b6e43a90b03e`. |
 | 1.67 | 2026-12-11 | CodeBuddy (AI) | TEST-064 records read-only validation of the closeout documentation update. The issue log has one heading, a corrected 156-row count, nine priority rows, and lint 0. |
 | 1.66 | 2026-12-11 | CodeBuddy (AI) | TEST-063 records the agent-browser CLI smoke test. The CLI opened `about:blank` and closed cleanly. |
 | 1.65 | 2026-12-10 | CodeBuddy (AI) | TEST-062 verifies the I164 success hold. Targeted 5 / 5, pipeline 24 / 0, render 70 pass / 4 pre-existing failures. |

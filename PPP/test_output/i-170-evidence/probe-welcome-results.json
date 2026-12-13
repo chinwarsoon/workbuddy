@@ -1,0 +1,29 @@
+{
+  "48": {
+    "accepted": 1,
+    "slotText": [
+      "✓ Procurement Package Plan✓ workbook.xlsx · Procurement Package Plan ✕"
+    ],
+    "ignoredSummary": "",
+    "readyCount": "1 of 1 ready",
+    "alert": "",
+    "dashboardVisible": false
+  },
+  "54": {
+    "afterPick": {
+      "stored": "ocean",
+      "htmlTheme": "ocean",
+      "label": "Ocean"
+    },
+    "afterLoad": {
+      "stored": "ocean",
+      "htmlTheme": "ocean",
+      "bodyTheme": null
+    },
+    "afterReload": {
+      "stored": "ocean",
+      "htmlTheme": "ocean",
+      "label": "Ocean"
+    }
+  }
+}

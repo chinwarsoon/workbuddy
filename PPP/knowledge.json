@@ -12,10 +12,10 @@
     "description": "Single-file, offline procurement dashboard driven entirely by the Code sheet contract inside the source workbook.",
     "purpose": "Show package scope, procurement stage coverage, PO issuance trend, look-ahead work, overdue packages, and data-quality findings from one Procurement Package Plan workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-12-03"
+    "last_updated": "2026-12-12"
   },
   "architecture_overview": {
-    "status": "Modular pipeline (P1-P4, 2026-10-30): src/xlsx-reader.mjs (S0/S1), src/pipeline.mjs (contract, S2, S3, stage helpers, isExcelError/isAbsent) and src/render.mjs (S4 deriveView, paint-only S5, CSV row builders, boot). deriveView(model, STATE) is the only aggregation step. Blank and formula-error cells are absent at S2; S3 emits a fatal W-FORMULA per affected column. build.mjs inlines the modules into the single offline Procurement-Dashboard.html. Five test layers (units, imports, edges, build, panels) and a harness Tier 3 adapter verify it: 236 assertions; harness Tiers 1-4 pass (one advisory). P8.6 is complete (workplan 8.15): the search panel carries an attached column picker and the query is scoped to the chosen column. P8.5 is complete (workplan 8.14): the category filter and search controls follow spec 7.1 B1/A5. P8.4 is complete (workplan 8.13): the layout reflows on any width change (panels shrink, the PO chart follows its host, split tables re-sync) and navigation stays reachable below 820 px. P8.3 is complete (workplan 8.12): stacked panels are separated by a 14 px content-column gap (spec 4, assertion 19). P8.2 is complete (workplan 8.11): the notice area is pinned below the menu bar and outside the scrolling body (spec 3.5, assertion 18). P8.1 is complete (workplan 8.10): per-month bands fix the stale PO hover window and a dashed snap line follows the hovered month. P8 is complete (workplan 8.9): chart and KPI hover detail with keyboard and touch, four-page routing, full validation list with fixed-size severity icons, component polish and contrast enforced hard. 263 assertions; Tiers 1-4 pass with no advisories. Documentation (Rev 1.49): the workplan was restructured (Document ID, scope summary, file reference, decision register), all issues moved to the canonical log, and general UI rules left to the spec. Pipeline status: CONFORMING to spec §3.8 (P5 close-out). P6.1 (2026-10-30): shared spec shell in place (title bar, menu bar, nav sidebar, content zones, status bar); search is an S4 filter. P6.2 (2026-11-01): panels 1-7 conform to spec 4-4.5 - title row with Help/Collapse and a DOM-order number, .c-card chart surfaces, split headers with row counts and CSV, drill accordion with a real button, validation count strip / Rules table / Columns toggle. P6.3 (2026-11-01): KPI cards conform to spec 5 (72 px, two lines, status-class strip), component colour literals are tokens, and the CSV actions use the canonical .btn-secondary with data-act. P6.4 (2026-11-01): five themes (light, dark, sky, ocean, presentation) are token-only remaps with a Settings picker and persistence; workplan 8.9 holds the conformance record with 17 spec 8.2 assertions. P7 (2026-11-01) implemented the spec 7.2.15 split-header contract (one .splitcard container, .vheadwrap header port, --ds-sbw gutter, body-derived column widths, ResizeObserver lock-step) through one syncSplitTable() helper, and closed deviations D15-D18; Tier 4 now passes 85/0.",
+    "status": "The pipeline reads the workbook in src/xlsx-reader.mjs, applies the Code sheet contract and validation in src/pipeline.mjs, and derives and renders views in src/render.mjs. deriveView(model, STATE) aggregates the active data. build.mjs inlines the dashboard into Procurement-Dashboard.html for offline use. Delivery 1.59.15 uses common 1.6.2 and Welcome 1.5.2. The sidebar has five routes: Overview, PO Schedule, Overdue, Data Quality, and Reference. Settings exposes six themes: Light, Dark, Sky, Ocean, Presentation, and Contrast. Chart and KPI details support pointer, keyboard, and touch interaction. The final layout harness passed 461 checks with 71 skips. Month labels are removed when measured boxes collide; I-166 is aligned. Issue pager text buttons use the shared 32 px height; I-181 is aligned. The Welcome box keeps one 228 px height in all states; I-182 is aligned. I-170 is aligned. T6.6 is complete. See PPP-Dashboard-Workplan.md sections 5.10–5.13 and the I-182 retest for current behavior. Earlier P6–P10 decisions remain in the developer workplan.",
     "modules": [
       {
         "name": "Dashboard page",
@@ -318,6 +318,167 @@
     ]
   },
   "known_issues": [
+    {
+      "id": "I-188",
+      "title": "Category filtering exceeds the response limit",
+      "status": "OPEN",
+      "severity": "Medium",
+      "details": "With 2,000 mock packages, category filtering measured 688 ms p95 end to end. A browser-event probe measured 585 ms p95 from checkbox change to updated display. Both exceeded the 250 ms limit. Package totals remained correct. See T6.10, TL159 and TL160."
+    },
+    {
+      "id": "I-183",
+      "title": "Impossible PO dates become valid calendar dates",
+      "status": "ALIGNED",
+      "severity": "High",
+      "details": "Delivery 1.59.15. Impossible date text produces V-03. It leaves PO Actual absent, preserving issued and Look-Ahead logic. See T6.9 and TL155–TL157."
+    },
+    {
+      "id": "I-184",
+      "title": "Inline XLSX text retains XML escape sequences",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.15. The XLSX reader decodes shared, inline and cached string text once. See T6.9 and TL155–TL157."
+    },
+    {
+      "id": "I-185",
+      "title": "Duplicate package numbers leak issues across category filters",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.15. Validation associates each issue with its source row. Filtered output excludes issues from other rows that share a package number. See T6.9 and TL155–TL157."
+    },
+    {
+      "id": "I-186",
+      "title": "Default Overdue stage selects the first nonzero count",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.15. The initial Overdue stage matches the largest count. The renderer preserves a valid saved stage. See T6.9 and TL155–TL157."
+    },
+    {
+      "id": "I-187",
+      "title": "Chart resize failures produce no diagnostic",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.15. Chart and split-table resizing reports the failed operation and recovers on later resizes. See T6.9 and TL155–TL157."
+    },
+    {
+      "id": "I-177",
+      "title": "CSV actions remain visible for empty tables",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.11 hides CSV for empty Look-Ahead, Overdue and Validation tables. Populated fired rules and Benchmark retain their controls. See T6.6 and TL136."
+    },
+    {
+      "id": "I-178",
+      "title": "Split-header width matching uses DOM index",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.11 copies measured widths between body and header columns with the same identifier. See T6.6 and TL136–TL137."
+    },
+    {
+      "id": "I-179",
+      "title": "PO chart focus can leave the highlight hidden",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.11 shows detail on focus and restores the month marks after focus-driven scrolling. Later scrolling and Escape clear the detail. See T6.6 and TL136–TL137."
+    },
+    {
+      "id": "I-181",
+      "title": "Issue pager text buttons use 26 px height",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.13 sets .pager button to a 32 px minimum height. The standalone assertion measures 32 px on #vPrev and #vNext. See T6.6 and TL143–TL145."
+    },
+    {
+      "id": "I-182",
+      "title": "Welcome box height changes between load states",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Delivery 1.59.14 uses common 1.6.2 and Welcome 1.5.2. The inner .cw-box measures 228 px in empty, loading and ready states. Harness I185 fixes MDL theme-control contrast. See T6.6 and TL147."
+    },
+    {
+      "id": "I-172",
+      "title": "PO look-ahead extends into the next month",
+      "status": "ALIGNED",
+      "severity": "High",
+      "details": "From 31 January 2027 the one-month cutoff in both source and standalone is 3 March. The independent calendar cutoff is 28 February. Three unissued packages dated 1 March entered the list. Delivery 1.59.6 uses the last day of a shorter target month. All eight targeted checks passed. See T6.1 and TL125–TL127."
+    },
+    {
+      "id": "I-173",
+      "title": "Forecast coverage needs verification in the meeting pack",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Only 14 of 129 packages have a PO forecast date. The chart uses Plan for the other 115. Delivery 1.59.10 shows both forecast source counts on one line. The counts include all months. Package filters apply. The project controls walkthrough remains pending. See T6.2 and TL131–TL132."
+    },
+    {
+      "id": "I-174",
+      "title": "Developer guidance gives two PO issuance rules",
+      "status": "OPEN",
+      "severity": "Medium",
+      "details": "Developer workplan §5.9 says the look-ahead uses issued status text. Section 6 specifies PO Actual as the evidence of issuance, and the delivered filter uses PO Actual. See T6.3 and TL123."
+    },
+    {
+      "id": "I-175",
+      "title": "Release evidence uses a different Playwright version from the lockfile",
+      "status": "OPEN",
+      "severity": "Medium",
+      "details": "Batch 4 used Playwright 1.65.1. The layout lockfile specifies 1.64.1. A clean build and suite and harness results with the locked version are pending. See T6.12 and TL123."
+    },
+    {
+      "id": "I-176",
+      "title": "Clean checkout omits Batch 5 handover files",
+      "status": "OPEN",
+      "severity": "Medium",
+      "details": "The five Batch 5 folder markers, retention guide and Batch 5 report exist locally. Git does not list them in the index. A recipient checking out the reviewed revision cannot obtain these files from it. See T6.13 and TL123."
+    },
+    {
+      "id": "I-156",
+      "title": "Shared Welcome Help button stays enabled during load",
+      "status": "RESOLVED",
+      "severity": "Medium",
+      "details": "PPP delivery 1.59.5 disables all Welcome buttons during load and restores Help after return. See B4.1, TL101, and TL107."
+    },
+    {
+      "id": "I-166",
+      "title": "PO Schedule month labels overlap at 430 px",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "The renderer removes month labels when their measured text boxes collide. Delivery 1.59.12 passed ten width and preset samples with zero overlap. See PPP/log/issue_log.md, TL139, and workplan/reports/PPP-I-166-Month-Label-Retest.md."
+    },
+    {
+      "id": "I-167",
+      "title": "Current PPP records contain stale statements",
+      "status": "RESOLVED",
+      "severity": "Medium",
+      "details": "Batch 5 aligns the five routes, six themes, interactions, and completed P10 status with the current delivery. See B5.1 and TL120."
+    },
+    {
+      "id": "I-168",
+      "title": "Issue records lack required fields or references",
+      "status": "RESOLVED",
+      "severity": "Medium",
+      "details": "Batch 5 validates all nine-field records and records verified historic references and missing provenance. See B5.2 and TL120."
+    },
+    {
+      "id": "I-169",
+      "title": "Folder, archive, and evidence retention decisions are pending",
+      "status": "RESOLVED",
+      "severity": "Low",
+      "details": "The owner approved the five folder markers, historical audit links, and retention of the existing paths. See docs/folder-and-evidence-retention.md, B5.3, and TL120."
+    },
+    {
+      "id": "I-170",
+      "title": "Partial UI specification checks need review",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "Clause 45 failed the first review. I-182 fixed the Welcome box height in common 1.6.2 and added PPP and MDL evidence. PPP and Sub passed assertion 45 in the final Tier 7 run. T6.6 is complete. See TL146–TL149 and workplan/reports/PPP-I-170-Evidence-Review.md."
+    },
+    {
+      "id": "I-171",
+      "title": "Workbook warnings need Procurement review",
+      "status": "OPEN",
+      "severity": "Low",
+      "details": "The audited workbook had 81 V-08 stage-plan warnings, 19 V-26 missing PO numbers, and one V-05 blank-criticality warning. Procurement reviews the source data. See PPP/log/issue_log.md and TL072–TL076."
+    },
     {
       "id": "I-80",
       "title": "MR-M-0021 carried invalid FAT/ROS plan dates",
@@ -795,9 +956,141 @@
       "details": "Welcome 1.4.5 maps every text size to a §6 role and --font-scale in both PPP and MDL; font stacks resolve --font-ui / --font-mono directly."
     }
   ],
-  "total_issues_resolved": 65,
+  "total_issues_resolved": 69,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.86.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded T6.11 offline and browser-storage verification. The probe and results are under test_output/t6.11-evidence and TL161."
+    },
+    {
+      "version": "1.85.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded the T6.10 performance limits, benchmark probes and category filter issue I-188."
+    },
+    {
+      "version": "1.84.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded the fixture made by test_output/t6.10-evidence/generate-mock-register.py. PPP-Mock-Performance-Register-2000.xlsx provides 2,000 synthetic procurement rows and a two-page validation workload for T6.10. TL158 verifies compatibility."
+    },
+    {
+      "version": "1.83.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.15 and closure of I-183 through I-187."
+    },
+    {
+      "version": "1.82.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded T6.9 findings I-183 through I-187 and linked their reproduction evidence."
+    },
+    {
+      "version": "1.81.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Corrected the stale I-170 and T6.6 status sentence in the architecture overview."
+    },
+    {
+      "version": "1.80.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Aligned I-170 and closed T6.6 after PPP and Sub passed the final Welcome retests."
+    },
+    {
+      "version": "1.79.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded I-182 Welcome 1.5.2 adoption, the T6.6 Partial status, and I-170 OPEN_PARTIAL."
+    },
+    {
+      "version": "1.78.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded the completed I-170 clause review and T6.6 closure."
+    },
+    {
+      "version": "1.77.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.13 and verified closure of I-181 with the 32 px pager button height."
+    },
+    {
+      "version": "1.76.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.12 and verified closure of I-166 with measured month-label spacing."
+    },
+    {
+      "version": "1.75.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.11 and verified closure of I-177 through I-179."
+    },
+    {
+      "version": "1.74.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded T6.6 accessibility audit results and issue records I-177 through I-179."
+    },
+    {
+      "version": "1.73.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded the single-line I-173 note in delivery 1.59.10."
+    },
+    {
+      "version": "1.72.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.9 and the package counts for I-173."
+    },
+    {
+      "version": "1.71.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Recorded delivery 1.59.8 and the explicit forecast date range for I-173."
+    },
+    {
+      "version": "1.70.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Aligned I-173 and recorded delivery 1.59.7 and the forecast note retest. T6.2 retains the reviewer walkthrough."
+    },
+    {
+      "version": "1.69.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Aligned I-172 and recorded delivery 1.59.6 and its PO look-ahead retest."
+    },
+    {
+      "version": "1.68.0",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Registered the release and EPC follow-up in workplan/PPP-Release-and-EPC-Assurance-Workplan.md, the five new open issues I-172–I-176, and discovery and records checks TL121–TL124."
+    },
+    {
+      "version": "1.67.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Aligned the current PPP architecture, active issue statuses, and approved folder and evidence decisions with the Batch 5 closeout. See TL120."
+    },
+    {
+      "version": "1.66.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Recorded open audit issues I-166 through I-171 and aligned the resolved count with the active PPP issue log. See task T4.1.1 and TL119."
+    },
+    {
+      "version": "1.65.0",
+      "date": "2026-12-11",
+      "author": "Codex",
+      "summary": "Batch 4. Delivery 1.59.5 uses common 1.6.1 and Welcome 1.5.1. Welcome Help is disabled during load and opens after return. Visible Overdue rows alternate independently of detail rows. Active segmented controls use white text on navy. Notification colors change together when the theme changes. See PPP-AUDIT-B4."
+    },
     {
       "version": "1.64.0",
       "date": "2026-12-11",

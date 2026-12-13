@@ -1,0 +1,111 @@
+{
+  "revision": "1.0",
+  "date": "2026-12-12",
+  "author": "Codex",
+  "limitMs": 250,
+  "p95": 585,
+  "pass": false,
+  "errors": [],
+  "samples": [
+    {
+      "load": 1,
+      "kind": "narrow",
+      "ms": 441
+    },
+    {
+      "load": 1,
+      "kind": "restore",
+      "ms": 544
+    },
+    {
+      "load": 1,
+      "kind": "narrow",
+      "ms": 413
+    },
+    {
+      "load": 1,
+      "kind": "restore",
+      "ms": 435
+    },
+    {
+      "load": 2,
+      "kind": "narrow",
+      "ms": 334
+    },
+    {
+      "load": 2,
+      "kind": "restore",
+      "ms": 585
+    },
+    {
+      "load": 2,
+      "kind": "narrow",
+      "ms": 319
+    },
+    {
+      "load": 2,
+      "kind": "restore",
+      "ms": 494
+    },
+    {
+      "load": 3,
+      "kind": "narrow",
+      "ms": 394
+    },
+    {
+      "load": 3,
+      "kind": "restore",
+      "ms": 524
+    },
+    {
+      "load": 3,
+      "kind": "narrow",
+      "ms": 459
+    },
+    {
+      "load": 3,
+      "kind": "restore",
+      "ms": 353
+    },
+    {
+      "load": 4,
+      "kind": "narrow",
+      "ms": 318
+    },
+    {
+      "load": 4,
+      "kind": "restore",
+      "ms": 663
+    },
+    {
+      "load": 4,
+      "kind": "narrow",
+      "ms": 309
+    },
+    {
+      "load": 4,
+      "kind": "restore",
+      "ms": 494
+    },
+    {
+      "load": 5,
+      "kind": "narrow",
+      "ms": 336
+    },
+    {
+      "load": 5,
+      "kind": "restore",
+      "ms": 516
+    },
+    {
+      "load": 5,
+      "kind": "narrow",
+      "ms": 295
+    },
+    {
+      "load": 5,
+      "kind": "restore",
+      "ms": 466
+    }
+  ]
+}

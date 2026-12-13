@@ -2,7 +2,7 @@
   "project_metadata": {
     "name": "TWRP C3B2 — Document Submittal Log Interactive Dashboard",
     "abbreviation": "SUB",
-    "version": "2.57.0",
+    "version": "2.58.0",
     "date": "2026-12-11",
     "description": "Browser dashboard for planned documents and submission history.",
     "purpose": "Show document scope, submission status, review delay, approval outcomes, and coverage from the project MDL and Document Submittal Log workbooks."
@@ -18,7 +18,7 @@
       {
         "name": "Dashboard UI shell",
         "path": "engine/dashboard.css; engine/dashboard.js",
-        "status": "Complete; common set 1.6.0 is inlined at build time. Six themes (light, dark, sky, ocean, presentation, contrast) use shared chrome, nav, header, semantic, chart, and welcome tokens. Typography uses the shared --font-ui stack and thirteen §6 roles; SVG text uses theme tokens. Welcome uses Code-sheet identity, visible load phases, a theme picker, and automatic opening after both workbooks pass."
+        "status": "Complete; common set 1.6.2 and Welcome 1.5.2 are inlined at build time. Six themes (light, dark, sky, ocean, presentation, contrast) use shared chrome, nav, header, semantic, chart, and welcome tokens. Typography uses the shared --font-ui stack and thirteen §6 roles; SVG text uses theme tokens. Welcome uses Code-sheet identity, visible load phases, a fixed 228 px box height, a theme picker, and automatic opening after both workbooks pass."
       },
       {
         "name": "Brand logo asset",
@@ -267,6 +267,12 @@
     }
   ],
   "revisionHistory": [
+    {
+      "revision": "2.58",
+      "date": "2026-12-12",
+      "author": "Codex",
+      "summary": "Adopted common 1.6.2 and Welcome 1.5.2 for I-182. Tier 7 remains blocked by the absent local server."
+    },
     {
       "revision": "2.56",
       "date": "2026-12-11",

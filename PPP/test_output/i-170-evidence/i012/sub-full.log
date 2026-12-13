@@ -1,0 +1,48 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = /mnt/c/Users/frank/WorkBuddy/workbuddy/Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: SUB  |  /mnt/c/Users/frank/WorkBuddy/workbuddy/sub/TWRP C3B2 - Document Submittal Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 1: universal structure ─────────────────────────────────
+  PASS HTML document declares viewport sizing
+  PASS HTML does not depend on repository common assets
+  PASS dashboard defines stable shell zone markers
+  PASS content declares filter-area and body zones
+  PASS dashboard CSS is project-local
+  PASS dashboard ships a project-local module, linked or inlined
+  PASS dashboard refers to local or root-relative assets
+  PASS actions do not use div or td role=button
+  PASS configured source directory exists
+  PASS 51 common-version meta present
+  PASS 51 common-version equals manifest (or pin)
+  PASS 51 no literal common/ text in the delivered HTML
+  PASS 55 shared --font-ui stack is inlined
+  PASS 55 all 13 role-size tokens exist
+  PASS 55 scaled role sizes reference --font-scale
+  PASS 55 tick sizes stay fixed
+  PASS 55 line heights are not rescaled
+  PASS 55 SVG text resolves --font-ui
+  SKIP 55 font-scale Settings control (not required for this dashboard)
+  SKIP 55 font-scale persistence (not required for this dashboard)
+
+── Tier 2: dashboard shell ─────────────────────────────────────
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html
+Call log:
+[2m  - navigating to "http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html", waiting until "load"[22m
+
+    at runTier2 (/mnt/c/Users/frank/WorkBuddy/workbuddy/harness-layout/harness.mjs:396:14)
+    at /mnt/c/Users/frank/WorkBuddy/workbuddy/harness-layout/harness.mjs:4609:21 {
+  log: [
+    '  - navigating to "http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v20.20.2

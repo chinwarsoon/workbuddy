@@ -1,4 +1,5 @@
 /* PPP xlsx-reader - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.2 - 2026-12-12 - Codex: I-184. Decode worksheet text in one XML pass.
    Revision 1.1 - 2026-12-11 - Codex: I-160. Preserve cached Excel errors for pipeline diagnostics.
    Revision 1.0 - 2026-10-30 - opencode (AI): first extraction; behaviour unchanged. */
 
@@ -6,19 +7,31 @@ import { isExcelError } from './pipeline.mjs';
 
 /* ============== offline XLSX parser (no CDN, no library) ============== */
 function colToIndex(ref){ const letters=ref.match(/[A-Z]+/)[0]; let n=0; for(const ch of letters) n=n*26+(ch.charCodeAt(0)-64); return n-1; }
-function unescXml(s){ return s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'"); }
+const XML_TEXT_ENTITIES={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+/** Decode one layer of XML escaping, preserving literal entity names. */
+function unescXml(text){
+  return text.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[\da-fA-F]+);/g,(match,entity)=>{
+    if(entity[0]!=='#') return XML_TEXT_ENTITIES[entity];
+    const value=entity[1]==='x'?parseInt(entity.slice(2),16):Number(entity.slice(1));
+    return value<=0x10ffff && !(value>=0xd800&&value<=0xdfff) ? String.fromCodePoint(value) : match;
+  });
+}
+/** Join the plain text or rich text runs in a spreadsheet text container. */
+function readSpreadsheetText(xml){
+  return [...xml.replace(/<rPh\b[^>]*>[\s\S]*?<\/rPh>/g,'').matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)]
+    .map(run=>unescXml(run[1])).join('');
+}
 function parseSharedStrings(xml){
   const out=[]; const siRe=/<si>([\s\S]*?)<\/si>/g; let m;
-  while((m=siRe.exec(xml))){ const inner=m[1]; let txt=''; const tRe=/<t[^>]*>([\s\S]*?)<\/t>/g; let t;
-    while((t=tRe.exec(inner))) txt+=unescXml(t[1]); out.push(txt); }
+  while((m=siRe.exec(xml))) out.push(readSpreadsheetText(m[1]));
   return out;
 }
 function parseWorkbookSheets(wb, rels){
   const map={}; const relMap={};
   const relRe=/<Relationship[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g; let r;
-  while((r=relRe.exec(rels))) relMap[r[1]]=r[2];
+  while((r=relRe.exec(rels))) relMap[r[1]]=unescXml(r[2]);
   const sheetRe=/<sheet[^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g; let m;
-  while((m=sheetRe.exec(wb))){ let target=relMap[m[2]]||''; if(target){ if(target.startsWith('/')) target=target.slice(1); else if(!target.startsWith('xl/')) target='xl/'+target.replace(/^\.\//,''); } map[m[1]]=target; }
+  while((m=sheetRe.exec(wb))){ let target=relMap[m[2]]||''; if(target){ if(target.startsWith('/')) target=target.slice(1); else if(!target.startsWith('xl/')) target='xl/'+target.replace(/^\.\//,''); } map[unescXml(m[1])]=target; }
   return map;
 }
 function parseSheet(xml, shared){
@@ -36,7 +49,7 @@ function parseSheet(xml, shared){
       if(!refM) continue; const ref=refM[1]; const col=colToIndex(ref); const row=parseInt(ref.match(/\d+/)[0],10);
       let val=null; const type=typeM?typeM[1]:null;
       if(type==='s'){ const vM=/<v>(\d+)<\/v>/.exec(cbody); if(vM) val=shared[parseInt(vM[1],10)] ?? ''; }
-      else if(type==='inlineStr'){ const tM=/<t[^>]*>([\s\S]*?)<\/t>/.exec(cbody); val=tM?tM[1]:''; }
+      else if(type==='inlineStr') val=readSpreadsheetText(cbody);
       else if(type==='e'){
         // S2 counts recognized cached errors before it normalizes them to absent.
         const cached=/<v>([^<]*)<\/v>/.exec(cbody);
@@ -51,7 +64,7 @@ function parseSheet(xml, shared){
            formula WITHOUT caching a result yields null, and such cells surface as
            "not numeric" (V-04) rather than being silently invented. */
         const vM=/<v>([\s\S]*?)<\/v>/.exec(cbody);
-        if(vM){ val=vM[1]; if(type!=='str'){ val=isNaN(Number(vM[1]))?vM[1]:Number(vM[1]); } }
+        if(vM){ val=type==='str'?unescXml(vM[1]):(isNaN(Number(vM[1]))?vM[1]:Number(vM[1])); }
       }
       obj[col]=val; if(col>maxCol)maxCol=col; if(row>maxRow)maxRow=row;
     }

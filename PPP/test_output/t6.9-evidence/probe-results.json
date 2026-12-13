@@ -1,0 +1,110 @@
+{
+  "source": {
+    "baseline": {
+      "packages": 129,
+      "issued": 19
+    },
+    "impossibleDate": {
+      "input": "2026-02-30",
+      "accepted": "02 Mar 2026",
+      "dateError": false,
+      "issued": 20,
+      "presentInLookAhead": false
+    },
+    "duplicateFilter": {
+      "selected": [
+        [
+          "Package in selected category",
+          2
+        ]
+      ],
+      "warningRows": [
+        [
+          "Severity",
+          "Rule",
+          "Package",
+          "Field",
+          "Value",
+          "Message"
+        ],
+        [
+          "warning",
+          "V-26",
+          "T6.9-DUP",
+          "PO Number",
+          "02 Dec 2026",
+          "PO Actual date is set but PO Number is blank"
+        ]
+      ],
+      "duplicateWarning": true
+    },
+    "defaultOverdue": {
+      "counts": {
+        "mr": 1,
+        "po": 2,
+        "vd": 0,
+        "fat": 0,
+        "ros": 0
+      },
+      "selected": "mr"
+    },
+    "inlineText": {
+      "sheetCell": "Supply &amp; installation &lt;Phase 2&gt;",
+      "packageTitle": "Supply &amp; installation &lt;Phase 2&gt;"
+    }
+  },
+  "standalone": {
+    "baseline": {
+      "packages": 129,
+      "issued": 19
+    },
+    "impossibleDate": {
+      "input": "2026-02-30",
+      "accepted": "02 Mar 2026",
+      "dateError": false,
+      "issued": 20,
+      "presentInLookAhead": false
+    },
+    "duplicateFilter": {
+      "selected": [
+        [
+          "Package in selected category",
+          2
+        ]
+      ],
+      "warningRows": [
+        [
+          "Severity",
+          "Rule",
+          "Package",
+          "Field",
+          "Value",
+          "Message"
+        ],
+        [
+          "warning",
+          "V-26",
+          "T6.9-DUP",
+          "PO Number",
+          "02 Dec 2026",
+          "PO Actual date is set but PO Number is blank"
+        ]
+      ],
+      "duplicateWarning": true
+    },
+    "defaultOverdue": {
+      "counts": {
+        "mr": 1,
+        "po": 2,
+        "vd": 0,
+        "fat": 0,
+        "ros": 0
+      },
+      "selected": "mr"
+    },
+    "inlineText": {
+      "sheetCell": "Supply &amp; installation &lt;Phase 2&gt;",
+      "packageTitle": "Supply &amp; installation &lt;Phase 2&gt;"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = /mnt/c/Users/frank/WorkBuddy/workbuddy/Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: SUB  |  /mnt/c/Users/frank/WorkBuddy/workbuddy/sub/TWRP C3B2 - Document Submittal Dashboard.html
+════════════════════════════════════════════════════════════
+
+── Tier 7: §3.7 welcome page (rev 1.113, assertions 43–53) ──────
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html
+Call log:
+[2m  - navigating to "http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html", waiting until "load"[22m
+
+    at lintWelcome (/mnt/c/Users/frank/WorkBuddy/workbuddy/harness-layout/harness.mjs:4366:14)
+    at /mnt/c/Users/frank/WorkBuddy/workbuddy/harness-layout/harness.mjs:4935:16 {
+  log: [
+    '  - navigating to "http://127.0.0.1:8765/TWRP%20C3B2%20-%20Document%20Submittal%20Dashboard.html", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v20.20.2

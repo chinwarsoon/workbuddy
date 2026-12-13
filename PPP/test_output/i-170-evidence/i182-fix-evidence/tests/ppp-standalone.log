@@ -1,0 +1,138 @@
+========================================================================
+A. artifact shape (spec §3.9)
+========================================================================
+  PASS  the file exists and is not empty  (344989 bytes)
+  PASS  exactly one script block  (1)
+  PASS  the script is inline (no src)
+  PASS  no ES import statement in the script
+  PASS  no dynamic import or fetch
+  PASS  no local href/src reference  (none)
+  PASS  no external http(s) reference except the SVG namespace  (none)
+  PASS  no CDN font or stylesheet
+  PASS  no module script tag
+  PASS  the built script parses
+========================================================================
+B. built artifact renders the same KPI values as the source pipeline
+========================================================================
+  PASS  the built page renders six KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  built KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129  vs  129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  the built status bar is written
+  PASS  the built validation panel reports the same warning count
+  PASS  the built page keeps #dash visible after load
+  PASS  I-173: workbook has 14 recorded forecasts and 115 plan-date substitutions
+  PASS  I-173: a filtered package with a forecast contributes only to recorded forecasts
+  PASS  I-173: MR-D-0002 contributes only a plan-date substitution
+  PASS  I-173: a filtered fallback after the selected end month still contributes to the package count
+  PASS  I-173: extending the end month leaves the package count the same
+  PASS  I-172: supplied workbook excludes all three March packages
+  PASS  I-172: exact visible and CSV rows at 2027-02-28 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-03-29 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (2m)
+  PASS  I-172: exact visible and CSV rows at 2027-04-30 (3m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (4m)
+  PASS  I-172: exact visible and CSV rows at 2027-11-30 (6m)
+========================================================================
+C. file:// browser check (Chromium)
+========================================================================
+  PASS  Batch 4: every Welcome button is disabled in all three load phases  ({"phases":["Reading the workbook…","Checking the data…","Building the dashboard…"],"disabled":true,"helpBlocked":true,"openFocused":true})
+  PASS  Batch 4: Open now receives focus during the success hold
+  PASS  Batch 4: visible Overdue rows alternate with the detail closed or expanded  ({"stripes":["rgba(0, 0, 0, 0)","rgb(249, 251, 253)","rgba(0, 0, 0, 0)","rgb(249, 251, 253)","rgba(0, 0, 0, 0)","rgb(249, 251, 253)"],"expandedStripes":["rgba(0, 0, 0, 0)","rgb(249, 251, 253)","rgba(0, 0, 0, 0)","rgb(249, 251, 253)","rgba(0, 0, 0, 0)","rgb(249, 251, 253)"]})
+  PASS  file:// load renders the KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  file:// KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  file:// load has no console error
+  PASS  file:// status bar is visible
+  PASS  §5: every KPI card is 72 px high  (72,72,72,72,72,72)
+  PASS  §5: every KPI card has exactly two lines  (2,2,2,2,2,2)
+  PASS  §5: no KPI sub-status line  (0)
+  PASS  §5: KPI status class drives the top strip  (kpi | kpi ok | kpi warn | kpi warn | kpi ok | kpi ok)
+  PASS  §7.1: CSV actions are .btn-secondary with a data-act hook  ({"csv":5,"legacy":0,"allSecondary":true})
+  PASS  §6: six themes are offered in Settings  (6)
+  PASS  §6: each theme sets its own background token  (light=rgb(243, 245, 248) | dark=rgb(176, 180, 185) | sky=rgb(131, 138, 146) | ocean=rgb(89, 108, 110) | presentation=rgb(35, 54, 54) | contrast=rgb(94, 103, 103))
+  PASS  §6: KPI value text stays readable in every theme (>= 3:1)  (light=4.89 dark=6.58 sky=5.31 ocean=7.98 presentation=10.42 contrast=5.98)
+  PASS  §6: the chosen theme is persisted
+  PASS  P8: five menu items  (overview,schedule,overdue,quality,reference)
+  PASS  P8: the overview page shows only KPI and charts  (kpiPanel,charts)
+  PASS  P8: the schedule page shows only PO plan and look-ahead  (scPanel,lookPanel)
+  PASS  P8: the overdue page shows only the overdue panel  (ovlPanel)
+  PASS  P8: the quality page shows validation rules and issues  (vrefPanel,vissPanel)
+  PASS  P8: the reference page shows only the benchmark  (benchPanel)
+  PASS  P8: the page title follows the page  (Data Quality / Reference)
+  PASS  P8: the page is persisted  (quality / reference)
+  PASS  §4: stacked panels are separated (never touching)  ({"overview":[14],"schedule":[14],"quality":[14],"cards":2,"chartCards":[16]})
+  PASS  §4: each validation panel owns one card  (2)
+  PASS  §4.1: the two chart cards are separated  ([16])
+  PASS  P8: KPI cards are focusable and carry detail
+  PASS  P8: every chart host is focusable and carries detail  ([true,true,true])
+  PASS  P8: native SVG titles are retired  (0)
+  PASS  P8: severity icons are fixed-size and flat  ({"rows":101,"icons":101,"flat":"rgba(0, 0, 0, 0)"})
+  PASS  §7.1: the active menu item meets the 3:1 control-contrast floor  ({"ratio":10.31,"bg":"rgb(0, 66, 117)"})
+  PASS  P8.1: every PO month has a hover band  (22)
+  PASS  P8.1: the hover window updates when the pointer moves to another month  (changed)
+  PASS  P8.1: the snap line is visible and tracks the hovered month  (shown=true moved=true)
+  PASS  I-179: focusing the PO chart reveals both marks after scroll
+  PASS  I-179: a later scroll clears both chart focus marks
+  PASS  §3.5: the notice area is outside the scrolling body
+  PASS  §3.5: the notice area sits directly below the menu bar  (banner=123 menu=123)
+  PASS  §3.5: scrolling the panels does not move the notice area  (top 123->123 scrolled=240)
+  PASS  §3.4.1: no horizontal page or content scroll at 1024  ({"doc":1024,"win":1024,"overflow":0,"poHost":768,"poSvg":760,"keyedWidths":[true],"splitDelta":0})
+  PASS  §3.4.1: the PO chart follows its host width at 1024  (760 <= 768)
+  PASS  §3.4.1: the split header matches its body at 1024  (0)
+  PASS  §3.4.1: no horizontal scroll at 800  ({"doc":800,"win":800,"overflow":0,"poHost":0,"poSvg":0,"keyedWidths":[true,true],"splitDelta":0})
+  PASS  §3.4.1: the validation split header re-syncs at 800  (0)
+  PASS  I-178: matching column IDs have matching widths after resize  ([[true],[true,true]])
+  PASS  §7.1 B1: the filter trigger is 12 px / 600  (12px/600)
+  PASS  §7.1 B1: the filter trigger is borderless and transparent in the menu bar  (rgba(0, 0, 0, 0) / rgba(0, 0, 0, 0))
+  PASS  §7.1 B1: the filter trigger carries no icon or caret  (0)
+  PASS  §7.1 B1: the panel order is master + note + divider, then the list, then the footer  (["tf-head","tf-list","tf-foot"])
+  PASS  §7.1 B1: a selection shows the count badge and the filtered state  ({"badge":"15","hidden":false,"filtered":true,"foot":"15 of 16 selected"})
+  PASS  §7.1 A5: the search submit is affixed, accent-filled and right-rounded  ({"size":"12px","weight":"600","border":"rgba(0, 0, 0, 0)","bg":"rgba(0, 0, 0, 0)","triggerSvgs":0,"badgeHidden":true,"panelOrder":["tf-head","tf-list","tf-foot"],"headOrder":["","tf-note","tf-divider"],"hasNote":true,"hasDivider":true,"hasFooter":true,"goW":36,"goBg":"rgb(0, 95, 204)","accent":"rgb(0, 95, 204)","goRadius":"6px","rowItems":3,"colOptions":["all","title","packageNo","discipline","itemCategory","status"],"colClass":"inter-sel is-attached","colBorderRight":"0px","colRadius":"6px","rowTops":[129,129,129],"picked":{"badge":"15","hidden":false,"filtered":true,"foot":"15 of 16 selected"}})
+  PASS  §7.1 B5: the search row carries an attached column picker with All columns first  (["all","title","packageNo","discipline","itemCategory","status"])
+  PASS  §7.1 B5: the attached picker is left-rounded with no right border, on the same row  ({"r":"6px","b":"0px","t":[129,129,129]})
+  PASS  §7.1 B5: the picker narrows the query to the chosen column  ({"all":"25","disc":"23","status":"0"})
+  PASS  I-157: menu Look-ahead matches the panel CSV
+  PASS  I-181: issue pager text buttons use the 32 px A3 height  (32, 32)
+  PASS  I-157: menu Validation matches the rule-filtered panel CSV
+  PASS  Batch 4: XLSX export shows a real success notification
+  PASS  Batch 4: missing chart export shows a warning notification
+  PASS  Batch 4: a chart export failure shows an error notification
+  PASS  I-158: XLSX has five top-level table sheets  (PO Look-Ahead, Overdue by Stage, Validation Rules, Validation Issues, Lead Time Benchmark — 2026 Indu)
+  PASS  I-158: XLSX retains all issue columns and the current rule filter
+  PASS  I-158: XLSX contains complete overdue data without detail rows
+  PASS  H-05: KPI thresholds and card width with both sidebar states  ([{"width":430,"open":false,"columns":2,"min":210,"gridOverflow":54,"pageOverflow":0,"contentOverflow":0},{"width":430,"open":true,"columns":2,"min":210,"gridOverflow":214,"pageOverflow":0,"contentOverflow":0},{"width":880,"open":false,"columns":2,"min":400,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":880,"open":true,"columns":2,"min":320,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":881,"open":false,"columns":3,"min":263.65625,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":881,"open":true,"columns":3,"min":210.328125,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1024,"open":false,"columns":3,"min":311.328125,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1024,"open":true,"columns":3,"min":258,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1559,"open":false,"columns":3,"min":489.65625,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1559,"open":true,"columns":3,"min":436.328125,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1560,"open":false,"columns":6,"min":240,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0},{"width":1560,"open":true,"columns":6,"min":213.328125,"gridOverflow":0,"pageOverflow":0,"contentOverflow":0}])
+  PASS  H-06: PNG and Copy 430 px All
+  PASS  I-173: PNG and Copy retain the visible forecast note at 430 px All
+  PASS  H-06: print keeps period text with no controls 430 px All
+  PASS  I-173: print retains the forecast note at 430 px All
+  PASS  H-06: PNG and Copy 430 px 6M
+  PASS  I-173: PNG and Copy retain the visible forecast note at 430 px 6M
+  PASS  H-06: print keeps period text with no controls 430 px 6M
+  PASS  I-173: print retains the forecast note at 430 px 6M
+  PASS  H-06: PNG and Copy 1024 px All
+  PASS  I-173: PNG and Copy retain the visible forecast note at 1024 px All
+  PASS  H-06: print keeps period text with no controls 1024 px All
+  PASS  I-173: print retains the forecast note at 1024 px All
+  PASS  H-06: PNG and Copy 1024 px 6M
+  PASS  I-173: PNG and Copy retain the visible forecast note at 1024 px 6M
+  PASS  H-06: print keeps period text with no controls 1024 px 6M
+  PASS  I-173: print retains the forecast note at 1024 px 6M
+  PASS  H-06: PNG and Copy 1560 px All
+  PASS  I-173: PNG and Copy retain the visible forecast note at 1560 px All
+  PASS  H-06: print keeps period text with no controls 1560 px All
+  PASS  I-173: print retains the forecast note at 1560 px All
+  PASS  H-06: PNG and Copy 1560 px 6M
+  PASS  I-173: PNG and Copy retain the visible forecast note at 1560 px 6M
+  PASS  H-06: print keeps period text with no controls 1560 px 6M
+  PASS  I-173: print retains the forecast note at 1560 px 6M
+  PASS  I-173: forecast note fits below the chart legend at all sampled widths  ([])
+  PASS  I-166: PO Schedule month labels do not overlap at the viewport samples  ([])
+  PASS  H-06: PO Schedule chart and controls fit across the viewport samples  ([{"width":430,"preset":"All","months":22,"ticks":2,"overlap":0,"legendRows":6,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":204,"y":572.34375,"width":182,"height":432,"top":572.34375,"right":386,"bottom":1004.34375,"left":204},"lines":[{"x":214.9199981689453,"y":965.9837646484375,"width":160.03123474121094,"height":10,"top":965.9837646484375,"right":374.95123291015625,"bottom":975.9837646484375,"left":214.9199981689453}],"legendBottom":954.2337646484375},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":430,"preset":"6M","months":6,"ticks":2,"overlap":0,"legendRows":6,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":204,"y":487.34375,"width":182,"height":432,"top":487.34375,"right":386,"bottom":919.34375,"left":204},"lines":[{"x":214.9199981689453,"y":880.9837646484375,"width":160.03123474121094,"height":10,"top":880.9837646484375,"right":374.95123291015625,"bottom":890.9837646484375,"left":214.9199981689453}],"legendBottom":869.2337646484375},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":1024,"preset":"All","months":22,"ticks":11,"overlap":0,"legendRows":2,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":281.34375,"width":760,"height":360,"top":281.34375,"right":972,"bottom":641.34375,"left":212},"lines":[{"x":223.875,"y":615.59375,"width":235.59375,"height":15,"top":615.59375,"right":459.46875,"bottom":630.59375,"left":223.875}],"legendBottom":605.8541259765625},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":1024,"preset":"6M","months":6,"ticks":6,"overlap":0,"legendRows":2,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":303.34375,"width":760,"height":360,"top":303.34375,"right":972,"bottom":663.34375,"left":212},"lines":[{"x":223.875,"y":637.59375,"width":235.59375,"height":15,"top":637.59375,"right":459.46875,"bottom":652.59375,"left":223.875}],"legendBottom":627.8541259765625},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":1279,"preset":"All","months":22,"ticks":11,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1015,"height":342,"top":287.953125,"right":1227,"bottom":629.953125,"left":212},"lines":[{"x":223.90615844726562,"y":604.709716796875,"width":235.875,"height":15,"top":604.709716796875,"right":459.7811584472656,"bottom":619.709716796875,"left":223.90615844726562}],"legendBottom":594.9052734375},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":1279,"preset":"6M","months":6,"ticks":6,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1015,"height":342,"top":287.953125,"right":1227,"bottom":629.953125,"left":212},"lines":[{"x":223.90615844726562,"y":604.709716796875,"width":235.875,"height":15,"top":604.709716796875,"right":459.7811584472656,"bottom":619.709716796875,"left":223.90615844726562}],"legendBottom":594.9052734375},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"wrap"},{"width":1280,"preset":"All","months":22,"ticks":11,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1016,"height":342,"top":287.953125,"right":1228,"bottom":629.953125,"left":212},"lines":[{"x":223.90625,"y":604.7109375,"width":235.875,"height":15,"top":604.7109375,"right":459.78125,"bottom":619.7109375,"left":223.90625}],"legendBottom":594.90625},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"nowrap"},{"width":1280,"preset":"6M","months":6,"ticks":6,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1016,"height":342,"top":287.953125,"right":1228,"bottom":629.953125,"left":212},"lines":[{"x":223.90625,"y":604.7109375,"width":235.875,"height":15,"top":604.7109375,"right":459.78125,"bottom":619.7109375,"left":223.90625}],"legendBottom":594.90625},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"nowrap"},{"width":1560,"preset":"All","months":22,"ticks":11,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1296,"height":342,"top":287.953125,"right":1508,"bottom":629.953125,"left":212},"lines":[{"x":223.92637634277344,"y":604.9776611328125,"width":236.45314025878906,"height":15,"top":604.9776611328125,"right":460.3795166015625,"bottom":619.9776611328125,"left":223.92637634277344}],"legendBottom":595.1310424804688},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"nowrap"},{"width":1560,"preset":"6M","months":6,"ticks":6,"overlap":0,"legendRows":1,"legendFits":true,"forecastNoteFits":true,"forecastNoteBounds":{"chart":{"x":212,"y":287.953125,"width":1296,"height":342,"top":287.953125,"right":1508,"bottom":629.953125,"left":212},"lines":[{"x":223.92637634277344,"y":604.9776611328125,"width":236.45314025878906,"height":15,"top":604.9776611328125,"right":460.3795166015625,"bottom":619.9776611328125,"left":223.92637634277344}],"legendBottom":595.1310424804688},"toolsFit":true,"controlsFit":true,"below":true,"wrap":"nowrap"}])
+  PASS  I-159: no checked categories gives zero packages and an active summary
+  PASS  I-159: Escape closes the category panel and returns focus
+  PASS  I-158/I-159: empty selection omits package tables but keeps reference sheets
+  PASS  I-177: empty tables hide CSV and Reference and fired Rules retain CSV  ({"lookExport":false,"ovlExport":false,"vrefExport":true,"vExport":false,"benchExport":true})
+  PASS  I-177: CSV returns when the data returns  ({"lookExport":true,"ovlExport":true,"vrefExport":true,"vExport":true,"benchExport":true})
+  PASS  I-157: no browser errors during exports and filtering
+  PASS  Batch 4: Help opens after return to the Welcome page
+
+SUMMARY: 127 passed, 0 failed

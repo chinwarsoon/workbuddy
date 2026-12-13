@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.5.2 | 2026-12-12 | Codex | C-18 / PPP I-182. Release Welcome 1.5.2 in common 1.6.2. PPP, MDL and Sub adopt the fixed Welcome box height. See U036–U039 and PPP I-170. |
+| 1.5.1 | 2026-12-11 | Codex | C-17. Release Welcome 1.5.1 in common 1.6.1. PPP adopts the patch. MDL keeps 1.5.5 and Sub keeps 1.6.0. See PPP Batch 4. |
 | 1.5.0 | 2026-12-09 | Codex | I162 adds automatic multi-file loading in welcome 1.5.0 and common 1.6.0. MDL and PPP remain pinned to 1.5.5. See U030 and Sub TEST-060. |
 | 0.7 | 2026-12-05 | Codex | **Sub adoption complete.** W5 closed after Sub adopted CommonWelcome, passed Tier 7, and recorded the project close-out in workplan 3.41 and issue log 1.68. |
 | 1.4.3 | 2026-12-04 | CodeBuddy (AI) | **PPP I-153 strict-font close-out.** Welcome 1.4.6 and common manifest 1.5.5: `.cw-count` and `.cw-lh-n` now use `var(--font-ui)` directly, matching §6 rev 1.120. No `font-family:var(--font-mono)` remains in the shared welcome. Common welcome **79 / 0**; PPP harness **367 / 7 / 71** three times; MDL **431 / 2 / 2 advisory / 43** with the two pre-existing shell-zone failures. See common U028 and PPP TL043. |

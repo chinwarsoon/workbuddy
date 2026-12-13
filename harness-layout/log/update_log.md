@@ -10,6 +10,17 @@
 
 | ID | Date | File | Change | Refs |
 |----|------|------|--------|------|
+| U065 | 2026-12-12 | `log/issue_log.md` | Recorded I185 theme-control defect and alignment. | I185, PPP I-170 |
+| U064 | 2026-12-12 | `checks/mdl.mjs` | Adapter rev 1.14 adds the Welcome theme option selector for computed contrast. | I185, PPP I-170 |
+| U063 | 2026-12-12 | `harness.mjs` | Harness rev 1.83 calls the configured theme control and waits for colour transitions before measuring contrast. | I185, PPP I-170 |
+| U062 | 2026-12-12 | `log/issue_log.md` | Recorded I012 coverage defect and alignment. | I012, PPP I-170 |
+| U061 | 2026-12-12 | `checks/ppp.mjs` | Adapter rev 1.20 adds assertion 56 dashboard and Welcome selectors, the Welcome reopen hook, and the schedule contrast route. | I012, PPP I-170 |
+| U060 | 2026-12-12 | `harness.mjs` | Harness rev 1.80 measures required dashboard and Welcome text regions, asserts coverage counts, and restores page state after each theme. | I012, PPP I-170 |
+| U059 | 2026-12-11 | `log/issue_log.md` | Closed I011 for the updated harness and patched PPP delivery. | I011, B4.1 |
+| U058 | 2026-12-11 | `checks/sub.mjs` | Adapter rev 1.25 records the retained Sub pin. Sub workplan rev 3.47 records the same version. | PPP I-164, B4.2, TL111 |
+| U057 | 2026-12-11 | `checks/mdl.mjs` | Adapter rev 1.12 records the retained MDL pin. MDL workplan rev 1.39 records the same version. | PPP I-164, B4.2, TL109 |
+| U056 | 2026-12-11 | `checks/ppp.mjs` | Adapter rev 1.19 sets the PPP pin and supplies PPP navigation, hover and contrast targets. | PPP I-164, I-165, B4.2–B4.3 |
+| U055 | 2026-12-11 | `harness.mjs` | Harness rev 1.79 verifies Welcome Help, visible table stripes, hover, settled notification contrast, and contrast during theme changes. | I011, PPP I-164, I-165, B4.1–B4.3 |
 | U054 | 2026-12-11 | `harness.mjs` | Harness 1.78 checks the PPP workbook download name against the Code sheet slug and local date. Tier 3 passed 39 with five skips. | PPP I-161, TL090 |
 | U053 | 2026-12-10 | `harness.mjs` | Harness 1.77 verifies two workbook drops for Sub I162. Both new checks passed. | I010, P3.2 |
 | U052 | 2026-12-08 | `spec/Dashboard-UI-Design-Spec.md`, `../Dashboard-UI-Design-Spec.md`, `harness.mjs`, `README.md`, `SKILL.md`, `../harness-pipeline/docs/UI-SPEC-COMPLIANCE-REVIEW.md`, `../sub/test/render.test.mjs`, `../MDL/workplan/reports/MDL-Audit-2026-12-04/version-audit.mjs` | Harness 1.76 / I001: the bundled spec is a layout-only extract derived from root rev 1.125. Byte-identical sync is retired. Full MDL harness passes 466 / 0 / 2 advisory / 41 with both the root spec and the bundled extract. | I001 |

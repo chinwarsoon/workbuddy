@@ -1,0 +1,76 @@
+{
+  "source": {
+    "baseline": {
+      "packages": 129,
+      "issued": 19
+    },
+    "impossibleDate": {
+      "input": "2026-02-30",
+      "accepted": "—",
+      "dateError": true,
+      "issued": 19,
+      "presentInLookAhead": true
+    },
+    "duplicateFilter": {
+      "selected": [
+        [
+          "Package in selected category",
+          2
+        ]
+      ],
+      "warningRows": [],
+      "duplicateWarning": true
+    },
+    "defaultOverdue": {
+      "counts": {
+        "mr": 1,
+        "po": 2,
+        "vd": 0,
+        "fat": 0,
+        "ros": 0
+      },
+      "selected": "po"
+    },
+    "inlineText": {
+      "sheetCell": "Supply & installation <Phase 2>",
+      "packageTitle": "Supply & installation <Phase 2>"
+    }
+  },
+  "standalone": {
+    "baseline": {
+      "packages": 129,
+      "issued": 19
+    },
+    "impossibleDate": {
+      "input": "2026-02-30",
+      "accepted": "—",
+      "dateError": true,
+      "issued": 19,
+      "presentInLookAhead": true
+    },
+    "duplicateFilter": {
+      "selected": [
+        [
+          "Package in selected category",
+          2
+        ]
+      ],
+      "warningRows": [],
+      "duplicateWarning": true
+    },
+    "defaultOverdue": {
+      "counts": {
+        "mr": 1,
+        "po": 2,
+        "vd": 0,
+        "fat": 0,
+        "ros": 0
+      },
+      "selected": "po"
+    },
+    "inlineText": {
+      "sheetCell": "Supply & installation <Phase 2>",
+      "packageTitle": "Supply & installation <Phase 2>"
+    }
+  }
+}

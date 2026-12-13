@@ -6,6 +6,16 @@
  * 3. Open the file from file:// in Chromium when playwright is available, load the workbook and
  *    compare the rendered KPI values with the same ground truth.
  * Run: node test/test_build.mjs
+ * Revision 1.15 - 2026-12-12 - Codex: Verify that chart and split-table resize failures report and recover.
+ * Revision 1.14 - 2026-12-12 - Codex: Verify the shared 32 px issue pager button height.
+ * Revision 1.13 - 2026-12-12 - Codex: Verify measured PO Schedule month-label spacing.
+ * Revision 1.12 - 2026-12-12 - Codex: Verify empty CSV visibility, split column IDs and chart focus.
+ * Revision 1.11 - 2026-12-12 - Codex: Verify the forecast note fits on one line.
+ * Revision 1.10 - 2026-12-12 - Codex: Verify package counts stay the same when the chart period changes.
+ * Revision 1.9 - 2026-12-12 - Codex: Verify the full date range beside I-173 forecast totals.
+ * Revision 1.8 - 2026-12-12 - Codex: Verify I-173 forecast counts in the chart and its exports.
+ * Revision 1.7 - 2026-12-12 - Codex: Check I-172 calendar cutoffs, visible rows and CSV rows in the standalone.
+ * Revision 1.6 - 2026-12-11 - Codex: Verify Welcome load, visible row stripes and the export notification.
  * Revision 1.5 - 2026-12-11 - Codex: Verify Batch 3 KPI and Schedule reflow and exports.
  * Revision 1.0 - 2026-10-30 - opencode (AI): first build layer (P4).
  * Revision 1.1 - 2026-11-01 - opencode (AI): P6.3. Asserts the 72 px two-line KPI card and the canonical .btn-secondary CSV actions.
@@ -93,7 +103,7 @@ const sandbox = { document: documentStub,
 sandbox.self = sandbox; sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 const closeIdx = scriptCode.lastIndexOf('})();');
-const hooked = scriptCode.slice(0, closeIdx) + 'globalThis.__H={buildDashboard,STATE};' + scriptCode.slice(closeIdx);
+const hooked = scriptCode.slice(0, closeIdx) + 'globalThis.__H={buildDashboard,render,lookCsvRows,STATE};' + scriptCode.slice(closeIdx);
 try {
   vm.runInContext(hooked, sandbox, { filename: 'built.js' });
   sandbox.__H.buildDashboard(wb, path.basename(XLSX));
@@ -105,6 +115,76 @@ try {
   ok('the built status bar is written', getEl('statusBar')._html.includes('Workbook loaded') && getEl('statusBar')._html.includes('PPP Dashboard v'));
   ok('the built validation panel reports the same warning count', getEl('vchips')._html.includes(String(gt.issues.counts.warning)));
   ok('the built page keeps #dash visible after load', !getEl('dash').classList.contains('hidden'));
+
+  const poState = sandbox.__H.STATE;
+  const hasForecastNote = (recorded, plan) => getEl('poChart')._html.includes(
+    'id="po-forecast-note" aria-label="Forecast dates by package. PO Forecast entered: '+recorded+'. Using PO Plan: '+plan+'"');
+  ok('I-173: workbook has 14 recorded forecasts and 115 plan-date substitutions',
+    hasForecastNote(14, 115));
+  const recordedPackage = poState.model.packages.find(pkg => pkg.poForecast && pkg.packageNo);
+  poState.searchField = 'packageNo';
+  poState.search = recordedPackage.packageNo;
+  sandbox.__H.render();
+  ok('I-173: a filtered package with a forecast contributes only to recorded forecasts', hasForecastNote(1, 0));
+  poState.search = 'MR-D-0002';
+  sandbox.__H.render();
+  ok('I-173: MR-D-0002 contributes only a plan-date substitution', hasForecastNote(0, 1));
+  const fullEnd = poState.poWin.to;
+  poState.poWin.to = poState.view.panels.po.months.indexOf('2026-10');
+  sandbox.__H.render();
+  ok('I-173: a filtered fallback after the selected end month still contributes to the package count', hasForecastNote(0, 1));
+  poState.poWin.to++;
+  sandbox.__H.render();
+  ok('I-173: extending the end month leaves the package count the same', hasForecastNote(0, 1));
+  poState.search = '';
+  poState.searchField = 'all';
+  poState.poWin.to = fullEnd;
+
+  // Use the VM's own Date constructor for workbook dates and the fixed local clock.
+  vm.runInContext(`const SystemDate = Date;
+    globalThis.Date = new Proxy(SystemDate, {
+      construct(target, args) { return new target(...(args.length ? args : globalThis.auditToday)); }
+    });`, sandbox);
+  sandbox.auditToday = [2027, 0, 31];
+  sandbox.__H.STATE.prefs.chartType.look = '1';
+  sandbox.__H.render();
+  const marchIds = ['MR-C-0013', 'MR-PI-0052', 'MR-PI-0053'];
+  const actualLook = sandbox.__H.STATE.view.panels.look;
+  ok('I-172: supplied workbook excludes all three March packages', marchIds.every(id =>
+    sandbox.__H.STATE.model.packages.some(pkg => pkg.packageNo === id) &&
+    !actualLook.list.some(pkg => pkg.packageNo === id)));
+
+  const cutoffs = [
+    [[2027, 0, 31], 1, [2027, 1, 28], '2027-02-28'],
+    [[2028, 0, 31], 1, [2028, 1, 29], '2028-02-29'],
+    [[2028, 1, 29], 1, [2028, 2, 29], '2028-03-29'],
+    [[2027, 11, 31], 2, [2028, 1, 29], '2028-02-29'],
+    [[2027, 0, 31], 3, [2027, 3, 30], '2027-04-30'],
+    [[2027, 9, 31], 4, [2028, 1, 29], '2028-02-29'],
+    [[2027, 4, 31], 6, [2027, 10, 30], '2027-11-30'],
+  ];
+  for (const [today, horizon, cutoff, expectedDate] of cutoffs) {
+    sandbox.auditToday = today;
+    sandbox.auditCutoff = cutoff;
+    sandbox.__H.STATE.prefs.chartType.look = String(horizon);
+    vm.runInContext(`{
+      const template = __H.STATE.model.packages[0];
+      const due = new Date(...auditCutoff);
+      const after = new Date(...auditCutoff);
+      after.setDate(after.getDate() + 1);
+      __H.STATE.model.packages = [
+        { ...template, id: 'cutoff', title: 'Due on cutoff', poPlan: due, poActual: null },
+        { ...template, id: 'after', title: 'Due after cutoff', poPlan: after, poActual: null },
+        { ...template, id: 'issued', title: 'Already issued', poPlan: due, poActual: new Date() },
+      ];
+    }`, sandbox);
+    sandbox.__H.render();
+    const visible = [...getEl('lookahead')._html.matchAll(/<th scope="row">([^<]+)<\/th>/g)].map(match => match[1]);
+    const rows = sandbox.__H.lookCsvRows(sandbox.__H.STATE.view.panels.look).slice(1);
+    ok('I-172: exact visible and CSV rows at ' + expectedDate + ' (' + horizon + 'm)',
+      visible.length === 1 && visible[0] === 'Due on cutoff' &&
+      rows.length === 1 && rows[0][0] === visible[0] && rows[0][2] === expectedDate);
+  }
 } catch (e) {
   ok('the built script runs', false, (e.stack || e.message).split('\n').slice(0, 3).join(' | '));
 }
@@ -128,9 +208,46 @@ if (!chromium) {
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     await page.goto(pathToFileURL(HTML).href);
+    await page.evaluate(() => {
+      window.welcomeLoad = { phases: [], disabled: true, helpBlocked: true, openFocused: false };
+      const root = document.querySelector('#welcome');
+      new MutationObserver(() => {
+        const state = window.welcomeLoad;
+        const active = root.querySelector('[aria-busy="true"] .is-running');
+        if (active) {
+          const phase = active.textContent.trim();
+          if (!state.phases.includes(phase)) {
+            state.phases.push(phase);
+            const buttons = [...root.querySelectorAll('button')];
+            state.disabled &&= buttons.length > 0 && buttons.every(button => button.disabled);
+            root.querySelector('.cw-help').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            state.helpBlocked &&= !document.querySelector('.help-modal:not([hidden]) #helpTitle');
+          }
+        }
+        const open = root.querySelector('.cw-open:not(:disabled)');
+        state.openFocused ||= !!open && open === document.activeElement;
+      }).observe(root, { childList: true, subtree: true, attributes: true });
+    });
     await page.setInputFiles('.cw-input', XLSX);
     await page.waitForSelector('#dash:not([hidden])', { timeout: 60000 });
     await page.waitForTimeout(500);
+    const welcomeLoad = await page.evaluate(() => window.welcomeLoad);
+    ok('Batch 4: every Welcome button is disabled in all three load phases',
+      welcomeLoad.phases.length === 3 && welcomeLoad.disabled && welcomeLoad.helpBlocked, JSON.stringify(welcomeLoad));
+    ok('Batch 4: Open now receives focus during the success hold', welcomeLoad.openFocused);
+    await page.click('.sb-item[data-page="overdue"]');
+    const readStripe = () => page.locator('#ovlList tr.expandable').evaluateAll(rows =>
+      rows.slice(0, 6).map(row => getComputedStyle(row).backgroundColor));
+    const stripes = await readStripe();
+    await page.locator('#ovlList .drill-btn').first().click();
+    const detailOpen = await page.locator('#ovlList tr.sub:not([hidden])').first().isVisible();
+    await page.mouse.move(4, 4);
+    const expandedStripes = await readStripe();
+    ok('Batch 4: visible Overdue rows alternate with the detail closed or expanded',
+      detailOpen && stripes.length === 6 && stripes[0] !== stripes[1]
+      && stripes.every((color, i) => color === stripes[i % 2] && color === expandedStripes[i]),
+      JSON.stringify({ stripes, expandedStripes }));
+    await page.click('.sb-item[data-page="overview"]');
     const dom = await page.$$eval('#kpis .kpi .v', els => els.map(e => e.textContent.trim()));
     ok('file:// load renders the KPI cards', dom.length === 6, dom.join(' | '));
     ok('file:// KPI values equal deriveView', JSON.stringify(dom) === JSON.stringify(gt.kpis.map(k => String(k.v))), dom.join(' | '));
@@ -274,6 +391,16 @@ if (!chromium) {
     ok('P8.1: every PO month has a hover band', poHover.bands >= 3, String(poHover.bands));
     ok('P8.1: the hover window updates when the pointer moves to another month', poHover.changed === true, poHover.changed ? 'changed' : 'stale');
     ok('P8.1: the snap line is visible and tracks the hovered month', poHover.shown === true && poHover.moved === true, `shown=${poHover.shown} moved=${poHover.moved}`);
+    await page.evaluate(() => { document.getElementById('dashBody').scrollTop = 0; });
+    await page.setViewportSize({ width: 1024, height: 480 });
+    await page.waitForTimeout(250);
+    await page.locator('#poChart').focus();
+    await page.waitForTimeout(250);
+    const focusMarks = () => page.locator('#svg-po').evaluate(svg =>
+      ['.sc-hover-band', '.chart-snap'].map(selector => getComputedStyle(svg.querySelector(selector)).display !== 'none'));
+    ok('I-179: focusing the PO chart reveals both marks after scroll', (await focusMarks()).every(Boolean));
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+    ok('I-179: a later scroll clears both chart focus marks', (await focusMarks()).every(visible => !visible));
 
     /* §3.5 / assertion 18: the notice area is pinned below the menu bar, not in the scroller. */
     const banner = await page.evaluate(async () => {
@@ -306,11 +433,20 @@ if (!chromium) {
       const split = [...document.querySelectorAll('.splitcard')].find(s => s.offsetHeight);
       const h = split && split.querySelector('table.vheadtab');
       const b = split && split.querySelector('.tableScroll table');
+      const keyedWidths = [...document.querySelectorAll('.splitcard')].filter(table => table.offsetHeight).map(table => {
+        const cols = selector => [...table.querySelectorAll(selector)];
+        const header = cols('.vheadtab > colgroup > col[data-split-col]');
+        const body = new Map(cols('.tableScroll > table > colgroup > col[data-split-col]')
+          .map(col => [col.dataset.splitCol, col.getBoundingClientRect().width]));
+        return header.length > 0 && header.length === body.size &&
+          header.every(col => Math.abs(col.getBoundingClientRect().width - body.get(col.dataset.splitCol)) <= 2);
+      });
       return {
         doc: document.documentElement.scrollWidth, win: window.innerWidth,
         overflow: cb.scrollWidth - cb.clientWidth,
         poHost: po ? po.clientWidth : null,
         poSvg: svg ? Math.round(svg.getBoundingClientRect().width) : null,
+        keyedWidths,
         splitDelta: h && b ? Math.round(h.getBoundingClientRect().width - b.getBoundingClientRect().width) : null,
       };
     });
@@ -332,6 +468,9 @@ if (!chromium) {
     ok('§3.4.1: the split header matches its body at 1024', Math.abs(at1024.splitDelta) <= 2, String(at1024.splitDelta));
     ok('§3.4.1: no horizontal scroll at 800', at800.doc === at800.win && at800.overflow === 0, JSON.stringify(at800));
     ok('§3.4.1: the validation split header re-syncs at 800', at800.splitDelta !== null && Math.abs(at800.splitDelta) <= 2, String(at800.splitDelta));
+    ok('I-178: matching column IDs have matching widths after resize',
+      at1024.keyedWidths.length === 1 && at800.keyedWidths.length === 2 &&
+      [...at1024.keyedWidths, ...at800.keyedWidths].every(Boolean), JSON.stringify([at1024.keyedWidths, at800.keyedWidths]));
 
     /* §7.1 B1 / A5: the category filter and the search control match the spec. */
     const controls = await page.evaluate(() => {
@@ -414,6 +553,10 @@ if (!chromium) {
     const lookCsv = await downloaded('#lookExport');
     ok('I-157: menu Look-ahead matches the panel CSV', (await menuDownload('look')).equals(lookCsv));
     await page.click('.sb-item[data-page="quality"]');
+    const pagerHeights = await page.locator('#vPrev, #vNext')
+      .evaluateAll(nodes => nodes.map(node => +node.getBoundingClientRect().height.toFixed(1)));
+    ok('I-181: issue pager text buttons use the 32 px A3 height',
+      pagerHeights.length === 2 && pagerHeights.every(height => height >= 32), pagerHeights.join(', '));
     await page.selectOption('#vCodeFilter', 'V-26');
     const issuesCsv = await downloaded('#vExport');
     ok('I-157: menu Validation matches the rule-filtered panel CSV', (await menuDownload('val')).equals(issuesCsv));
@@ -421,6 +564,32 @@ if (!chromium) {
     const xlsx = await menuDownload('xlsx');
     const sheets = await parseXlsx(xlsx.buffer.slice(xlsx.byteOffset, xlsx.byteOffset + xlsx.byteLength));
     const issueRows = sheets['Validation Issues'] || [];
+    ok('Batch 4: XLSX export shows a real success notification',
+      await page.locator('#toast.show.toast-success').count() === 1
+      && (await page.locator('#toast').textContent()).includes('Workbook exported'));
+    await page.click('.sb-item[data-page="schedule"]');
+    const copyControl = page.locator('#scPanel [data-act="copy"]');
+    await copyControl.evaluate(button => {
+      const svg = button.getAttribute('data-svg');
+      button.setAttribute('data-svg', 'missing-chart');
+      try { button.click(); }
+      finally { button.setAttribute('data-svg', svg); }
+    });
+    ok('Batch 4: missing chart export shows a warning notification',
+      await page.locator('#toast.show.toast-warning').textContent() === 'Nothing to export');
+    await page.evaluate(() => {
+      const original = XMLSerializer.prototype.serializeToString;
+      XMLSerializer.prototype.serializeToString = function () {
+        XMLSerializer.prototype.serializeToString = original;
+        throw new Error('Batch 4 serialization check');
+      };
+    });
+    await copyControl.click();
+    const exportError = page.locator('#toast.show.toast-error');
+    await exportError.waitFor({ timeout: 5000 });
+    ok('Batch 4: a chart export failure shows an error notification',
+      (await exportError.textContent()).includes('Batch 4 serialization check'));
+    await page.click('.sb-item[data-page="quality"]');
     const overdueRows = sheets['Overdue by Stage'] || [];
     ok('I-158: XLSX has five top-level table sheets', Object.keys(sheets).length === 5, Object.keys(sheets).join(', '));
     ok('I-158: XLSX retains all issue columns and the current rule filter',
@@ -466,6 +635,7 @@ if (!chromium) {
           window.pppScheduleExport = {
             fonts: [...node.querySelectorAll('text')].every(label => label.style.fontFamily && /^\d+(\.\d+)?px$/.test(label.style.fontSize)),
             legends: node.querySelectorAll('.po-legend-label').length,
+            forecastNote: node.querySelector('#po-forecast-note')?.getAttribute('aria-label'),
             transient: node.querySelectorAll('.sc-hover-band,.chart-snap,.po-band').length,
           };
         }
@@ -496,6 +666,8 @@ if (!chromium) {
           const timebar = document.querySelector('#poWin');
           const ticks = [...svg.querySelectorAll('.chart-tick[data-tip]')].map(bounds);
           const legend = [...svg.querySelectorAll('.po-legend-label')].map(bounds);
+          const note = svg.querySelector('#po-forecast-note');
+          const noteLines = [...(note?.querySelectorAll('text') ?? [])].map(bounds);
           const chart = bounds(svg);
           const within = (items, area) => items.every(item => item.left >= area.left - 1 && item.right <= area.right + 1
             && item.top >= area.top - 1 && item.bottom <= area.bottom + 1);
@@ -505,6 +677,11 @@ if (!chromium) {
             overlap: ticks.slice(1).filter((tick, i) => tick.left < ticks[i].right).length,
             legendRows: new Set(legend.map(rect => rect.top)).size,
             legendFits: legend.length === 6 && within(legend, chart),
+            forecastNoteFits: noteLines.length === 1 && within(noteLines, chart)
+              && noteLines[0].top > Math.max(...legend.map(rect => rect.bottom))
+              && note.textContent === 'Forecasts: 14 entered · 115 use plan',
+            forecastNoteBounds: { chart: chart.toJSON(), lines: noteLines.map(line => line.toJSON()),
+              legendBottom: Math.max(...legend.map(rect => rect.bottom)) },
             toolsFit: within([...document.querySelectorAll('#scPanel .chart-actions button')].map(bounds), board),
             controlsFit: within([...timebar.querySelectorAll('button,input,.c1-period-text')].map(bounds), board),
             below: bounds(timebar).top >= tools.bottom + 9,
@@ -517,11 +694,14 @@ if (!chromium) {
           await page.evaluate(() => { window.pppCopiedPng = null; });
           await page.click('#scPanel [data-act="copy"]');
           await page.waitForFunction(() => window.pppCopiedPng);
-          const { fonts, legends, transient, copy } = await page.evaluate(() =>
+          const { fonts, legends, transient, forecastNote, copy } = await page.evaluate(() =>
             ({ ...window.pppScheduleExport, copy: window.pppCopiedPng }));
           ok('H-06: PNG and Copy ' + width + ' px ' + preset,
             picture.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' && Buffer.from(copy).equals(picture)
               && fonts && legends === 6 && transient === 0);
+          ok('I-173: PNG and Copy retain the visible forecast note at '+width+' px '+preset,
+            forecastNote === 'Forecast dates by package. PO Forecast entered: 14. Using PO Plan: 115'
+              && forecastNote === await page.locator('#po-forecast-note').getAttribute('aria-label'));
           if (evidence) {
             fs.writeFileSync(path.join(evidence, 'schedule-' + width + '-' + preset + '.png'), picture);
             await page.locator('#scPanel .c-card').screenshot({
@@ -533,11 +713,18 @@ if (!chromium) {
           ok('H-06: print keeps period text with no controls ' + width + ' px ' + preset,
             await page.locator('#poWinMsg').isVisible() && !await page.locator('#poWin .seg').isVisible()
               && !await page.locator('#poWin .c1-ts-body').isVisible() && !await page.locator('#poBarsBtn').isVisible());
+          ok('I-173: print retains the forecast note at '+width+' px '+preset,
+            await page.locator('#po-forecast-note').isVisible());
           if (evidence) await page.pdf({ path: path.join(evidence, 'print-' + width + '-' + preset + '.pdf'), format: 'A4', landscape: true });
           await page.emulateMedia({ media: 'screen' });
         }
       }
     }
+    ok('I-173: forecast note fits below the chart legend at all sampled widths',
+      scheduleLayouts.every(item => item.forecastNoteFits), JSON.stringify(scheduleLayouts.filter(item => !item.forecastNoteFits)));
+    ok('I-166: PO Schedule month labels do not overlap at the viewport samples',
+      scheduleLayouts.every(item => item.ticks > 0 && item.overlap === 0),
+      JSON.stringify(scheduleLayouts.filter(item => item.ticks === 0 || item.overlap > 0)));
     ok('H-06: PO Schedule chart and controls fit across the viewport samples',
       scheduleLayouts.every(item => item.ticks > 0 && item.overlap === 0 && item.legendFits && item.toolsFit
         && item.controlsFit && item.below && item.wrap === (item.width < 1280 ? 'wrap' : 'nowrap')
@@ -559,7 +746,67 @@ if (!chromium) {
     ok('I-158/I-159: empty selection omits package tables but keeps reference sheets',
       Object.keys(emptySheets).some(name => name.startsWith('Lead Time Benchmark'))
       && !['PO Look-Ahead','Overdue by Stage','Validation Issues'].some(name => name in emptySheets));
+    const csvViews = [
+      ['schedule', ['lookExport']], ['overdue', ['ovlExport']],
+      ['quality', ['vrefExport', 'vExport']], ['reference', ['benchExport']],
+    ];
+    const csvVisibility = async () => {
+      const result = {};
+      for (const [route, ids] of csvViews) {
+        await page.locator('.sb-item[data-page="'+route+'"]').click();
+        for (const id of ids) result[id] = await page.locator('#'+id).isVisible();
+      }
+      return result;
+    };
+    const emptyCsv = await csvVisibility();
+    ok('I-177: empty tables hide CSV and Reference and fired Rules retain CSV',
+      !emptyCsv.lookExport && !emptyCsv.ovlExport && !emptyCsv.vExport &&
+      emptyCsv.vrefExport && emptyCsv.benchExport && await page.locator('#vref tbody tr').count() > 0,
+      JSON.stringify(emptyCsv));
+    await page.click('#tfBtn');
+    await page.locator('#tfAll').check();
+    await page.keyboard.press('Escape');
+    const fullCsv = await csvVisibility();
+    ok('I-177: CSV returns when the data returns', Object.values(fullCsv).every(Boolean), JSON.stringify(fullCsv));
     ok('I-157: no browser errors during exports and filtering', errors.length === 0, errors.join(' | '));
+    await page.locator('.sb-item[data-page="schedule"]').click();
+    await page.evaluate(() => {
+      const measureText = SVGTextContentElement.prototype.getComputedTextLength;
+      const measureColumn = HTMLTableColElement.prototype.getBoundingClientRect;
+      window.auditResizeFaults = { chart: true, table: true };
+      SVGTextContentElement.prototype.getComputedTextLength = function () {
+        if (window.auditResizeFaults.chart && this.closest('#po-forecast-note')) {
+          window.auditResizeFaults.chart = false;
+          throw new Error('test-only chart measurement failure');
+        }
+        return measureText.call(this);
+      };
+      HTMLTableColElement.prototype.getBoundingClientRect = function () {
+        if (window.auditResizeFaults.table && this.matches('.tableScroll col[data-split-col]')) {
+          window.auditResizeFaults.table = false;
+          throw new Error('test-only column measurement failure');
+        }
+        return measureColumn.call(this);
+      };
+    });
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await page.waitForFunction(() => Object.values(window.auditResizeFaults).every(flag => !flag));
+    ok('I-187: chart and split-table resize failures identify the operation',
+      errors.some(e => e.includes('[PO Schedule resize]') && e.includes('test-only chart')) &&
+      errors.some(e => e.includes('[Split-table resize]') && e.includes('test-only column')) &&
+      await page.locator('#toast.show.toast-error').isVisible(), errors.join(' | '));
+    await page.setViewportSize({ width: 1120, height: 800 });
+    await page.waitForTimeout(250);
+    const recovered = await readLayout();
+    ok('I-187: chart and split header recover on a later resize',
+      recovered.poSvg !== null && recovered.poSvg <= recovered.poHost &&
+      recovered.keyedWidths.length === 1 && recovered.keyedWidths.every(Boolean));
+    await page.evaluate(() => window.__pppReopenWelcome());
+    const help = page.locator('.cw-help');
+    const helpEnabled = await help.isEnabled();
+    await help.click();
+    ok('Batch 4: Help opens after return to the Welcome page',
+      helpEnabled && await page.locator('.help-modal:not([hidden]) #helpTitle').isVisible());
   } finally { await browser.close(); }
 }
 

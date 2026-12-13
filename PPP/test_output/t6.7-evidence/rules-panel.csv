@@ -1,0 +1,3 @@
+﻿"Severity","Code","Group","Description","Count"
+"warning","V-20","Structure / Rows","Expected N data rows but only M had content","0"
+"warning","V-26","PO / Procurement","PO Actual date is set but the PO Number is blank","1"

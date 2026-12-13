@@ -1,3 +1,4 @@
+// Revision 1.5.1 | 2026-12-11 | Codex | C-17: check load and restore rules.
 // common/test/welcome.test.mjs
 // Revision 1.4.4 | 2026-12-02 | CodeBuddy (AI) | C-14 — assert that Help, Details and remove controls use --font-ui directly and that no welcome control falls back through font:inherit.
 // Revision 1.4.3 | 2026-12-01 | CodeBuddy (AI) | C-11 — assert that report(i) paints a phase and holds it for the full phaseMinMs before load continues.
@@ -89,6 +90,8 @@ ok('no key handler opens the file picker (C-03)', !/onKey[\s\S]{0,600}input\.cli
 ok('Choose control is a native button', /<button type="button" class="btn cw-choose[^"]*">/.test(src));
 ok('success hold has an Open now button and role=status', src.includes('cw-open') && /class="cw-ready" role="status"/.test(src));
 ok('done step waits doneDwellMs before the opener', /dwellTimer = setTimeout\(reveal, dwell\)/.test(src));
+ok('loading disables every welcome button', /if \(busy\) for \(const button of root\.querySelectorAll\('button'\)\) button\.disabled = true;/.test(src));
+ok('top-bar buttons restore their enabled state when loading ends', /querySelectorAll\('\.cw-topbar button'\)\) button\.disabled = busy;/.test(src));
 ok('top bar holds the Help button', /<header class="cw-topbar">[\s\S]{0,600}class="cw-help"/.test(src));
 ok('left guide panel has title, steps and checks', /<aside class="cw-left">[\s\S]{0,900}class="cw-title"[\s\S]{0,600}class="cw-steps"[\s\S]{0,600}cw-checks/.test(src));
 ok('right panel order: intro → box → list header → slots → actions → footer', (() => { const r = src.slice(src.indexOf('<div class="cw-right">')); const o = ['cw-intro', 'cw-body', 'cw-lh', 'cw-slots', 'cw-actions', 'cw-foot'].map(c => r.indexOf(`class="${c}`)); return o.every((v, i) => v > 0 && (i === 0 || v > o[i - 1])); })());

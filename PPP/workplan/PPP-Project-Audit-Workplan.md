@@ -2,6 +2,31 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.46 | 2026-12-12 | Codex | Linked the completed T6.11 offline use and privacy test. |
+| 1.45 | 2026-12-12 | Codex | Linked the T6.10 performance results and I-188. |
+| 1.44 | 2026-12-12 | Codex | Linked the verified I-183 through I-187 fixes. |
+| 1.43 | 2026-12-12 | Codex | Recorded completion of the T6.9 audit and the five open findings. |
+| 1.42 | 2026-12-12 | Codex | Closed T6.8 after the mock second-project recovery check. |
+| 1.41 | 2026-12-12 | Codex | Closed T6.7 after the filtered export and native clipboard checks. |
+| 1.40 | 2026-12-12 | Codex | Closed T6.6 after the Sub local-server retest. |
+| 1.39 | 2026-12-12 | Codex | Restored T6.6 to Partial and linked the I-182 Welcome box height retest. |
+| 1.38 | 2026-12-12 | Codex | Closed T6.6 after the I-170 clause-by-clause evidence review. |
+| 1.37 | 2026-12-12 | Codex | Linked the I-181 pager-height fix and final retest. |
+| 1.36 | 2026-12-12 | Codex | Linked the I-166 fix, measured label retest, and full harness evidence. |
+| 1.35 | 2026-12-12 | Codex | Linked the I-177–I-179 fixes and retest. |
+| 1.34 | 2026-12-12 | Codex | Linked the T6.6 audit, results and issue records. |
+| 1.33 | 2026-12-12 | Codex | Aligned the follow-up status for T6.2 through T6.5. |
+| 1.32 | 2026-12-12 | Codex | Recorded the single-line forecast note in delivery 1.59.10. |
+| 1.31 | 2026-12-12 | Codex | Recorded the package-level forecast counts in delivery 1.59.9. |
+| 1.30 | 2026-12-12 | Codex | Linked the revised forecast date range on delivery 1.59.8. |
+| 1.29 | 2026-12-12 | Codex | Added explicit I-172 closure status and recorded the I-173 forecast note. |
+| 1.28 | 2026-12-12 | Codex | Linked the completed I-172 fix and retest for delivery 1.59.6. |
+| 1.27 | 2026-12-12 | Codex | Linked the 14 release and EPC follow-up tasks after Batch 5. Recorded new findings I-172–I-176 and reused I-166, I-170 and I-171. |
+| 1.26 | 2026-12-11 | Codex | Closed Batch 5 and recorded the verified records, folder markers, and retention decisions. |
+| 1.25 | 2026-12-11 | Codex | Recorded approval, scope, and verification for Batch 5. |
+| 1.24 | 2026-12-11 | Codex | Recorded open PPP audit issues I-166–I-171 and linked the supporting evidence. |
+| 1.23 | 2026-12-11 | Codex | Recorded Batch 4 retests, retained consumer versions, and follow-up evidence. |
+| 1.22 | 2026-12-11 | Codex | Recorded owner approval and verification scope for Batch 4. |
 | 1.21 | 2026-12-11 | Codex | Closed H-05 and H-06 with Batch 3 layout evidence. |
 | 1.20 | 2026-12-11 | Codex | Recorded owner direction and Batch 3 verification scope. |
 | 1.19 | 2026-12-11 | Codex | Recorded H-08 closure and the dated XLSX download retest. |
@@ -34,7 +59,7 @@ Determine whether the delivered PPP dashboard runs offline, reports workbook val
 | Document control | Value |
 |---|---|
 | Document ID | PPP-WP-AUDIT-001 |
-| Status | **Phases A–H complete. Readiness verdict FAIL. Fix proposals await approval.** |
+| Status | **Phases A–H and fix batches 1–5 complete. The frozen audit verdict was FAIL. The [release and EPC follow-up](#release-and-epc-follow-up) is in progress. A new release verdict is pending.** |
 | Planning record | 2026-12-10, 16:53 SGT. The owner requested a workplan and a review before execution. See [U071](../log/update_log.md). |
 | Project | TWRP C3B2 Procurement Package Plan (PPP) Interactive Dashboard |
 | Decision owner | PPP project owner. Refer workbook definitions to Procurement when a data rule needs a decision. |
@@ -55,6 +80,7 @@ The object is the delivered Procurement Dashboard, its input workbook, its build
 | F1–F3 | Verify procurement values and use of the dashboard. | Data and browser checks | [Complete](#phase-f-result) | F |
 | G1–G3 | Check record alignment, inventory folders, and propose cleanup. | Documents and folders | [Complete](#phase-g-result) | G |
 | H1–H2 | Classify findings and report audit and readiness results. | Reporting | [Complete](#phase-h-result) | H |
+| T6.1–T6.14 | Verify procurement decisions, user tasks, software quality and handover on one identified release. | Follow-up audit | [T6.1 complete. T6.2–T6.5 require user confirmation. T6.6–T6.9 complete. T6.10 partial. T6.11 complete.](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | After Batch 5 |
 
 ## 5. Index of content
 
@@ -64,6 +90,7 @@ The object is the delivered Procurement Dashboard, its input workbook, its build
 | 6–7 | [Dependencies and related tasks](#6-dependencies-and-related-tasks) · [Architecture assessment](#7-evaluation-and-alignment-with-existing-architecture) |
 | 8 | [Implementation phases](#8-implementation-phases) · [Finding-to-issue register](#finding-to-issue-register) · [Verification commands](#verification-commands) · [Procurement checks](#procurement-checks) · [Document and folder review](#document-and-folder-review) |
 | 9–11 | [Success criteria](#9-success-criteria) · [Approval and write boundary](#10-approval-and-write-boundary) · [References](#11-references) |
+| After Batch 5 | [Release and EPC follow-up](#release-and-epc-follow-up) · [14 tasks and acceptance criteria](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) |
 
 ## 6. Dependencies and related tasks
 
@@ -212,7 +239,7 @@ The original HTML hash after the checks was `d768e4d72452d57e91a7de35fed96745cd3
 
 ### Finding-to-issue register
 
-Reviewed on 2026-12-11. The register follows the MDL finding-to-issue list and uses the PPP final report's finding IDs, severities, and fix batches. Batches 1 and 2 resolved the four original High findings. **Proposed** means a fix or issue entry awaits approval. **Open** means the linked issue exists and remains active. Owners allocate issue IDs in their own logs. [MDL audit workplan](../../MDL/workplan/MDL-Project-Audit-Workplan.md) · [Final findings and retests](reports/PPP-Audit-2026-12-10/08-final-audit-report.md)
+Reviewed on 2026-12-11. See the [Batch 5 result](#fix-batch-5) and the [current priority list](../log/issue_log.md#priority-resolution-sequence). The register follows the MDL finding-to-issue list and uses the PPP final report's finding IDs, severities, and fix batches. Batches 1 and 2 resolved the four original High findings. **Proposed** means a fix or issue entry awaits approval. **Open** means the linked issue exists and remains active. Owners allocate issue IDs in their own logs. [MDL audit workplan](../../MDL/workplan/MDL-Project-Audit-Workplan.md) · [Final findings and retests](reports/PPP-Audit-2026-12-10/08-final-audit-report.md)
 
 | Seq | Priority | Finding | Issue or related record | Status | Audit and closure records | Batch |
 |---:|---|---|---|---|---|---:|
@@ -221,22 +248,22 @@ Reviewed on 2026-12-11. The register follows the MDL finding-to-issue list and u
 | 3 | High | H-03 · Zero checked categories still shows all packages | [PPP I-159](../log/issue_log.md). I-57 documents the earlier behavior. | Resolved | U110–U112, TL079–TL081 | 1 |
 | 4 | High | H-04 · Cached Excel formula errors lose the warning | [PPP I-160](../log/issue_log.md) | Resolved | U120–U123, TL083–TL086 | 2 |
 | 5 | Medium | H-05 · KPI breakpoints and minimum card width fail | [PPP I-162](../log/issue_log.md). I-102 records earlier KPI layout work. | Resolved | TL091, TL092, TL093, TL094 | 3 |
-| 6 | Medium | H-06 · Schedule labels overlap and controls clip | [PPP I-163](../log/issue_log.md) | Resolved | TL091, TL092, TL093, TL094 | 3 |
-| 7 | Medium | H-07 · Welcome Help stays enabled during load | [PPP I-156](../log/issue_log.md) · [Common C-17](../../common/log/issue_log.md) · [Layout I011](../../harness-layout/log/issue_log.md) | Open | TL067, TL071, TL078 | 4 |
-| 8 | Medium | H-09 · Harness common pin and zebra coverage gaps | Layout changes proposed. PPP I-148 records the token migration. | Proposed | TL056–TL067, TL078 | 4 |
-| 9 | Medium | H-10 · Contrast, loading, and hover coverage gaps | [Layout I011](../../harness-layout/log/issue_log.md) covers Help. Other checks await approval. | Open in part | TL056–TL067, TL076, TL078 | 4 |
-| 10 | Medium | H-11 · Active workplan, knowledge, and priority statements are stale | PPP document correction proposed. Phase G findings G-01, G-02 and G-04. | Proposed | TL077, TL078 | 5 |
-| 11 | Medium | H-12 · Canonical issue fields and evidence references need repair | PPP log repair proposed. Phase G finding G-03. | Proposed | TL077, TL078 | 5 |
+| 6 | Medium | H-06 · Schedule labels overlap and controls clip | [PPP I-166](../log/issue_log.md) follows I-163. | Aligned. Measured label spacing passes ten width and preset cases. | U267–U276, TL139–TL142, [I-166 retest](reports/PPP-I-166-Month-Label-Retest.md) | 3 |
+| 7 | Medium | H-07 · Welcome Help stays enabled during load | [PPP I-156](../log/issue_log.md) · [Common C-17](../../common/log/issue_log.md) · [Layout I011](../../harness-layout/log/issue_log.md) | Resolved for PPP | TL101, TL107 | 4 |
+| 8 | Medium | H-09 · Harness common pin and zebra coverage gaps | [PPP I-164](../log/issue_log.md) | Resolved | TL101, TL104, TL105 | 4 |
+| 9 | Medium | H-10 · Contrast, loading, and hover coverage gaps | [PPP I-165](../log/issue_log.md) | Resolved for Batch 4. | TL101, TL106–TL108, TL115–TL116 | 4 |
+| 10 | Medium | H-11 · Active workplan, knowledge, and priority statements are stale | [PPP I-167](../log/issue_log.md). Phase G findings G-01, G-02 and G-04. | Resolved | U166–U169, TL120 | 5 |
+| 11 | Medium | H-12 · Canonical issue fields and evidence references need repair | [PPP I-168](../log/issue_log.md). Phase G finding G-03. | Resolved | U169, U176, TL120 | 5 |
 | 12 | Low | H-08 · XLSX filename omits slug and date | [PPP I-161](../log/issue_log.md) | Resolved | U131–U134, TL087–TL090 | 1 |
-| 13 | Low | H-13 · Retired note, archive, retention, and folder paths need decisions | Phase G cleanup proposals. [Cleanup decisions](reports/PPP-Audit-2026-12-10/07-records-and-folders.md#cleanup-decisions) | Proposed | TL077, TL078 | 5 |
+| 13 | Low | H-13 · Retired note, archive, retention, and folder paths need decisions | [PPP I-169](../log/issue_log.md). [Retention decision](../docs/folder-and-evidence-retention.md) | Resolved | U170–U176, TL120 | 5 |
 
 #### Other pending audit follow-up
 
 | Item | Status | Evidence and next record |
 |---|---|---|
-| Specification evidence gaps | Open. Review the 28 partial Phase E rows against later evidence and retain each unverified clause. | [Assertion matrix](reports/PPP-Audit-2026-12-10/05-spec-matrix.md) · [Final evidence gaps](reports/PPP-Audit-2026-12-10/08-final-audit-report.md#remaining-evidence-and-closure) |
-| Procurement workbook warnings | Refer to Procurement. The audited workbook had 81 V-08 stage-plan warnings, 19 V-26 missing PO numbers and one V-05 blank-criticality warning. | Record the owner disposition and compare the warnings after any workbook update. [Reconciliation](reports/PPP-Audit-2026-12-10/phase-f-evidence/reconciliation.json) |
-| Knowledge schema validation | Pending a schema validator. JSON parsing passed in the audit. | Record the schema validation tool, version and result. [Phase G record review](reports/PPP-Audit-2026-12-10/07-records-and-folders.md#record-findings) |
+| Specification evidence gaps | [PPP I-170](../log/issue_log.md) is aligned. I-182 fixed the Welcome box height. PPP and Sub passed the final retest. See TL148–TL149. | [I-182 retest](reports/PPP-I-182-Welcome-Box-Height-Retest.md) · [I-170 review](reports/PPP-I-170-Evidence-Review.md) · [Assertion matrix](reports/PPP-Audit-2026-12-10/05-spec-matrix.md) · [Final evidence gaps](reports/PPP-Audit-2026-12-10/08-final-audit-report.md#remaining-evidence-and-closure) |
+| Procurement workbook warnings | [PPP I-171](../log/issue_log.md) is open for Procurement review. The audited workbook had 81 V-08 stage-plan warnings, 19 V-26 missing PO numbers and one V-05 blank-criticality warning. | Record the owner disposition and compare the warnings after any workbook update. [Reconciliation](reports/PPP-Audit-2026-12-10/phase-f-evidence/reconciliation.json) |
+| Knowledge schema validation | Pass. Python `jsonschema` 4.26.0 checked both the prior and current knowledge files. | TL117. [Batch 4 retest](reports/PPP-Audit-2026-12-10/13-batch-4-retest.md) |
 
 At each approved fix, add the owning issue ID, fix status, update and test IDs, and link to the re-audit evidence in this register. Mark an item resolved or aligned after its owning log and retest evidence support that status. Use the final report's retest criteria when reviewing release readiness. [Fix batches](reports/PPP-Audit-2026-12-10/08-final-audit-report.md#proposed-fix-batches)
 
@@ -335,7 +362,7 @@ Group the proposals by dependency. A future approved relocation must update ever
 
 ## 10. Approval and write boundary
 
-- **Current approval.** The owner authorized this workplan and Phases A–H, including the revised Phase B. The next decision concerns the proposed fix batches and cleanup actions. Product fixes, issue creation from findings, document edits for cleanup, and folder changes require a subsequent owner decision on the named targets.
+- **Current approval.** The owner authorized this workplan and Phases A–H, including the revised Phase B. The owner approved batches 1 through 4 and the H-08 follow-up. The owner also approved the named Batch 5 record changes, five directory markers, and retention of the existing paths on 2026-12-11. Product fixes, issue creation from findings, document edits for cleanup, and folder changes require a subsequent owner decision on the named targets.
 - **Rollback.** To withdraw this draft, archive the revision and record the withdrawal in the update log. To reverse Phase B, move `02-build-and-offline.md`, its evidence folder, and the isolated workspace into `PPP/archive/`. Preserve U078?U083, TL045?TL046, and knowledge revisions `1.52.0` through `1.54.0`. Append a reversal to `PPP/log/update_log.md` that names the entries and revisions it supersedes. Keep the knowledge instance version at `1.0.0`. During later execution, use isolated build inputs and compare final working-file hashes with Phase A. Preserve original evidence and pre-existing edits.
 
 ## 11. References
@@ -354,3 +381,53 @@ The owner approved Batch 3 on 2026-12-11 and directed PPP to follow the current 
 | B3.2 | I-163 / H-06 | Complete. Verified the time bar below the tools, readable chart and legend, PNG, Copy and print. | TL091–TL094 |
 
 [Batch 3 retest](reports/PPP-Audit-2026-12-10/12-batch-3-layout-retest.md)
+
+### Fix batch 4
+
+The owner approved H-07, H-09, and H-10 on 2026-12-11. Batch 4 starts after the Batch 3 retest. The milestones are shared Welcome and PPP changes, standalone rebuild, and browser and harness verification.
+
+| Task | Files and change | Acceptance |
+|---|---|---|
+| B4.1 | Release the shared Welcome patch and rebuild the PPP standalone. Record the retained MDL and Sub pins. | All Welcome buttons are disabled during the load. Help is available again after failure or return to Welcome. The Open button retains focus at success. |
+| B4.2 | Correct the PPP shared-version expectation, the harness table-page probe, and the PPP striping rule. | Tier 1 verifies the recorded version. Tier 4 measures five tables and verifies visible row parity, including an expanded Overdue detail. |
+| B4.3 | Extend the PPP layout adapter, harness, and browser tests for notifications and hover. | Test visible notification colors in six themes and applicable PPP hover states. Check the shared harness against the pinned consumers. |
+
+Run the shared tests, five PPP suites, PPP pipeline harness, and layout harness. Save the build hashes, test output, and limits in the Batch 4 retest report. A shared-version change can affect the load path. Test the actual workbook offline and compare two builds. Shell or browser differences can affect hover and contrast evidence. Record any remaining gaps. Rollback copies are in `PPP/test_output/batch-4/pre-fix/`. Restore the affected copies and record any approved reversal.
+
+The owner also approved the MDL and Sub adapter pins, the PPP Welcome Help entry, white text on active segmented controls, and the notification transition fix on 2026-12-11. B4.1–B4.3 passed their Batch 4 checks. The full PPP layout harness passed 435 checks, with 71 skips and zero failures. Visible notification contrast passed in 24 settled states and 24 theme-change cases. I-166 records the H-06 label overlap at 430 px on the prior and current deliveries in Linux Chromium. See the [Batch 4 report](reports/PPP-Audit-2026-12-10/13-batch-4-retest.md).
+
+### Open issue review
+
+On 2026-12-11 the owner requested that the audit and project records include every open PPP finding. Task T4.1.1 records the issues, connects the evidence, and verifies the records. It covers documentation only. This review uses the Batch 4 browser runs and the Phase E, F, and G reports. The original issue and test records preserve the earlier results.
+
+| Task | Status | Scope | Acceptance | Tests |
+|---|---|---|---|---|
+| T4.1.1 | Complete | Record I-166–I-171 in the canonical issue log. Update the audit workplan, developer workplan, knowledge, and Batch 4 report. | Each open issue has one ID, a status, a priority entry, and evidence. Verify the knowledge schema and cross-references. | TL119 |
+
+PPP development owns I-166–I-170. Procurement owns the disposition for I-171. Batch 5 subsequently closed I-167–I-169. The Schedule correction and the additional specification checks have separate issue records.
+
+### Fix batch 5
+
+The owner approved H-11 through H-13 on 2026-12-11. Start with the Phase G inventory and the Batch 4 evidence. Compare the active records with delivery 1.59.5. Save the pre-edit records below `PPP/test_output/batch-5/pre-fix/`.
+
+| Task | Issue | Scope | Acceptance |
+|---|---|---|---|
+| B5.1 | I-167 | Align the developer workplan, project knowledge, and issue priorities with the deployed pages, interaction, Welcome module, and P10 status. | Check the five routes, six themes, actual version pin, and canonical issue states. |
+| B5.2 | I-168 | Repair malformed issue rows and attach verified dates and references. Record missing historical evidence explicitly. | Recount statuses, check fields, IDs and references, and compare the discovery and legacy text with the prior log. |
+| B5.3 | I-169 | Add five standard folder markers. Record the historical audit links and the decision to retain existing archives, outputs, and entry-point paths. | Check the ten project directories, historical links, and retained file identities. Check the workbook and delivery hashes against Batch 4. |
+
+Run the document, schema, link, and file checks after editing and record one report with the results. A historical closure date or source commit can establish a record date but cannot establish an unrecorded discovery date. Confirm each reference against the original evidence before adding it. For rollback, restore the saved records and archive any superseded Batch 5 artifacts in accordance with the repository rules.
+
+**Result.** B5.1–B5.3 passed on 2026-12-11. The canonical log and workplans agree. The five directory markers and retention record are in place. TL120 verifies 92 issue rows, all ten standard directories, the retained paths and hashes, and the knowledge schema. See the [Batch 5 report](reports/PPP-Audit-2026-12-10/14-batch-5-records-and-folders.md). I-166, I-170, and I-171 were open at that time. I-166 and I-170 are aligned under T6.6.
+
+### Release and EPC follow-up
+
+On 2026-12-12 the owner requested the workplan update and issue registration. The [follow-up workplan](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) maps each task to the phase evidence it builds on. The original verdict applies to its frozen baseline. The next verdict will identify the tested delivery by hash.
+
+| Order | Follow-up tasks | Earlier evidence | Linked issues |
+|---|---|---|---|
+| 1 | T6.1–T6.4. Check PO dates, forecast coverage, issuance evidence and EPC milestones. | C, F, G | I-172 complete. I-173 product fix verified. User confirmation required for T6.2–T6.4. I-174 and I-171 are open. |
+| 2 | T6.5–T6.11. Check user tasks, accessibility, exports, recovery, source quality, performance and offline privacy. | B–F and batches 1–4 | T6.5 requires user confirmation. T6.11 is complete. [Offline and privacy test](reports/PPP-T6.11-Offline-Privacy-Test.md) T6.10 is partial. Category filtering missed its 250 ms limit and remains open under I-188. [Performance report](reports/PPP-T6.10-Performance-Test.md) T6.9 is complete. The five findings I-183–I-187 passed their retests and are aligned. [T6.9 retest](reports/PPP-T6.9-Code-Quality-Fix-Retest.md) T6.6 is complete. I-170 is aligned after the PPP and Sub retests. I-182 fixed the Welcome box height in common 1.6.2. [I-182 retest](reports/PPP-I-182-Welcome-Box-Height-Retest.md) · [I-170 review](reports/PPP-I-170-Evidence-Review.md) · [I-181 retest](reports/PPP-I-181-Pager-Height-Retest.md) · [I-166 retest](reports/PPP-I-166-Month-Label-Retest.md) |
+| 3 | T6.12–T6.14. Rebuild, run the suites and harnesses, test handover and issue a release decision. | A–D, G, H and Batch 5 | I-175, I-176 and all issues open at release review |
+
+See the [issue queue](../log/issue_log.md#priority-resolution-sequence) and [discovery checks TL121–TL124](../log/test_log.md). The owner authorized I-172 on 12 December 2026. T6.1 passed its eight targeted checks on delivery 1.59.6. Delivery 1.59.7 added the I-173 forecast note. Delivery 1.59.10 places both package counts on one line below the legend. The note passed its screen, image and print-mode checks. The project controls walkthrough remains in T6.2. [I-173 retest](reports/PPP-I-173-Forecast-Note-Retest.md) [I-172 retest](reports/PPP-I-172-PO-Look-Ahead-Retest.md)

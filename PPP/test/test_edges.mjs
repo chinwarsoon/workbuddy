@@ -1,13 +1,14 @@
 /* Layer 2b - edge cases (spec §3.8.4/§3.8.5, T8.8.13).
  * Real workbook, mutated in memory only. Run: node test/test_edges.mjs
+ * Revision 1.2 - 2026-12-12 - Codex: Exercise dates, worksheet text, issue identity and Overdue defaults.
  * Revision 1.1 - 2026-12-11 - Codex: I-160. Test native Excel errors and blank controls.
  * Revision 1.0 - 2026-10-30 - opencode (AI): first edge-case layer (P4).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseXlsx } from '../src/xlsx-reader.mjs';
-import { buildModel, validate } from '../src/pipeline.mjs';
-import { deriveView } from '../src/render.mjs';
+import { buildModel, toDate, validate } from '../src/pipeline.mjs';
+import { deriveView, validationCsvRows } from '../src/render.mjs';
 
 let pass = 0, fail = 0;
 const ok = (n, c, d = '') => { if (c) { pass++; console.log('  PASS  ' + n + (d ? '  (' + d + ')' : '')); } else { fail++; console.log('  FAIL  ' + n + (d ? '  (' + d + ')' : '')); } };
@@ -136,5 +137,54 @@ ok('total equals the issue count', baseReport.total === baseReport.issues.length
 ok('the report keeps one W-26 warning per issued package without a PO Number', baseReport.issues.filter(i => i.code === 'V-26').length === 19);
 
 console.log('');
+ok('I-183: reject impossible date text and accept a valid leap day',
+  ['2026-02-30', '2026-02-30Z', '2026/02/30', '02/30/2026', '02/30/26', 'February 30, 2026'].every(v=>toDate(v)===null) &&
+  toDate('2028-02-29T23:30:00Z')?.getDate()===29);
+const badDateWorkbook=await load();
+const badDateIndex=base.model.packages.findIndex(pkg=>!pkg.poActual);
+const badDateRow=base.model.packages[badDateIndex]._row;
+const column=label=>codeOf(badDateWorkbook).find(row=>row[0]===label)[1].split('-').at(-1)
+  .split('').reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1;
+const inWindow=new Date(); inWindow.setDate(inWindow.getDate()+2);
+pppOf(badDateWorkbook)[badDateRow-1][column('PO Actual Date')]='2026-02-30';
+pppOf(badDateWorkbook)[badDateRow-1][column('PO Plan Date')]=inWindow;
+const badDateModel=buildModel(badDateWorkbook,'bad-date.xlsx');
+const badDateReport=validate(badDateModel.model.packages,badDateModel.vctx);
+const badDateView=deriveView(badDateModel.model,{...STATE0(),report:badDateReport});
+ok('I-183: invalid PO Actual raises V-03 without adding an issued PO or suppressing Look-Ahead',
+  badDateReport.issues.some(issue=>issue.code==='V-03' && issue.sourceRows?.includes(badDateRow)) &&
+  badDateView.kpis.find(kpi=>kpi.l==='PO Issued').v===19 &&
+  badDateView.panels.look.list.some(pkg=>pkg._row===badDateRow));
+
+const textFixture=fs.readFileSync(new URL('./fixtures/worksheet-text-rev-1.0.xlsx',import.meta.url));
+const textData=await parseXlsx(textFixture.buffer.slice(textFixture.byteOffset,textFixture.byteOffset+textFixture.byteLength));
+const textRow=textData['Text & Dates'][0];
+ok('I-184: shared, inline and cached string cells decode once and retain literal entities',
+  textRow.length===3 && textRow.every(value=>value==='Supply & installation <Phase 2> &lt; &'));
+
+const past=new Date(); past.setDate(past.getDate()-10);
+const selected={id:'DUP',packageNo:'DUP',title:'Selected row',itemCategory:'Selected',_row:2,_raw:{}};
+const excluded={...selected,title:'Other row',itemCategory:'Other',poActual:past,_row:3};
+const duplicateModel={...base.model,packages:[selected,excluded]};
+const duplicateReport=validate(duplicateModel.packages,base.vctx);
+const categoryView=category=>deriveView(duplicateModel,{...STATE0(),report:duplicateReport,filter:{cats:new Set([category])}});
+const cleanIssues=categoryView('Selected').issues.data;
+const dirtyIssues=categoryView('Other').issues.data;
+const searchIssues=deriveView(duplicateModel,{...STATE0(),report:duplicateReport,search:'Selected row',searchField:'title'}).issues.data;
+ok('I-185: category and title filters keep the duplicate warning but isolate the other row’s V-26',
+  [cleanIssues,searchIssues].every(issues=>issues.some(issue=>issue.code==='V-11') &&
+    !validationCsvRows({issues}).some(row=>row[1]==='V-26')) &&
+  validationCsvRows({issues:dirtyIssues}).some(row=>row[1]==='V-26'));
+
+const busyStages={...base.model,packages:[
+  {...selected,mrPlan:past},{...excluded,poPlan:past,poActual:undefined},{...selected,poPlan:past},
+]};
+const withStage=stage=>({...STATE0(),prefs:{chartType:{ovlStage:stage}}});
+ok('I-186: choose the busiest overdue stage and retain the user’s saved choice',
+  deriveView(busyStages,STATE0()).panels.overdue.sel==='po' &&
+  deriveView(busyStages,withStage('mr')).panels.overdue.sel==='mr');
+ok('I-186: ties and zero counts use the first stage',
+  deriveView({...busyStages,packages:busyStages.packages.slice(0,2)},STATE0()).panels.overdue.sel==='mr' &&
+  deriveView({...busyStages,packages:[]},STATE0()).panels.overdue.sel==='mr');
 console.log('SUMMARY: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

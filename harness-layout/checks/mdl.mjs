@@ -1,3 +1,6 @@
+// Revision 1.14 | 2026-12-12 | Codex | I185 theme control hook for Welcome CTA contrast.
+// Revision 1.13 | 2026-12-12 | Codex | I182 common version pin for Welcome 1.5.2.
+// Revision 1.12 | 2026-12-11 | Codex | Record the retained common 1.5.5 pin for PPP audit Batch 4.
 // Revision 1.11 | 2026-12-08 | CodeBuddy (AI) | MDL I008 / D-02 — add the Issue Progress chart board to the Tier 6 hover config.
 // Revision 1.10 | 2026-12-08 | CodeBuddy (AI) | Spec rev 1.125 / MDL I-179 — add kpiGrid config so harness 1.74 Tier 4h checks the 6 / 3 / 2 breakpoints and 210 px card minimum.
 // Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | MDL Documents — add layoutPages plus pagination and toolRow config so harness 1.71 checks all three paginated tables and their tool rows.
@@ -159,6 +162,7 @@ export default {
 
   // Tier 7 — spec §3.7 rev 1.107: MDL adopts the shared welcome module (I-164, W3).
   welcome: {
+    pin: '1.6.2',
     mode: 'auto',
     files: 1,
     doneDwellMs: 3000,
@@ -187,6 +191,7 @@ export default {
   // Hidden elements are skipped by the harness; their CSS pairs are checked in the MDL tests.
   contrastUsage: {
     minRatio: 4.5,
+    themeOptionSelector: '[data-theme-key="{theme}"]',
     selectors: [
       '.ttl-stack .sub', '.status-bar .sb-right', '.status-bar .sb-err',
       '.sys-banner-item.warn', '.sys-banner-item.fatal', '.toast-success', '.toast-info',

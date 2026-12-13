@@ -1,0 +1,23 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = /mnt/c/Users/frank/WorkBuddy/workbuddy/Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  /mnt/c/Users/frank/WorkBuddy/workbuddy/PPP/Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  PASS §4.6 KPI card hover shows the matching detail
+  PASS §4.6 KPI card clears when the pointer leaves
+  PASS §4.6 KPI card shows detail on focus
+  PASS §4.6 KPI card clears on Escape
+  PASS §4.6 Overview chart hover shows the matching detail
+  PASS §4.6 Overview chart clears when the pointer leaves
+  PASS §4.6 Overview chart shows detail on focus
+  PASS §4.6 Overview chart clears on Escape
+  PASS §4.6 PO Schedule hover shows the matching detail
+  PASS §4.6 PO Schedule clears when the pointer leaves
+  PASS §4.6 PO Schedule shows detail on focus
+  PASS §4.6 PO Schedule clears on Escape
+
+════════════════════════════════════════════════════════════
+RESULT: 12 passed, 0 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

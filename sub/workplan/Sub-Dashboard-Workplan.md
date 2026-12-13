@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 3.48 | 2026-12-12 | Codex | I-182. Sub adopts common 1.6.2 and Welcome 1.5.2. Tier 7 remains blocked by the absent local server. |
+| 3.47 | 2026-12-11 | Codex | PPP audit Batch 4. Sub retains common 1.6.0 and Welcome 1.5.0. The layout adapter checks the retained version. |
 | 3.46 | 2026-12-11 | CodeBuddy (AI) | Closeout documentation update. Logged six UI spec review findings as I165–I170. See U076 and TEST-064. |
 | 3.45 | 2026-12-10 | CodeBuddy (AI) | Completed I164. SUB now uses the PPP and UI spec default success hold. See `Sub-Success-Hold-Workplan.md` and TEST-062. |
 | 3.44 | 2026-12-10 | CodeBuddy (AI) | Completed I163. Menu-bar Load Workbook now reopens a fresh welcome controller. See `Sub-Welcome-Reload-Fix-Workplan.md` and TEST-061. |
@@ -1950,7 +1952,7 @@ the files; step 2 is the `Load dashboard` click (owner decision D4, 2026-11-25).
 **Timeline:** Implementation and verification completed 2026-12-05.
 
 **Dependencies:** Shared theme and typography adoption (`I157`, `I158`) completed with this phase.
-At phase completion the Sub build inlined common set 1.5.5. I162 later adopted common set 1.6.0.
+At phase completion the Sub build inlined common set 1.5.5. I162 later adopted common set 1.6.0. I182 adopted common set 1.6.2 with Welcome 1.5.2.
 
 | ID | Category | Status | Work | Pass condition |
 |---|---|---|---|---|

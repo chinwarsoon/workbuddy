@@ -4,6 +4,15 @@ Entry IDs are `Uxxx`. One entry per file revision (AGENTS.md §13, §27).
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U039 | 2026-12-12 | Codex | C-18/I-182. Recorded alignment in common issue log rev 1.20. |
+| U038 | 2026-12-12 | Codex | C-18/I-182. Updated Welcome workplan to 1.5.2 and recorded consumer pins. |
+| U037 | 2026-12-12 | Codex | C-18/I-182. Released common manifest 1.6.2 with Welcome 1.5.2. |
+| U036 | 2026-12-12 | Codex | C-18/I-182. Welcome 1.5.2 keeps `.cw-box` at 100% of the fixed 228 px row. |
+| U035 | 2026-12-11 | Codex | C-17/B4.1. Recorded resolution in issue log rev 1.19. |
+| U034 | 2026-12-11 | Codex | C-17/B4.1. Updated Welcome workplan to 1.5.1 and recorded consumer pins. |
+| U033 | 2026-12-11 | Codex | C-17/B4.1. Welcome test rev 1.5.1 checks the disable and restore rules. PPP TL096, TL101, TL107. |
+| U032 | 2026-12-11 | Codex | C-17/B4.1. Released common manifest 1.6.1 with Welcome 1.5.1. |
+| U031 | 2026-12-11 | Codex | C-17/B4.1. Welcome 1.5.1 disables all buttons during load. PPP TL101, TL107. |
 | U030 | 2026-12-09 | Codex | Sub I162: welcome 1.5.0 and common set 1.6.0 allow automatic loading after all required workbooks pass. Sub rebuilt and Tier 7 passed 46 checks with one optional skip. Shared welcome tests passed 79/0. MDL and PPP are pinned to 1.5.5 in their workplans. See Sub TEST-060. |
 | U029 | 2026-12-09 | CodeBuddy (AI) | `C-16` resolved. Root `Dashboard-UI-Design-Spec.md` -> rev 1.126. `harness-layout/spec/Dashboard-UI-Design-Spec.md` -> provenance 1.126. The six theme names are listed once in root §6. Six active clauses in both files now say six themes. Assertion 1 says "supports all six themes listed in §6". Revision-history rows are unchanged. No product code changed and no HTML rebuild ran. MDL E-01 re-audit passes. |
 | U028 | 2026-12-04 | CodeBuddy (AI) | `welcome.css` -> 1.4.6 and `manifest.json` -> 1.5.5 for PPP I-153. The last two `font-family:var(--font-mono)` declarations (`.cw-count`, `.cw-lh-n`) now resolve `var(--font-ui)` directly under the strict §6 rev 1.120 rule. No monospace font-family remains in the shared welcome CSS. Common welcome **79 / 0**; PPP **310 / 0** and harness **367 / 7 / 71 on three consecutive runs**; MDL **431 / 2 / 2 advisory / 43** with two pre-existing shell-zone failures. See PPP TL043. |

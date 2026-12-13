@@ -1,0 +1,147 @@
+{
+  "pageErrors": [],
+  "filters": {
+    "category": {
+      "value": "Construction Work Package",
+      "label": "Construction Work Package",
+      "packages": 9,
+      "hasV26": true
+    },
+    "summary": "Global filters —\n1 of 16 categories",
+    "rule": "V-26",
+    "validationVisible": 1,
+    "validationIds": [
+      "V-26MR-PM-0007PO Number14 Aug 2026PO Actual date is set but PO Number is blank"
+    ]
+  },
+  "outputs": {
+    "look-panel.csv": {
+      "downloadName": "TWRP-C3B2_look-ahead_2026-12-12.csv",
+      "rows": 5,
+      "bytes": 462,
+      "bom": true
+    },
+    "overdue-panel.csv": {
+      "downloadName": "TWRP-C3B2_overdue_2026-12-12.csv",
+      "rows": 7,
+      "bytes": 841,
+      "bom": true
+    },
+    "benchmark-panel.csv": {
+      "downloadName": "TWRP-C3B2_benchmark_2026-12-12.csv",
+      "rows": 12,
+      "bytes": 615,
+      "bom": true
+    },
+    "rules-panel.csv": {
+      "downloadName": "TWRP-C3B2_rules_2026-12-12.csv",
+      "rows": 2,
+      "bytes": 229,
+      "bom": true
+    },
+    "validation-panel.csv": {
+      "downloadName": "TWRP-C3B2_issues_2026-12-12.csv",
+      "rows": 1,
+      "bytes": 160,
+      "bom": true
+    },
+    "look-menu.csv": {
+      "rows": 5,
+      "matchesPanel": true
+    },
+    "validation-menu.csv": {
+      "rows": 1,
+      "matchesPanel": true
+    },
+    "all-tables.xlsx": {
+      "bytes": 17929,
+      "sheets": {
+        "PO Look-Ahead": 6,
+        "Overdue by Stage": 8,
+        "Validation Rules": 3,
+        "Validation Issues": 2,
+        "Lead Time Benchmark — 2026 Indu": 13
+      }
+    },
+    "chart.png": {
+      "bytes": 145551,
+      "signature": "89504e470d0a1a0a",
+      "width": 2608,
+      "height": 684
+    },
+    "print-filtered.png": {
+      "bytes": 93209
+    },
+    "print-filtered.pdf": {
+      "bytes": 120813
+    }
+  },
+  "checks": {
+    "csvScope": {
+      "lookRows": 5,
+      "overdueRows": 7,
+      "validationRows": 1,
+      "validationAllV26": true,
+      "menuParity": true,
+      "boms": true
+    },
+    "xlsxScope": {
+      "sheetCount": 5,
+      "issueRows": 1,
+      "issueAllV26": true,
+      "hasNestedDetail": false,
+      "hasExpectedViews": true
+    },
+    "csvXlsxParity": {
+      "look": true,
+      "overdue": true,
+      "validation": true,
+      "validationIds": [
+        "MR-PM-0007"
+      ]
+    },
+    "totals": {
+      "lookInDays": {
+        "csv": 190,
+        "xlsx": 190
+      },
+      "overdueDays": {
+        "csv": 875,
+        "xlsx": 875
+      }
+    },
+    "labelScope": {
+      "filterSummary": "Global filters —\n1 of 16 categories",
+      "lookVisibleIds": [
+        "Mechanical Installation ContractorProject Management01 Jan 202720Not Start",
+        "Electrical Installation ContractorProject Management01 Jan 202720Not Start",
+        "ICA Installation ContractorProject Management01 Jan 202720Not Start",
+        "Structure Steel Installation ContractorProject Management01 Feb 202751Not Start",
+        "GI gratingCivil01 Mar 202779Not Start"
+      ]
+    },
+    "clipboard": {
+      "toast": "Chart copied to clipboard",
+      "bytes": 122806,
+      "signature": "89504e470d0a1a0a",
+      "matchesPngBytes": false,
+      "pixelParity": {
+        "sameSize": true,
+        "width": 2608,
+        "height": 684,
+        "diffPixels": 0
+      }
+    },
+    "printVisibility": {
+      "filterSummaryVisible": false,
+      "filterSummary": "Global filters — 1 of 16 categories",
+      "periodVisible": true,
+      "period": "Mar 2026 – Dec 2027",
+      "forecastNoteVisible": true,
+      "forecastNote": "Forecast dates by package. PO Forecast entered: 0. Using PO Plan: 9",
+      "chartTextCount": 40,
+      "minChartFontSize": 11,
+      "periodControlsHidden": true
+    }
+  }
+}

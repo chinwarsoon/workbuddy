@@ -1,0 +1,91 @@
+{
+  "revision": "1.0",
+  "date": "2026-12-12",
+  "author": "Codex",
+  "method": "Offline file URL with an isolated Chromium profile, reopened in a new browser process.",
+  "dashboardSha256": "bd9c89ee723164c5a54bbed41cc41e268f66104cc555392534d5ae00273bb819",
+  "workbookSha256": "1e9ffa42b72a5a1a234ad13c143e8f13885df2cb5ccb40703a7d83e45c9c4ffc",
+  "network": [],
+  "pageErrors": [],
+  "before": {
+    "online": false,
+    "localStorage": {
+      "ppp-page": "overview"
+    },
+    "sessionStorage": {},
+    "indexedDb": [],
+    "cacheStorage": [],
+    "serviceWorkers": {
+      "count": null,
+      "access": "InvalidStateError"
+    },
+    "remotePerformanceEntries": [],
+    "dashboardVisible": false,
+    "welcomeVisible": true,
+    "browserWorkerCount": 0,
+    "cookies": []
+  },
+  "behavior": {
+    "allPackages": 2000,
+    "categoryFiltered": 1750,
+    "searchResult": "1",
+    "exports": [
+      {
+        "name": "Mock-EPC-Procurement-Performance-Register_look-ahead_2026-12-12.csv",
+        "rows": 352
+      },
+      {
+        "name": "Mock-EPC-Procurement-Performance-Register_All-Tables_2026-12-12.xlsx",
+        "sheets": [
+          "PO Look-Ahead",
+          "Overdue by Stage",
+          "Validation Rules",
+          "Validation Issues",
+          "Lead Time Benchmark — 2026 Indu"
+        ],
+        "lookRows": 352
+      }
+    ]
+  },
+  "loaded": {
+    "online": false,
+    "localStorage": {
+      "ppp-page": "schedule",
+      "ppp-search-field": "packageNo",
+      "ppp-theme": "ocean"
+    },
+    "sessionStorage": {},
+    "indexedDb": [],
+    "cacheStorage": [],
+    "serviceWorkers": {
+      "count": null,
+      "access": "InvalidStateError"
+    },
+    "remotePerformanceEntries": [],
+    "dashboardVisible": true,
+    "welcomeVisible": false,
+    "browserWorkerCount": 0,
+    "cookies": []
+  },
+  "reopened": {
+    "online": false,
+    "localStorage": {
+      "ppp-page": "schedule",
+      "ppp-search-field": "packageNo",
+      "ppp-theme": "ocean"
+    },
+    "sessionStorage": {},
+    "indexedDb": [],
+    "cacheStorage": [],
+    "serviceWorkers": {
+      "count": null,
+      "access": "InvalidStateError"
+    },
+    "remotePerformanceEntries": [],
+    "dashboardVisible": false,
+    "welcomeVisible": true,
+    "browserWorkerCount": 0,
+    "cookies": []
+  },
+  "chromium": "156.0.8078.4"
+}

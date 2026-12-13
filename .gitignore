@@ -11,6 +11,7 @@ Desktop.ini
 
 # Local runtime data — keep setup.json templates, ignore user data
 **/action.json
+.env.local
 
 # Dependency / build output
 node_modules/

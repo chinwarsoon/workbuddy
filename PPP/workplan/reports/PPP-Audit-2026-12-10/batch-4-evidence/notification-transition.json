@@ -1,0 +1,138 @@
+{
+  "notification": "Workbook exported: 5 worksheets.",
+  "from": {
+    "opacity": 1,
+    "ratio": 5.8469992143628895
+  },
+  "to": {
+    "opacity": 1,
+    "ratio": 8.118495252154016
+  },
+  "frames": [
+    {
+      "milliseconds": 1,
+      "opacity": 1,
+      "ratio": 5.8469992143628895
+    },
+    {
+      "milliseconds": 11,
+      "opacity": 1,
+      "ratio": 5.8469992143628895
+    },
+    {
+      "milliseconds": 20,
+      "opacity": 1,
+      "ratio": 4.925777994342148
+    },
+    {
+      "milliseconds": 37,
+      "opacity": 1,
+      "ratio": 3.426042006797079
+    },
+    {
+      "milliseconds": 53,
+      "opacity": 1,
+      "ratio": 2.0818523040400208
+    },
+    {
+      "milliseconds": 71,
+      "opacity": 1,
+      "ratio": 1.1826799476066578
+    },
+    {
+      "milliseconds": 88,
+      "opacity": 1,
+      "ratio": 1.4124392597350284
+    },
+    {
+      "milliseconds": 105,
+      "opacity": 1,
+      "ratio": 2.183318864165792
+    },
+    {
+      "milliseconds": 120,
+      "opacity": 1,
+      "ratio": 3.076994517511832
+    },
+    {
+      "milliseconds": 137,
+      "opacity": 1,
+      "ratio": 4.107664482335943
+    },
+    {
+      "milliseconds": 153,
+      "opacity": 1,
+      "ratio": 5.122630819689209
+    },
+    {
+      "milliseconds": 170,
+      "opacity": 1,
+      "ratio": 5.982404496052163
+    },
+    {
+      "milliseconds": 187,
+      "opacity": 1,
+      "ratio": 6.740299687819299
+    },
+    {
+      "milliseconds": 203,
+      "opacity": 1,
+      "ratio": 7.3197309837159095
+    },
+    {
+      "milliseconds": 220,
+      "opacity": 1,
+      "ratio": 7.806783591012359
+    },
+    {
+      "milliseconds": 237,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 253,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 270,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 287,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 303,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 320,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 337,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 353,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 370,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    },
+    {
+      "milliseconds": 387,
+      "opacity": 1,
+      "ratio": 8.118495252154016
+    }
+  ]
+}

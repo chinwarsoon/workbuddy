@@ -1,3 +1,6 @@
+// Revision 1.21 | 2026-12-12 | Codex | I182 common version pin for Welcome 1.5.2.
+// Revision 1.20 | 2026-12-12 | Codex | I012 assertion 56 computed contrast coverage.
+// Revision 1.19 | 2026-12-11 | Codex | PPP audit Batch 4 checks.
 // checks/ppp.mjs — harness config for the PPP dashboard.
 // Project data, not harness core. Tiers 1–2 check the shared shell; Tier 3 imports the PPP
 // modules for ground truth. The PPP model/state shape differs from MDL, so this config supplies a
@@ -37,6 +40,12 @@ export default {
   defaultWorkbook: resolve(pppRoot, 'TWRP C3B2 - Procurement Package Plan.xlsx'),
   // P8: the dashboard routes panels by page; measure each page that carries a table.
   layoutPages: ['schedule', 'overdue', 'quality', 'reference'],
+  zebra: { nav: '.sb-item[data-page]', active: '.sb-item.active[data-page]', minTables: 5 },
+  delegatedHover: [
+    { page: 'overview', name: 'KPI card', target: '#kpis .kpi[data-tip]' },
+    { page: 'overview', name: 'Overview chart', target: '#svg-inter-pkg rect[data-label][data-tip]', focus: '#charts [data-tip-first]' },
+    { page: 'schedule', name: 'PO Schedule', target: '#svg-po .po-band', focus: '#poChart' },
+  ],
   settingsLayout: { offered: false, settingsButton: '#settingsBtn' },
   typographyPPP: { chartText: true },
   statusBarChrome: true,
@@ -134,6 +143,8 @@ export default {
   // I-103 — spec §3.7 rev 1.122: PPP adopts the shared welcome module.
   // I-111 — expect[] turns on the new content, footer and computed-font checks.
   welcome: {
+    pin: '1.6.2',
+    allButtonsDisabled: true,
     mode: 'auto',
     files: 1,
     doneDwellMs: 0,
@@ -152,13 +163,23 @@ export default {
   // theme-specific overrides to declare here, so the block only needs to exist to un-SKIP Tier 8.
   themes: {},
 
-  // Tier 8 — spec §6 / §8.2 assertion 56: computed text contrast on real selectors (I-104 fix set).
+  // Tier 8 — spec §6 / §8.2 assertion 56: computed text contrast on real selectors.
   contrastUsage: {
     minRatio: 4.5,
+    contrastPage: 'schedule',
+    toast: { selector: '#toast', kinds: ['info', 'success', 'warning', 'error'] },
     selectors: [
-      '#toast', '.sys-banner-item.warn', '.sys-banner-item.fatal',
+      '.ttl-stack .sub', '.ttl-stack .meta',
+      '.status-bar .sb-right', '.status-bar .sb-err',
+      '.sys-banner-item.warn', '.sys-banner-item.fatal',
       '.seg button.on', '.cc-btn[aria-pressed="true"]', '.btn',
-      'h2', 'h3', '.kpi .v',
+      'h2', 'h3', '.chart h3', '.kpi .v', '#svg-po text', '.chart-tick',
+    ],
+    welcomeReopenHook: '__pppReopenWelcome',
+    welcomeSelectors: [
+      '.cw-brand', '.cw-theme-label', '.cw-help', '.cw-title', '.cw-desc',
+      '.cw-checks-h', '.cw-steps .cw-step', '.cw-h', '.cw-instr',
+      '.cw-drop-t', '.cw-or', '.cw-types', '.cw-choose', '.cw-foot',
     ],
   },
 };

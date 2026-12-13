@@ -1,0 +1,20 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = /tmp/ppp-batch4.yXXFP0/Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  /tmp/ppp-batch4.yXXFP0/PPP/Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  PASS §4.6 KPI card hover shows the matching detail
+  PASS §4.6 KPI card clears when the pointer leaves
+  PASS §4.6 KPI card shows detail on focus
+  PASS §4.6 KPI card clears on Escape
+  PASS §4.6 Overview chart hover shows the matching detail
+  PASS §4.6 Overview chart clears when the pointer leaves
+  PASS §4.6 Overview chart shows detail on focus
+  PASS §4.6 Overview chart clears on Escape
+  FAIL §4.6 PO Schedule tooltip interaction locator.waitFor: Timeout 1500ms exceeded.
+
+════════════════════════════════════════════════════════════
+RESULT: 8 passed, 1 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

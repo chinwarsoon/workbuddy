@@ -1,0 +1,248 @@
+{
+  "revision": "1.0",
+  "author": "Codex",
+  "date": "2026-12-12",
+  "method": "20 samples in one offline Chromium context. Sample 1 starts at launch and samples 2–20 use Load Workbook. Nearest-rank p95.",
+  "measuredAt": "2026-12-12T15:02:51.112Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "logicalCpus": 4,
+  "memoryBytes": 12544352256,
+  "chromium": "156.0.8078.4",
+  "node": "v20.20.2",
+  "viewport": "1280 × 900",
+  "dashboardSha256": "bd9c89ee723164c5a54bbed41cc41e268f66104cc555392534d5ae00273bb819",
+  "workbookSha256": "1e9ffa42b72a5a1a234ad13c143e8f13885df2cb5ccb40703a7d83e45c9c4ffc",
+  "errors": [],
+  "summary": {
+    "load": {
+      "limit": 4000,
+      "min": 2911,
+      "max": 3424,
+      "p50": 3019,
+      "p95": 3181,
+      "pass": true
+    },
+    "categoryFilter": {
+      "limit": 250,
+      "min": 386,
+      "max": 729,
+      "p50": 471,
+      "p95": 688,
+      "pass": false
+    },
+    "search": {
+      "limit": 250,
+      "min": 56,
+      "max": 267,
+      "p50": 90,
+      "p95": 179,
+      "pass": true
+    },
+    "schedule": {
+      "limit": 350,
+      "min": 123,
+      "max": 277,
+      "p50": 172,
+      "p95": 277,
+      "pass": true
+    },
+    "csv": {
+      "limit": 1000,
+      "min": 25,
+      "max": 85,
+      "p50": 44,
+      "p95": 79,
+      "pass": true
+    },
+    "xlsx": {
+      "limit": 2000,
+      "min": 59,
+      "max": 112,
+      "p50": 72,
+      "p95": 105,
+      "pass": true
+    }
+  },
+  "samples": [
+    {
+      "trial": 1,
+      "load": 3424,
+      "categoryFilter": 561,
+      "search": 95,
+      "schedule": 277,
+      "csv": 33,
+      "xlsx": 64
+    },
+    {
+      "trial": 2,
+      "load": 3010,
+      "categoryFilter": 536,
+      "search": 90,
+      "schedule": 206,
+      "csv": 69,
+      "xlsx": 66
+    },
+    {
+      "trial": 3,
+      "load": 2999,
+      "categoryFilter": 420,
+      "search": 56,
+      "schedule": 268,
+      "csv": 36,
+      "xlsx": 72
+    },
+    {
+      "trial": 4,
+      "load": 2996,
+      "categoryFilter": 688,
+      "search": 170,
+      "schedule": 147,
+      "csv": 28,
+      "xlsx": 105
+    },
+    {
+      "trial": 5,
+      "load": 3075,
+      "categoryFilter": 505,
+      "search": 135,
+      "schedule": 130,
+      "csv": 72,
+      "xlsx": 63
+    },
+    {
+      "trial": 6,
+      "load": 2992,
+      "categoryFilter": 466,
+      "search": 179,
+      "schedule": 145,
+      "csv": 47,
+      "xlsx": 63
+    },
+    {
+      "trial": 7,
+      "load": 3004,
+      "categoryFilter": 473,
+      "search": 62,
+      "schedule": 200,
+      "csv": 60,
+      "xlsx": 95
+    },
+    {
+      "trial": 8,
+      "load": 2911,
+      "categoryFilter": 401,
+      "search": 96,
+      "schedule": 235,
+      "csv": 67,
+      "xlsx": 74
+    },
+    {
+      "trial": 9,
+      "load": 3097,
+      "categoryFilter": 410,
+      "search": 94,
+      "schedule": 186,
+      "csv": 42,
+      "xlsx": 79
+    },
+    {
+      "trial": 10,
+      "load": 2917,
+      "categoryFilter": 596,
+      "search": 69,
+      "schedule": 164,
+      "csv": 79,
+      "xlsx": 90
+    },
+    {
+      "trial": 11,
+      "load": 3105,
+      "categoryFilter": 518,
+      "search": 79,
+      "schedule": 277,
+      "csv": 78,
+      "xlsx": 80
+    },
+    {
+      "trial": 12,
+      "load": 3030,
+      "categoryFilter": 415,
+      "search": 60,
+      "schedule": 152,
+      "csv": 85,
+      "xlsx": 112
+    },
+    {
+      "trial": 13,
+      "load": 3036,
+      "categoryFilter": 399,
+      "search": 66,
+      "schedule": 123,
+      "csv": 41,
+      "xlsx": 63
+    },
+    {
+      "trial": 14,
+      "load": 3087,
+      "categoryFilter": 469,
+      "search": 60,
+      "schedule": 210,
+      "csv": 41,
+      "xlsx": 61
+    },
+    {
+      "trial": 15,
+      "load": 2935,
+      "categoryFilter": 399,
+      "search": 75,
+      "schedule": 206,
+      "csv": 25,
+      "xlsx": 71
+    },
+    {
+      "trial": 16,
+      "load": 3019,
+      "categoryFilter": 559,
+      "search": 163,
+      "schedule": 139,
+      "csv": 44,
+      "xlsx": 76
+    },
+    {
+      "trial": 17,
+      "load": 3083,
+      "categoryFilter": 471,
+      "search": 155,
+      "schedule": 135,
+      "csv": 35,
+      "xlsx": 66
+    },
+    {
+      "trial": 18,
+      "load": 3014,
+      "categoryFilter": 386,
+      "search": 56,
+      "schedule": 224,
+      "csv": 74,
+      "xlsx": 88
+    },
+    {
+      "trial": 19,
+      "load": 3181,
+      "categoryFilter": 729,
+      "search": 267,
+      "schedule": 172,
+      "csv": 65,
+      "xlsx": 81
+    },
+    {
+      "trial": 20,
+      "load": 3019,
+      "categoryFilter": 511,
+      "search": 151,
+      "schedule": 146,
+      "csv": 43,
+      "xlsx": 59
+    }
+  ]
+}

@@ -1,4 +1,13 @@
 /* PPP render - extracted from the Procurement-Dashboard.html inline script (I-76, P1).
+   Revision 1.20 - 2026-12-12 - Codex: I-185–I-187. Keep row provenance, select busiest overdue stage and report resize failures.
+   Revision 1.19 - 2026-12-12 - Codex: I-166. Remove overlapping month labels by measured text bounds.
+   Revision 1.18 - 2026-12-12 - Codex: I-177 to I-179. Fix empty CSV actions, split column pairing and chart focus.
+   Revision 1.17 - 2026-12-12 - Codex: I-173. Fit the forecast note on one line.
+   Revision 1.16 - 2026-12-12 - Codex: I-173. Count forecast sources across filtered packages.
+   Revision 1.15 - 2026-12-12 - Codex: I-173. Show the full date range for forecast totals.
+   Revision 1.14 - 2026-12-12 - Codex: I-173. Show forecast date sources below the PO Schedule legend.
+   Revision 1.13 - 2026-12-12 - Codex: I-172. Clamp the PO look-ahead to the target month.
+   Revision 1.12 - 2026-12-11 - Codex: Provide the Welcome Help dialog.
    Revision 1.11 - 2026-12-11 - Codex: Batch 3. Fit the PO Schedule axis and legend.
    Revision 1.10 - 2026-12-11 - Codex: I-161. Apply the shared download name format to XLSX.
    Revision 1.9 - 2026-12-11 - Codex: I-157 to I-159. Share CSV handlers, export full
@@ -43,6 +52,15 @@ function trunc(s,n){ s=String(s==null?'':s); return s.length>n? s.slice(0,n-1)+'
    and V-12 surfaces them when they appear). Removed rather than wired up: adding
    a normaliser here would silently merge genuinely different entries. */
 function safeCall(fn, errId){ try{ fn(); }catch(e){ const el=document.getElementById(errId); if(el) el.innerHTML='<div class="empty ds-bad">Chart error: '+esc(e.message)+'</div>'; console.error(e); } }
+/** Report a layout failure without replacing the current dashboard view. */
+function runLayoutUpdate(operation, apply){
+  try{ apply(); return true; }
+  catch(err){
+    console.error('['+operation+']',err);
+    toast(operation+' failed: '+err.message,'error');
+    return false;
+  }
+}
 function openBanner(b, ctx){ b.style.display='block'; const h=b.offsetHeight; if(h){ document.documentElement.style.setProperty('--banner-h', h+'px'); document.body.classList.add('banner-open'); document.body.classList.toggle('banner-welcome', ctx==='welcome'); } }
 function closeBanner(b){ b.style.display='none'; b.innerHTML=''; document.body.classList.remove('banner-open','banner-welcome'); document.documentElement.style.removeProperty('--banner-h'); }
 function showError(msg){
@@ -221,7 +239,9 @@ export function deriveView(model, state){
 
   const reported=(report&&report.issues)||[];
   const activeIds=new Set(active.map(p=>p.id));
-  const iss=active.length===total ? reported : reported.filter(i=>i.kind==='system'||activeIds.has(i.pkg));
+  const activeRows=new Set(active.map(p=>p._row));
+  const iss=active.length===total ? reported : reported.filter(i=>i.kind==='system'||
+    (i.sourceRows?i.sourceRows.some(row=>activeRows.has(row)):activeIds.has(i.pkg)));
   const viewReport={issues:iss};
 
   /* ---- Panel 2: interactive chart items (every breakdown, computed once) ---- */
@@ -238,8 +258,8 @@ export function deriveView(model, state){
     },
     data: {
       dqByRule: dqByRuleItems(model, viewReport),
-      dqByPackage: dqByPackageItems(model, viewReport),
-      dqByDiscipline: dqByDisciplineItems(model, viewReport)
+      dqByPackage: dqByPackageItems(active, viewReport),
+      dqByDiscipline: dqByDisciplineItems(active, viewReport)
     }
   };
 
@@ -261,15 +281,22 @@ export function deriveView(model, state){
     const n=months.length;
     const idx=m=>months.indexOf(m);
     const pMonth=Array(n).fill(0), fMonth=Array(n).fill(0), aMonth=Array(n).fill(0);
+    let recordedForecastCount=0, planFallbackCount=0;
     active.forEach(r=>{
       let i;
       if(r.poPlan instanceof Date&&!isNaN(r.poPlan)&&(i=idx(ym(r.poPlan)))>=0) pMonth[i]++;
       const f=r.poForecast||r.poPlan;                       // forecast blanks fall back to plan
-      if(f instanceof Date&&!isNaN(f)&&(i=idx(ym(f)))>=0) fMonth[i]++;
+      if(f instanceof Date&&!isNaN(f)&&(i=idx(ym(f)))>=0){
+        fMonth[i]++;
+        if(r.poForecast) recordedForecastCount++;
+        else planFallbackCount++;
+      }
       if(r.poActual instanceof Date&&!isNaN(r.poActual)&&(i=idx(ym(r.poActual)))>=0) aMonth[i]++;
     });
     const pCum=pMonth.slice(), fCum=fMonth.slice(), aCum=aMonth.slice();
-    for(let i=1;i<n;i++){ pCum[i]+=pCum[i-1]; fCum[i]+=fCum[i-1]; aCum[i]+=aCum[i-1]; }
+    for(let i=1;i<n;i++){
+      pCum[i]+=pCum[i-1]; fCum[i]+=fCum[i-1]; aCum[i]+=aCum[i-1];
+    }
     const hasForecast=all.some(p=>p.poForecast instanceof Date&&!isNaN(p.poForecast));
     const projStartIdx=projStart?idx(ym(projStart)):-1;
     const todayIdx=idx(ym(today));
@@ -281,7 +308,7 @@ export function deriveView(model, state){
     if(!win||win._n!==n){ state.poWin={from:0,to:n-1,_n:n}; }
     state.poWin.from=Math.min(state.poWin.from,n-1); state.poWin.to=Math.min(state.poWin.to,n-1);
     if(state.poWin.from>state.poWin.to){ const t=state.poWin.from; state.poWin.from=state.poWin.to; state.poWin.to=t; }
-    po={months,pNew:pMonth,fNew:fMonth,aNew:aMonth,pCum,fCum,aCum,projStartIdx,todayIdx,hasForecast,
+    po={months,pNew:pMonth,fNew:fMonth,aNew:aMonth,pCum,fCum,aCum,recordedForecastCount,planFallbackCount,projStartIdx,todayIdx,hasForecast,
         lastPlanIdx,lastForecastIdx,lastActualIdx,actualEndIdx,
         projStartLabel:projStart?fmt(projStart):'', projStart,
         window:{from:state.poWin.from,to:state.poWin.to}};
@@ -289,7 +316,9 @@ export function deriveView(model, state){
 
   /* ---- Panel 4: PO look-ahead ---- */
   const h=lookHorizon();
-  const lookEnd=new Date(today.getFullYear(), today.getMonth()+h, today.getDate());
+  const lookEnd=new Date(today.getFullYear(), today.getMonth()+h+1, 0);
+  // Start at the last day of the target month so a shorter month cannot overflow.
+  lookEnd.setDate(Math.min(today.getDate(), lookEnd.getDate()));
   const isDate=d=>d instanceof Date&&!isNaN(d);
   const lookList=active.filter(p=>isDate(p.poPlan)&&p.poPlan>=today&&p.poPlan<=lookEnd&&!isDate(p.poActual))
     .sort((a,b)=>a.poPlan-b.poPlan);
@@ -312,7 +341,7 @@ export function deriveView(model, state){
   let ovlSel=state.prefs.chartType.ovlStage;
   if(ovlSel==null) ovlSel=getPref('ovlStage');   // honour the saved choice on first render
   if(OVL_KEYS.indexOf(ovlSel)<0){
-    ovlSel=(OVL_STAGES.find(([k])=>ovlCounts[k]>0)||OVL_STAGES[0])[0];
+    ovlSel=OVL_KEYS.reduce((best,key)=>ovlCounts[key]>ovlCounts[best]?key:best);
     state.prefs.chartType.ovlStage=ovlSel;   // resolved once, then kept until the user changes it
   }
   const overdue={ all:ovlAll, counts:ovlCounts, sel:ovlSel, rows:ovlAll.filter(r=>r.k===ovlSel), today };
@@ -500,7 +529,7 @@ function renderRuleRef(refs, data, cols){
 }
 const VAL_COLS=[['value','Value'],['message','Message']];
 function splitTable(cols, headRows, bodyRows){
-  const cg='<colgroup>'+cols.map(c=>'<col'+(c.w?' style="width:'+c.w+'"':'')+'>').join('')+'</colgroup>';
+  const cg='<colgroup>'+cols.map((c,i)=>'<col data-split-col="'+i+'"'+(c.w?' style="width:'+c.w+'"':'')+'>').join('')+'</colgroup>';
   const fcg=cg.replace('</colgroup>','<col class="ds-gut" style="width:var(--ds-sbw,0px)"></colgroup>');
   const th=cols.map(c=>'<th scope="col"'+(c.num?' class="num"':'')+(c.align?' style="text-align:'+c.align+'"':'')+'>'+c.label+'</th>').join('');
   return '<div class="ds-split splitcard"><div class="vheadwrap"><table class="ds-table ds-head vheadtab">'+fcg
@@ -518,12 +547,14 @@ function syncSplitTable(split){
   const bw=bt.offsetWidth||sc.clientWidth, sb=Math.max(0,sc.offsetWidth-sc.clientWidth);
   hd.style.setProperty('--ds-sbw',sb+'px');
   hd.style.width=(bw+sb)+'px';
-  const cols=[...hd.querySelectorAll('colgroup col')];
-  const gut=cols.length&&cols[cols.length-1].classList.contains('ds-gut')?cols.pop():null;
-  const row=[...bt.querySelectorAll('tbody tr')].find(r=>r.children.length>1);
-  const cells=row?[...row.children]:[];
+  const bodyWidths=new Map([...bt.querySelectorAll(':scope > colgroup > col[data-split-col]')]
+    .map(col=>[col.dataset.splitCol,col.getBoundingClientRect().width]));
+  const gut=hd.querySelector(':scope > colgroup > col.ds-gut');
   let sum=0;
-  cols.forEach((c,i)=>{ const w=cells[i]?cells[i].getBoundingClientRect().width:parseFloat(c.style.width); if(w>0){ c.style.width=w+'px'; sum+=w; } });
+  hd.querySelectorAll(':scope > colgroup > col[data-split-col]').forEach(col=>{
+    const width=bodyWidths.get(col.dataset.splitCol);
+    if(width>0){ col.style.width=width+'px'; sum+=width; }
+  });
   if(gut) gut.style.width=Math.max(0,(bw+sb)-sum)+'px';
   if(port.scrollLeft!==sc.scrollLeft) port.scrollLeft=sc.scrollLeft;
 }
@@ -532,8 +563,12 @@ function syncAllSplits(){
     syncSplitTable(sp);
     if(sp.__ro) return;
     const sc=sp.querySelector('.tableScroll'); if(!sc) return;
-    const run=()=>{ try{ syncSplitTable(sp); }catch(e){} };
-    try{ if(typeof ResizeObserver==='function'){ sp.__ro=new ResizeObserver(run); sp.__ro.observe(sc); } }catch(e){}
+    const run=()=>runLayoutUpdate('Split-table resize',()=>syncSplitTable(sp));
+    if(typeof ResizeObserver==='function') runLayoutUpdate('Split-table observer',()=>{
+      const observer=new ResizeObserver(run);
+      observer.observe(sc);
+      sp.__ro=observer;
+    });
     sc.addEventListener('scroll',()=>{ const port=sp.querySelector('.vheadwrap'); if(port) port.scrollLeft=sc.scrollLeft; },{passive:true});
   });
 }
@@ -814,18 +849,31 @@ function dqByRuleItems(model, report){
   const m={}; iss.forEach(i=>{ const k=i.code||'(none)'; m[k]=(m[k]||0)+1; });
   return Object.entries(m).map(([k,v])=>({label:k,value:v})).sort((a,b)=>b.value-a.value);
 }
-function dqByPackageItems(model, report){
+/** Resolve row-linked issues within the current package set and older issues by display ID. */
+function auditIssuePackage(packages){
+  const byRow=new Map(packages.map(pkg=>[pkg._row,pkg]));
+  const byId=new Map(packages.map(pkg=>[pkg.id,pkg]));
+  return issue=>issue.sourceRows
+    ? byRow.get(issue.sourceRows.find(row=>byRow.has(row)))
+    : byId.get(issue.pkg);
+}
+function dqByPackageItems(packages, report){
   const iss=(report&&report.issues)||[];
-  const byId=Object.fromEntries(model.packages.map(p=>[p.id,p]));
-  const m={}; iss.forEach(i=>{ if(i.pkg!=null&&i.pkg!=='—'){ m[i.pkg]=(m[i.pkg]||0)+1; } });
-  let list=Object.entries(m).map(([id,v])=>({label:(byId[id]&&byId[id].title)||('pkg '+id), value:v})).sort((a,b)=>b.value-a.value);
+  const resolvePackage=auditIssuePackage(packages);
+  const counts=new Map();
+  iss.forEach(i=>{
+    if(i.pkg==null||i.pkg==='—') return;
+    const key=resolvePackage(i)||i.pkg;
+    counts.set(key,(counts.get(key)||0)+1);
+  });
+  let list=[...counts].map(([key,value])=>({label:key.title||('pkg '+key),value})).sort((a,b)=>b.value-a.value);
   if(list.length>20) list=list.slice(0,20);
   return list;
 }
-function dqByDisciplineItems(model, report){
+function dqByDisciplineItems(packages, report){
   const iss=(report&&report.issues)||[];
-  const byId=Object.fromEntries(model.packages.map(p=>[p.id,p.discipline||'(blank)']));
-  const m={}; iss.forEach(i=>{ if(i.pkg!=null&&i.pkg!=='—'){ const d=byId[i.pkg]||'(unknown)'; m[d]=(m[d]||0)+1; } });
+  const resolvePackage=auditIssuePackage(packages);
+  const m={}; iss.forEach(i=>{ if(i.pkg!=null&&i.pkg!=='—'){ const pkg=resolvePackage(i); const d=pkg?(pkg.discipline||'(blank)'):'(unknown)'; m[d]=(m[d]||0)+1; } });
   return Object.entries(m).map(([k,v])=>({label:k,value:v})).sort((a,b)=>b.value-a.value);
 }
 /* Panel 2 = "Interactive Chart": a bordered panel that owns the shared controls
@@ -1078,6 +1126,7 @@ function setSnap(node, x){
   }
 }
 function initTips(){
+  let focusRefresh=0;
   const node=e=>e.target&&e.target.closest?e.target.closest('[data-tip]'):null;
   const hover=e=>{
     const t=node(e); if(!t||e.pointerType==='touch') return;
@@ -1100,14 +1149,29 @@ function initTips(){
   });
   document.addEventListener('focusin',e=>{
     const t=e.target&&e.target.closest?(e.target.closest('[data-tip-first]')||e.target.closest('[data-tip]')):null;
-    if(t){ const b=t.getBoundingClientRect(); showTip(t.getAttribute('data-tip-first')||t.getAttribute('data-tip'),b.left,b.bottom+6);
-      /* I-141 — a focusable chart wrapper lives OUTSIDE the SVG: look inside it so keyboard
-         focus activates the first month band and centre line, not just the summary tooltip. */
-      const svg=t.closest&&t.closest('svg')?t.closest('svg'):(t.querySelector?t.querySelector('svg'):null);
-      const band=svg?svg.querySelector('.po-band[data-snap]'):null;
-      if(band) setSnap(band,band.getAttribute('data-snap')); }
+    if(!t) return;
+    const svg=t.closest('svg')||t.querySelector('svg');
+    const band=svg?.querySelector('.po-band[data-snap]');
+    const showFocus=()=>{
+      const b=t.getBoundingClientRect();
+      showTip(t.getAttribute('data-tip-first')||t.getAttribute('data-tip'),b.left,b.bottom+6);
+      if(band) setSnap(band,band.getAttribute('data-snap'));
+    };
+    showFocus();
+    if(!band) return;
+    // Let the browser deliver the scroll that brings the newly focused chart into view.
+    const target=e.target;
+    focusRefresh=requestAnimationFrame(()=>{
+      focusRefresh=0;
+      if(document.activeElement===target) showFocus();
+    });
   });
-  document.addEventListener('focusout',()=>{ hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); document.querySelectorAll('.sc-hover-band').forEach(l=>{ l.style.display='none'; }); });
+  const cancelFocusRefresh=()=>{
+    if(focusRefresh) cancelAnimationFrame(focusRefresh);
+    focusRefresh=0;
+  };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') cancelFocusRefresh(); });
+  document.addEventListener('focusout',()=>{ cancelFocusRefresh(); hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); document.querySelectorAll('.sc-hover-band').forEach(l=>{ l.style.display='none'; }); });
   /* I-141 — scroll clears BOTH transient parts; Escape is handled by bindTableCrosshair(). */
   window.addEventListener('scroll',()=>{ hideTip(); document.querySelectorAll('.chart-snap,.sc-hover-band').forEach(l=>{ l.style.display='none'; }); },true);
 }
@@ -1228,8 +1292,13 @@ function svgPoCombo(P,a,b,opts){
   const labelsPerRow=Math.max(1,Math.floor((plotW-12-12)/132));
   const legendItems=showBars ? [...bars,...lines] : lines;
   const legendTop=Math.max(padT+plotH+36,baseHeight-9);
-  const h=legendTop+(Math.ceil(legendItems.length/labelsPerRow)-1)*18+9;
   const monthLabels=cats.map(mLabel);
+  const noteHeading='Forecast dates by package';
+  const recorded='PO Forecast entered: '+P.recordedForecastCount;
+  const fromPlan='Using PO Plan: '+P.planFallbackCount;
+  const noteText='Forecasts: '+P.recordedForecastCount+' entered · '+P.planFallbackCount+' use plan';
+  const noteTop=legendTop+(Math.ceil(legendItems.length/labelsPerRow)-1)*18+25;
+  const h=noteTop+12;
   const sl=o=>o.v.slice(a,b+1);
   /* SINGLE shared y-scale (§4.2). */
   const M=Math.max(1,...bars.flatMap(sl),...lines.flatMap(sl));
@@ -1252,7 +1321,7 @@ function svgPoCombo(P,a,b,opts){
   if(lastTick-previousTick>=tickSpacing) tickIndexes.add(m-1);
   const y=v=>padT+plotH-(v/yMax)*plotH;
   /* Responsive SVG: width:100% not a fixed pixel value (spec §4.2 rev 1.60, I-130) */
-  let s='<svg id="svg-po" role="img" aria-label="PO plan, forecast and actual: monthly bars with cumulative S-curve" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px;display:block">';
+  let s='<svg id="svg-po" role="img" aria-label="PO plan, forecast and actual: monthly bars with cumulative S-curve" aria-describedby="po-forecast-note" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;height:'+h+'px;display:block">';
   /* I-138 — tokenised area fills (one gradient per visible cumulative series) and the C1 column
      band, both behind the grid, bars and curves. Transient hover state is never painted into the
      export: chartToCanvas() serializes a clone with .sc-hover-band and .chart-snap removed. */
@@ -1336,6 +1405,10 @@ function svgPoCombo(P,a,b,opts){
     }
     s+='<text class="po-legend-label" x="'+(lx+20)+'" y="'+ly+'" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">'+se.name+'</text>';
   });
+  s+='<g id="po-forecast-note" aria-label="'+esc(noteHeading+'. '+recorded+'. '+fromPlan)+
+    '" fill="'+CHART("ink")+'" style="font-family:var(--font-ui);font-size:calc(var(--fs-body) * var(--font-scale))">';
+  s+='<text x="12" y="'+noteTop+'">'+esc(noteText)+'</text>';
+  s+='</g>';
   return s+'</svg>';
 }
 /* Sync preset chip active state (spec §4.2 rev 1.67, I-123). */
@@ -1357,7 +1430,9 @@ function drawPPSCurve(){
     let last=avail;
     host.__ro=new ResizeObserver(()=>{
       const w=host.clientWidth;
-      if(Math.abs(w-last)>8){ last=w; requestAnimationFrame(()=>{ try{ drawPPSCurve(); }catch(e){} }); }
+      if(Math.abs(w-last)>8) requestAnimationFrame(()=>{
+        if(runLayoutUpdate('PO Schedule resize',drawPPSCurve)) last=w;
+      });
     });
     host.__ro.observe(host);
   }
@@ -1365,6 +1440,24 @@ function drawPPSCurve(){
   host.setAttribute('tabindex','0'); host.setAttribute('role','group');
   host.setAttribute('aria-label','PO plan, forecast and actual chart; focus or hover a month for detail');
   host.innerHTML=svg;
+  const note=host.querySelector('#po-forecast-note text');
+  if(note?.getComputedTextLength){
+    const noteWidth=note.getComputedTextLength();
+    if(noteWidth>avail-24){
+      const fontSize=parseFloat(getComputedStyle(note).fontSize);
+      note.style.fontSize=(fontSize*(avail-24)/noteWidth)+'px';
+    }
+  }
+  /* I-166 — font scale and theme can make a month label wider than the fixed tick spacing.
+     Measure the painted labels. Keep a label only when its box clears the last kept box. */
+  const monthTicks=[...host.querySelectorAll('#svg-po .chart-tick[data-tip]')];
+  let keptRight=-Infinity;
+  monthTicks.forEach((tick,index)=>{
+    if(!tick.getBBox) return;
+    const box=tick.getBBox();
+    if(index>0 && box.x<keptRight+4){ tick.remove(); return; }
+    keptRight=box.x+box.width;
+  });
   const first=host.querySelector('[data-tip]');
   host.setAttribute('data-tip-first', first ? first.getAttribute('data-tip') : '');
   /* Period text: Month – Month (spec §4.2 rev 1.101, I-126) */
@@ -1439,6 +1532,7 @@ function syncLookSeg(){
 function renderLookAhead(look){
   const host=document.getElementById('lookahead'); if(!host) return;
   const list=look.list;
+  const csv=document.getElementById('lookExport'); if(csv) csv.hidden=!list.length;
   const sub=document.getElementById('lookSub');
   if(sub) sub.textContent='PO Plan from '+fmt(look.from)+' to '+fmt(look.end)+' ('+list.length+' packages)';
   syncLookSeg();
@@ -1483,6 +1577,7 @@ function buildOverdueFilter(sel){
    deriveView. */
 function renderOverdueList(ov){
   const sel=ov.sel, rows=ov.rows, counts=ov.counts, today=ov.today;
+  const csv=document.getElementById('ovlExport'); if(csv) csv.hidden=!rows.length;
   buildOverdueFilter(sel);   // keep the seg in sync with the resolved selection
   const selLab=(OVL_STAGES.find(([k])=>k===sel)||['',''])[1];
   const sub=document.getElementById('ovlSub');
@@ -1491,8 +1586,8 @@ function renderOverdueList(ov){
   if(!rows.length){ if(el) el.innerHTML='<div class="empty">No overdue packages for '+esc(selLab)+'.</div>'; return; }
   const cols=[{label:'',w:'32px',align:'center'},{label:'Package',w:'24%'},{label:'Discipline',w:'11%'},{label:'Overdue Stage',w:'12%'},
     {label:'Plan',w:'9%'},{label:'Forecast',w:'9%'},{label:'Overdue',num:true,w:'9%'},{label:'Status',w:'14%'}];
-  const body=rows.map(r=>{
-      const did='ovld-'+String(r.p.id).replace(/[^\w-]/g,'_');
+  const body=rows.map((r,index)=>{
+      const did='ovld-'+index;
       return '<tr class="expandable" data-pkg="'+esc(r.p.id)+'">'
         + '<td class="drill-cell"><button type="button" class="drill-btn" aria-expanded="false" aria-controls="'+did+'" title="Show package detail" aria-label="Show package detail"><span class="drill-chev">▸</span></button></td>'
         + '<td>'+esc(r.p.title)+'</td><td>'+esc(r.p.discipline||'—')+'</td><td>'+esc(r.lab)+'</td>'
@@ -1516,7 +1611,7 @@ function pkgDetailHTML(p, today){
     return '<tr'+(od?' class="over"':'')+'><th scope="row">'+esc(short)+'</th><td>'+(p[k+'Plan']?fmt(p[k+'Plan']):'—')+'</td><td>'+(p[k+'Forecast']?fmt(p[k+'Forecast']):'—')+'</td><td>'+(p[k+'Actual']?fmt(p[k+'Actual']):'—')+'</td><td>'+(od?'⚠ overdue':'')+'</td></tr>';
   }).join('');
   const allIss=(STATE.report&&STATE.report.issues)?STATE.report.issues:[];
-  const issues=allIss.filter(i=>i.pkg===p.id);
+  const issues=allIss.filter(i=>i.sourceRows?i.sourceRows.includes(p._row):i.pkg===p.id);
   const issueHtml=issues.length
     ? issues.map(i=>'<li><span class="vchip '+(i.sev==='error'?'e':i.sev==='warning'?'w':'i')+'">'+esc(i.sev)+'</span> <b>'+esc(i.code)+'</b> '+esc(i.msg)+'</li>').join('')
     : '<li class="muted">No data-quality issues for this package.</li>';
@@ -1672,6 +1767,9 @@ function applyTheme(t){ const d=document.documentElement; const v=THEMES.indexOf
 function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-theme', next); }catch(e){} applyTheme(next); }
 /* Help modal (MDL pattern): one shared popup opened per-panel via the HELP map */
 const HELP = {
+  welcome:{title:'Load the Procurement Package Plan',body:`
+<p>Choose or drop the original Procurement Package Plan Excel workbook. Keep its Package Plan and Code sheets.</p>
+<p>The dashboard opens when the workbook passes the checks. If the welcome page shows an error, read the message and select the correct workbook.</p>`},
   general:{title:'Using this dashboard',body:`
 <h4>Getting around</h4>
 <p>Pick a page in the left panel. The title bar shows the active page. Load a workbook from the menu bar;
@@ -1730,7 +1828,9 @@ line.</p>
 <p>Drag the <b>Period window</b> track handles to focus a date range. <b>Bars</b> toggles the
 monthly bars off so the cumulative S-curve can be read alone.
 Forecast is always shown — a package with no Forecast date falls back to its <b>Plan</b> date, so
-the Forecast series mirrors Plan when that column is blank. Plan and Forecast stop at their last
+the Forecast series mirrors Plan when that column is blank. The note below the legend shows the
+number of packages with a recorded PO Forecast date and the number that use PO Plan.
+These counts follow the active package filters across all months. Plan and Forecast stop at their last
 real date; the cumulative <b>Actual</b> line runs through <b>today</b>, while Actual bars stop at
 the latest month with an actual PO. Each bar shows its count above it. The red dashed line marks
 project start, the grey line marks today. Use ⤓ PNG / ⧉ Copy to export.</p>
@@ -2080,7 +2180,7 @@ function wireShell(){
     document.querySelectorAll('.sb-item[data-page]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-page')===v));
     if(pageName) pageName.textContent=PAGE_LABELS[v];
     try{ localStorage.setItem('ppp-page',v); }catch(e){}
-    try{ if(typeof syncAllSplits==='function') syncAllSplits(); }catch(e){}
+    runLayoutUpdate('Split-table page change',syncAllSplits);
   }
   document.querySelectorAll('.sb-item[data-page]').forEach(btn=>{
     btn.onclick=()=>setPage(btn.getAttribute('data-page'));

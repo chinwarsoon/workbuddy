@@ -11,7 +11,7 @@
   <meta name="description" content="Document submittal dashboard for the TWRP C3B2 project.">
   <title>TWRP C3B2 · Document Submittal Dashboard</title>
   <!-- STANDALONE:BEGIN -->
-  <meta name="common-version" content="1.6.0">
+  <meta name="common-version" content="1.6.2">
   <style>
 /* ===== shared/tokens/tokens.css (tokens 1.4.1) ===== */
 /* shared/tokens/tokens.css
@@ -126,8 +126,9 @@
  --shadow:none;
  --welcome-left-bg:#001526;--welcome-left-fg:#FFFFFF;--welcome-left-border:#000000;--welcome-accent:#2F86E8;--accent-purple:#4B2477;--badge-bg:#A30000;--status-amber2-bg:#F3E3CF;--status-amber2-fg:#4A2C00;--status-neutral-bg:#E2E8F0;--status-neutral-fg:#1F2A37;--status-neutral2-bg:#DCE3EC;--status-neutral2-fg:#000000;--status-purple-bg:#EDE0F5;--status-purple-fg:#3A1A5C;--pchip-blue-bg:var(--soft);--pchip-blue-border:var(--border);--pchip-blue-ink:var(--link);--pchip-violet-bg:var(--status-purple-bg);--pchip-violet-border:var(--accent-purple);--pchip-violet-ink:var(--status-purple-fg);--pchip-green-bg:var(--ok-bg);--pchip-green-border:var(--ok-fg);--pchip-green-ink:var(--ok-fg);--pchip-neutral-bg:var(--surface2);--pchip-neutral-border:var(--border);--pchip-neutral-ink:var(--muted);--ds-zebra:#F1F5F9;--crosshair-faint:color-mix(in srgb, var(--accent) 7%, transparent);--crosshair-medium:color-mix(in srgb, var(--accent) 13%, transparent);--crosshair-strong:color-mix(in srgb, var(--accent) 14%, transparent)}
 
-/* ===== shared/welcome/welcome.css (welcome 1.5.0) ===== */
+/* ===== shared/welcome/welcome.css (welcome 1.5.2) ===== */
 /* shared/welcome/welcome.css
+ * Revision 1.4.7 | 2026-12-12 | Codex | I-182 / PPP I-170 — the drop box fills the fixed 228 px row in every welcome state.
  * Revision 1.4.6 | 2026-12-04 | CodeBuddy (AI) | PPP I-153 — the last shared welcome font-family
  *   declarations resolve var(--font-ui) directly; the monospace exception is removed under the
  *   strict §6 rev 1.120 font rule.
@@ -201,7 +202,7 @@
 .cw-h{margin:0;font-size:calc(var(--fs-title) * var(--font-scale));line-height:1.2;font-weight:600;color:var(--text)}
 .cw-instr{margin:6px 0 16px;font-size:calc(var(--fs-body) * var(--font-scale));line-height:1.45;color:var(--text2,var(--muted))}
 /* ONE fixed-height box for the drop area and the load stage (§3.7.1 rev 1.111) */
-.cw-box{position:relative;overflow:hidden;border-radius:12px;background:var(--surface)}
+.cw-box{position:relative;height:100%;overflow:hidden;border-radius:12px;background:var(--surface)}
 .cw-drop{display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px dashed var(--border);cursor:pointer;transition:border-color .15s,background .15s}
 .cw-drop:hover{border-color:var(--blue);background:var(--soft)}
 .cw-count{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:12px;background:var(--soft);color:var(--text);font-family:var(--font-ui);font-size:calc(var(--fs-control) * var(--font-scale))}
@@ -1300,7 +1301,8 @@ body .breakdown-grid > .panel:nth-child(3){grid-column:1 / -1}
   </script>
   <script type="module">
 
-/* ===== shared/welcome/welcome.mjs (welcome 1.5.0) ===== */
+/* ===== shared/welcome/welcome.mjs (welcome 1.5.2) ===== */
+// Revision 1.5.1 | 2026-12-11 | Codex | C-17: disable all buttons during workbook load.
 // Revision 1.5.0 | 2026-12-09 | Codex | I162: allow automatic loading for multiple workbooks.
 // shared/welcome/welcome.mjs
 // Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
@@ -1571,7 +1573,9 @@ const CommonWelcome = (() => {
         ? `<button type="button" class="btn cw-load${canOpen ? ' btn-primary' : ''}" ${canOpen ? '' : 'disabled'}>${esc(busy ? L.loading : after ? L.opening : s.retry ? L.loadAgain : n < N ? `${L.load} (${n} of ${N})` : L.load)} <span aria-hidden="true">→</span></button>`
         : '';
       $('.cw-act-t').textContent = busy || after ? L.actBusy : confirm ? (n === N ? L.actReady : fill(L.actMany, { N })) : L.actAuto;
-      if (busy) root.querySelectorAll('button').forEach(b => { if (!b.classList.contains('cw-help')) b.disabled = true; });
+      // The top bar survives repaint. Restore its controls when the load ends.
+      for (const button of root.querySelectorAll('.cw-topbar button')) button.disabled = busy;
+      if (busy) for (const button of root.querySelectorAll('button')) button.disabled = true;
     }
 
     /** Render the theme menu options and keep the button's dot/label in sync with cfg.themePicker.current. */
@@ -1690,6 +1694,7 @@ const CommonWelcome = (() => {
     // ----- events -----
     const onClick = ev => {
       const t = ev.target;
+      if (t.closest('button:disabled')) return;
       if (t.closest('.cw-remove')) { const k = t.closest('.cw-remove').dataset.remove; delete files[k]; set({ type: 'remove', key: k }); return; }
       if (t.closest('.cw-help')) { h.onHelp?.(); return; }
       if (t.closest('.cw-theme-btn')) {

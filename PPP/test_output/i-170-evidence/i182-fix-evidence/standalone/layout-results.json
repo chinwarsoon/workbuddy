@@ -1,0 +1,504 @@
+{
+  "kpiLayouts": [
+    {
+      "width": 430,
+      "open": false,
+      "columns": 2,
+      "min": 210,
+      "gridOverflow": 54,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 430,
+      "open": true,
+      "columns": 2,
+      "min": 210,
+      "gridOverflow": 214,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 880,
+      "open": false,
+      "columns": 2,
+      "min": 400,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 880,
+      "open": true,
+      "columns": 2,
+      "min": 320,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 881,
+      "open": false,
+      "columns": 3,
+      "min": 263.65625,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 881,
+      "open": true,
+      "columns": 3,
+      "min": 210.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1024,
+      "open": false,
+      "columns": 3,
+      "min": 311.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1024,
+      "open": true,
+      "columns": 3,
+      "min": 258,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1559,
+      "open": false,
+      "columns": 3,
+      "min": 489.65625,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1559,
+      "open": true,
+      "columns": 3,
+      "min": 436.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1560,
+      "open": false,
+      "columns": 6,
+      "min": 240,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    },
+    {
+      "width": 1560,
+      "open": true,
+      "columns": 6,
+      "min": 213.328125,
+      "gridOverflow": 0,
+      "pageOverflow": 0,
+      "contentOverflow": 0
+    }
+  ],
+  "scheduleLayouts": [
+    {
+      "width": 430,
+      "preset": "All",
+      "months": 22,
+      "ticks": 2,
+      "overlap": 0,
+      "legendRows": 6,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 204,
+          "y": 572.34375,
+          "width": 182,
+          "height": 432,
+          "top": 572.34375,
+          "right": 386,
+          "bottom": 1004.34375,
+          "left": 204
+        },
+        "lines": [
+          {
+            "x": 214.9199981689453,
+            "y": 965.9837646484375,
+            "width": 160.03123474121094,
+            "height": 10,
+            "top": 965.9837646484375,
+            "right": 374.95123291015625,
+            "bottom": 975.9837646484375,
+            "left": 214.9199981689453
+          }
+        ],
+        "legendBottom": 954.2337646484375
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 430,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 2,
+      "overlap": 0,
+      "legendRows": 6,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 204,
+          "y": 487.34375,
+          "width": 182,
+          "height": 432,
+          "top": 487.34375,
+          "right": 386,
+          "bottom": 919.34375,
+          "left": 204
+        },
+        "lines": [
+          {
+            "x": 214.9199981689453,
+            "y": 880.9837646484375,
+            "width": 160.03123474121094,
+            "height": 10,
+            "top": 880.9837646484375,
+            "right": 374.95123291015625,
+            "bottom": 890.9837646484375,
+            "left": 214.9199981689453
+          }
+        ],
+        "legendBottom": 869.2337646484375
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1024,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 2,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 281.34375,
+          "width": 760,
+          "height": 360,
+          "top": 281.34375,
+          "right": 972,
+          "bottom": 641.34375,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.875,
+            "y": 615.59375,
+            "width": 235.59375,
+            "height": 15,
+            "top": 615.59375,
+            "right": 459.46875,
+            "bottom": 630.59375,
+            "left": 223.875
+          }
+        ],
+        "legendBottom": 605.8541259765625
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1024,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 2,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 303.34375,
+          "width": 760,
+          "height": 360,
+          "top": 303.34375,
+          "right": 972,
+          "bottom": 663.34375,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.875,
+            "y": 637.59375,
+            "width": 235.59375,
+            "height": 15,
+            "top": 637.59375,
+            "right": 459.46875,
+            "bottom": 652.59375,
+            "left": 223.875
+          }
+        ],
+        "legendBottom": 627.8541259765625
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1279,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1015,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1227,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.90615844726562,
+            "y": 604.709716796875,
+            "width": 235.875,
+            "height": 15,
+            "top": 604.709716796875,
+            "right": 459.7811584472656,
+            "bottom": 619.709716796875,
+            "left": 223.90615844726562
+          }
+        ],
+        "legendBottom": 594.9052734375
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1279,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1015,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1227,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.90615844726562,
+            "y": 604.709716796875,
+            "width": 235.875,
+            "height": 15,
+            "top": 604.709716796875,
+            "right": 459.7811584472656,
+            "bottom": 619.709716796875,
+            "left": 223.90615844726562
+          }
+        ],
+        "legendBottom": 594.9052734375
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "wrap"
+    },
+    {
+      "width": 1280,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1016,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1228,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.90625,
+            "y": 604.7109375,
+            "width": 235.875,
+            "height": 15,
+            "top": 604.7109375,
+            "right": 459.78125,
+            "bottom": 619.7109375,
+            "left": 223.90625
+          }
+        ],
+        "legendBottom": 594.90625
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1280,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1016,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1228,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.90625,
+            "y": 604.7109375,
+            "width": 235.875,
+            "height": 15,
+            "top": 604.7109375,
+            "right": 459.78125,
+            "bottom": 619.7109375,
+            "left": 223.90625
+          }
+        ],
+        "legendBottom": 594.90625
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1560,
+      "preset": "All",
+      "months": 22,
+      "ticks": 11,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1296,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1508,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.92637634277344,
+            "y": 604.9776611328125,
+            "width": 236.45314025878906,
+            "height": 15,
+            "top": 604.9776611328125,
+            "right": 460.3795166015625,
+            "bottom": 619.9776611328125,
+            "left": 223.92637634277344
+          }
+        ],
+        "legendBottom": 595.1310424804688
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    },
+    {
+      "width": 1560,
+      "preset": "6M",
+      "months": 6,
+      "ticks": 6,
+      "overlap": 0,
+      "legendRows": 1,
+      "legendFits": true,
+      "forecastNoteFits": true,
+      "forecastNoteBounds": {
+        "chart": {
+          "x": 212,
+          "y": 287.953125,
+          "width": 1296,
+          "height": 342,
+          "top": 287.953125,
+          "right": 1508,
+          "bottom": 629.953125,
+          "left": 212
+        },
+        "lines": [
+          {
+            "x": 223.92637634277344,
+            "y": 604.9776611328125,
+            "width": 236.45314025878906,
+            "height": 15,
+            "top": 604.9776611328125,
+            "right": 460.3795166015625,
+            "bottom": 619.9776611328125,
+            "left": 223.92637634277344
+          }
+        ],
+        "legendBottom": 595.1310424804688
+      },
+      "toolsFit": true,
+      "controlsFit": true,
+      "below": true,
+      "wrap": "nowrap"
+    }
+  ]
+}

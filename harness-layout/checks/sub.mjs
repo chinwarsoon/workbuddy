@@ -1,3 +1,5 @@
+// Revision 1.26 | 2026-12-12 | Codex | I182 common version pin for Welcome 1.5.2.
+// Revision 1.25 | 2026-12-11 | Codex | Record the retained common 1.6.0 pin for PPP audit Batch 4.
 // Revision 1.24 | 2026-12-10 | CodeBuddy (AI) | I164 — align the Tier 7 welcome hold with the UI spec default and PPP: successHoldMs 1500, doneDwellMs 0.
 // Revision 1.23 | 2026-12-04 | Codex | UI spec §§6, 8.2 / I158 — enable the shared role checks and state explicitly that Sub does not require the MDL-only fontScale Settings control.
 // Revision 1.22 | 2026-12-04 | Codex | Enable Tier 7 welcome checks, Tier 8 six-theme checks and shared typography checks for Sub.
@@ -300,6 +302,7 @@ export default {
     kpi: { name: 'KPI card', selector: '.kpi-card', snap: false, cursor: 'help' },
   },
   welcome: {
+    pin: '1.6.2',
     mode: 'auto',
     successHoldMs: 1500,
     files: 2,

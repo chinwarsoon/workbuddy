@@ -2,11 +2,12 @@
 
 > **Project**: Procurement Package Plan (PPP) Interactive Dashboard
 > **Document ID**: PPP-WP-001
-> **Version**: 1.88
-> **Date**: 2026-12-11
+> **Version**: 1.102
+> **Date**: 2026-12-12
 > **Owner**: PPP developer (dashboard) / Procurement (data)
-> **Status**: Maintenance. P8-P8.6 complete: chart and KPI detail, five-page routing (Overview, PO Schedule, Overdue, Data Quality, Reference), full validation list split into Rules and Issues panels, snap line, notice area below the menu bar, 14 px panel separation, responsive reflow, spec-compliant filter and search controls with a column picker, hard contrast. 292 assertions; harness Tiers 1-4 pass.
+> **Status**: Maintenance. Delivery 1.59.15 uses common 1.6.2 and Welcome 1.5.2. T6.6 and T6.9 are complete. See the [T6.9 fix retest](workplan/reports/PPP-T6.9-Code-Quality-Fix-Retest.md).
 > **Supersedes**: `archive/PPP-Dashboard-Workplan_v1.48_2026-11-01.md` (verbatim copy of Rev 1.48).
+> **Open audit issues**: I-166, I-181 and I-182 are aligned. I-170 is OPEN_PARTIAL. I-171 is for Procurement review. See the [audit workplan](workplan/PPP-Project-Audit-Workplan.md#open-issue-review) and [issue log](log/issue_log.md#priority-resolution-sequence).
 > **General UI rules**: The latest revision of `Dashboard-UI-Design-Spec.md` governs every UI update. This workplan records only PPP-specific design, decisions and evidence.
 
 ---
@@ -57,6 +58,20 @@ The PPP Dashboard is a **standalone, offline-first, browser-based interactive da
 
 | Rev | Date | Author | Changes |
 |------|------|--------|---------|
+| **1.102** | **2026-12-12** | Codex | I-183 through I-187 align date and text parsing, filtered issues, Overdue defaults and resize diagnostics. |
+| **1.101** | **2026-12-12** | Codex | I-182 is aligned. Welcome 1.5.2 keeps the fixed box height. T6.6 stays Partial while I-170 waits for the final retest. |
+| **1.100** | **2026-12-12** | Codex | I-170 is aligned. The clause review is complete and T6.6 has no open issue. |
+| **1.99** | **2026-12-12** | Codex | I-181 is aligned. Issue pager text buttons use the shared 32 px height. Delivery 1.59.13 passed the full retest. |
+| **1.98** | **2026-12-12** | Codex | I-166 is aligned. The renderer removes month labels with colliding measured boxes. Delivery 1.59.12 passed the full retest. |
+| **1.97** | **2026-12-12** | Codex | I-177–I-179 align empty CSV actions, split-table width matching and chart keyboard focus. |
+| **1.96** | **2026-12-12** | Codex | I-173 displays both forecast counts on one line below the legend. |
+| **1.95** | **2026-12-12** | Codex | I-173 counts forecast sources by package across all chart periods. |
+| **1.94** | **2026-12-12** | Codex | I-173 displays the first and last months of the forecast totals. |
+| **1.93** | **2026-12-12** | Codex | I-173 adds forecast date counts to the chart legend and exports. |
+| **1.92** | **2026-12-12** | Codex | I-172 defines the PO look-ahead cutoff for a shorter target month and records delivery 1.59.6. |
+| **1.91** | **2026-12-11** | Codex | Batch 5 aligns current dashboard records and links the approved retention and historical audit records. |
+| **1.90** | **2026-12-11** | Codex | Linked open audit follow-up I-166–I-171 to the canonical issue log and retest evidence. |
+| **1.89** | **2026-12-11** | Codex | Adopted common 1.6.1 in delivery 1.59.5. Batch 4 updates Welcome Help, table striping, active chip contrast, and the layout harness. |
 | **1.88** | **2026-12-11** | Codex | Closed I-162 and I-163. Applied the KPI breakpoints and adjusted the PO Schedule to fit narrow panels. [Batch 3 retest](workplan/reports/PPP-Audit-2026-12-10/12-batch-3-layout-retest.md) |
 | **1.87** | **2026-12-11** | Codex | I-161 resolved. The All tables XLSX name follows the project slug and local date rule. See the [filename retest](workplan/reports/PPP-Audit-2026-12-10/11-h08-download-name-retest.md). |
 | **1.86** | **2026-12-11** | Codex | I-160 resolved. The XLSX reader preserves recognized native cached errors for W-FORMULA diagnostics. See the [batch 2 retest](workplan/reports/PPP-Audit-2026-12-10/10-batch-2-retest.md). |
@@ -501,8 +516,13 @@ for the same series over the selected period.
 - **Markers**: a red dashed line marks the project start (Code sheet `Project Start Date`); a grey line
   marks today (the operational as-of).
 - **Empty state**: when no PO date is a real Excel date, the panel shows guidance instead of a chart.
-- **Series**: the cumulative curve plots running Plan / Forecast / Actual counts across months; the
-  monthly bars show Plan against Actual per month. Forecast blanks fall back to the last known value.
+- **Series**: the cumulative curve plots running Plan / Forecast / Actual counts across months. The
+  monthly bars show each series by month. A package with a blank PO Forecast uses its PO Plan date.
+- **Keyboard focus (I-179)**: the chart shows the month highlight after focus scrolls it into view. Later scrolling clears the highlight.
+- **Forecast note (I-173)**: the single-line note below the legend shows the number of recorded forecasts and
+  the number that use PO Plan. The counts include packages that match the active filters across
+  all months. Changing the chart period preserves those counts. The chart image, Copy and
+  print use the same note.
 - **Bar labels**: non-zero bar values print above the bar.
 - **Chart-only panel, C1 visuals (I-138/I-139; spec §4.2 rev 1.124)**: the panel has no attached native
   table, so the SVG month labels remain; the C1 visual model still applies. The SVG carries one
@@ -537,7 +557,9 @@ border-free row-header check.
 ### 5.4 PO look-ahead (bounded table)
 
 - **Horizon**: segmented control `1m / 2m / 3m / 4m / 6m`, default 3, persisted. The window is
-  measured in calendar months from today, never a fixed day count.
+  measured in calendar months from today. Use the same day of the target month when it exists.
+  Otherwise, use the last day of that month. For example, one month from 31 January 2027 ends
+  on 28 February 2027. [I-172 retest](workplan/reports/PPP-I-172-PO-Look-Ahead-Retest.md)
 - **Filter**: `poPlan >= today` and `poPlan <= today + horizon`, and no PO Actual — a package whose
   PO is already issued is not upcoming.
 - **Columns**: Package, Discipline, PO Plan, In (days), Status. The distance is numeric and
@@ -545,14 +567,18 @@ border-free row-header check.
 - **Sort**: PO Plan ascending (soonest first).
 - **Rendering**: bounded table with a split header and a 340 px scroller; the row count sits in the
   control row with the CSV button. The panel title names the view, never the selected horizon.
-- **CSV**: exports exactly the rows on screen; an empty list shows "Nothing to export", never an
-  empty file.
+- **CSV**: exports the rows on screen. The panel hides the CSV action when the table is empty.
 - **Width**: the panel spans the full content width.
 
 ### 5.5 Overdue by stage (bounded table with drill-down)
 
-- **Stage selector**: segmented control over the five stages; the default is the stage with the most
-  overdue packages.
+Bounded tables use the same logical column identifiers in their header and body fragments.
+The width synchronizer uses those identifiers to copy measured body widths to the header.
+The Overdue panel hides CSV when the selected stage has no rows.
+
+- **Stage selector**: segmented control over the five stages. Use the saved stage if one exists.
+  Otherwise select the stage with the most overdue packages. A tie or all-zero counts select the
+  first stage in the displayed order.
 - **Rows**: Package, Discipline, Overdue Stage, Plan, Forecast, Overdue (days), Status; a narrow
   leading cell holds the expand button.
 - **Drill-down**: one row open at a time; the detail shows the package record, the five-stage
@@ -561,6 +587,9 @@ border-free row-header check.
   overdue days exceed the lane is highlighted.
 
 ### 5.6 Validation panels (rules and issues)
+
+The Rules and Issues tables show CSV when their own table contains rows. A workbook-level
+warning can keep a row in Rules even when the filtered Issues table is empty.
 
 The Data Quality page carries two panels. Panel numbers restart at 1 on each page, so these are
 Panel 1 **Validation Rules** and Panel 2 **Validation Issues**. Each owns its title, Help and
@@ -630,17 +659,23 @@ exclude packages whose PO is already issued.
 - **Highlight**: `.over` row class → `#FFF6E5` background
 ### 5.10 Pages and navigation (current)
 
-Seven menu links: KPI Overview, Interactive Chart, PO Plan vs Actual, PO Look-Ahead, Overdue by Stage,
-Benchmark and Data Validation. Each link scrolls to its panel on one page; all panels are always
-present. Settings and Help are pinned to the bottom of the sidebar. A reduced, page-based navigation
-(each page showing only its own panels) is open issue I-88.
+The sidebar opens one of five pages. The page title follows the active route.
+
+| Page | Panels |
+|---|---|
+| Overview | KPI Overview and Interactive Chart |
+| PO Schedule | PO Plan vs Actual and PO Look-Ahead |
+| Overdue | Overdue by Stage |
+| Data Quality | Validation Rules and Validation Issues |
+| Reference | Industry Benchmark |
+
+Settings and Help are at the bottom of the sidebar. The earlier navigation decisions remain in the P8 adoption record. [Batch 4 retest](workplan/reports/PPP-Audit-2026-12-10/13-batch-4-retest.md)
 
 ### 5.11 Interaction and accessibility (current)
 
-Chart points expose their values through the browser's native tooltip only; there is no custom detail
-window and no keyboard or touch path. The pointer does not signal hoverability, and the chart host
-clips overflow. The required hover detail for charts and KPI cards is open issue I-84 and I-87 (the
-content is agreed: label, values, total and percentage).
+Chart points and KPI cards use a shared detail window. Pointer hover, keyboard focus, and touch can show the detail. The Batch 4 harness verified pointer hover, keyboard focus, pointer leave, and Escape for KPI cards, the Overview chart, and the PO Schedule. See §5.3a for table crosshair behavior.
+
+Welcome Help is available before load and after return to Welcome. All Welcome buttons are disabled while the load runs. The success hold places focus on Open now. See I-156 and TL107. The Schedule month-label overlap is closed in I-166. See TL139 and the [I-166 retest](workplan/reports/PPP-I-166-Month-Label-Retest.md). The 26 px pager buttons are closed in I-181. See TL143 and the [I-181 retest](workplan/reports/PPP-I-181-Pager-Height-Retest.md). The Welcome box height is fixed in I-182. See TL147 and the [I-182 retest](workplan/reports/PPP-I-182-Welcome-Box-Height-Retest.md). I-170 is OPEN_PARTIAL pending the final retest. See the [I-170 review](workplan/reports/PPP-I-170-Evidence-Review.md).
 
 ### 5.12 Persisted preferences
 
@@ -719,7 +754,7 @@ Grouped-bar constants from the retired Stage Plan Coverage card: 5 stage categor
 |------|-------|----------|------|-----------------|-------------------------------------|
 | V-01 | Structure / Rows | info | system | Row in range has no Package Title | Rows inside the data range with a blank Package Title are skipped |
 | V-02 | Dates | error | data | Date field is a number but not in the Excel date range (40000–70000) | Value is a number but not a real Excel date |
-| V-03 | Dates | error | data | Date field is text that cannot be parsed | Text value cannot be read as a date |
+| V-03 | Dates | error | data | Date text is invalid or gives an impossible calendar date | Text value cannot be read as a date |
 | V-04 | Values / Numeric | error | data | Quantity or Lead Time is non-numeric | Value is not numeric |
 | V-05 | Criticality | error / warning | data | Criticality not in the Code sheet (code or description); aggregate blank count | Criticality must be one of the listed values; empty count is reported separately |
 | V-06 | Discipline | warning | data | Discipline not in the Code sheet list | Discipline not found in the Code sheet list |
@@ -1413,7 +1448,7 @@ Tier 3 and Tier 4 pass. Screenshot `p8_6_search_column.png`.
 
 **Why.** UI spec rev 1.107 (2026-11-26) rewrites §3.7 as one configuration-driven welcome page for every
 dashboard. Logged as I-103. Shared design plan: `common/workplan/Welcome-Page-Workplan.md` (WP-WELCOME-001),
-phase W4. This section is the PPP implementation plan. Sequence: spec → MDL → PPP → Sub; P9 starts after MDL closes and reuses the MDL pattern.
+phase W4. This section records the completed P10 implementation. The canonical issue log records I-147–I-155 as resolved. Sequence: spec → MDL → PPP → Sub; P9 starts after MDL closes and reuses the MDL pattern.
 Mode: `auto` — one file (Procurement Package Plan), the load starts after the Code-sheet check, no
 Load button (owner decision D8).
 
@@ -1462,7 +1497,7 @@ that verification.
 
 ---
 
-### 8.18 Phase P10 — latest UI spec alignment backlog (OPEN, 2026-12-04)
+### 8.18 Phase P10 — UI specification alignment (COMPLETE, 2026-12-04)
 
 **Why.** A review of the delivered PPP welcome, theme and font behaviour against spec rev 1.123
 found eight gaps against the latest UI spec. These gaps are design changes, not optional cleanup.
@@ -1539,6 +1574,7 @@ exact change receive approval.
 | `log/issue_log.md` | The canonical issue log (all issues) |
 | `log/update_log.md`, `log/test_log.md` | Revision and test logs |
 | `archive/` | Archived workplan copies |
+| [Folder and evidence retention](docs/folder-and-evidence-retention.md) | Standard folders, active paths, and the archive and runtime evidence decisions |
 
 ---
 
@@ -1619,6 +1655,10 @@ would do the same way is the spec's business.
 ---
 
 
+### Historical audit notes
+
+The retired [audit note](codecheck.md) refers to two sections preserved in commit `ba314a376c3ddbd0dc1cb2c74ca4622c65c5b79d`. Use [§14, cross-audit of codecheck.md](https://github.com/chinwarsoon/workbuddy/blob/ba314a376c3ddbd0dc1cb2c74ca4622c65c5b79d/PPP/PPP-Dashboard-Workplan.md#L894) for I-42–I-48 and [§15.17, independent review](https://github.com/chinwarsoon/workbuddy/blob/ba314a376c3ddbd0dc1cb2c74ca4622c65c5b79d/PPP/PPP-Dashboard-Workplan.md#L1555) for I-55–I-59.
+
 ### Shared welcome version pin
 
-The current standalone uses common set 1.5.5 for the Sub I162 rollout.
+The current standalone uses common set 1.6.1 and Welcome 1.5.1. Batch 4 supersedes the PPP pin from the Sub I162 rollout.

@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.72 | 2026-12-12 | Codex | **U072 — PPP I-182 adoption.** MDL uses common 1.6.2 and Welcome 1.5.2. Harness I185 fixes theme-control contrast. See TL060. |
 | 1.71 | 2026-12-09 | CodeBuddy (AI) | **U071 — I-183 record governance.** Corrected the issue-log row-count note, phase wording in the audit and main workplans, `AGENTS.md` §27, three fix workplans, and `knowledge.json` record placement and totals. `AGENTS.md` rev 1.32 and knowledge rev 1.0.14 record the changes. No product file changed. See TL059. |
 | 1.70 | 2026-12-08 | CodeBuddy (AI) | **U070 — I-182 evidence coverage.** `test_render.mjs` gains 16 direct probes for A3 geometry, accessible names, filter-trigger scope, search query re-application, All columns, CSV order and boolean attributes, workbook export hooks and subtitle chips. Existing harness and suite evidence is linked for assertions 35, 38 and 41. No product file changed. See TL058. |
 | 1.69 | 2026-12-08 | CodeBuddy (AI) | **U069 — I-181 product defects from evidence probes.** `src/render.mjs` now places the matrix CSV control before image actions, offers `All columns` in `#fCol` and searches all fields for that option, shows one funnel glyph on subtitle chips only when a narrowing filter is active, and uses weight 700 for the Y caption and ticks. `test/test_shell.mjs` follows the 700 weights. Rebuilt at 457,488 bytes, SHA-256 `E2F447D35CA3888F626C7277D4ACA8FC0022AEDFBD320F8443127444A0DA392F`. See TL057. |

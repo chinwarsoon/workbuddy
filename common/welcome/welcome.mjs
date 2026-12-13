@@ -1,3 +1,4 @@
+// Revision 1.5.1 | 2026-12-11 | Codex | C-17: disable all buttons during workbook load.
 // Revision 1.5.0 | 2026-12-09 | Codex | I162: allow automatic loading for multiple workbooks.
 // common/welcome/welcome.mjs
 // Revision 1.4.3a | 2026-12-01 | CodeBuddy (AI) | C-11 — report(i) now sets the phase and waits the full
@@ -268,7 +269,9 @@ export const CommonWelcome = (() => {
         ? `<button type="button" class="btn cw-load${canOpen ? ' btn-primary' : ''}" ${canOpen ? '' : 'disabled'}>${esc(busy ? L.loading : after ? L.opening : s.retry ? L.loadAgain : n < N ? `${L.load} (${n} of ${N})` : L.load)} <span aria-hidden="true">→</span></button>`
         : '';
       $('.cw-act-t').textContent = busy || after ? L.actBusy : confirm ? (n === N ? L.actReady : fill(L.actMany, { N })) : L.actAuto;
-      if (busy) root.querySelectorAll('button').forEach(b => { if (!b.classList.contains('cw-help')) b.disabled = true; });
+      // The top bar survives repaint. Restore its controls when the load ends.
+      for (const button of root.querySelectorAll('.cw-topbar button')) button.disabled = busy;
+      if (busy) for (const button of root.querySelectorAll('button')) button.disabled = true;
     }
 
     /** Render the theme menu options and keep the button's dot/label in sync with cfg.themePicker.current. */
@@ -387,6 +390,7 @@ export const CommonWelcome = (() => {
     // ----- events -----
     const onClick = ev => {
       const t = ev.target;
+      if (t.closest('button:disabled')) return;
       if (t.closest('.cw-remove')) { const k = t.closest('.cw-remove').dataset.remove; delete files[k]; set({ type: 'remove', key: k }); return; }
       if (t.closest('.cw-help')) { h.onHelp?.(); return; }
       if (t.closest('.cw-theme-btn')) {

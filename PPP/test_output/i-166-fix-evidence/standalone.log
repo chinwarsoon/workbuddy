@@ -1,0 +1,40 @@
+========================================================================
+A. artifact shape (spec §3.9)
+========================================================================
+  PASS  the file exists and is not empty  (344611 bytes)
+  PASS  exactly one script block  (1)
+  PASS  the script is inline (no src)
+  PASS  no ES import statement in the script
+  PASS  no dynamic import or fetch
+  PASS  no local href/src reference  (none)
+  PASS  no external http(s) reference except the SVG namespace  (none)
+  PASS  no CDN font or stylesheet
+  PASS  no module script tag
+  PASS  the built script parses
+========================================================================
+B. built artifact renders the same KPI values as the source pipeline
+========================================================================
+  PASS  the built page renders six KPI cards  (129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  built KPI values equal deriveView  (129 | 69% | 19 | 0% | 129/129 | 129/129  vs  129 | 69% | 19 | 0% | 129/129 | 129/129)
+  PASS  the built status bar is written
+  PASS  the built validation panel reports the same warning count
+  PASS  the built page keeps #dash visible after load
+  PASS  I-173: workbook has 14 recorded forecasts and 115 plan-date substitutions
+  PASS  I-173: a filtered package with a forecast contributes only to recorded forecasts
+  PASS  I-173: MR-D-0002 contributes only a plan-date substitution
+  PASS  I-173: a filtered fallback after the selected end month still contributes to the package count
+  PASS  I-173: extending the end month leaves the package count the same
+  PASS  I-172: supplied workbook excludes all three March packages
+  PASS  I-172: exact visible and CSV rows at 2027-02-28 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-03-29 (1m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (2m)
+  PASS  I-172: exact visible and CSV rows at 2027-04-30 (3m)
+  PASS  I-172: exact visible and CSV rows at 2028-02-29 (4m)
+  PASS  I-172: exact visible and CSV rows at 2027-11-30 (6m)
+========================================================================
+C. file:// browser check (Chromium)
+========================================================================
+  INFO  SKIP: playwright not available - run the harness in harness-layout for the browser tier
+
+SUMMARY: 28 passed, 0 failed, 1 skipped

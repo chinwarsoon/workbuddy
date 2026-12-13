@@ -1,3 +1,8 @@
+// Revision 1.83 | 2026-12-12 | Codex | I185 waits for theme-control colour transitions before contrast measurement.
+// Revision 1.82 | 2026-12-12 | Codex | I185 computed contrast uses a configured dashboard theme control.
+// Revision 1.81 | 2026-12-12 | Codex | I182 assertion 45 measures the fixed Welcome box height across load states.
+// Revision 1.80 | 2026-12-12 | Codex | I012 assertion 56 covers required dashboard and Welcome text regions.
+// Revision 1.79 | 2026-12-11 | Codex | Verify PPP Welcome, visible row stripes, hover and notification contrast.
 // Revision 1.78 | 2026-12-11 | Codex | PPP I-161 checks the dated workbook download name in Tier 3.
 // Revision 1.77 | 2026-12-10 | Codex | I010 checks automatic loading through two real workbook drops.
 // Revision 1.76 | 2026-12-08 | CodeBuddy (AI) | Harness I001 — the bundled spec is a layout-only extract. The root spec stays the authority and byte-identical sync is retired.
@@ -1268,7 +1273,7 @@ async function lintTableChrome(page, cfg) {
 
   // I-161 — one zebra token for every table body. Semantic rows (.sub, .empty) are
   // exempt; pinned cells are measured by the I-95 opaque-background check below.
-  const zebra = await page.evaluate(() => {
+  const zebra = await page.evaluate(config => {
     const probe = document.createElement('div');
     probe.style.background = 'var(--ds-zebra)';
     document.body.appendChild(probe);
@@ -1281,30 +1286,36 @@ async function lintTableChrome(page, cfg) {
       }
       return 'rgba(0, 0, 0, 0)';
     };
-    const active = document.querySelector('.panel.page-active')?.dataset.page || 'Overview';
-    const pages = [...document.querySelectorAll('.nav-item[data-page]')].map(b => b.dataset.page);
+    const navItems = [...document.querySelectorAll(config?.nav || '.nav-item[data-page]')];
+    const active = (config ? document.querySelector(config.active) : document.querySelector('.panel.page-active'))?.dataset.page || 'Overview';
+    const pages = navItems.map(b => b.dataset.page);
     const rows = [];
     for (const p of pages) {
-      const nav = [...document.querySelectorAll('.nav-item[data-page]')].find(b => b.dataset.page === p);
+      const nav = navItems.find(b => b.dataset.page === p);
       if (nav) nav.click();
       for (const t of document.querySelectorAll('table.ds-table')) {
-        if (!t.offsetHeight || !t.querySelector('tbody')) continue;
-        const rs = [...t.querySelectorAll('tbody tr')]
-          .filter(r => r.offsetHeight && !r.classList.contains('sub') && !r.querySelector('td.empty'));
+        if (!t.offsetHeight || !t.tBodies.length) continue;
+        const rs = [...t.tBodies].flatMap(body => [...body.rows])
+          .filter(r => r.offsetHeight && !r.matches('.sub, .empty, .win-pad') && !r.querySelector('td.empty'));
         if (rs.length < 2) continue;
         const cell = rs[1].querySelector('td:not(.ds-pinned):not(.col-active):not(.cell-hover)');
         if (!cell) continue;
-        rows.push({ panel: (t.closest('.panel') || {}).id || '', bg: effectiveBg(cell) });
+        const wrongParity = config ? rs.slice(0, 8).some((row, index) => {
+          const wanted = index % 2 === 1;
+          return [...row.cells].some(td => (effectiveBg(td) === expected) !== wanted);
+        }) : false;
+        rows.push({ panel: t.closest('.panel, .card')?.id || '', bg: effectiveBg(cell), wrongParity });
       }
     }
-    const restore = [...document.querySelectorAll('.nav-item[data-page]')].find(b => b.dataset.page === active);
+    const restore = navItems.find(b => b.dataset.page === active);
     if (restore) restore.click();
     return { expected, rows };
-  });
+  }, cfg.zebra);
   const zebraColors = [...new Set(zebra.rows.map(r => r.bg))];
   ok('I-161: every body table uses the shared --ds-zebra colour',
-    zebra.rows.length >= 5 && zebraColors.length === 1 && zebraColors[0] === zebra.expected,
-    `token=${zebra.expected} tables=${zebra.rows.length} values=${zebraColors.join(' | ')}`);
+    zebra.rows.length >= (cfg.zebra?.minTables || 5) && zebraColors.length === 1
+      && zebraColors[0] === zebra.expected && zebra.rows.every(row => !row.wrongParity),
+    `token=${zebra.expected} tables=${zebra.rows.length} values=${zebraColors.join(' | ')} parity=${zebra.rows.filter(row => row.wrongParity).map(row => row.panel).join(',')}`);
 
   // 2. sticky headers — every table header row must stick, and a GROUPED (multi-row) header must
   //    STACK (row n at top = Σ heights of the rows above it) instead of all piling at top:0.
@@ -3990,6 +4001,13 @@ async function lintC3ColumnSync(page, cfg) {
 async function ensureLoadedForTier6(page, cfg, workbookPath) {
   if (!workbookPath || !existsSync(workbookPath)) return false;
   try {
+    if (cfg.delegatedHover) {
+      const shell = page.locator(cfg.tier5ReadySelector);
+      if (await shell.isVisible()) return true;
+      await page.goto(dashboardUrl(cfg));
+      const result = await revealShell(page, cfg, workbookPath);
+      return result.loaded && await shell.isVisible();
+    }
     const loaded = await page.evaluate(() => {
       const bar = document.querySelector('.status-bar');
       const visible = !!bar && !bar.hidden && getComputedStyle(bar).display !== 'none';
@@ -4034,6 +4052,63 @@ async function discoverPages(page) {
 async function visitPage(page, name) {
   await page.click(`[data-page="${name}"]`).catch(() => {});
   await sleep(150); // paint() swaps [data-page-content] synchronously; allow layout to settle
+}
+
+/** Check PPP's delegated tooltip with pointer and keyboard input on each configured panel. */
+async function lintDelegatedHover(page, cfg) {
+  const tip = page.locator('.chart-tip[role="tooltip"].show');
+  const original = await page.locator(cfg.zebra.active).getAttribute('data-page');
+  try {
+    for (const probe of cfg.delegatedHover) {
+      await page.locator(`button[data-page="${probe.page}"]`).click();
+      const target = page.locator(probe.target).first();
+      const focusTarget = page.locator(probe.focus || probe.target).first();
+      try {
+        // Scroll the persistent host because a resize can replace its SVG children.
+        await focusTarget.scrollIntoViewIfNeeded({ timeout: 3000 });
+        // SVG paths can cover the center of a datum. A resize can also replace it
+        // between the geometry read and the pointer event, so resample on a missed hit.
+        let matching = false;
+        for (let attempt = 0; attempt < 4 && !matching; attempt++) {
+          await page.mouse.move(4, 4);
+          const hit = await target.evaluate(async element => {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            if (!element.isConnected) return null;
+            const box = element.getBoundingClientRect();
+            for (const offset of [0.2, 0.5, 0.8]) {
+              const x = box.left + box.width / 2;
+              const y = box.top + box.height * offset;
+              if (document.elementFromPoint(x, y)?.closest('[data-tip]') === element) {
+                const payload = document.createElement('template');
+                payload.innerHTML = element.dataset.tip;
+                return { x, y, html: payload.innerHTML };
+              }
+            }
+            return null;
+          });
+          if (!hit) continue;
+          await page.mouse.move(hit.x, hit.y);
+          const content = await tip.innerHTML({ timeout: 500 }).catch(() => '');
+          matching = content === hit.html;
+        }
+        ok(`§4.6 ${probe.name} hover shows the matching detail`, matching);
+        await page.mouse.move(4, 4);
+        ok(`§4.6 ${probe.name} clears when the pointer leaves`, await tip.count() === 0);
+        await focusTarget.evaluate(async element => {
+          // Let the prior browser scroll finish before focus creates the tooltip.
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          element.focus({ preventScroll: true });
+        });
+        ok(`§4.6 ${probe.name} shows detail on focus`, await tip.count() === 1);
+        await page.keyboard.press('Escape');
+        ok(`§4.6 ${probe.name} clears on Escape`, await tip.count() === 0);
+      } catch (error) {
+        ok(`§4.6 ${probe.name} tooltip interaction`, false, error.message.split('\n')[0]);
+      }
+    }
+  } finally {
+    if (original) await page.locator(`button[data-page="${original}"]`).click();
+  }
 }
 
 async function lintHoverWindow(page, cfg) {
@@ -4323,6 +4398,8 @@ async function lintWelcome(page, cfg, workbookPath) {
       choosePrimary: !!q('.cw-choose.btn-primary'), checksN: qa('.cw-checks li').length,
       chooseBorder: (() => { const b = drop?.querySelector('.cw-choose'); return b ? getComputedStyle(b).borderTopWidth : '0px'; })(),
       boxOverflow: cs(drop).overflow, helpJustify: cs(q('.cw-actions')).justifyContent,
+      boxH: q('.cw-box')?.getBoundingClientRect().height || 0,
+      dropH: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--welcome-drop-h')) || 228,
       cols: !!q('.cw-slots.is-cols'),
       reduced: [...document.styleSheets].some(s => { try { return [...s.cssRules].some(x => /prefers-reduced-motion/.test(x.conditionText || x.cssText)); } catch { return false; } }),
     };
@@ -4341,6 +4418,7 @@ async function lintWelcome(page, cfg, workbookPath) {
   ok('45 card has no fixed aspect ratio', !m.cardRatio || m.cardRatio === 'auto', `aspect-ratio ${m.cardRatio}`);
   ok('45 Choose button has its own visible border', parseFloat(m.chooseBorder) >= 1, `border ${m.chooseBorder}`);
   ok('45 drop box hides overflow (fixed size)', m.boxOverflow === 'hidden', `overflow ${m.boxOverflow}`);
+  ok('45 empty drop box fills the fixed welcome row', Math.abs(m.boxH - m.dropH) <= 1, `${m.boxH} / ${m.dropH} px`);
   ok('46 welcome screen fixed with overflow:auto', m.pos === 'fixed' && m.ovf === 'auto', `${m.pos} / ${m.ovf}`);
   ok('46 page does not scroll', m.pageScroll <= 0, `overflow ${m.pageScroll}px`);
   const overlayOn = await page.evaluate(() => {
@@ -4386,9 +4464,10 @@ async function lintWelcome(page, cfg, workbookPath) {
   // 49 — load phases (optional, needs a workbook)
   if (w.loadCheck && workbookPath && existsSync(workbookPath)) {
     await page.evaluate(() => {
-      window.__cwSeen = { busy: false, allDisabled: true, ready: false, openOk: false, openStyle: null, heights: [] };
+      window.__cwSeen = { busy: false, allDisabled: true, helpDisabled: true, ready: false, openOk: false, openStyle: null, heights: [], boxHeights: [] };
       new MutationObserver(() => {
         const c = document.querySelector('.cw-card'); if (c) window.__cwSeen.heights.push(c.getBoundingClientRect().height);
+        const b = document.querySelector('.cw-box'); if (b) window.__cwSeen.boxHeights.push(b.getBoundingClientRect().height);
         if (document.querySelector('.cw-ready[role="status"]')) { window.__cwSeen.ready = true;
           const o = document.querySelector('.cw-open'); if (o && !o.disabled && document.activeElement === o) window.__cwSeen.openOk = true;
           if (o && !window.__cwSeen.openStyle) { const s = getComputedStyle(o);
@@ -4396,6 +4475,7 @@ async function lintWelcome(page, cfg, workbookPath) {
               radius:s.borderTopLeftRadius, fontSize:s.fontSize, lineHeight:s.lineHeight, family:s.fontFamily, weight:s.fontWeight }; } }
         if (document.querySelector('.cw-phases[aria-busy="true"]')) {
           window.__cwSeen.busy = true;
+          if (document.querySelector('.cw-help')?.disabled !== true) window.__cwSeen.helpDisabled = false;
           if ([...document.querySelectorAll('.cw-screen button:not(.cw-help)')].some(b => !b.disabled)) window.__cwSeen.allDisabled = false;
         }
       }).observe(document.body, { subtree: true, childList: true, attributes: true });
@@ -4423,6 +4503,8 @@ async function lintWelcome(page, cfg, workbookPath) {
     });
     ok('49 load phases render on the welcome (aria-busy)', seen.busy);
     ok('49 buttons disabled while loading', seen.allDisabled);
+    if (w.allButtonsDisabled) ok('49 Help disabled while loading', seen.busy && seen.helpDisabled);
+    else skipped('49 Help disabled while loading (shared version without Batch 4 verification)');
     if (w.successHoldMs === 0) {
       const opened = await page.evaluate(() => document.activeElement === document.querySelector('.panel-head h2'));
       ok('49 dashboard opens with focus on its heading and no success countdown', opened && !seen.openOk && !seen.openStyle);
@@ -4438,6 +4520,10 @@ async function lintWelcome(page, cfg, workbookPath) {
     }
     const hs = seen.heights.filter(v => v > 0);
     ok('52 card height constant through load and hold', hs.length > 0 && hs.every(v => Math.abs(v - m.cardH) <= 1), `min ${Math.min(...hs)} / max ${Math.max(...hs)} / empty ${m.cardH}`);
+    const boxHeights = [m.boxH, ...seen.boxHeights].filter(v => v > 0);
+    ok('45 Welcome box height constant through load and hold', boxHeights.length > 0
+      && boxHeights.every(v => Math.abs(v - m.dropH) <= 1),
+      `min ${Math.min(...boxHeights)} / max ${Math.max(...boxHeights)} / fixed ${m.dropH}`);
   } else skipped('49 load phases (loadCheck off or no workbook)');
   // 2026-12-10 | Codex | Phase 3 P3.2: verify real workbook payloads on the body drop route.
   if (w.loadCheck && w.mode === 'auto' && w.files === 2 && workbookPath && cfg.companionWorkbook) {
@@ -4555,10 +4641,11 @@ for (const name of dashboards) {
     }
   }
   if (!targetTier || targetTier === 6) {
-    if (!cfg.hover) { skipped('Tier 6 hover window (§4.6) — no hover config for this dashboard'); }
+    if (!cfg.hover && !cfg.delegatedHover) { skipped('Tier 6 hover window (§4.6) — no hover config for this dashboard'); }
     else if (!page) { skipped('Tier 6 hover window (browser unavailable)'); }
     else if (!(await ensureLoadedForTier6(page, cfg, workbookPath))) { skipped('Tier 6 hover window (no dashboard data)'); }
-    else { await lintHoverWindow(page, cfg); }
+    else if (cfg.delegatedHover) await lintDelegatedHover(page, cfg);
+    else await lintHoverWindow(page, cfg);
   }
 
 // ── Tier 8: §18.4 theme system — AA contrast per theme (spec §8.2 assertion 54) ──────────────
@@ -4641,6 +4728,11 @@ async function lintThemes(page, cfg) {
   const t = cfg.themes; if (!t) { skipped('Tier 8 theme system (§18.4) — no themes config'); return; }
   console.log('\n── Tier 8: §18.4 theme system — AA contrast per theme ──────────────');
   const cu = cfg.contrastUsage;
+  const contrastPage = cu?.contrastPage;
+  const originalContrastPage = contrastPage
+    ? await page.locator(cfg.zebra?.active || '.sb-item.active[data-page]').first().getAttribute('data-page').catch(() => null)
+    : null;
+  if (contrastPage) await visitPage(page, contrastPage);
   if (cu) {
     const html = readFileSync(cfg.htmlPath, 'utf8');
     const noChromeLiteral = !html.includes('rgba(255,255,255,.8)') && !html.includes('rgba(232,237,243,.82)');
@@ -4661,7 +4753,8 @@ async function lintThemes(page, cfg) {
     pairs.push(['Welcome guide text', '--welcome-left-fg', '--welcome-left-bg', 4.5]);
     pairs.push(['Welcome guide accent', '--welcome-accent', '--welcome-left-bg', 4.5]);
   }
-  for (const theme of themes) {
+  for (const [index, theme] of themes.entries()) {
+    const nextTheme = themes[(index + 1) % themes.length];
     const results = await page.evaluate(({ theme, pairs }) => {
       const prev = document.documentElement.dataset.theme;
       const prevBody = document.body.dataset.theme;
@@ -4684,11 +4777,9 @@ async function lintThemes(page, cfg) {
     if (cu) {
       const min = typeof cu.minRatio === 'number' ? cu.minRatio : 4.5;
       const selectors = cu.selectors || ['.ttl-stack .sub', '.status-bar .sb-right', '.status-bar .sb-err', '.sys-banner-item.warn', '.sys-banner-item.fatal', '.btn-primary', '.seg button.on', '.chart h3', '.kpi .v'];
-      const measured = await page.evaluate(({ theme, selectors, min }) => {
+      const measured = await page.evaluate(async ({ theme, nextTheme, selectors, min, toast, welcomeSelectors, welcomeReopenHook, themeOptionSelector }) => {
         const prev = document.documentElement.dataset.theme;
         const prevBody = document.body.dataset.theme;
-        document.documentElement.dataset.theme = theme;
-        document.body.dataset.theme = theme;
         const parseC = s => { const m = String(s || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; const q = m[1].split(',').map(parseFloat); return { r: q[0], g: q[1], b: q[2], a: q[3] === undefined ? 1 : q[3] }; };
         const blend = (f, b, a) => ({ r: f.r * a + b.r * (1 - a), g: f.g * a + b.g * (1 - a), b: f.b * a + b.b * (1 - a), a: 1 });
         const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
@@ -4697,21 +4788,142 @@ async function lintThemes(page, cfg) {
           while (n) { const c = parseC(getComputedStyle(n).backgroundColor); if (c && c.a > 0.001) layers.unshift(c); if (c && c.a >= 0.999) break; n = n.parentElement; }
           let bg = { r: 255, g: 255, b: 255, a: 1 }; for (const c of layers) bg = blend(c, bg, c.a); return bg; };
         const out = [];
-        for (const sel of selectors) for (const el of document.querySelectorAll(sel)) {
-          const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-          const rect = el.getBoundingClientRect(); if (!rect.width && !rect.height) continue;
-          const fgc = parseC(cs.color); if (!fgc) continue;
-          const bg = bgOf(el); const op = parseFloat(cs.opacity);
-          const alpha = Math.max(0, Math.min(1, (fgc.a === undefined ? 1 : fgc.a) * (Number.isFinite(op) ? op : 1)));
+        const measure = (el, selector) => {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return;
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const fgc = parseC(cs.color);
+          if (!fgc) return;
+          const bg = bgOf(el);
+          const alpha = fgc.a * Number(cs.opacity);
           const r = ratio(blend(fgc, bg, alpha), bg);
           const label = ((el.textContent || '').replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '').slice(0, 24);
-          out.push({ selector: sel, label, ratio: +r.toFixed(2), ok: r >= min });
+          return { selector, label, ratio: r, ok: r >= min };
+        };
+        const setTheme = key => {
+          document.documentElement.dataset.theme = key;
+          document.body.dataset.theme = key;
+        };
+        const chooseTheme = key => {
+          if (themeOptionSelector) document.querySelector(themeOptionSelector.replace('{theme}', key))?.click();
+          setTheme(key);
+        };
+        chooseTheme(theme);
+        if (themeOptionSelector) await new Promise(resolve => setTimeout(resolve, 350));
+        const settle = async el => {
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await Promise.allSettled(el.getAnimations().filter(animation =>
+            Number.isFinite(animation.effect.getComputedTiming().endTime)).map(animation => animation.finished));
+        };
+        let toastElement;
+        let originalToast;
+        let welcomeSnapshot;
+        try {
+          // Wait for the new theme colors to settle before reading computed contrast.
+          await settle(document.body);
+          for (const sel of selectors) for (const el of document.querySelectorAll(sel)) {
+            const result = measure(el, sel);
+            if (result) out.push(result);
+          }
+          if (toast) {
+            toastElement = document.querySelector(toast.selector);
+            if (toastElement) {
+              originalToast = { className: toastElement.className, text: toastElement.textContent };
+              for (const kind of toast.kinds) {
+                setTheme(theme);
+                toastElement.className = `toast show toast-${kind}`;
+                toastElement.textContent = `${kind} notification`;
+                await settle(toastElement);
+                const selector = `toast-${kind}`;
+                const result = measure(toastElement, selector);
+                if (result) out.push(result);
+                setTheme(nextTheme);
+                // Sample a fully shown notification while the dashboard theme animates.
+                const transition = `${selector}-transition`;
+                const start = performance.now();
+                let minimum = Infinity;
+                let frames = 0;
+                do {
+                  await new Promise(resolve => requestAnimationFrame(resolve));
+                  const frame = measure(toastElement, transition);
+                  minimum = Math.min(minimum, frame?.ratio ?? 0);
+                  frames++;
+                } while (performance.now() - start < 300);
+                out.push({ selector: transition, label: result?.label, ratio: minimum,
+                  frames, ok: minimum >= min && frames > 1 });
+              }
+            }
+          }
+          if (welcomeSelectors.length) {
+            const welcomeRoot = document.getElementById('welcome');
+            const dashEl = document.getElementById('dash');
+            if (!welcomeReopenHook || typeof window[welcomeReopenHook] !== 'function') {
+              out.push({ selector: 'welcome-hook', label: 'welcome reopen hook', ratio: 0, ok: false });
+            } else {
+              welcomeSnapshot = {
+                html: welcomeRoot?.innerHTML,
+                welcomeDisplay: welcomeRoot?.style.display,
+                dashDisplay: dashEl?.style.display,
+              };
+              window[welcomeReopenHook]();
+              setTheme(theme);
+              await settle(document.body);
+              let welcomeCount = 0;
+              for (const sel of welcomeSelectors) for (const el of document.querySelectorAll(sel)) {
+                const result = measure(el, sel);
+                if (result) { out.push(result); welcomeCount++; }
+              }
+              if (!welcomeCount) out.push({ selector: 'welcome-text', label: 'welcome text', ratio: 0, ok: false });
+            }
+          }
+        } finally {
+          if (originalToast) {
+            toastElement.className = originalToast.className;
+            toastElement.textContent = originalToast.text;
+          }
+          if (welcomeSnapshot) {
+            const welcomeRoot = document.getElementById('welcome');
+            const dashEl = document.getElementById('dash');
+            if (welcomeRoot) {
+              if (welcomeSnapshot.html !== undefined) welcomeRoot.innerHTML = welcomeSnapshot.html;
+              if (welcomeSnapshot.welcomeDisplay === '') welcomeRoot.style.removeProperty('display');
+              else welcomeRoot.style.display = welcomeSnapshot.welcomeDisplay;
+            }
+            if (dashEl) {
+              if (welcomeSnapshot.dashDisplay === '') dashEl.style.removeProperty('display');
+              else dashEl.style.display = welcomeSnapshot.dashDisplay;
+            }
+          }
+          if (themeOptionSelector) chooseTheme(prev || 'light');
+          for (const [el, value] of [[document.documentElement, prev], [document.body, prevBody]]) {
+            if (value === undefined) delete el.dataset.theme;
+            else el.dataset.theme = value;
+          }
         }
-        document.documentElement.dataset.theme = prev;
-        document.body.dataset.theme = prevBody;
         return out;
-      }, { theme, selectors, min });
-      const bad = measured.filter(r => !r.ok);
+      }, { theme, nextTheme, selectors, min, toast: cu.toast,
+        welcomeSelectors: cu.welcomeSelectors || [], welcomeReopenHook: cu.welcomeReopenHook,
+        themeOptionSelector: cu.themeOptionSelector });
+      for (const kind of cu.toast?.kinds || []) {
+        const result = measured.find(r => r.selector === `toast-${kind}`);
+        ok(`${theme}: visible ${kind} notification contrast >= ${min}:1`, !!result?.ok,
+          result ? `${result.ratio.toFixed(2)}:1` : 'notification not measured');
+        const transition = measured.find(r => r.selector === `toast-${kind}-transition`);
+        ok(`${theme} → ${nextTheme}: visible ${kind} notification contrast during theme change >= ${min}:1`,
+          !!transition?.ok, transition ? `${transition.ratio.toFixed(2)}:1 across ${transition.frames} frames` : 'notification not measured');
+      }
+      const coverageGroups = [
+        ['title subtitle', ['.ttl-stack .sub'].filter(s => selectors.includes(s))],
+        ['status text', ['.status-bar .sb-right', '.status-bar .sb-err'].filter(s => selectors.includes(s))],
+        ['SVG and chart text', ['#svg-po text', '.chart-tick'].filter(s => selectors.includes(s))],
+        ['Welcome text', cu.welcomeSelectors || []],
+      ].filter(([, wanted]) => wanted.length);
+      for (const [name, wanted] of coverageGroups) {
+        const count = measured.filter(r => wanted.includes(r.selector)).length;
+        ok(`${theme}: 56 ${name} coverage >= 1 element`, count > 0, `${count} elements`);
+      }
+      const bad = measured.filter(r => !r.ok).map(r => ({ ...r, ratio: +r.ratio.toFixed(2) }));
       ok(`${theme}: 56 computed text contrast >= ${min}:1`, measured.length > 0 && bad.length === 0,
         measured.length ? JSON.stringify(bad.slice(0, 8)) : 'no listed element rendered');
     }
@@ -4721,6 +4933,7 @@ async function lintThemes(page, cfg) {
     const has = /cw-theme-btn/.test(html) && /"themePicker"\s*:/.test(html);
     ok('54 welcome top bar exposes a theme picker', has);
   } else skipped('54 welcome theme picker (no welcome config for this dashboard)');
+  if (originalContrastPage) await visitPage(page, originalContrastPage);
   await lintLayoutSetting(page, cfg);
 }
 

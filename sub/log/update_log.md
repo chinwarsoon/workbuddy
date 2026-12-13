@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.80 | 2026-12-12 | Codex | U077 adopts common 1.6.2 and Welcome 1.5.2 for PPP I-182. Tier 7 remains blocked by the absent local server. See TEST-065. |
 | 1.79 | 2026-12-11 | CodeBuddy (AI) | U076 records the closeout documentation update: issue-log cleanup, six new review issues, and the corrected 156-row count. See TEST-064. |
 | 1.78 | 2026-12-11 | CodeBuddy (AI) | U075 records the global agent-browser CLI install and the closeout note correction. See TEST-063. |
 | 1.77 | 2026-12-10 | CodeBuddy (AI) | U074 implements I164: SUB uses the PPP and UI spec default success hold. See TEST-062. |

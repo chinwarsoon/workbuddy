@@ -4,6 +4,73 @@ Entry IDs are `TLxxx`. One entry per verification run. Commands run from the `PP
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| TL161 | 2026-12-12 | Codex | PPP loaded 2,000 packages offline, filtered to 1,750 and exported CSV and XLSX with 352 Look-Ahead rows each. No outbound requests or page errors. The reopened profile retained only preferences. No defect. T6.11. [Report](../workplan/reports/PPP-T6.11-Offline-Privacy-Test.md). |
+| TL160 | 2026-12-12 | Codex | The browser-event category test recorded 585 ms p95 over 20 checkbox changes, against 250 ms. The KPI totals were correct. Zero page errors. I-188, T6.10. |
+| TL159 | 2026-12-12 | Codex | Ran 20 response-time samples with the 2,000-package register. Load, search, navigation, CSV and XLSX passed. Category filtering measured 688 ms p95 against 250 ms. [Performance report](../workplan/reports/PPP-T6.10-Performance-Test.md). I-188, T6.10. |
+| TL158 | 2026-12-12 | Codex | T6.10 fixture verification passed. PPP source and offline Chromium loaded 2,000 packages across eight categories. The 376 deliberate V-26 warnings fit two pages. Zero validation errors and zero page errors. |
+| TL157 | 2026-12-12 | Codex | Final PPP layout harness passed 461, failed zero and skipped 71. PPP pipeline harness passed 18. Two builds matched. I-183–I-187, T6.9. |
+| TL156 | 2026-12-12 | Codex | Offline standalone suite passed 129 with zero failures. Injected chart and split-table resize failures reported their operations and recovered on the next resize. I-187, T6.9. |
+| TL155 | 2026-12-12 | Codex | Source and embedded HTML audit cases passed. Unit, pipeline, edge and panel suites passed 37, 71, 31 and 116. I-183–I-186. [Retest report](../workplan/reports/PPP-T6.9-Code-Quality-Fix-Retest.md). |
+| TL154 | 2026-12-12 | Codex | PPP unit, pipeline, edge and panel suites passed 37, 71, 25 and 116 checks. T6.9. |
+| TL153 | 2026-12-12 | Codex | Offline browser resize probe forced one chart redraw exception and saw no diagnostic. I-187, T6.9. |
+| TL152 | 2026-12-12 | Codex | Reproduced the date, inline text, duplicate-ID filter and default-stage findings in source and embedded script. I-183–I-186, T6.9. [Report](../workplan/reports/PPP-T6.9-Code-Quality-Audit.md). |
+| TL151 | 2026-12-12 | Codex | T6.8 workbook recovery passed with a corrupt fixture, a renamed baseline, a mock second project and a final baseline reload. Rejections, titles, IDs, filters and warnings matched. Zero page errors. No defect. T6.8. |
+| TL150 | 2026-12-12 | Codex | T6.7 filtered exports passed: five reopened CSVs, five-sheet XLSX with CSV parity, valid 2608 × 684 PNG, native clipboard with 0 differing pixels, and print labels at 11 px minimum. No defect. T6.7. |
+| TL149 | 2026-12-12 | Codex | Sub Tier 7 passed 52 checks with zero failures and two skips on the local server. Assertion 45 and both body-drop checks passed. I-170, T6.6. |
+| TL148 | 2026-12-12 | Codex | PPP Tier 7 passed 49 checks with zero failures and one skip. Assertion 45 passed from empty through load and hold. I-170, T6.6. |
+| TL147 | 2026-12-12 | Codex | I-182 probe measured the Welcome box at 228 px in empty, loading and ready states. PPP harness passed 461 with zero failures and 71 skips. MDL harness passed 480 with zero failures and 42 skips after I185. Sub Tier 7 stayed blocked by the absent local server. T6.6. |
+| TL146 | 2026-12-12 | Codex | Targeted I-170 probes measured zero nameless controls, panel-local filter isolation, count chips, header styles, CSV order, welcome geometry, theme persistence and numeric typography. I012 and I181 closed the two defects found. T6.6. |
+| TL145 | 2026-12-12 | Codex | Full PPP layout harness passed 459 with zero failures and 71 skips on the final delivery. I-181, T6.6. |
+| TL144 | 2026-12-12 | Codex | PPP unit, pipeline, edge and panel suites passed 37, 71, 25 and 116 checks. Common suites passed 179 and 81. PPP pipeline harness passed 18. I-181, T6.6. |
+| TL143 | 2026-12-12 | Codex | Standalone delivery 1.59.13 passed 127 with zero failures. I-181 pager assertion measured 32 px on both buttons. Hash `78a17b8c6f8956055ce601c127fe368eade6cf2ad13f7e172e70c6032d3a64cf`. T6.6. |
+| TL142 | 2026-12-12 | Codex | Full PPP layout harness passed 435, failed zero and skipped 71 on three runs. Tiers 1–8 also passed. I-166, T6.6. |
+| TL141 | 2026-12-12 | Codex | Common tokens passed 179 checks and welcome passed 81 checks with locked Playwright 1.64.1. I-166, T6.6. |
+| TL140 | 2026-12-12 | Codex | PPP unit, pipeline, edge and panel suites passed 37, 71, 25 and 116 checks. PPP pipeline harness passed 18. I-166, T6.6. |
+| TL139 | 2026-12-12 | Codex | Standalone delivery 1.59.12 passed 126 with zero failures. The I-166 month-label assertion passed all ten samples. Hash `1c20314b908117437a01ab27ddf1acfaebe73ecee68e3efc63dfb0795a4b14fb`. T6.6. |
+| TL138 | 2026-12-12 | Codex | The PPP unit, pipeline, edge and panel suites passed 37, 71, 25 and 116 checks. PPP pipeline harness passed 18. Two final standalone builds had the same hash. T6.6. |
+| TL137 | 2026-12-12 | Codex | Full PPP layout harness passed 435, failed zero and skipped 71. Tier 3 chart focus and scroll and Tier 6 immediate tooltip focus passed. I-178, I-179, T6.6. |
+| TL136 | 2026-12-12 | Codex | Standalone 1.59.11 passed 124 with one previously recorded I-166 failure. All five I-177–I-179 checks passed. [Retest report](../workplan/reports/PPP-T6.6-UI-Fix-Retest.md). |
+| TL135 | 2026-12-12 | Codex | Reconciled the 28 Phase E partial assertions. Eight pass, two fail and 18 remain partial. See [T6.6 report](../workplan/reports/PPP-T6.6-UI-Accessibility-Audit.md). |
+| TL134 | 2026-12-12 | Codex | Targeted browser probe measured chart collisions, focus, touch, 640 px reflow and visible CSV actions on three empty tables. I-166, I-177, I-179, T6.6. |
+| TL133 | 2026-12-12 | Codex | Full PPP layout harness on delivery 1.59.10 reported 434 passed, 1 failed and 71 skipped. Failure was the chart keyboard band and centre line. I-179, T6.6. |
+| TL132 | 2026-12-12 | Codex | Delivery 1.59.10 passed all 18 I-173 checks. The note fit on one line at all five test widths and passed PNG, Copy and print checks. Standalone suite 119 passed, 1 failed for I-166. T6.2. |
+| TL131 | 2026-12-12 | Codex | Delivery 1.59.9 passed all 18 I-173 checks. Package filters changed the counts. Changing the chart end month preserved the counts. Screen, PNG, Copy and print checks passed. Standalone suite 119 passed, 1 failed for I-166. T6.2. |
+| TL130 | 2026-12-12 | Codex | Delivery 1.59.8 passed all 18 I-173 checks. Verified the full date range with filters and cutoff changes, and in PNG, Copy and print mode. Standalone suite 119 passed, 1 failed for I-166. T6.2. |
+| TL129 | 2026-12-12 | Codex | PPP units 37, pipeline 71, edges 25 and panels 116 passed. PPP pipeline harness 18 passed. Repeat standalone build produced the same hash. I-173, T6.2. |
+| TL128 | 2026-12-12 | Codex | Delivery 1.59.7 standalone suite passed 119 checks, including all 18 I-173 checks. Screen, PNG, Copy and print mode verified. The sole failure was I-166. See the [I-173 retest](../workplan/reports/PPP-I-173-Forecast-Note-Retest.md). |
+| TL127 | 2026-12-12 | Codex | PPP units 37, pipeline 71, edges 25 and panels 116 passed. PPP pipeline harness 18 passed. Two builds produced the same delivery hash. I-172, T6.1. |
+| TL126 | 2026-12-12 | Codex | Retested delivery 1.59.6. All eight I-172 checks passed, including visible and CSV rows. Full build suite 101 passed and 1 failed. I-166 chart overlap occurred on both deliveries. |
+| TL125 | 2026-12-12 | Codex | Retested delivery 1.59.5 with the new cases. Seven I-172 cases and the existing H-06 chart check failed. Totals 94 passed and 8 failed. |
+| TL124 | 2026-12-12 | Codex | Verified parent and follow-up links, 14 planned tasks, issue field counts, the eight open priorities and all 97 canonical IDs. Compared unrelated issue rows and the legacy appendix with pre-edit hashes. Validated project knowledge against the shared schema. |
+| TL123 | 2026-12-12 | Codex | Compared the delivered PO filter and forecast calculation with developer workplan §§5.4, 5.9 and 6. Compared Batch 4 Playwright 1.65.1 with locked 1.64.1. Checked Git tracking for all five Batch 5 markers, the retention guide and report. See I-173–I-176. |
+| TL122 | 2026-12-12 | Codex | Reproduced I-172 in Node with Asia/Singapore dates. Ran the look-ahead calculation extracted from src/render.mjs and Procurement-Dashboard.html. From 31 January 2027 both ended on 3 March and included the 1 March test package. The independent calendar calculation ends on 28 February. |
+| TL121 | 2026-12-12 | Codex | Read cached values in the supplied workbook using openpyxl and the Code-sheet mappings. Found 14 recorded PO forecasts and 115 substitutions across 129 packages. Three extra 1 March packages were MR-C-0013, MR-PI-0052 and MR-PI-0053. Found 19 issued rows with blank PO numbers, one pending-confirmation status among issued rows, 47 FAT-before-vendor-approval and 34 vendor-approval-before-PO plan pairs. See I-171–I-173. |
+| TL120 | 2026-12-11 | Codex | Batch 5 records verification passed: 92 unique nine-field issue rows, seven repaired dates, 63 recovered references, all ten directories, schema and links, and retained evidence and delivery hashes. See B5.1–B5.3 and the [Batch 5 report](../workplan/reports/PPP-Audit-2026-12-10/14-batch-5-records-and-folders.md). |
+| TL119 | 2026-12-11 | Codex | Verified six new issue records, open priorities, status counts, audit evidence links, and the PPP knowledge schema. T4.1.1. |
+| TL118 | 2026-12-11 | Codex | MDL full layout passed 466 with zero failures, two advisories, and 42 skips on common 1.5.5. |
+| TL117 | 2026-12-11 | Codex | Python jsonschema 4.26.0 validates the prior and current PPP knowledge files against the shared schema. |
+| TL116 | 2026-12-11 | Codex | After the fix the visible export notification stayed at or above 8.12:1 in sampled light-to-dark transition frames. |
+| TL115 | 2026-12-11 | Codex | Before the transition fix the real visible export notification reached 1.18:1 at full opacity. |
+| TL114 | 2026-12-11 | Codex | Sub full layout with the prior harness gave 2,413 passes, 22 failures, and 44 skips. |
+| TL113 | 2026-12-11 | Codex | Sub full layout with the updated harness gave 2,416 passes, 19 failures, and 45 skips. All failure names also occur in TL114. |
+| TL112 | 2026-12-11 | Codex | PPP full layout passed 435 with 71 skips and zero failures. |
+| TL111 | 2026-12-11 | Codex | Sub layout Tier 1 passed 18 with two skips on common 1.6.0. |
+| TL110 | 2026-12-11 | Codex | MDL layout Tier 7 passed 48 with one skip. |
+| TL109 | 2026-12-11 | Codex | MDL layout Tier 1 passed all 20 checks on common 1.5.5. |
+| TL108 | 2026-12-11 | Codex | PPP layout Tier 8 passed all 133 checks, including 24 theme-change cases. |
+| TL107 | 2026-12-11 | Codex | PPP layout Tier 7 passed 47 with one skip. |
+| TL106 | 2026-12-11 | Codex | PPP layout Tier 6 passed all 12 checks. |
+| TL105 | 2026-12-11 | Codex | PPP layout Tier 4 passed 82 with 54 skips. |
+| TL104 | 2026-12-11 | Codex | PPP layout Tier 1 passed 25 with one skip. |
+| TL103 | 2026-12-11 | Codex | PPP pipeline harness passed 18 checks. |
+| TL102 | 2026-12-11 | Codex | PPP panel suite passed 116 checks. |
+| TL101 | 2026-12-11 | Codex | PPP built-artifact suite passed 93 checks. The 430 px full-period label overlap also occurred on prior delivery 1.59.4. |
+| TL100 | 2026-12-11 | Codex | PPP edge suite passed 25 checks. |
+| TL099 | 2026-12-11 | Codex | PPP pipeline suite passed 71 checks. |
+| TL098 | 2026-12-11 | Codex | PPP units suite passed 37 checks. |
+| TL097 | 2026-12-11 | Codex | Shared token suite passed 179 checks. |
+| TL096 | 2026-12-11 | Codex | Shared Welcome suite passed 81 checks. |
+| TL095 | 2026-12-11 | Codex | Two PPP builds and a rebuild in a separate directory matched the delivered HTML. The workbook matches Phase A. |
 | TL094 | 2026-12-11 | Codex | Batch 3 PPP layout Tier 3 passed 39 with five skips. Tier 4 passed 81 with 54 skips and the existing layout I-161 zebra failure under H-09. |
 | TL093 | 2026-12-11 | Codex | H-05 and H-06 passed the KPI and Schedule responsive checks. PNG and Copy matched for six cases. Print kept the period text. [Retest](../workplan/reports/PPP-Audit-2026-12-10/12-batch-3-layout-retest.md) |
 | TL092 | 2026-12-11 | Codex | Batch 3 PPP suites passed 336 checks. The PPP pipeline harness passed 18. |

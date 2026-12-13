@@ -6,6 +6,233 @@ changes behind each revision.
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U376 | 2026-12-12 | Codex | Indexed the T6.11 revisions U369–U376. T6.11. |
+| U375 | 2026-12-12 | Codex | Recorded TL161. T6.11. |
+| U374 | 2026-12-12 | Codex | Updated knowledge history revision 1.86.0. T6.11. |
+| U373 | 2026-12-12 | Codex | Updated parent audit workplan revision 1.46. T6.11. |
+| U372 | 2026-12-12 | Codex | Updated follow-up workplan revision 1.26. T6.11. |
+| U371 | 2026-12-12 | Codex | Added the T6.11 audit report revision 1.0. T6.11. |
+| U370 | 2026-12-12 | Codex | Retained the offline and storage probe results. T6.11. |
+| U369 | 2026-12-12 | Codex | Added the offline and storage probe revision 1.0. T6.11. |
+| U368 | 2026-12-12 | Codex | Indexed performance revisions U358–U368. I-188, T6.10. |
+| U367 | 2026-12-12 | Codex | Recorded TL159 and TL160. I-188, T6.10. |
+| U366 | 2026-12-12 | Codex | Updated project knowledge history to 1.85.0. I-188, T6.10. |
+| U365 | 2026-12-12 | Codex | Updated issue log 2.66 with I-188. I-188, T6.10. |
+| U364 | 2026-12-12 | Codex | Updated the parent audit workplan to revision 1.45. I-188, T6.10. |
+| U363 | 2026-12-12 | Codex | Added the T6.10 performance report revision 1.0. I-188, T6.10. |
+| U362 | 2026-12-12 | Codex | Retained the category timing confirmation. I-188, T6.10. |
+| U361 | 2026-12-12 | Codex | Added the browser-event category probe revision 1.0. I-188, T6.10. |
+| U360 | 2026-12-12 | Codex | Retained the 20-sample benchmark results. I-188, T6.10. |
+| U359 | 2026-12-12 | Codex | Added the end-to-end benchmark script revision 1.0. I-188, T6.10. |
+| U358 | 2026-12-12 | Codex | Recorded performance limits and outcomes in follow-up workplan revisions 1.24 and 1.25. I-188, T6.10. |
+| U357 | 2026-12-12 | Codex | Indexed the T6.10 fixture revisions U351–U357. T6.10. |
+| U356 | 2026-12-12 | Codex | Recorded fixture compatibility in TL158. T6.10. |
+| U355 | 2026-12-12 | Codex | Recorded the generated artifact in knowledge history revision 1.84.0. T6.10. |
+| U354 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.23. T6.10. |
+| U353 | 2026-12-12 | Codex | Retained the fixture verification results. T6.10. |
+| U352 | 2026-12-12 | Codex | Generated the 2,000-package mock performance register. T6.10. |
+| U351 | 2026-12-12 | Codex | Added the T6.10 mock register generator. T6.10. |
+| U350 | 2026-12-12 | Codex | Indexed the repair revisions U333–U350. I-183–I-187, T6.9. |
+| U349 | 2026-12-12 | Codex | Recorded TL155–TL157. I-183–I-187, T6.9. |
+| U348 | 2026-12-12 | Codex | Retained the final layout harness log. I-183–I-187, T6.9. |
+| U347 | 2026-12-12 | Codex | Retained the targeted browser excerpts. I-183–I-187, T6.9. |
+| U346 | 2026-12-12 | Codex | Retained the replayed source and standalone audit evidence. I-183–I-187, T6.9. |
+| U345 | 2026-12-12 | Codex | Added the fix retest report revision 1.0. I-183–I-187, T6.9. |
+| U344 | 2026-12-12 | Codex | Updated knowledge history to 1.83.0. I-183–I-187, T6.9. |
+| U343 | 2026-12-12 | Codex | Updated the issue log to revision 2.65. I-183–I-187, T6.9. |
+| U342 | 2026-12-12 | Codex | Updated the parent audit workplan to revision 1.44. I-183–I-187, T6.9. |
+| U341 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.22. I-183–I-187, T6.9. |
+| U340 | 2026-12-12 | Codex | Updated the developer workplan to version 1.102. I-183–I-187, T6.9. |
+| U339 | 2026-12-12 | Codex | Updated the standalone suite to revision 1.15. I-183–I-187, T6.9. |
+| U338 | 2026-12-12 | Codex | Added the revision 1.0 worksheet text fixture. I-183–I-187, T6.9. |
+| U337 | 2026-12-12 | Codex | Updated the edge test suite to revision 1.2. I-183–I-187, T6.9. |
+| U336 | 2026-12-12 | Codex | Rebuilt delivery 1.59.15. I-183–I-187, T6.9. |
+| U335 | 2026-12-12 | Codex | Updated the renderer to revision 1.20. I-183–I-187, T6.9. |
+| U334 | 2026-12-12 | Codex | Updated the pipeline to revision 1.4. I-183–I-187, T6.9. |
+| U333 | 2026-12-12 | Codex | Updated the XLSX reader to revision 1.2. I-183–I-187, T6.9. |
+| U332 | 2026-12-12 | Codex | Indexed T6.9 revisions U322–U332. I-183–I-187, T6.9. |
+| U331 | 2026-12-12 | Codex | Recorded TL152–TL154. I-183–I-187, T6.9. |
+| U330 | 2026-12-12 | Codex | Updated knowledge history to revision 1.82.0. I-183–I-187, T6.9. |
+| U329 | 2026-12-12 | Codex | Updated the issue log to revision 2.64. I-183–I-187, T6.9. |
+| U328 | 2026-12-12 | Codex | Updated the parent audit workplan to revision 1.43. I-183–I-187, T6.9. |
+| U327 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.20. I-183–I-187, T6.9. |
+| U326 | 2026-12-12 | Codex | Added the synthetic inline XLSX fixture generator. I-183–I-187, T6.9. |
+| U325 | 2026-12-12 | Codex | Retained the browser resize fault result. I-183–I-187, T6.9. |
+| U324 | 2026-12-12 | Codex | Retained the source and standalone reproduction results. I-183–I-187, T6.9. |
+| U323 | 2026-12-12 | Codex | Retained the source and standalone probe script. I-183–I-187, T6.9. |
+| U322 | 2026-12-12 | Codex | Added the source quality audit report revision 1.0. I-183–I-187, T6.9. |
+| U321 | 2026-12-12 | Codex | Indexed T6.8 revisions U317–U321. T6.8. |
+| U320 | 2026-12-12 | Codex | Added TL151 for the mock second-project recovery check. T6.8. |
+| U319 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.42. T6.8. |
+| U318 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.19 and closed T6.8. |
+| U317 | 2026-12-12 | Codex | Added the T6.8 workbook recovery report revision 1.0. T6.8. |
+| U316 | 2026-12-12 | Codex | Updated the knowledge file to 1.81.0 and corrected the stale I-170 and T6.6 status sentence. I-170, T6.6. |
+| U315 | 2026-12-12 | Codex | Indexed T6.7 revisions U311–U315. T6.7. |
+| U314 | 2026-12-12 | Codex | Added TL150 for the filtered export and native clipboard check. T6.7. |
+| U313 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.41. T6.7. |
+| U312 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.18 and closed T6.7. |
+| U311 | 2026-12-12 | Codex | Added the T6.7 meeting exports report revision 1.0. T6.7. |
+| U310 | 2026-12-12 | Codex | Indexed closure revisions U301–U310. I-170, T6.6. |
+| U309 | 2026-12-12 | Codex | Recorded TL148–TL149. I-170, T6.6. |
+| U308 | 2026-12-12 | Codex | Updated the I-182 retest report to revision 1.1. I-170, T6.6. |
+| U307 | 2026-12-12 | Codex | Updated the I-170 evidence review to revision 1.2. I-170, T6.6. |
+| U306 | 2026-12-12 | Codex | Updated knowledge history to 1.80.0. I-170, T6.6. |
+| U305 | 2026-12-12 | Codex | Updated issue log to revision 2.63. I-170, T6.6. |
+| U304 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.40. I-170, T6.6. |
+| U303 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.17. I-170, T6.6. |
+| U302 | 2026-12-12 | Codex | Retained the Sub Tier 7 retest log. I-170, T6.6. |
+| U301 | 2026-12-12 | Codex | Retained the PPP Tier 7 retest log. I-170, T6.6. |
+| U300 | 2026-12-12 | Codex | Indexed the I-182 fix revisions U293–U300. I-170, T6.6. |
+| U299 | 2026-12-12 | Codex | Updated project knowledge history to 1.79.0. I-182, T6.6. |
+| U298 | 2026-12-12 | Codex | Updated developer workplan to version 1.101. I-182, T6.6. |
+| U297 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.39. I-182, T6.6. |
+| U296 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.16 and retained T6.6 as Partial. I-170, I-182. |
+| U295 | 2026-12-12 | Codex | Updated issue log to revision 2.62 and restored I-170 to OPEN_PARTIAL. T6.6. |
+| U294 | 2026-12-12 | Codex | Added the I-182 Welcome box height retest report revision 1.0. T6.6. |
+| U293 | 2026-12-12 | Codex | Rebuilt delivery 1.59.14 with common 1.6.2 and Welcome 1.5.2. I-182, T6.6. |
+| U292 | 2026-12-12 | Codex | Indexed the I-170 review revisions U285–U292. T6.6. |
+| U291 | 2026-12-12 | Codex | Updated project knowledge history to 1.78.0. I-170, T6.6. |
+| U290 | 2026-12-12 | Codex | Updated developer workplan to version 1.100. I-170, T6.6. |
+| U289 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.38. I-170, T6.6. |
+| U288 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.15 and completed T6.6. I-170. |
+| U287 | 2026-12-12 | Codex | Updated issue log to revision 2.61 and aligned I-170. T6.6. |
+| U286 | 2026-12-12 | Codex | Added the I-170 evidence review report revision 1.0. T6.6. |
+| U285 | 2026-12-12 | Codex | Retained targeted browser probes and harness evidence for the 18 I-170 clauses. T6.6. |
+| U284 | 2026-12-12 | Codex | Indexed the I-181 fix revisions U277–U284. T6.6. |
+| U283 | 2026-12-12 | Codex | Updated project knowledge history to 1.77.0. I-181, T6.6. |
+| U282 | 2026-12-12 | Codex | Updated developer workplan to version 1.99. I-181, T6.6. |
+| U281 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.37. I-181, T6.6. |
+| U280 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.14. I-181, T6.6. |
+| U279 | 2026-12-12 | Codex | Updated issue log to revision 2.60 and aligned I-181. T6.6. |
+| U278 | 2026-12-12 | Codex | Added the I-181 pager-height retest report revision 1.0. T6.6. |
+| U277 | 2026-12-12 | Codex | Set `.pager button` to 32 px and recorded delivery 1.59.13. Rebuilt with regression check 1.14. I-181, T6.6. |
+| U276 | 2026-12-12 | Codex | Indexed the I-166 fix revisions U267–U276. T6.6. |
+| U275 | 2026-12-12 | Codex | Updated project knowledge history to 1.76.0. I-166, T6.6. |
+| U274 | 2026-12-12 | Codex | Updated the developer workplan to version 1.98. I-166, T6.6. |
+| U273 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.36. I-166, T6.6. |
+| U272 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.13. I-166, T6.6. |
+| U271 | 2026-12-12 | Codex | Updated issue log to revision 2.59 and aligned I-166. T6.6. |
+| U270 | 2026-12-12 | Codex | Added the I-166 month-label retest report revision 1.0. T6.6. |
+| U269 | 2026-12-12 | Codex | Rebuilt PPP delivery 1.59.12. I-166, T6.6. |
+| U268 | 2026-12-12 | Codex | Updated standalone test suite to revision 1.13. I-166, T6.6. |
+| U267 | 2026-12-12 | Codex | Updated renderer to revision 1.19. I-166, T6.6. |
+| U266 | 2026-12-12 | Codex | Indexed the fix revisions U254–U266. I-177–I-179, T6.6. |
+| U265 | 2026-12-12 | Codex | Recorded verification in TL136–TL138. I-177–I-179, T6.6. |
+| U264 | 2026-12-12 | Codex | Added the standalone verification excerpts. I-177–I-179, T6.6. |
+| U263 | 2026-12-12 | Codex | Added the full layout verification log. I-177–I-179, T6.6. |
+| U262 | 2026-12-12 | Codex | Added the fix retest report revision 1.0. I-177–I-179, T6.6. |
+| U261 | 2026-12-12 | Codex | Updated project knowledge history to 1.75.0. I-177–I-179, T6.6. |
+| U260 | 2026-12-12 | Codex | Updated the issue log to revision 2.58. I-177–I-179, T6.6. |
+| U259 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.35. I-177–I-179, T6.6. |
+| U258 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.12. I-177–I-179, T6.6. |
+| U257 | 2026-12-12 | Codex | Updated the developer workplan to revision 1.97. I-177–I-179, T6.6. |
+| U256 | 2026-12-12 | Codex | Updated the standalone test suite to revision 1.12. I-177–I-179, T6.6. |
+| U255 | 2026-12-12 | Codex | Rebuilt PPP delivery 1.59.11. I-177–I-179, T6.6. |
+| U254 | 2026-12-12 | Codex | Updated the renderer to revision 1.18. I-177–I-179, T6.6. |
+| U253 | 2026-12-12 | Codex | Indexed the T6.6 file revisions in U244–U253. I-170, I-177–I-179, T6.6. |
+| U252 | 2026-12-12 | Codex | Recorded T6.6 evidence in TL133–TL135. I-170, I-177–I-179, T6.6. |
+| U251 | 2026-12-12 | Codex | Updated project knowledge history to 1.74.0. I-170, I-177–I-179, T6.6. |
+| U250 | 2026-12-12 | Codex | Updated issue log to revision 2.57 and recorded I-177–I-179. I-170, I-177–I-179, T6.6. |
+| U249 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.34. I-170, I-177–I-179, T6.6. |
+| U248 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.10. I-170, I-177–I-179, T6.6. |
+| U247 | 2026-12-12 | Codex | Added the relevant standalone test excerpts. I-170, I-177–I-179, T6.6. |
+| U246 | 2026-12-12 | Codex | Added the targeted browser measurement results. I-170, I-177–I-179, T6.6. |
+| U245 | 2026-12-12 | Codex | Added the full layout harness log. I-170, I-177–I-179, T6.6. |
+| U244 | 2026-12-12 | Codex | Added the T6.6 audit and 28-row reconciliation report. I-170, I-177–I-179, T6.6. |
+| U243 | 2026-12-12 | Codex | Indexed the workplan status revisions in U241 and U242. I-171, I-173, I-174, T6.2–T6.5. |
+| U242 | 2026-12-12 | Codex | Updated parent audit workplan to revision 1.33. I-171, I-173, I-174, T6.2–T6.5. |
+| U241 | 2026-12-12 | Codex | Updated follow-up workplan to revision 1.9 with user confirmation status for T6.2–T6.5. I-171, I-173, I-174. |
+| U240 | 2026-12-12 | Codex | Indexed the single-line revisions U230–U240. I-173, T6.2. |
+| U239 | 2026-12-12 | Codex | Logged the retest in TL132. I-173, T6.2. |
+| U238 | 2026-12-12 | Codex | Updated issue log revision 2.56. I-173, T6.2. |
+| U237 | 2026-12-12 | Codex | Updated the I-173 report to revision 1.3. I-173, T6.2. |
+| U236 | 2026-12-12 | Codex | Updated knowledge history revision 1.73.0. I-173, T6.2. |
+| U235 | 2026-12-12 | Codex | Updated parent audit workplan revision 1.32. I-173, T6.2. |
+| U234 | 2026-12-12 | Codex | Updated follow-up workplan revision 1.8. I-173, T6.2. |
+| U233 | 2026-12-12 | Codex | Updated developer workplan revision 1.96. I-173, T6.2. |
+| U232 | 2026-12-12 | Codex | Rebuilt standalone delivery 1.59.10. I-173, T6.2. |
+| U231 | 2026-12-12 | Codex | Updated test_build.mjs to revision 1.11 with the single-line fit check. I-173, T6.2. |
+| U230 | 2026-12-12 | Codex | Updated render.mjs to revision 1.17 with the single-line note. I-173, T6.2. |
+| U229 | 2026-12-12 | Codex | Indexed the package count revisions U219–U229. I-173, T6.2. |
+| U228 | 2026-12-12 | Codex | Logged the retest in TL131. I-173, T6.2. |
+| U227 | 2026-12-12 | Codex | Updated issue log revision 2.55. I-173, T6.2. |
+| U226 | 2026-12-12 | Codex | Updated the I-173 report to revision 1.2. I-173, T6.2. |
+| U225 | 2026-12-12 | Codex | Updated knowledge history revision 1.72.0. I-173, T6.2. |
+| U224 | 2026-12-12 | Codex | Updated parent audit workplan revision 1.31. I-173, T6.2. |
+| U223 | 2026-12-12 | Codex | Updated follow-up workplan revision 1.7. I-173, T6.2. |
+| U222 | 2026-12-12 | Codex | Updated developer workplan revision 1.95. I-173, T6.2. |
+| U221 | 2026-12-12 | Codex | Rebuilt standalone delivery 1.59.9. I-173, T6.2. |
+| U220 | 2026-12-12 | Codex | Updated test_build.mjs to revision 1.10 with package scope checks. I-173, T6.2. |
+| U219 | 2026-12-12 | Codex | Updated render.mjs to revision 1.16 to count forecast sources across filtered packages. I-173, T6.2. |
+| U218 | 2026-12-12 | Codex | Indexed the date range revisions U208–U218. I-173, T6.2. |
+| U217 | 2026-12-12 | Codex | Logged the retest in TL130. I-173, T6.2. |
+| U216 | 2026-12-12 | Codex | Updated issue log revision 2.54. I-173, T6.2. |
+| U215 | 2026-12-12 | Codex | Updated the I-173 report to revision 1.1. I-173, T6.2. |
+| U214 | 2026-12-12 | Codex | Updated knowledge history revision 1.71.0. I-173, T6.2. |
+| U213 | 2026-12-12 | Codex | Updated parent audit workplan revision 1.30. I-173, T6.2. |
+| U212 | 2026-12-12 | Codex | Updated follow-up workplan revision 1.6. I-173, T6.2. |
+| U211 | 2026-12-12 | Codex | Updated developer workplan revision 1.94. I-173, T6.2. |
+| U210 | 2026-12-12 | Codex | Rebuilt standalone delivery 1.59.8. I-173, T6.2. |
+| U209 | 2026-12-12 | Codex | Updated test_build.mjs to revision 1.9 with date range checks. I-173, T6.2. |
+| U208 | 2026-12-12 | Codex | Updated render.mjs to revision 1.15 with both ends of the date range. I-173, T6.2. |
+| U207 | 2026-12-12 | Codex | Recorded the update log revision for the task table change. I-172, I-173, T6.1–T6.14. |
+| U206 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.5 with a Status column for T6.1–T6.14. I-172, I-173. |
+| U205 | 2026-12-12 | Codex | Indexed the I-173 revisions in U195–U205. I-173, T6.2. |
+| U204 | 2026-12-12 | Codex | Logged verification results in TL128–TL129. I-173, T6.2. |
+| U203 | 2026-12-12 | Codex | Added the I-173 retest report revision 1.0. I-173, T6.2. |
+| U202 | 2026-12-12 | Codex | Updated the knowledge history to 1.70.0. I-173, T6.2. |
+| U201 | 2026-12-12 | Codex | Updated the issue log to revision 2.53. I-173, T6.2. |
+| U200 | 2026-12-12 | Codex | Updated the parent audit workplan to revision 1.29. I-173, T6.2. |
+| U199 | 2026-12-12 | Codex | Updated the developer workplan to revision 1.93. I-173, T6.2. |
+| U198 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.4. I-173, T6.2. |
+| U197 | 2026-12-12 | Codex | Rebuilt standalone delivery 1.59.7. I-173, T6.2. |
+| U196 | 2026-12-12 | Codex | Updated test_build.mjs revision 1.8 with counts and export checks. I-173, T6.2. |
+| U195 | 2026-12-12 | Codex | Updated render.mjs revision 1.14 with the forecast note. I-173, T6.2. |
+| U194 | 2026-12-12 | Codex | Indexed the I-172 revisions in U184–U194. I-172, T6.1. |
+| U193 | 2026-12-12 | Codex | Recorded the baseline and verification runs as TL125–TL127. I-172, T6.1. |
+| U192 | 2026-12-12 | Codex | Added the I-172 retest report revision 1.0. I-172, T6.1. |
+| U191 | 2026-12-12 | Codex | Updated project knowledge history to 1.69.0. I-172, T6.1. |
+| U190 | 2026-12-12 | Codex | Updated issue log revision 2.52 with the I-172 closure and I-166 baseline comparison. I-172, T6.1. |
+| U189 | 2026-12-12 | Codex | Updated the parent audit workplan to revision 1.28 with the follow-up status. I-172, T6.1. |
+| U188 | 2026-12-12 | Codex | Updated the developer workplan to revision 1.92 with the calendar rule. I-172, T6.1. |
+| U187 | 2026-12-12 | Codex | Updated the follow-up workplan to revision 1.2 with T6.1 evidence. I-172, T6.1. |
+| U186 | 2026-12-12 | Codex | Rebuilt the standalone as delivery 1.59.6. I-172, T6.1. |
+| U185 | 2026-12-12 | Codex | Updated the built-artifact suite to revision 1.7 with eight cutoff checks. I-172, T6.1. |
+| U184 | 2026-12-12 | Codex | Updated render.mjs to revision 1.13 to clamp the PO cutoff. I-172, T6.1. |
+| U183 | 2026-12-12 | Codex | Indexed the six revised or new planning records in U178–U183. I-172, T6.1. |
+| U182 | 2026-12-12 | Codex | Recorded discovery checks and register validation in TL121–TL124. I-171–I-176, T6.1–T6.14. |
+| U181 | 2026-12-12 | Codex | Updated knowledge history to 1.68.0 and added I-172–I-176. T6.1, T6.2, T6.3, T6.12, T6.13. |
+| U180 | 2026-12-12 | Codex | Updated issue log rev 2.51. Recorded I-172–I-176 and updated I-166, I-170 and I-171. T6.1–T6.14. |
+| U179 | 2026-12-12 | Codex | Created the [release and EPC workplan](../workplan/PPP-Release-and-EPC-Assurance-Workplan.md) rev 1.0 with 14 planned tasks, acceptance evidence and dependencies. I-172, T6.1–T6.14. |
+| U178 | 2026-12-12 | Codex | Updated parent audit workplan to rev 1.27. Linked follow-up phases, tasks and priorities after Batch 5. I-172, T6.1–T6.14. |
+| U177 | 2026-12-11 | Codex | Recorded Batch 5 document and folder checks in TL120. I-167–I-169, B5.1–B5.3. |
+| U176 | 2026-12-11 | Codex | Added the [Batch 5 report](../workplan/reports/PPP-Audit-2026-12-10/14-batch-5-records-and-folders.md) with source limits and the retention verification. I-167–I-169, B5.1–B5.3. |
+| U175 | 2026-12-11 | Codex | Added docs/.gitkeep. I-169, B5.3. |
+| U174 | 2026-12-11 | Codex | Added engine/.gitkeep. I-169, B5.3. |
+| U173 | 2026-12-11 | Codex | Added ui/.gitkeep. I-169, B5.3. |
+| U172 | 2026-12-11 | Codex | Added output/.gitkeep. I-169, B5.3. |
+| U171 | 2026-12-11 | Codex | Added data/.gitkeep. I-169, B5.3. |
+| U170 | 2026-12-11 | Codex | Recorded the approved [folder and evidence retention decision](../docs/folder-and-evidence-retention.md). I-169, B5.3. |
+| U169 | 2026-12-11 | Codex | Repaired seven date fields, recovered 63 references, updated the open queue, and closed I-167–I-169 in issue log rev 2.50. B5.1–B5.3. |
+| U168 | 2026-12-11 | Codex | Aligned PPP knowledge rev 1.67.0 with current delivery and issue status. I-167–I-169, B5.1–B5.3. |
+| U167 | 2026-12-11 | Codex | Updated developer workplan rev 1.91 with current UI, P10 completion, and historical audit links. I-167, I-169, B5.1/B5.3. |
+| U166 | 2026-12-11 | Codex | Recorded the approved scope and Batch 5 closeout in audit workplan revs 1.25 and 1.26. I-167–I-169, B5.1–B5.3. |
+| U165 | 2026-12-11 | Codex | Recorded the PPP record verification in the test log. I-166–I-171, T4.1.1, TL119. |
+| U164 | 2026-12-11 | Codex | Added the open issue links to Batch 4 retest report rev 1.1. I-166–I-171, T4.1.1. |
+| U163 | 2026-12-11 | Codex | Updated the PPP knowledge record to rev 1.66.0. I-166–I-171, T4.1.1. |
+| U162 | 2026-12-11 | Codex | Updated PPP developer workplan rev 1.90 with links to the open audit issues. I-166–I-171, T4.1.1. |
+| U161 | 2026-12-11 | Codex | Updated audit workplan rev 1.24 with the open issue review and evidence links. I-166–I-171, T4.1.1. |
+| U160 | 2026-12-11 | Codex | Added six open issues to canonical issue log rev 2.49 and updated the priority list. I-166–I-171, T4.1.1. |
+| U159 | 2026-12-11 | Codex | Recorded approved Batch 4 work and results in audit workplan revs 1.22 and 1.23. I-156, I-164, I-165. B4.1–B4.3. |
+| U158 | 2026-12-11 | Codex | Recorded delivery and shared versions in knowledge rev 1.65.0. I-156, I-164, I-165. B4.1–B4.3. |
+| U157 | 2026-12-11 | Codex | Updated the developer workplan to rev 1.89. I-156, I-164, I-165. B4.1–B4.3. |
+| U156 | 2026-12-11 | Codex | Recorded Batch 4 issue results and approval in issue log rev 2.48. I-156, I-164, I-165. B4.1–B4.3. |
+| U155 | 2026-12-11 | Codex | Added test records TL095–TL118. I-156, I-164, I-165. B4.1–B4.3. |
+| U154 | 2026-12-11 | Codex | Added the [Batch 4 retest report](../workplan/reports/PPP-Audit-2026-12-10/13-batch-4-retest.md) and evidence. I-156, I-164, I-165. B4.1–B4.3. |
+| U153 | 2026-12-11 | Codex | Recorded layout harness 1.79 and adapter revs in the layout log. I-156, I-164, I-165. B4.1–B4.3. |
+| U152 | 2026-12-11 | Codex | Built-artifact test rev 1.6 checks Help, visible stripes, and notification workflows. I-156, I-164, I-165. B4.1–B4.3. |
+| U151 | 2026-12-11 | Codex | Renderer rev 1.12 supplies the Welcome Help entry. I-156. B4.1. |
+| U150 | 2026-12-11 | Codex | Rebuilt delivery 1.59.5 with common 1.6.1, visible stripe parity, white active chip text, and synchronized notification colors. I-156, I-164, I-165. B4.1–B4.3. |
 | U149 | 2026-12-11 | Codex | Recorded Batch 3 in knowledge revision 1.64.0. I-162/I-163, B3.1/B3.2. |
 | U148 | 2026-12-11 | Codex | Added TL091–TL094 for B3.1/B3.2, I-162/I-163. |
 | U147 | 2026-12-11 | Codex | Recorded approval and closure of I-162 and I-163 in issue log rev 2.47. B3.1/B3.2. |
