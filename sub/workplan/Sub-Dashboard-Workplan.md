@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 3.50 | 2026-12-13 | Codex | Linked the Sub project audit and its review of folder requirements under I173. |
+| 3.49 | 2026-12-13 | Codex | Linked separate release and engineering plans for the two-workbook dashboard. |
 | 3.48 | 2026-12-12 | Codex | I-182. Sub adopts common 1.6.2 and Welcome 1.5.2. Tier 7 remains blocked by the absent local server. |
 | 3.47 | 2026-12-11 | Codex | PPP audit Batch 4. Sub retains common 1.6.0 and Welcome 1.5.0. The layout adapter checks the retained version. |
 | 3.46 | 2026-12-11 | CodeBuddy (AI) | Closeout documentation update. Logged six UI spec review findings as I165–I170. See U076 and TEST-064. |
@@ -174,13 +176,15 @@
 
 > **Project**: TWRP C3B2 — Document Submittal Log Interactive Dashboard
 > **Document ID**: SUB-WP-001
-> **Version**: 3.46 (workplan revision)
-> **Date**: 2026-12-11
+> **Version**: 3.50 (workplan revision)
+> **Date**: 2026-12-13
 > **Status**: Closeout documentation complete. Six UI spec review findings are open as `I165`–`I170`. The dashboard shell and data pipeline are in use. See the issue, update, and test logs for current records.
 > **Objective**: Keep one approved plan for the Sub dashboard scope, architecture, phases, and acceptance gates.
 > **Scope**: This plan covers the Sub dashboard from workbook intake through the standalone HTML, release checks, and future phases. It defines the project baseline, phase order, acceptance gates, and links to detailed records.
 > **Reference**: Follow `AGENTS.md` and `Dashboard-UI-Design-Spec.md`. Use the shared design plans for shared modules.
 > **Writing standard**: this document follows ASD-STE100 Issue 9 for its prose.
+
+The [Sub project audit](Sub-Project-Audit-Workplan.md) coordinates phases A–H, including the folder review under I173. The [release and EPC assurance plan](Sub-Release-and-EPC-Assurance-Workplan.md) covers transmittal reconciliation and handover. The [software engineering audit](Sub-Software-Engineering-Audit-Workplan.md) tracks I171 and I172. All three plans await execution approval.
 
 ## 0A. Closeout review tasks
 

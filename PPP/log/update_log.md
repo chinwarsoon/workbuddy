@@ -4,8 +4,26 @@ Entry IDs are `Uxxx`. Each entry records one file revision. The project uses the
 (`PPP-Dashboard-Workplan.md`) as the revision history of record; this log records the file-level
 changes behind each revision.
 
+| Revision | Date | Author | Summary |
+|---|---|---|---|
+| 1.1 | 2026-12-13 | Codex | Added U422–U428 for Batch 7 planning. |
+| 1.0 | 2026-12-13 | Codex | Indexed the T6.14 decision and verification records. |
+
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U428 | 2026-12-13 | Codex | Indexed the audit planning revisions in update log revision 1.1. T7.9, I-190. |
+| U427 | 2026-12-13 | Codex | Updated knowledge revision 1.92.0 with I-190 and the engineering plan. T7.9, I-190. |
+| U426 | 2026-12-13 | Codex | Recorded TL166 and TL167 in test log revision 1.1. T7.9, I-190. |
+| U425 | 2026-12-13 | Codex | Logged I-190 in issue log revision 2.71. T7.9, I-190. |
+| U424 | 2026-12-13 | Codex | Linked the release review to Batch 7 in assurance revision 1.33. T7.9, I-190. |
+| U423 | 2026-12-13 | Codex | Updated parent audit revision 1.53 with the Batch 7 scope and decision path. T7.9, I-190. |
+| U422 | 2026-12-13 | Codex | Added PPP-Software-Engineering-Audit-Workplan.md revision 1.0 with 32 checks and cross-project tracking. T7.9, I-190. |
+| U421 | 2026-12-13 | Codex | Indexed the T6.14 audit record revisions U416–U421 in the update log. I-188, T6.14. |
+| U420 | 2026-12-13 | Codex | Updated PPP knowledge revision 1.91.0 with the release hold. I-188, T6.14. |
+| U419 | 2026-12-13 | Codex | Recorded TL165 in the test log and restored the TL162 row separator. I-188, T6.14. |
+| U418 | 2026-12-13 | Codex | Recorded the T6.14 release hold in parent audit workplan revision 1.52. I-188, T6.14. |
+| U417 | 2026-12-13 | Codex | Completed the T6.14 verdict task in follow-up audit workplan revision 1.32. I-188, T6.14. |
+| U416 | 2026-12-13 | Codex | Added the T6.14 release decision report revision 1.0. I-188, T6.14. |
 | U415 | 2026-12-13 | Codex | Indexed the T6.13 closure revisions U385–U415. T6.13. |
 | U414 | 2026-12-13 | Codex | Recorded TL164 for the release-commit verification. T6.13. |
 | U413 | 2026-12-13 | Codex | Updated knowledge revision 1.90.0 and aligned I-189. T6.13. |

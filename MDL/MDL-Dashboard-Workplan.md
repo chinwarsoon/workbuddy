@@ -2,6 +2,7 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.41 | 2026-12-13 | Codex | Linked the new release and engineering plans to the MDL register review. |
 | 1.40 | 2026-12-12 | Codex | I-182. MDL adopts common 1.6.2 and Welcome 1.5.2. Harness I185 fixes theme-control contrast. |
 | 1.39 | 2026-12-11 | Codex | PPP audit Batch 4. MDL retains common 1.5.5 and Welcome 1.4.6. The layout adapter checks the retained version. |
 | 1.38 | 2026-12-09 | CodeBuddy (AI) | **E-01 complete.** Root spec rev 1.126 and the layout-only extract at 1.126 list six themes and use six themes in all active clauses. Common `C-16`, `U029` and WP-THEME-001 W7 record the shared change. Final audit verdict is now `PASS`. No product file changed. See the MDL E-01 re-audit. |
@@ -62,6 +63,8 @@
 > toggle per shared spec §3.5; §4.7 location wording reconciled.
 
 ---
+
+The [release and EPC assurance plan](workplan/MDL-Release-and-EPC-Assurance-Workplan.md) covers current-register reconciliation and handover. The [software engineering audit](workplan/MDL-Software-Engineering-Audit-Workplan.md) tracks I-184. Both plans await execution approval.
 
 ## 0. Contents
 

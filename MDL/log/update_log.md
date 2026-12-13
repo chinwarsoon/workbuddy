@@ -2,6 +2,13 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.79 | 2026-12-13 | Codex | U079 — Indexed the planning records in update log 1.79. MDL-SE-11, I-184. |
+| 1.78 | 2026-12-13 | Codex | U078 — Updated knowledge 1.0.16 with the audit paths and review duration risk. MDL-SE-11, I-184. |
+| 1.77 | 2026-12-13 | Codex | U077 — Recorded TL061 and TL062 in test log 1.60. MDL-SE-11, I-184. |
+| 1.76 | 2026-12-13 | Codex | U076 — Recorded the review duration and schema findings in issue log 1.62. MDL-SE-11, MDL-SE-31, I-184 and I-185. |
+| 1.75 | 2026-12-13 | Codex | U075 — Linked the two follow-up plans in developer workplan 1.41. MDL-SE-11, I-184. |
+| 1.74 | 2026-12-13 | Codex | U074 — Created MDL-Software-Engineering-Audit-Workplan.md 1.0 with 32 tasks. MDL-SE-11, I-184. |
+| 1.73 | 2026-12-13 | Codex | U073 — Created MDL-Release-and-EPC-Assurance-Workplan.md 1.0 with 14 checks. MDL-SE-11, I-184. |
 | 1.72 | 2026-12-12 | Codex | **U072 — PPP I-182 adoption.** MDL uses common 1.6.2 and Welcome 1.5.2. Harness I185 fixes theme-control contrast. See TL060. |
 | 1.71 | 2026-12-09 | CodeBuddy (AI) | **U071 — I-183 record governance.** Corrected the issue-log row-count note, phase wording in the audit and main workplans, `AGENTS.md` §27, three fix workplans, and `knowledge.json` record placement and totals. `AGENTS.md` rev 1.32 and knowledge rev 1.0.14 record the changes. No product file changed. See TL059. |
 | 1.70 | 2026-12-08 | CodeBuddy (AI) | **U070 — I-182 evidence coverage.** `test_render.mjs` gains 16 direct probes for A3 geometry, accessible names, filter-trigger scope, search query re-application, All columns, CSV order and boolean attributes, workbook export hooks and subtitle chips. Existing harness and suite evidence is linked for assertions 35, 38 and 41. No product file changed. See TL058. |

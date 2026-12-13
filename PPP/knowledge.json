@@ -12,7 +12,7 @@
     "description": "Single-file, offline procurement dashboard driven entirely by the Code sheet contract inside the source workbook.",
     "purpose": "Show package scope, procurement stage coverage, PO issuance trend, look-ahead work, overdue packages, and data-quality findings from one Procurement Package Plan workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-12-12"
+    "last_updated": "2026-12-13"
   },
   "architecture_overview": {
     "status": "The pipeline reads the workbook in src/xlsx-reader.mjs, applies the Code sheet contract and validation in src/pipeline.mjs, and derives and renders views in src/render.mjs. deriveView(model, STATE) aggregates the active data. build.mjs inlines the dashboard into Procurement-Dashboard.html for offline use. Delivery 1.59.15 uses common 1.6.2 and Welcome 1.5.2. The sidebar has five routes: Overview, PO Schedule, Overdue, Data Quality, and Reference. Settings exposes six themes: Light, Dark, Sky, Ocean, Presentation, and Contrast. Chart and KPI details support pointer, keyboard, and touch interaction. The final layout harness passed 461 checks with 71 skips. Month labels are removed when measured boxes collide; I-166 is aligned. Issue pager text buttons use the shared 32 px height; I-181 is aligned. The Welcome box keeps one 228 px height in all states; I-182 is aligned. I-170 is aligned. T6.6 is complete. See PPP-Dashboard-Workplan.md sections 5.10–5.13 and the I-182 retest for current behavior. Earlier P6–P10 decisions remain in the developer workplan.",
@@ -319,11 +319,18 @@
   },
   "known_issues": [
     {
+      "id": "I-190",
+      "title": "Workbook relationships depend on XML attribute order",
+      "status": "OPEN",
+      "severity": "High",
+      "details": "TL166 reproduced missing sheets when Target precedes Id. See workplan/PPP-Software-Engineering-Audit-Workplan.md T7.9."
+    },
+    {
       "id": "I-188",
       "title": "Category filtering exceeds the response limit",
       "status": "OPEN",
       "severity": "Medium",
-      "details": "With 2,000 mock packages, category filtering measured 688 ms p95 end to end. A browser-event probe measured 585 ms p95 from checkbox change to updated display. Both exceeded the 250 ms limit. Package totals remained correct. See T6.10, TL159 and TL160."
+      "details": "With 2,000 mock packages, category filtering measured 688 ms p95 end to end. A browser-event probe measured 585 ms p95 from checkbox change to updated display. Both exceeded the 250 ms limit. Package totals remained correct. T6.14 placed delivery 1.59.15 on hold. See workplan/reports/PPP-T6.14-Release-Decision.md and TL159, TL160 and TL165."
     },
     {
       "id": "I-189",
@@ -966,6 +973,18 @@
   "total_issues_resolved": 69,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.92.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Linked the Batch 7 engineering audit to the release hold and recorded I-190."
+    },
+    {
+      "version": "1.91.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Recorded the T6.14 release hold for delivery 1.59.15. I-188 blocks release. T6.2 through T6.5 require user confirmation."
+    },
     {
       "version": "1.90.0",
       "date": "2026-12-13",

@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.53 | 2026-12-13 | Codex | Linked Batch 7 and the new workbook compatibility finding I-190. |
+| 1.52 | 2026-12-13 | Codex | Completed the T6.14 release review and recorded the hold for delivery 1.59.15. |
 | 1.51 | 2026-12-13 | Codex | Closed T6.13 after both README files passed from the release commit. |
 | 1.50 | 2026-12-13 | Codex | Corrected the T6.13 harness working directory after the release-commit attempt. |
 | 1.49 | 2026-12-13 | Codex | Reopened T6.13 after the release-commit and README directory-step gaps. |
@@ -64,7 +66,7 @@ Determine whether the delivered PPP dashboard runs offline, reports workbook val
 | Document control | Value |
 |---|---|
 | Document ID | PPP-WP-AUDIT-001 |
-| Status | **Phases A–H and fix batches 1–5 complete. The frozen audit verdict was FAIL. The [release and EPC follow-up](#release-and-epc-follow-up) is in progress. A new release verdict is pending.** |
+| Status | Phases A–H and batches 1–5 complete. The [T6.14 verdict](reports/PPP-T6.14-Release-Decision.md) is FAIL and the release is on hold. Batch 6 has open dependencies. Batch 7 is planned. |
 | Planning record | 2026-12-10, 16:53 SGT. The owner requested a workplan and a review before execution. See [U071](../log/update_log.md). |
 | Project | TWRP C3B2 Procurement Package Plan (PPP) Interactive Dashboard |
 | Decision owner | PPP project owner. Refer workbook definitions to Procurement when a data rule needs a decision. |
@@ -85,7 +87,8 @@ The object is the delivered Procurement Dashboard, its input workbook, its build
 | F1–F3 | Verify procurement values and use of the dashboard. | Data and browser checks | [Complete](#phase-f-result) | F |
 | G1–G3 | Check record alignment, inventory folders, and propose cleanup. | Documents and folders | [Complete](#phase-g-result) | G |
 | H1–H2 | Classify findings and report audit and readiness results. | Reporting | [Complete](#phase-h-result) | H |
-| T6.1–T6.14 | Verify procurement decisions, user tasks, software quality and handover on one identified release. | Follow-up audit | [T6.1 complete. T6.2–T6.5 require user confirmation. T6.6–T6.9 complete. T6.10 partial. T6.11–T6.13 complete.](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | After Batch 5 |
+| T6.1–T6.14 | Verify procurement decisions, user tasks, software quality and handover on one identified release. | Follow-up audit | [T6.1 complete. T6.2–T6.5 require user confirmation. T6.6–T6.9 complete. T6.10 partial. T6.11–T6.14 complete.](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) [Release on hold](reports/PPP-T6.14-Release-Decision.md). | After Batch 5 |
+| T7.1–T7.32 | Verify software quality, business rules, runtime behavior and delivery. | Engineering audit | [Planned. I-188 and I-190 open.](PPP-Software-Engineering-Audit-Workplan.md#task-table) | Batch 7 |
 
 ## 5. Index of content
 
@@ -96,6 +99,7 @@ The object is the delivered Procurement Dashboard, its input workbook, its build
 | 8 | [Implementation phases](#8-implementation-phases) · [Finding-to-issue register](#finding-to-issue-register) · [Verification commands](#verification-commands) · [Procurement checks](#procurement-checks) · [Document and folder review](#document-and-folder-review) |
 | 9–11 | [Success criteria](#9-success-criteria) · [Approval and write boundary](#10-approval-and-write-boundary) · [References](#11-references) |
 | After Batch 5 | [Release and EPC follow-up](#release-and-epc-follow-up) · [14 tasks and acceptance criteria](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) |
+| Batch 7 | [Software engineering follow-up](#software-engineering-follow-up) · [32 checks](PPP-Software-Engineering-Audit-Workplan.md#task-table) |
 
 ## 6. Dependencies and related tasks
 
@@ -427,12 +431,16 @@ Run the document, schema, link, and file checks after editing and record one rep
 
 ### Release and EPC follow-up
 
-On 2026-12-12 the owner requested the workplan update and issue registration. The [follow-up workplan](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) maps each task to the phase evidence it builds on. The original verdict applies to its frozen baseline. The next verdict will identify the tested delivery by hash.
+On 2026-12-12 the owner requested the workplan update and issue registration. The [follow-up workplan](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) maps each task to the phase evidence it builds on. The original verdict applies to its frozen baseline. The 2026-12-13 verdict for delivery 1.59.15 is **FAIL**. The release is on **HOLD** because I-188 exceeded the approved response limit. The [T6.14 report](reports/PPP-T6.14-Release-Decision.md) gives the tested hash, evidence and pending decisions.
 
 | Order | Follow-up tasks | Earlier evidence | Linked issues |
 |---|---|---|---|
 | 1 | T6.1–T6.4. Check PO dates, forecast coverage, issuance evidence and EPC milestones. | C, F, G | I-172 complete. I-173 product fix verified. User confirmation required for T6.2–T6.4. I-174 and I-171 are open. |
 | 2 | T6.5–T6.11. Check user tasks, accessibility, exports, recovery, source quality, performance and offline privacy. | B–F and batches 1–4 | T6.5 requires user confirmation. T6.11 is complete. [Offline and privacy test](reports/PPP-T6.11-Offline-Privacy-Test.md) T6.10 is partial. Category filtering missed its 250 ms limit and remains open under I-188. [Performance report](reports/PPP-T6.10-Performance-Test.md) T6.9 is complete. The five findings I-183–I-187 passed their retests and are aligned. [T6.9 retest](reports/PPP-T6.9-Code-Quality-Fix-Retest.md) T6.6 is complete. I-170 is aligned after the PPP and Sub retests. I-182 fixed the Welcome box height in common 1.6.2. [I-182 retest](reports/PPP-I-182-Welcome-Box-Height-Retest.md) · [I-170 review](reports/PPP-I-170-Evidence-Review.md) · [I-181 retest](reports/PPP-I-181-Pager-Height-Retest.md) · [I-166 retest](reports/PPP-I-166-Month-Label-Retest.md) |
-| 3 | T6.12–T6.14. Rebuild, run the suites and harnesses, test handover and issue a release decision. | A–D, G, H and Batch 5 | T6.12 and T6.13 are complete. I-175, I-176 and I-189 are aligned. T6.14 remains open with I-174, I-171 and I-188 at release review. [T6.12 report](reports/PPP-T6.12-Clean-Build-and-Harness.md) · [T6.13 report](reports/PPP-T6.13-README-Folders-Handover.md) |
+| 3 | T6.12–T6.14. Rebuild, run the suites and harnesses, test handover and issue a release decision. | A–D, G, H and Batch 5 | T6.12–T6.14 are complete. I-175, I-176 and I-189 are aligned. I-188 blocks release. I-171 and I-174 await the decisions in T6.3–T6.4. [T6.12 report](reports/PPP-T6.12-Clean-Build-and-Harness.md) · [T6.13 report](reports/PPP-T6.13-README-Folders-Handover.md) · [T6.14 report](reports/PPP-T6.14-Release-Decision.md) |
 
 See the [issue queue](../log/issue_log.md#priority-resolution-sequence) and [discovery checks TL121–TL124](../log/test_log.md). The owner authorized I-172 on 12 December 2026. T6.1 passed its eight targeted checks on delivery 1.59.6. Delivery 1.59.7 added the I-173 forecast note. Delivery 1.59.10 places both package counts on one line below the legend. The note passed its screen, image and print-mode checks. The project controls walkthrough remains in T6.2. [I-173 retest](reports/PPP-I-173-Forecast-Note-Retest.md) [I-172 retest](reports/PPP-I-172-PO-Look-Ahead-Retest.md)
+
+### Software engineering follow-up
+
+On 13 December 2026 the owner requested a [separate engineering audit](PPP-Software-Engineering-Audit-Workplan.md). T7.9 covers the relationship order failure in TL166. T7.21 uses the approved I-188 limits. T7.32 will reassess the release against the exact candidate and carry forward the T6.2–T6.5 decisions. Track related MDL and Sub evidence in the [applicability register](PPP-Software-Engineering-Audit-Workplan.md#cross-project-applicability-register).

@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.78 | 2026-12-13 | Codex | Recorded I173 for the Sub folder layout review. |
+| 1.77 | 2026-12-13 | Codex | Recorded I171 and I172. Recounted the two issue blocks together. |
 | 1.76 | 2026-12-11 | CodeBuddy (AI) | **Closeout review issues logged.** Added `I165`–`I170` as `OPEN` from the UI spec / design review. Fixed the `I162` severity marker. Added six priority rows and recounted the status summary to 156 rows (7 `OPEN`). No product code, config, spec, test, harness, build or generated HTML changed. |
 | 1.75 | 2026-12-10 | CodeBuddy (AI) | Logged and resolved I164. SUB now uses the PPP and UI spec default success hold of 1500 ms with a 0 ms done dwell. See TEST-062. |
 | 1.74 | 2026-12-10 | CodeBuddy (AI) | Logged and resolved I163. Menu-bar Load Workbook now reopens a fresh welcome controller after a completed load. See TEST-061. |
@@ -220,7 +222,7 @@
 
 | Status | Count |
 |---|---:|
-| `OPEN` | 7 |
+| `OPEN` | 10 |
 | `IN_PROGRESS` | 0 |
 | `DEFERRED` | 0 |
 | `DEFERRED_STUDY` | 1 |
@@ -228,9 +230,9 @@
 | `WONT_IMPLEMENT` | 2 |
 | `OPEN_PARTIAL` | 0 |
 | `APPROVED` | 1 |
-| `RESOLVED` | 145 |
+| `RESOLVED` | 159 |
 | `ALIGNED` | 0 |
-| **Total** | **156** |
+| **Total** | **173** |
 
 **Note on the counts (2026-11-02, repaired and recounted by script).** The table is now in ID order
 (`I001` … `I099`), every row carries a status, and the six revision rows that sat inside it (`0.57`–`0.62`)
@@ -273,6 +275,9 @@ twice and `0.58` twice, each with different content, and revisions `0.49`–`0.5
 | 7 | I168 | 🟡 Medium | `OPEN` | Main panel grid gap is 16 px. Spec §4.7 requires 14 px. |
 | 8 | I169 | 🟢 Low | `OPEN` | KPI value uses `--text`, muted strip uses `--text3`, and `--slate` is not defined. |
 | 9 | I170 | 🟢 Low | `OPEN` | Workplan §4.0 and §4.3 still describe the old toolbar, menu-bar Settings/Help, sidebar file panel, five themes, and auto-fit grid. |
+| 10 | I171 | 🔴 High | `OPEN` | Check impossible dates before delay calculations. |
+| 11 | I172 | 🟡 Medium | `OPEN` | Verify issue counts and reconcile test references. |
+| 12 | I173 | 🟢 Low | `OPEN` | Reconcile the checkout with the documented folder layout. |
 
 **Status reconciliation 2026-11-12 (rev 1.21).** A read-only audit compared this table with the
 Issues detail table and the revision history. Eleven rows carried stale non-terminal statuses,
@@ -454,3 +459,6 @@ non-terminal rows left (both `APPROVED`). The statement above describes the tabl
 | I168 | 2026-12-11 | Closeout review | 🟡 Medium | Main panel grid gap is 16 px, not 14 px | Spec §4.7 and assertion 19 require 14 px between stacked top-level panels. `.panel-grid` uses `gap:16px`. `--panel-gap:14px` exists, and `.breakdown-grid` uses it. | `OPEN` | UI-COMP-04 | — |
 | I169 | 2026-12-11 | Closeout review | 🟢 Low | KPI colour tokens drift from the §6 roles | Spec §6 assigns the `display` role to `--accent`. `.kpi-card .v` uses `--text`. The muted strip uses `--text3` instead of `--slate`, and the delivered HTML has no `--slate` definition. Spec §5 still shows `--navy`, so the two spec sections disagree. | `OPEN` | UI-COMP-05 | — |
 | I170 | 2026-12-11 | Closeout review | 🟢 Low | Workplan shell and welcome statements are stale | `Sub-Dashboard-Workplan.md` §4.0 and §4.3 still describe a content toolbar, menu-bar Settings/Help, a sidebar file panel, five themes, and an auto-fit KPI grid. The delivered page uses none of these. The statements conflict with spec §3.1, §3.3, §5 and §6. | `OPEN` | UI-COMP-06 | — |
+| I171 | 2026-12-13 | Release assurance | 🔴 High | Impossible target date contributes to delay | SubmittalLog row 9 accepted 30 February 2026. At 3 March the calculated delay was one day, the same as for 2 March. Invalid dates can affect delay and aging figures. | `OPEN` | [SUB-SE-10](../workplan/Sub-Software-Engineering-Audit-Workplan.md#task-table) · [SUB-EPC-04](../workplan/Sub-Release-and-EPC-Assurance-Workplan.md#task-table) | Tests: TEST-066 — Retest invalid dates, leap days and missing targets. |
+| I172 | 2026-12-13 | Record review | 🟡 Medium | Register summary and test references disagree | Before this revision the summary stated 156 total and 145 resolved. The two issue blocks contained 170 distinct IDs and 159 resolved. TEST-017 and TEST-018 each appear twice. | `OPEN` | [SUB-SE-31](../workplan/Sub-Software-Engineering-Audit-Workplan.md#task-table) | Tests: TEST-067 — Summary recounted. Trace duplicate test entries and verify all record links before closure. |
+| I173 | 2026-12-13 | Project audit G | 🟢 Low | Sub folder inventory differs from the documented layout | The checkout lacks `sub/docs/` listed in the [developer plan](../workplan/Sub-Dashboard-Workplan.md) §6.2. The [Wave 2 report](../workplan/reports/Wave-2-Scaffold-and-Knowledge.md) treats data, output and ui as optional. [Repository §7](../../AGENTS.md) requires all four at phase close. Verify the agreed layout and reproduce it in a clean checkout. | `OPEN` | [SUB-AUD-G2](../workplan/Sub-Project-Audit-Workplan.md#phase-g--project-records-and-cross-source-alignment) | — |

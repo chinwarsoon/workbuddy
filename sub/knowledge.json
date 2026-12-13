@@ -200,6 +200,24 @@
   ],
   "known_issues": [
     {
+      "id": "I173",
+      "title": "Sub folder inventory differs from the documented layout",
+      "status": "Open",
+      "details": "The checkout lacks docs, data, output and ui. Reconcile the project layout with repository section 7 under SUB-AUD-G2 in workplan/Sub-Project-Audit-Workplan.md."
+    },
+    {
+      "id": "I171",
+      "title": "Impossible target date contributes to delay",
+      "status": "Open",
+      "details": "TEST-066 reproduced the delay calculation on 30 February. Verify SUB-SE-10 and SUB-EPC-04."
+    },
+    {
+      "id": "I172",
+      "title": "Register summary and test references disagree",
+      "status": "Open",
+      "details": "TEST-067 reconciled the two issue blocks. Check duplicate test references under SUB-SE-31."
+    },
+    {
       "id": "I002",
       "title": "Shared knowledge schema is available",
       "status": "Resolved",
@@ -267,6 +285,18 @@
     }
   ],
   "revisionHistory": [
+    {
+      "revision": "2.60",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Added workplan/Sub-Project-Audit-Workplan.md as the parent of the release and engineering plans. Recorded I173 for the folder review."
+    },
+    {
+      "revision": "2.59",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Added workplan/Sub-Release-and-EPC-Assurance-Workplan.md and workplan/Sub-Software-Engineering-Audit-Workplan.md. Recorded I171 and I172."
+    },
     {
       "revision": "2.58",
       "date": "2026-12-12",

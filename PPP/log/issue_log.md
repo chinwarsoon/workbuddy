@@ -5,6 +5,7 @@
 | Project | TWRP C3B2 Procurement Package Plan Interactive Dashboard (PPP) |
 | Log scope | Canonical log for every PPP issue. The active queue is the nine-field table from I-80 onward. Records I-01 to I-81 were migrated verbatim from workplan §7 on 2026-11-01 (I-80 and I-81 remain in the canonical table above and are not repeated in the migrated block). |
 | ID scheme | `I-nn`, project-wide sequence. Continues the workplan sequence. |
+| Revision | 2.71 (2026-12-13, Codex) — Recorded I-190 from Batch 7 planning. Next free ID: I-191. |
 | Revision | 2.70 (2026-12-13, Codex) — Aligned I-189 after both README files and the corrected sequence passed from the release commit. Next free ID: I-190. |
 | Revision | 2.69 (2026-12-13, Codex) — Recorded the failed layout harness run from the release commit and the README 1.2 working-directory correction. Next free ID: I-190. |
 | Revision | 2.68 (2026-12-13, Codex) — Reopened I-189 and T6.13 after the release-commit and directory-step gaps. Next free ID: I-190. |
@@ -114,6 +115,7 @@
 | I-187 | 2026-12-12 | T6.9 code quality audit | 🟡 Medium | Chart resize failures produce no diagnostic | A test-only PO chart redraw exception produced no banner, console diagnostic or page error. Source review also found empty catches around split-table resizing. | `ALIGNED` | [T6.9](../workplan/PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | Updates: U333–U347 — Tests: TL155–TL157 — Close: Chart and split-table resizing report failures and recover on a later resize. — Workplan: PPP-Release-and-EPC-Assurance-Workplan.md v1.21→v1.22 — Approved: 2026-12-12 by owner |
 | I-188 | 2026-12-12 | T6.10 performance | 🟡 Medium | Category filtering exceeds the response limit | With 2,000 mock packages, category filtering measured 688 ms p95 end to end. A browser-event probe measured 585 ms p95 from checkbox change to updated display. Both exceeded the 250 ms limit. Package totals remained correct. | `OPEN` | [T6.10](../workplan/PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | Tests: TL159–TL160 |
 | I-189 | 2026-12-13 | Release and EPC audit | 🟡 Medium | PPP handover README was not in the release commit and had a directory-step defect | The first README 1.0 was only in the working tree, so checkout `02d610f` still gave the old instructions. Its test setup left the reader in `harness-layout`, and the next `cd PPP` failed. Release commit `fa56f7f` with README 1.1 passed the suites and build, but both layout harness commands failed because they resolve common paths from the repository root. | `ALIGNED` | [T6.13](../workplan/PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | Updates: U385–U415 — Tests: TL163–TL164 — Close: The release commit contains README 1.2 and the root README link. The sequence ran `PPP` → `harness-layout` → `PPP` → repository root → `PPP`. The five suites passed 37, 71, 31, 129 and 116. The pipeline harness passed 18. Full layout passed 461 with 0 failures and 71 skips; Tier 1 passed 25 with 1 skip. The build hash remained `bd9c89e` and 55 relative links resolve. — Workplan: PPP-Release-and-EPC-Assurance-Workplan.md v1.30→v1.31 — Approved: 2026-12-13 by owner |
+| I-190 | 2026-12-13 | Batch 7 | 🟠 High | Workbook relationships depend on XML attribute order | In a copy of the supplied register, moving Target before Id preserved the XML values. The source and embedded readers found zero sheets instead of four. The model reported missing PPP data. The control loaded 129 packages. | `OPEN` | [T7.9, T7.28](../workplan/PPP-Software-Engineering-Audit-Workplan.md#task-table) | Tests: TL166 — Retest both orders and compare sheet and package identities. |
 
 ## Legend
 
@@ -136,7 +138,7 @@ Severity: 🔴 Critical · 🟠 High · 🟡 Medium · 🟢 Low · 🔷 Deferred
 
 | `OPEN` | `IN_PROGRESS` | `DEFERRED` | `DEFERRED_STUDY` | `DEFERRED_REVIEW` | `WONT_IMPLEMENT` | `OPEN_PARTIAL` | `APPROVED` | `RESOLVED` | `ALIGNED` | Total |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 3 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 69 | 36 | 109 |
+| 4 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 69 | 36 | 110 |
 
 Legacy rows are excluded from these counts: the original format has no severity field and its statuses are embedded in prose. They are preserved verbatim below so no record is lost.
 
@@ -147,6 +149,7 @@ Legacy rows are excluded from these counts: the original format has no severity 
 | 1 | I-174 | Align the workplan wording with the approved issuance rule. |
 | 2 | I-171 | Reconcile the workbook warnings and exceptions with Procurement. |
 | 3 | I-188 | Scope category filtering performance and retest at 2,000 packages. |
+| 4 | I-190 | Check equivalent XML layouts before the next release decision. |
 
 ### Prior priority records
 

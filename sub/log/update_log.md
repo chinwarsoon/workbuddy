@@ -2,6 +2,8 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.82 | 2026-12-13 | Codex | Added U085–U092 for the Sub project audit plan and I173. |
+| 1.81 | 2026-12-13 | Codex | Added U078–U084 for assurance planning and evidence. |
 | 1.80 | 2026-12-12 | Codex | U077 adopts common 1.6.2 and Welcome 1.5.2 for PPP I-182. Tier 7 remains blocked by the absent local server. See TEST-065. |
 | 1.79 | 2026-12-11 | CodeBuddy (AI) | U076 records the closeout documentation update: issue-log cleanup, six new review issues, and the corrected 156-row count. See TEST-064. |
 | 1.78 | 2026-12-11 | CodeBuddy (AI) | U075 records the global agent-browser CLI install and the closeout note correction. See TEST-063. |
@@ -98,6 +100,21 @@
 
 | ID | Date | Task | File | Revision | Summary | Status |
 |---|---|---|---|---|---|---|
+| U092 | 2026-12-13 | SUB-AUD-G2 | `sub/log/update_log.md` | 1.82 | Indexed the project audit planning revisions. I173. | Done |
+| U091 | 2026-12-13 | SUB-AUD-G2 | `sub/log/test_log.md` | 1.70 | Recorded TEST-069 for documentation checks. I173. | Done |
+| U090 | 2026-12-13 | SUB-AUD-G2 | `sub/knowledge.json` | 2.60 | Indexed the parent audit and the folder discrepancy. I173. | Done |
+| U089 | 2026-12-13 | SUB-AUD-G2 | `sub/log/issue_log.md` | 1.78 | Recorded the folder discrepancy and updated the counts. I173. | Done |
+| U088 | 2026-12-13 | SUB-AUD-G2 | `sub/workplan/Sub-Software-Engineering-Audit-Workplan.md` | 1.1 | Linked the parent evidence and engineering decision. I173. | Done |
+| U087 | 2026-12-13 | SUB-AUD-G2 | `sub/workplan/Sub-Release-and-EPC-Assurance-Workplan.md` | 1.1 | Linked the parent evidence and handover decision. I173. | Done |
+| U086 | 2026-12-13 | SUB-AUD-G2 | `sub/workplan/Sub-Dashboard-Workplan.md` | 3.50 | Linked the project audit and the folder review. I173. | Done |
+| U085 | 2026-12-13 | SUB-AUD-G2 | `sub/workplan/Sub-Project-Audit-Workplan.md` | 1.0 | Defined the eight phases and the folder review. I173. | Done |
+| U084 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/log/update_log.md` | 1.81 | Indexed the planning records. I171, I172. | Done |
+| U083 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/knowledge.json` | 2.59 | Recorded the assurance plans and findings. I171, I172. | Done |
+| U082 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/log/test_log.md` | 1.69 | Recorded TEST-066 through TEST-068. I171, I172. | Done |
+| U081 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/log/issue_log.md` | 1.77 | Recorded I171 and I172 and recounted both record blocks. I171, I172. | Done |
+| U080 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/workplan/Sub-Dashboard-Workplan.md` | 3.49 | Linked both follow-up plans. I171, I172. | Done |
+| U079 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/workplan/Sub-Software-Engineering-Audit-Workplan.md` | 1.0 | Defined 32 engineering tasks. I171, I172. | Done |
+| U078 | 2026-12-13 | SUB-SE-10, SUB-SE-31 | `sub/workplan/Sub-Release-and-EPC-Assurance-Workplan.md` | 1.0 | Defined 14 release and EPC checks. I171, I172. | Done |
 | U076 | 2026-12-11 | UI-COMP-01–UI-COMP-06 | `sub/log/issue_log.md`, `sub/log/update_log.md`, `sub/log/test_log.md`, `sub/knowledge.json`, `sub/workplan/Sub-Dashboard-Workplan.md`, `PPP/log/issue_log.md`, `common/log/issue_log.md`, `harness-layout/log/issue_log.md` | Issue log 1.76; Update log 1.79; Test log 1.67 / TEST-064; Knowledge 2.57; Workplan 3.46 | Recorded six closeout review issues, fixed the `I162` severity, documented the issue-log cleanup, and added the shared welcome defect to PPP, common and harness logs. No code, config, spec, test code, harness logic, build script or generated HTML changed. | ✅ Done |
 | U075 | 2026-12-11 | DOC-CLOSE-01 | Global npm environment, `sub/log/test_log.md`, `sub/knowledge.json`, and I163 / I164 phase reports | Update log 1.78; Test log 1.66; Knowledge 2.56; Reports 0.2 and 0.2 | Installed the global `agent-browser` CLI from npm. Version `0.27.0` was used because version `0.45.0` requires Node.js 22 and this machine has Node.js 20.18.0. CLI path: `C:\Users\qinghua.song\NodeJS\node-v20.18.0-win-x64\agent-browser.ps1`. Smoke test passed on `about:blank`. Added a closeout note that TEST-061 and TEST-062 were run before the install. No dashboard file changed. | ✅ Done |
 | U074 | 2026-12-10 | SUC-R01–SUC-R03 | `sub/config/ui_help.json`, `harness-layout/checks/sub.mjs`, `sub/test/welcome_theme_font.test.mjs`, standalone HTML, workplan, logs, report, and knowledge | UI help 0.8; Harness 1.24; Test 0.3; Workplan 3.45; Issue log 1.75; Update log 1.77; Test log 1.65; Knowledge 2.55 | Set SUB to the PPP and UI spec default success hold: `successHoldMs: 1500`, `doneDwellMs: 0`. Aligned the harness and added one regression test. Rebuilt the standalone HTML twice to 533,565 bytes, SHA256 `58881840ABB64775C4C9D4F60BFFFD248BF6162CDC868E9085DF021BAF0C5293`. Targeted 5 / 5, pipeline 24 / 0, render 70 / 4 pre-existing failures. | ✅ Done |
