@@ -2,6 +2,11 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.51 | 2026-12-13 | Codex | Closed T6.13 after both README files passed from the release commit. |
+| 1.50 | 2026-12-13 | Codex | Corrected the T6.13 harness working directory after the release-commit attempt. |
+| 1.49 | 2026-12-13 | Codex | Reopened T6.13 after the release-commit and README directory-step gaps. |
+| 1.48 | 2026-12-13 | Codex | Linked the completed T6.13 recipient-checkout and README handover test. |
+| 1.47 | 2026-12-13 | Codex | Linked the completed T6.12 clean build and harness test. |
 | 1.46 | 2026-12-12 | Codex | Linked the completed T6.11 offline use and privacy test. |
 | 1.45 | 2026-12-12 | Codex | Linked the T6.10 performance results and I-188. |
 | 1.44 | 2026-12-12 | Codex | Linked the verified I-183 through I-187 fixes. |
@@ -80,7 +85,7 @@ The object is the delivered Procurement Dashboard, its input workbook, its build
 | F1–F3 | Verify procurement values and use of the dashboard. | Data and browser checks | [Complete](#phase-f-result) | F |
 | G1–G3 | Check record alignment, inventory folders, and propose cleanup. | Documents and folders | [Complete](#phase-g-result) | G |
 | H1–H2 | Classify findings and report audit and readiness results. | Reporting | [Complete](#phase-h-result) | H |
-| T6.1–T6.14 | Verify procurement decisions, user tasks, software quality and handover on one identified release. | Follow-up audit | [T6.1 complete. T6.2–T6.5 require user confirmation. T6.6–T6.9 complete. T6.10 partial. T6.11 complete.](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | After Batch 5 |
+| T6.1–T6.14 | Verify procurement decisions, user tasks, software quality and handover on one identified release. | Follow-up audit | [T6.1 complete. T6.2–T6.5 require user confirmation. T6.6–T6.9 complete. T6.10 partial. T6.11–T6.13 complete.](PPP-Release-and-EPC-Assurance-Workplan.md#task-table) | After Batch 5 |
 
 ## 5. Index of content
 
@@ -428,6 +433,6 @@ On 2026-12-12 the owner requested the workplan update and issue registration. Th
 |---|---|---|---|
 | 1 | T6.1–T6.4. Check PO dates, forecast coverage, issuance evidence and EPC milestones. | C, F, G | I-172 complete. I-173 product fix verified. User confirmation required for T6.2–T6.4. I-174 and I-171 are open. |
 | 2 | T6.5–T6.11. Check user tasks, accessibility, exports, recovery, source quality, performance and offline privacy. | B–F and batches 1–4 | T6.5 requires user confirmation. T6.11 is complete. [Offline and privacy test](reports/PPP-T6.11-Offline-Privacy-Test.md) T6.10 is partial. Category filtering missed its 250 ms limit and remains open under I-188. [Performance report](reports/PPP-T6.10-Performance-Test.md) T6.9 is complete. The five findings I-183–I-187 passed their retests and are aligned. [T6.9 retest](reports/PPP-T6.9-Code-Quality-Fix-Retest.md) T6.6 is complete. I-170 is aligned after the PPP and Sub retests. I-182 fixed the Welcome box height in common 1.6.2. [I-182 retest](reports/PPP-I-182-Welcome-Box-Height-Retest.md) · [I-170 review](reports/PPP-I-170-Evidence-Review.md) · [I-181 retest](reports/PPP-I-181-Pager-Height-Retest.md) · [I-166 retest](reports/PPP-I-166-Month-Label-Retest.md) |
-| 3 | T6.12–T6.14. Rebuild, run the suites and harnesses, test handover and issue a release decision. | A–D, G, H and Batch 5 | I-175, I-176 and all issues open at release review |
+| 3 | T6.12–T6.14. Rebuild, run the suites and harnesses, test handover and issue a release decision. | A–D, G, H and Batch 5 | T6.12 and T6.13 are complete. I-175, I-176 and I-189 are aligned. T6.14 remains open with I-174, I-171 and I-188 at release review. [T6.12 report](reports/PPP-T6.12-Clean-Build-and-Harness.md) · [T6.13 report](reports/PPP-T6.13-README-Folders-Handover.md) |
 
 See the [issue queue](../log/issue_log.md#priority-resolution-sequence) and [discovery checks TL121–TL124](../log/test_log.md). The owner authorized I-172 on 12 December 2026. T6.1 passed its eight targeted checks on delivery 1.59.6. Delivery 1.59.7 added the I-173 forecast note. Delivery 1.59.10 places both package counts on one line below the legend. The note passed its screen, image and print-mode checks. The project controls walkthrough remains in T6.2. [I-173 retest](reports/PPP-I-173-Forecast-Note-Retest.md) [I-172 retest](reports/PPP-I-172-PO-Look-Ahead-Retest.md)

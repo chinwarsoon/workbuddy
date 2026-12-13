@@ -1,0 +1,174 @@
+
+══ harness-layout — spec-driven layout harness ═════════════════════════════
+  INFO: spec = /tmp/ppp-t612-02d610f/Dashboard-UI-Design-Spec.md  (source: repository root copy)
+
+════════════════════════════════════════════════════════════
+Dashboard: PPP  |  /tmp/ppp-t612-02d610f/PPP/Procurement-Dashboard.html
+════════════════════════════════════════════════════════════
+  Tier 8: loading workbook for theme checks…
+  Tier 8: workbook loaded; start theme sweep.
+
+── Tier 8: §18.4 theme system — AA contrast per theme ──────────────
+  PASS 56 no near-white literal text on chrome
+  PASS 56 semantic banner and toast pairs are matched
+  PASS 56 no fixed SVG text fills
+  PASS light: Body text (--text on --surface) >= 4.5:1
+  PASS light: Link (--link on --surface) >= 4.5:1
+  PASS light: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS light: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS light: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS light: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS light: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS light: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS light: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS light: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS light: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS light: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS light: visible info notification contrast >= 4.5:1
+  PASS light → dark: visible info notification contrast during theme change >= 4.5:1
+  PASS light: visible success notification contrast >= 4.5:1
+  PASS light → dark: visible success notification contrast during theme change >= 4.5:1
+  PASS light: visible warning notification contrast >= 4.5:1
+  PASS light → dark: visible warning notification contrast during theme change >= 4.5:1
+  PASS light: visible error notification contrast >= 4.5:1
+  PASS light → dark: visible error notification contrast during theme change >= 4.5:1
+  PASS light: 56 title subtitle coverage >= 1 element
+  PASS light: 56 status text coverage >= 1 element
+  PASS light: 56 SVG and chart text coverage >= 1 element
+  PASS light: 56 Welcome text coverage >= 1 element
+  PASS light: 56 computed text contrast >= 4.5:1
+  PASS dark: Body text (--text on --surface) >= 4.5:1
+  PASS dark: Link (--link on --surface) >= 4.5:1
+  PASS dark: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS dark: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS dark: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS dark: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS dark: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS dark: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS dark: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS dark: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS dark: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS dark: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS dark: visible info notification contrast >= 4.5:1
+  PASS dark → sky: visible info notification contrast during theme change >= 4.5:1
+  PASS dark: visible success notification contrast >= 4.5:1
+  PASS dark → sky: visible success notification contrast during theme change >= 4.5:1
+  PASS dark: visible warning notification contrast >= 4.5:1
+  PASS dark → sky: visible warning notification contrast during theme change >= 4.5:1
+  PASS dark: visible error notification contrast >= 4.5:1
+  PASS dark → sky: visible error notification contrast during theme change >= 4.5:1
+  PASS dark: 56 title subtitle coverage >= 1 element
+  PASS dark: 56 status text coverage >= 1 element
+  PASS dark: 56 SVG and chart text coverage >= 1 element
+  PASS dark: 56 Welcome text coverage >= 1 element
+  PASS dark: 56 computed text contrast >= 4.5:1
+  PASS sky: Body text (--text on --surface) >= 4.5:1
+  PASS sky: Link (--link on --surface) >= 4.5:1
+  PASS sky: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS sky: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS sky: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS sky: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS sky: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS sky: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS sky: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS sky: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS sky: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS sky: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS sky: visible info notification contrast >= 4.5:1
+  PASS sky → ocean: visible info notification contrast during theme change >= 4.5:1
+  PASS sky: visible success notification contrast >= 4.5:1
+  PASS sky → ocean: visible success notification contrast during theme change >= 4.5:1
+  PASS sky: visible warning notification contrast >= 4.5:1
+  PASS sky → ocean: visible warning notification contrast during theme change >= 4.5:1
+  PASS sky: visible error notification contrast >= 4.5:1
+  PASS sky → ocean: visible error notification contrast during theme change >= 4.5:1
+  PASS sky: 56 title subtitle coverage >= 1 element
+  PASS sky: 56 status text coverage >= 1 element
+  PASS sky: 56 SVG and chart text coverage >= 1 element
+  PASS sky: 56 Welcome text coverage >= 1 element
+  PASS sky: 56 computed text contrast >= 4.5:1
+  PASS ocean: Body text (--text on --surface) >= 4.5:1
+  PASS ocean: Link (--link on --surface) >= 4.5:1
+  PASS ocean: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS ocean: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS ocean: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS ocean: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS ocean: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS ocean: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS ocean: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS ocean: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS ocean: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS ocean: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS ocean: visible info notification contrast >= 4.5:1
+  PASS ocean → presentation: visible info notification contrast during theme change >= 4.5:1
+  PASS ocean: visible success notification contrast >= 4.5:1
+  PASS ocean → presentation: visible success notification contrast during theme change >= 4.5:1
+  PASS ocean: visible warning notification contrast >= 4.5:1
+  PASS ocean → presentation: visible warning notification contrast during theme change >= 4.5:1
+  PASS ocean: visible error notification contrast >= 4.5:1
+  PASS ocean → presentation: visible error notification contrast during theme change >= 4.5:1
+  PASS ocean: 56 title subtitle coverage >= 1 element
+  PASS ocean: 56 status text coverage >= 1 element
+  PASS ocean: 56 SVG and chart text coverage >= 1 element
+  PASS ocean: 56 Welcome text coverage >= 1 element
+  PASS ocean: 56 computed text contrast >= 4.5:1
+  PASS presentation: Body text (--text on --surface) >= 4.5:1
+  PASS presentation: Link (--link on --surface) >= 4.5:1
+  PASS presentation: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS presentation: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS presentation: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS presentation: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS presentation: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS presentation: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS presentation: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS presentation: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS presentation: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS presentation: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS presentation: visible info notification contrast >= 4.5:1
+  PASS presentation → contrast: visible info notification contrast during theme change >= 4.5:1
+  PASS presentation: visible success notification contrast >= 4.5:1
+  PASS presentation → contrast: visible success notification contrast during theme change >= 4.5:1
+  PASS presentation: visible warning notification contrast >= 4.5:1
+  PASS presentation → contrast: visible warning notification contrast during theme change >= 4.5:1
+  PASS presentation: visible error notification contrast >= 4.5:1
+  PASS presentation → contrast: visible error notification contrast during theme change >= 4.5:1
+  PASS presentation: 56 title subtitle coverage >= 1 element
+  PASS presentation: 56 status text coverage >= 1 element
+  PASS presentation: 56 SVG and chart text coverage >= 1 element
+  PASS presentation: 56 Welcome text coverage >= 1 element
+  PASS presentation: 56 computed text contrast >= 4.5:1
+  PASS contrast: Body text (--text on --surface) >= 4.5:1
+  PASS contrast: Link (--link on --surface) >= 4.5:1
+  PASS contrast: Text on primary button (--on-fill on --btn-bg) >= 4.5:1
+  PASS contrast: Chrome text (--chrome-fg on --chrome-bg) >= 4.5:1
+  PASS contrast: Nav text on nav (--nav-fg on --nav-bg) >= 4.5:1
+  PASS contrast: Nav text on active item (--nav-fg-active on --nav-bg-active) >= 4.5:1
+  PASS contrast: Table header text (--thead-fg on --thead-bg) >= 4.5:1
+  PASS contrast: OK chip (--ok-fg on --ok-bg) >= 4.5:1
+  PASS contrast: Warning chip (--warn-fg on --warn-bg) >= 4.5:1
+  PASS contrast: Error chip (--error-fg on --error-bg) >= 4.5:1
+  PASS contrast: Welcome guide text (--welcome-left-fg on --welcome-left-bg) >= 4.5:1
+  PASS contrast: Welcome guide accent (--welcome-accent on --welcome-left-bg) >= 4.5:1
+  PASS contrast: visible info notification contrast >= 4.5:1
+  PASS contrast → light: visible info notification contrast during theme change >= 4.5:1
+  PASS contrast: visible success notification contrast >= 4.5:1
+  PASS contrast → light: visible success notification contrast during theme change >= 4.5:1
+  PASS contrast: visible warning notification contrast >= 4.5:1
+  PASS contrast → light: visible warning notification contrast during theme change >= 4.5:1
+  PASS contrast: visible error notification contrast >= 4.5:1
+  PASS contrast → light: visible error notification contrast during theme change >= 4.5:1
+  PASS contrast: 56 title subtitle coverage >= 1 element
+  PASS contrast: 56 status text coverage >= 1 element
+  PASS contrast: 56 SVG and chart text coverage >= 1 element
+  PASS contrast: 56 Welcome text coverage >= 1 element
+  PASS contrast: 56 computed text contrast >= 4.5:1
+  PASS 54 welcome top bar exposes a theme picker
+
+── Assertion 27: Settings layout control ───────────────
+  PASS 27 no layout control in menu bar
+  PASS 27 no layout control in content area
+  PASS 27 no Settings layout select when not offered
+
+════════════════════════════════════════════════════════════
+RESULT: 157 passed, 0 failed, 0 advisory warnings, 0 skipped
+════════════════════════════════════════════════════════════

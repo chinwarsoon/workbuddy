@@ -1,0 +1,21 @@
+{
+  "revision": "1.2",
+  "date": "2026-12-13",
+  "author": "Codex",
+  "method": "Final release-commit checkout, file:// URL, local workbook selection, isolated Chromium profile.",
+  "htmlSha256": "bd9c89ee723164c5a54bbed41cc41e268f66104cc555392534d5ae00273bb819",
+  "workbookSha256": "67c43e84164d477849443ec16ff7db0e9d3ac10ea6584b5b830e5de23b41b9b1",
+  "network": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "welcome": {
+    "visible": true,
+    "inputPresent": true,
+    "title": "Procurement Package Plan — Dashboard"
+  },
+  "dashboard": {
+    "visible": true,
+    "kpi": "129",
+    "title": "Procurement Package Plan — Dashboard"
+  }
+}

@@ -326,6 +326,13 @@
       "details": "With 2,000 mock packages, category filtering measured 688 ms p95 end to end. A browser-event probe measured 585 ms p95 from checkbox change to updated display. Both exceeded the 250 ms limit. Package totals remained correct. See T6.10, TL159 and TL160."
     },
     {
+      "id": "I-189",
+      "title": "PPP handover README was not in the release commit and had a directory-step defect",
+      "status": "ALIGNED",
+      "severity": "Medium",
+      "details": "README 1.0 was only in the working tree, so checkout 02d610f gave the old instructions. Its test setup left the reader in harness-layout, and the next cd PPP failed. The release commit contains README 1.2, which starts in PPP, returns from dependency setup, runs the harnesses from the repository root and returns to PPP. The five suites, the pipeline harness and the full layout harness passed. See T6.13 and TL164."
+    },
+    {
       "id": "I-183",
       "title": "Impossible PO dates become valid calendar dates",
       "status": "ALIGNED",
@@ -419,16 +426,16 @@
     {
       "id": "I-175",
       "title": "Release evidence uses a different Playwright version from the lockfile",
-      "status": "OPEN",
+      "status": "ALIGNED",
       "severity": "Medium",
-      "details": "Batch 4 used Playwright 1.65.1. The layout lockfile specifies 1.64.1. A clean build and suite and harness results with the locked version are pending. See T6.12 and TL123."
+      "details": "Clean checkout 02d610f rebuilt byte-identically twice with Playwright 1.64.1. The five suites, both harnesses and all eight layout tiers passed. See T6.12 and TL162."
     },
     {
       "id": "I-176",
       "title": "Clean checkout omits Batch 5 handover files",
-      "status": "OPEN",
+      "status": "ALIGNED",
       "severity": "Medium",
-      "details": "The five Batch 5 folder markers, retention guide and Batch 5 report exist locally. Git does not list them in the index. A recipient checking out the reviewed revision cannot obtain these files from it. See T6.13 and TL123."
+      "details": "Clean checkout 02d610f contains the five Batch 5 folder markers, retention guide and Batch 5 report. See T6.13 and TL163."
     },
     {
       "id": "I-156",
@@ -959,6 +966,30 @@
   "total_issues_resolved": 69,
   "total_issues_deferred": 1,
   "revision_history": [
+    {
+      "version": "1.90.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Closed T6.13 after both README files and the corrected test sequence passed from the release commit. Aligned I-189."
+    },
+    {
+      "version": "1.89.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Recorded the failed layout harness run from release commit fa56f7f and the PPP README 1.2 working-directory correction."
+    },
+    {
+      "version": "1.88.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Reopened T6.13 and I-189 after the release-commit and README directory-step gaps. Corrected the PPP README test sequence."
+    },
+    {
+      "version": "1.87.0",
+      "date": "2026-12-13",
+      "author": "Codex",
+      "summary": "Recorded T6.12 clean build and T6.13 recipient-checkout and README verification. Aligned I-175, I-176 and I-189."
+    },
     {
       "version": "1.86.0",
       "date": "2026-12-12",

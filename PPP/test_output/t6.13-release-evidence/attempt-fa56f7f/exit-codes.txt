@@ -1,0 +1,11 @@
+npm-ci 0
+playwright-install 0
+suite-units 0
+suite-pipeline 0
+suite-edges 0
+suite-build 0
+suite-panels 0
+pipeline-harness 0
+layout-full 1
+layout-tier-1 1
+build 0

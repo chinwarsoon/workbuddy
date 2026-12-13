@@ -1,0 +1,29 @@
+T6.12 layout skip reconciliation
+
+clean-run skips: 71
+Phase D register entries: 72
+Phase D register difference: 1 (Tier 6 hover-window skip no longer occurs)
+
+Note: the raw sidebar-toggle skip is the generic adapter branch. The PPP-specific check
+"sidebar toggle collapses and restores a parked width" passed in all three full runs.
+
+Grouped skip counts:
+25  I-90 split fragment or windowing
+12  I-95 chooser or column resize
+ 7  table state not sampled
+ 4  legacy search popover selector
+ 4  legacy matrix header selector
+ 4  I-96 windowing
+ 2  KPI selector not configured
+ 2  W-FORMULA fixture absent
+ 1  55 typography (not configured)
+ 1  sidebar toggle behavior — not enabled for this dashboard or shell is hidden
+ 1  validation issue count (no selector configured)
+ 1  I-89 sample geometry (no samplePath configured)
+ 1  sticky headers: scroll proof (no scrollable table scroller)
+ 1  split-header #2: header follows horizontal scroll — body does not scroll sideways
+ 1  table layout rules (alignment / sort glyph / sizing) — not enabled for this dashboard
+ 1  §5 KPI grid breakpoints (not configured)
+ 1  Tier 5 C1 chart (no c1 config)
+ 1  Tier 5 C3 chart (no c3 config)
+ 1  48 extra-file pick (no welcome.extraFile)

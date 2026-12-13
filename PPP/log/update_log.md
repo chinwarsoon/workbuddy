@@ -6,6 +6,45 @@ changes behind each revision.
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U415 | 2026-12-13 | Codex | Indexed the T6.13 closure revisions U385–U415. T6.13. |
+| U414 | 2026-12-13 | Codex | Recorded TL164 for the release-commit verification. T6.13. |
+| U413 | 2026-12-13 | Codex | Updated knowledge revision 1.90.0 and aligned I-189. T6.13. |
+| U412 | 2026-12-13 | Codex | Aligned I-189 in issue log revision 2.70 and removed it from the priority sequence. I-189, T6.13. |
+| U411 | 2026-12-13 | Codex | Closed T6.13 in parent audit workplan revision 1.51. T6.13. |
+| U410 | 2026-12-13 | Codex | Closed T6.13 in follow-up workplan revision 1.31. T6.13. |
+| U409 | 2026-12-13 | Codex | Closed the T6.13 report revision 1.3 with the release-commit results. T6.13. |
+| U408 | 2026-12-13 | Codex | Indexed the T6.13 harness-correction revisions U385–U408. T6.13. |
+| U407 | 2026-12-13 | Codex | Updated knowledge revision 1.89.0 with the harness working-directory finding. T6.13. |
+| U406 | 2026-12-13 | Codex | Recorded the failed layout run and README 1.2 correction in issue log revision 2.69. I-189, T6.13. |
+| U405 | 2026-12-13 | Codex | Updated parent audit workplan revision 1.50. T6.13. |
+| U404 | 2026-12-13 | Codex | Updated follow-up workplan revision 1.30. T6.13. |
+| U403 | 2026-12-13 | Codex | Updated the T6.13 report revision 1.2. T6.13. |
+| U402 | 2026-12-13 | Codex | Corrected the PPP README harness working directory in revision 1.2. T6.13. |
+| U401 | 2026-12-13 | Codex | Indexed the T6.13 reopening revisions U385–U401. T6.13. |
+| U400 | 2026-12-13 | Codex | Updated knowledge revision 1.88.0 and reopened I-189. T6.13. |
+| U399 | 2026-12-13 | Codex | Indexed the first T6.13 reopening revisions U385–U399. T6.13. |
+| U398 | 2026-12-13 | Codex | Reopened I-189, corrected the status counts and restored it to the priority sequence. I-189, T6.13. |
+| U397 | 2026-12-13 | Codex | Reopened T6.13 in parent audit workplan revision 1.49. T6.13. |
+| U396 | 2026-12-13 | Codex | Reopened T6.13 in follow-up workplan revision 1.29. T6.13. |
+| U395 | 2026-12-13 | Codex | Reopened the T6.13 report revision 1.1 with the two handover gaps. T6.13. |
+| U394 | 2026-12-13 | Codex | Corrected the PPP README test directory sequence in revision 1.1. T6.13. |
+| U393 | 2026-12-13 | Codex | Indexed the T6.13 revisions U385–U393, including the knowledge update. T6.13. |
+| U392 | 2026-12-13 | Codex | Updated knowledge revision 1.87.0 and aligned I-175, I-176 and I-189. T6.12, T6.13. |
+| U391 | 2026-12-13 | Codex | Indexed the T6.13 revisions U385–U391. T6.13. |
+| U390 | 2026-12-13 | Codex | Aligned I-176 and I-189, updated the status counts and removed I-176 from the open-issue sequence. I-176, I-189, T6.13. |
+| U389 | 2026-12-13 | Codex | Recorded TL163 for the recipient-checkout and README run. T6.13. |
+| U388 | 2026-12-13 | Codex | Updated parent audit workplan revision 1.48. T6.13. |
+| U387 | 2026-12-13 | Codex | Updated follow-up workplan revision 1.28 and closed T6.13. T6.13. |
+| U386 | 2026-12-13 | Codex | Added the T6.13 recipient-checkout and README report revision 1.0. T6.13. |
+| U385 | 2026-12-13 | Codex | Added `PPP/README.md` for launch, workbook, build, tests, folders and records, and linked it from the root README. T6.13. |
+| U384 | 2026-12-13 | Codex | Indexed the T6.12 revisions U377–U384, including the report 1.1 wording correction. T6.12. |
+| U383 | 2026-12-13 | Codex | Corrected the report sidebar-toggle disposition and retained-gap summary in revision 1.1. T6.12. |
+| U382 | 2026-12-13 | Codex | Indexed the T6.12 revisions U377–U382. T6.12. |
+| U381 | 2026-12-13 | Codex | Aligned I-175, updated the status counts and removed it from the open-issue sequence. I-175, T6.12. |
+| U380 | 2026-12-13 | Codex | Recorded TL162 for the clean build and harness run. T6.12. |
+| U379 | 2026-12-13 | Codex | Updated parent audit workplan revision 1.47. T6.12. |
+| U378 | 2026-12-13 | Codex | Updated follow-up workplan revision 1.27 and closed T6.12. T6.12. |
+| U377 | 2026-12-13 | Codex | Added the T6.12 clean build and harness report revision 1.0. T6.12. |
 | U376 | 2026-12-12 | Codex | Indexed the T6.11 revisions U369–U376. T6.11. |
 | U375 | 2026-12-12 | Codex | Recorded TL161. T6.11. |
 | U374 | 2026-12-12 | Codex | Updated knowledge history revision 1.86.0. T6.11. |

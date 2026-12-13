@@ -9,7 +9,7 @@
 | `action-log/` | ActionTracker — action log web application | Open `action-log/index.html` in a browser. On the configured Windows deploy machine, run `action-log/run_action_log.bat`. |
 | `english-learning/` | English learning tool with content packs and PWA support | Open `english-learning/english-learning-tool.html` in a browser. On Windows, run `english-learning/open-app.bat` for a standalone app window. |
 | `MDL/` | Master Document List dashboard for TWRP C3B2 | From `MDL/`, run `node build.mjs`, then open `MDL-Dashboard.html`. |
-| `PPP/` | Procurement Package Plan dashboard for TWRP C3B2 | From `PPP/`, run `node build.mjs`, then open `Procurement-Dashboard.html`. |
+| `PPP/` | Procurement Package Plan dashboard for TWRP C3B2 | See [PPP/README.md](PPP/README.md) for offline launch, workbook selection, build and tests. |
 | `sub/` | Document Submittal Log and Monthly Submissions dashboard | From `sub/`, run `python serve.py`, then open `http://127.0.0.1:8000/`. |
 | `EPC-Design-Management/` | EPC engineering and design management research and tool blueprint | Open `EPC-Design-Management/index.html` in a browser. |
 
