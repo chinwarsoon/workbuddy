@@ -1,3 +1,6 @@
+// Revision 1.13 | 2026-12-18 | CodeBuddy (AI) | I-189/I-190 — holiday hints in Help and tooltips; archive cleanup checks.
+// Revision 1.12 | 2026-12-18 | CodeBuddy (AI) | I-188 — chooser closes on click-away and Escape.
+// Revision 1.11 | 2026-12-18 | CodeBuddy (AI) | I-187 — tooltip and at-risk checks for Code-sheet review durations.
 // Revision 1.10 | 2026-12-08 | CodeBuddy (AI) | I-182 — direct probes for spec assertions 2, 5, 6, 20, 29 and 31; chip and workbook hooks for 34.
 // Revision 1.9 | 2026-12-04 | CodeBuddy (AI) | I-172 — assert exportTheme() resolves the active header pair and generated S-curve/matrix markup contains no legacy color literals.
 // Revision 1.8 | 2026-12-01 | CodeBuddy (AI) | Spec rev 1.121 / I-171 — assert theme text pairs, matched banners and toasts, verified control fills, and theme-resolved SVG text.
@@ -27,7 +30,7 @@ const commonVersion = JSON.parse(fs.readFileSync(new URL('../../common/manifest.
 const scriptMatch = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 if (!scriptMatch) { console.error('FAIL: no module script found in bundle'); process.exit(1); }
 // Expose the internals the test needs (the bundle strips exports during build).
-let code = scriptMatch[1] + '\nglobalThis.__rd=renderDashboard; globalThis.__rx=readXlsx; globalThis.__bm=buildModel; globalThis.__gf=getFilterDefs; globalThis.__cmp=dsCmp; globalThis.__bw=buildWorkbook; globalThis.__wt=workbookTables; globalThis.__xp=xp; globalThis.__cem=curveExportMarkup; globalThis.__cs=()=>curveState; globalThis.__mrh=matrixReportHTML; globalThis.__setmm=v=>{matrixCurMonth=v;}; globalThis.__et=exportTheme;';
+let code = scriptMatch[1] + '\nglobalThis.__rd=renderDashboard; globalThis.__rx=readXlsx; globalThis.__bm=buildModel; globalThis.__dv=deriveView; globalThis.__kth=kpiTipHtml; globalThis.__gf=getFilterDefs; globalThis.__cmp=dsCmp; globalThis.__bw=buildWorkbook; globalThis.__wt=workbookTables; globalThis.__xp=xp; globalThis.__cem=curveExportMarkup; globalThis.__cs=()=>curveState; globalThis.__mrh=matrixReportHTML; globalThis.__setmm=v=>{matrixCurMonth=v;}; globalThis.__et=exportTheme;';
 
 const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>',
   { url: 'http://localhost/', pretendToBeVisual: true });
@@ -712,6 +715,15 @@ ok('column chooser keeps no filter badge or filter-trigger class',
    !D.querySelector('.cc-btn.tf-btn') && !D.querySelector('.cc-btn .tf-cnt') && !!D.querySelector('.cc-panel'),
    `cc=${D.querySelectorAll('.cc-btn').length}`);
 
+const ccPanel = D.querySelector('#ccPanel_overdue');
+ccBtn.click();
+ok('I-188 chooser opens on button click', !!ccPanel && ccPanel.hidden === false && ccBtn.getAttribute('aria-expanded') === 'true');
+D.body.dispatchEvent(new window.MouseEvent('click', { bubbles:true }));
+ok('I-188 chooser closes on click away', !!ccPanel && ccPanel.hidden === true && ccBtn.getAttribute('aria-expanded') === 'false');
+ccBtn.click();
+D.dispatchEvent(new window.KeyboardEvent('keydown', { key:'Escape', bubbles:true }));
+ok('I-188 chooser closes on Escape', !!ccPanel && ccPanel.hidden === true && ccBtn.getAttribute('aria-expanded') === 'false');
+
 // --- I-115 checks live in test_grid.mjs (they only need the grid kit, not the
 //     full-workbook render, so they stay runnable on memory-constrained hosts). ---
 
@@ -777,6 +789,49 @@ if (vRule) {
   ok('I-172 matrix export uses theme header text', matrixHtml.includes(`color:${vars['--thead-fg']}`));
   ok('I-172 matrix export uses theme warning tint', matrixHtml.includes(`background:${vars['--warn-bg']}`) && matrixHtml.includes(`color:${vars['--warn-fg']}`));
   ok('I-172 matrix export drops legacy literals', !/0F2D52|#FFF9C4|#7a5b12/.test(matrixHtml));
+}
+
+console.log('I-187: KPI tooltips and at-risk window follow Code-sheet durations');
+{
+  const fakeModel = clientDays => ({
+    meta: { today:'2026-10-12', projectStartDate:'', listEndRow:4000 },
+    contract: { reviewRules:{ firstClientReview:clientDays, resubmissionDuration:14 }, lookups:{ uesh:{ codes:new Set(['Process']) } } },
+    records: [{ sourceTab:'Process', rownum:2, docNo:'DOC-1', stage:'NA', isActive:true,
+      fields:{'UESH Discipline':'Process','Forecast 1st Issue Date':'2026-11-02','Actual 1st Issue Date':''} }],
+    issues: [], warnings: [], completenessGroup: []
+  });
+  const atRisk = days => {
+    const v = ctx.__dv(fakeModel(days), {});
+    const row = v.charts.scheduleVariance.find(x => x.name === 'At risk');
+    return row ? row.value : -1;
+  };
+  ok('I-187 16-day forecast is at risk with a 20-day window', atRisk(20) === 1, 'n=' + atRisk(20));
+  ok('I-187 16-day forecast is not at risk with a 14-day window', atRisk(14) === 0, 'n=' + atRisk(14));
+
+  const tipResub = ctx.__kth('Overdue – Resub', '', '', { firstClientReview:31, resubmissionDuration:32 });
+  const tipClient = ctx.__kth('Overdue – Client', '', '', { firstClientReview:31, resubmissionDuration:32 });
+  ok('I-187 resub tooltip uses the Code-sheet resubmission value', tipResub.includes('32 working days'), tipResub);
+  ok('I-187 client tooltip uses the Code-sheet client value', tipClient.includes('31 working days'), tipClient);
+  const liveTip = D.querySelector('[data-kpi="overdueClientReview"]');
+  ok('I-187 live KPI tooltip carries a configured day value', !!liveTip && /more than \d+ working days/.test(liveTip.getAttribute('data-tip') || ''));
+}
+
+console.log('I-189/I-190: holiday hints and archive cleanup');
+{
+  const tipResub = D.querySelector('[data-kpi="overdueResubmission"]');
+  const tipClient = D.querySelector('[data-kpi="overdueClientReview"]');
+  ok('I-189 resub tooltip states the public-holiday limit', !!tipResub && (tipResub.getAttribute('data-tip') || '').includes('Public holidays are not excluded'));
+  ok('I-189 client tooltip states the public-holiday limit', !!tipClient && (tipClient.getAttribute('data-tip') || '').includes('Public holidays are not excluded'));
+  const helpBtn = D.querySelector('#helpBtn');
+  if (helpBtn) helpBtn.click();
+  const helpText = D.querySelector('#helpBody') ? D.querySelector('#helpBody').textContent : '';
+  ok('I-189 Help states the working-day holiday limit', /Public holidays are not excluded/.test(helpText));
+  const helpClose = D.querySelector('.help-modal:not([hidden]) .close');
+  if (helpClose) helpClose.click();
+  ok('I-190 root test archived', !fs.existsSync(path.join(ROOT, '_chk.mjs')) && fs.existsSync(path.join(ROOT, 'archive', '_chk.mjs')));
+  ok('I-190 old samples archived', !fs.existsSync(path.join(ROOT, 'Arch')) && fs.existsSync(path.join(ROOT, 'archive', 'Arch')));
+  ok('I-190 baseline HTML archived', !fs.existsSync(path.join(ROOT, 'workplan', 'reports', 'MDL-I119-I120-I172-2026-12-04', 'MDL-Dashboard.before.html')) && fs.existsSync(path.join(ROOT, 'archive', 'MDL-Dashboard.before.I119-I120-I172.html')));
+  ok('I-190 unused legacy tokens removed', !html.includes('--warn:#') && !html.includes('--bad:#'));
 }
 
 let pass = 0;

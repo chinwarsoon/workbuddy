@@ -1,0 +1,17 @@
+﻿TASK=T7.2 Hardcoding inventory corrected rerun
+NOTE=Earlier script used a relative import from the evidence folder. Use this result.
+START=2026-12-14 12:13:36 +08:00
+BENCHMARK_ROWS=113
+BENCHMARK_FIRST=[["Item","Lead_Time_Weeks","Lead_Time_Days"],["Room Temperature Sensor",4,28],["Pressure Gauge",6,42],["Local Display",6,42],["Pressure Switch",8,56],["Temperature Switch",8,56],["Conductive Level Switch",8,56],["Solenoid Valve",8,56],["Weight Transmitter",8,56],["Motion Switch",8,56],["Truck Position Sensor",8,56],["Local Control Station (LCS)",8,56],["Pressure Transmitter",10,70],["Temperature Transmitter",10,70],["Thermal Flow Switch",10,70]]
+PPP_ITEM_CATEGORY_COUNT=16
+PPP_ITEM_CATEGORIES=["Design Consultancy Service","Construction Work Package","Equipment Package","Misc. Mech Item","Static Equipment","Rotating Equipment","Piping SP","Valve","Piping Bulk","Electrical Equipment","EICA Panels","Cable","EICA Bulk","Cable Tray and Ladder","Instrument","Building Service Work Package"]
+STATIC_SOURCE_POINTS
+render.mjs:233 startedPct>=60 / >=40
+render.mjs:234 poIssued/T>=0.5
+render.mjs:235 delivered>0
+render.mjs:236 lt/T>=0.5
+pipeline.mjs:540 ltMissing > T*0.5
+pipeline.mjs:542 mrPlanCount < T*0.3 && poPlanCount > T*0.5
+pipeline.mjs:219 STAGES = mr, po, vd, fat, ros
+render.mjs:1654 BENCH_ROWS has 12 static categories
+FINISH=2026-12-14 12:13:36 +08:00

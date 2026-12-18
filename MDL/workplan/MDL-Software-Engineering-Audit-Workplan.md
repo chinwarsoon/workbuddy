@@ -2,6 +2,13 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.7 | 2026-12-18 | CodeBuddy (AI) | I-189 and I-190 resolved. MDL-SE-07 and MDL-SE-08 now carry TL069. See U090 and TL069. |
+| 1.6 | 2026-12-18 | CodeBuddy (AI) | I-188 resolved. MDL-SE-01 now carries TL068. Window helper stays for MDL-SE-29. See U089 and TL068. |
+| 1.5 | 2026-12-18 | CodeBuddy (AI) | I-187 resolved. MDL-SE-02 now carries I-187 and TL067. See U088 and TL067. |
+| 1.4 | 2026-12-18 | CodeBuddy (AI) | Linked all SE-A findings to issue records. MDL-SE-01 → I-188, MDL-SE-02 → I-187, MDL-SE-07 → I-189 and MDL-SE-08 → I-190. See U087. |
+| 1.3 | 2026-12-18 | CodeBuddy (AI) | Phase SE-A trace complete. MDL-SE-01 to MDL-SE-08 checked. Four findings recorded in `reports/MDL-SE-A-2026-12-18.md`. See U086 and TL066. |
+| 1.2 | 2026-12-18 | CodeBuddy (AI) | Aligned MDL-SE-11 with I-184. Status is Complete. Tests are TL061 and TL063. |
+| 1.1 | 2026-12-17 | CodeBuddy (AI) | MDL-SE-31 complete. I-185 aligned with 0 schema errors. |
 | 1.0 | 2026-12-13 | Codex | Defined 32 tasks, decision owners and evidence for the Master Document List dashboard. |
 
 **Document ID** MDL-WP-SE-001 · **Status** Planned, awaiting execution approval · **Decision owner** MDL project owner
@@ -46,17 +53,17 @@ Priority sets the audit order within a phase. The issue owner assesses defect se
 
 | ID | Audit | Priority | Status | Check and acceptance evidence | Local issue or history | Tests to date |
 |---|---|---|---|---|---|---|
-| MDL-SE-01 | Dead code | High | Planned | Trace cfBindDoc, combinedProgressSVG and makeWindow through boot, grid tests and generated HTML. | — | — |
-| MDL-SE-02 | Hardcoding | Critical | Planned | Change both review durations, list end row and discipline mappings. Identify every silent default and downstream KPI. | I-184 | — |
-| MDL-SE-03 | Duplicate logic | High | Planned | Compare working-day and issue-date handling across KPI, delay, matrix and CSV builders. | — | — |
-| MDL-SE-04 | Module interfaces | Critical | Planned | Trace readXlsx → buildModel → deriveView → grid and export. Check fieldErrors, lookup sets, cache coordinates and missing values. | — | — |
-| MDL-SE-05 | Dependencies | High | Planned | Map CommonWelcome, help, logo and grid dependencies. Compare source imports against names injected by build.mjs. | — | — |
-| MDL-SE-06 | Complexity | High | Planned | Map buildModel, makeGrid and renderMatrix responsibilities. Identify independently testable boundaries and shared mutable state. | — | — |
-| MDL-SE-07 | Coding practice | Medium | Planned | Check sourceTab, rownum, stage and fieldErrors naming, units, documentation and failure paths against the register contract. | — | — |
-| MDL-SE-08 | Legacy paths | Medium | Planned | Review old grid and chart paths, archived selectors and compatibility tokens against current tests. | — | — |
+| MDL-SE-01 | Dead code | High | Finding identified | Trace cfBindDoc, combinedProgressSVG and makeWindow through boot, grid tests and generated HTML. | I-188 | TL066, TL068 |
+| MDL-SE-02 | Hardcoding | Critical | Finding identified | Change both review durations, list end row and discipline mappings. Identify every silent default and downstream KPI. | I-184, I-187 | TL063, TL066, TL067 |
+| MDL-SE-03 | Duplicate logic | High | Complete | Compare working-day and issue-date handling across KPI, delay, matrix and CSV builders. | — | TL066 |
+| MDL-SE-04 | Module interfaces | Critical | Complete | Trace readXlsx → buildModel → deriveView → grid and export. Check fieldErrors, lookup sets, cache coordinates and missing values. | — | TL066 |
+| MDL-SE-05 | Dependencies | High | Complete | Map CommonWelcome, help, logo and grid dependencies. Compare source imports against names injected by build.mjs. | — | TL066 |
+| MDL-SE-06 | Complexity | High | Complete | Map buildModel, makeGrid and renderMatrix responsibilities. Identify independently testable boundaries and shared mutable state. | — | TL066 |
+| MDL-SE-07 | Coding practice | Medium | Finding identified | Check sourceTab, rownum, stage and fieldErrors naming, units, documentation and failure paths against the register contract. | I-189 | TL066, TL069 |
+| MDL-SE-08 | Legacy paths | Medium | Finding identified | Review old grid and chart paths, archived selectors and compatibility tokens against current tests. | I-190 | TL066, TL069 |
 | MDL-SE-09 | Workbook reader | Critical | Planned | Test relationship order, styled blanks, XML entities, shared text and inline runs. Verify neighboring coordinates and empty-cache references per tab. | I-119 | — |
 | MDL-SE-10 | Dates and calendars | Critical | Planned | Test forecast precedence, leap days, invalid project start, weekends and the review boundary. Compare elapsed days with independently counted calendar examples. | — | — |
-| MDL-SE-11 | Configuration | Critical | Finding identified | Repeat I-184 with blanks, zero, negative, invalid and alternate values. Require a visible decision on unusable configuration before computing overdue results. | I-184 | TL061 |
+| MDL-SE-11 | Configuration | Critical | Complete | Repeat I-184 with blanks, zero, negative, invalid and alternate values. Require a visible decision on unusable configuration before computing overdue results. | I-184 | TL061, TL063 |
 | MDL-SE-12 | Identity and joins | Critical | Planned | Repeat numbers across tabs and revisions. Compare sourceTab and rownum through drill-down, filter, issue counts and CSV. | — | — |
 | MDL-SE-13 | Calculation parity | Critical | Planned | Independently total active rows, issue curve, approval categories and completeness. Compare matrix, KPI, paged detail and full export under identical filters. | I-120 | — |
 | MDL-SE-14 | Rule ownership | Critical | User confirmation required | Trace active scope, revision purpose, first issue, resubmission and client deadlines to signed decisions and the project calendar. | — | — |
@@ -76,7 +83,7 @@ Priority sets the audit order within a phase. The issue owner assesses defect se
 | MDL-SE-28 | Build parity | Critical | Planned | Verify import and export stripping preserves user-facing text and code. Compare shell, data and grid outputs after two builds. | — | — |
 | MDL-SE-29 | Harness validity | Critical | Planned | Check manual evidence, grid/windowing applicability, chart hover and tier isolation. Reconcile 42 historical skips. | — | — |
 | MDL-SE-30 | Versions | High | Planned | Compare common pins, test shell expectations, emitted banner and actual module versions against the manifest. | — | — |
-| MDL-SE-31 | Records | High | Finding identified | Compare detail sections, legacy rows, summary and knowledge references. Check recipient folders and missing handover instructions. | I-183, I-185 | TL062 |
+| MDL-SE-31 | Records | High | Complete | Compared detail sections, legacy rows, summary and knowledge references. Aligned I-185 with the shared schema. Recipient folders and handover instructions remain for MDL-SE-32 acceptance. | I-183, I-185 | TL062, TL064 |
 | MDL-SE-32 | Engineering acceptance | Critical | Planned | Issue the engineering result for MDL-EPC-14. List residual defects, evidence gaps and the retest for I-184. | I-184 | — |
 
 ## Dependencies
@@ -91,11 +98,11 @@ For every task, update this register when a pattern crosses projects. Add date, 
 |---|---|---|---|---|
 | MDL-SE-09 | I-190 reproduced | Check full register | Check both inputs | Reader owners compare equivalent XML inputs with the same sheet identities. |
 | MDL-SE-10 | I-183 retested | Check calendar | I171 reproduced | Pipeline owners share leap-day and invalid-date fixtures. |
-| MDL-SE-11 | Check mappings | I-184 reproduced | Check contract | Business owners approve default handling and visible warnings. |
+| MDL-SE-11 | Check mappings | I-184 reproduced | Check contract | Owner approved W-REVIEWDAYS and the 20 / 14 fallbacks on 2026-12-17. No further decision required. |
 | MDL-SE-17 | 19 empty catches | 3 empty catches | 6 empty catches | Development classifies recovery, optional storage and suppressed errors by operation. |
 | MDL-SE-21 | I-188 open | Profile matrix | Profile paired registers | QA measures each workflow against its own budget. |
 | MDL-SE-30 | Common 1.6.2 | Common 1.6.2 | Common 1.6.2 | Shared maintainer to reconcile Welcome 1.5.2 in the [manifest](../../common/manifest.json), 1.4.3 in the [API](../../common/welcome/welcome.mjs) and 1.4.1 in the [guide](../../common/README.md). |
-| MDL-SE-31 | Check the I-180 ID gap | I-185 | I172 | Record owners reconcile counts. Refer the layout harness summary of 11 versus 13 rows to its owner. |
+| MDL-SE-31 | Check the I-180 ID gap | I-185 aligned; I-183 aligned | I172 | MDL record owners completed I-185 under U081 and TL064. PPP and Sub counts remain with their owners. |
 
 ## Verification
 

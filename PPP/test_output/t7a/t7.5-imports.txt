@@ -1,0 +1,19 @@
+﻿TASK=T7.5 Module import checks
+START=2026-12-14 12:14:05 +08:00
+IMPORT PPP/src/xlsx-reader.mjs
+EXIT=0
+
+IMPORT PPP/src/pipeline.mjs
+EXIT=0
+
+IMPORT PPP/src/render.mjs
+EXIT=0
+
+BUILD_IMPORTS
+build.mjs imports node:fs, node:path, node:vm, node:url, ../common/build/inline-common.mjs
+xlsx-reader imports isExcelError from ./pipeline.mjs
+pipeline has no imports
+render imports parseXlsx and seven pipeline symbols
+render DOM calls at lines 2358-2364 are inside boot(), which starts at line 2276 and closes at line 2487; import succeeds without a DOM global
+boot globals: window._loadFile, window.__pppReopenWelcome
+FINISH=2026-12-14 12:14:06 +08:00

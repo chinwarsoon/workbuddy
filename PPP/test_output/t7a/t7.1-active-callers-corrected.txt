@@ -1,0 +1,12 @@
+﻿NOTE=The earlier LiteralPath wildcard call failed. This corrected result supersedes PPP_ACTIVE_CALL_PATTERN_COUNT=0.
+PPP_ACTIVE_CALL_PATTERN_COUNT=10
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:66: function showError(msg){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:762: function svgGrouped(cats, opts, series, lines){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:967: function leadItems(pkgs, mode){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1481: function svgLine(P,a,b){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1767: function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-theme', next); }catch(e){} applyTheme(next); }
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html:2330: function showError(msg){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html:3026: function svgGrouped(cats, opts, series, lines){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html:3231: function leadItems(pkgs, mode){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html:3745: function svgLine(P,a,b){
+  C:\Users\qinghua.song\DSAI\workbuddy\PPP\Procurement-Dashboard.html:4031: function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-theme', next); }catch(e){} applyTheme(next); }

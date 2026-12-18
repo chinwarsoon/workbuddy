@@ -1,3 +1,4 @@
+// Revision 1.15 | 2026-12-18 | CodeBuddy (AI) | I-190 — point the archived geometry sample at MDL/archive/Arch.
 // Revision 1.14 | 2026-12-12 | Codex | I185 theme control hook for Welcome CTA contrast.
 // Revision 1.13 | 2026-12-12 | Codex | I182 common version pin for Welcome 1.5.2.
 // Revision 1.12 | 2026-12-11 | Codex | Record the retained common 1.5.5 pin for PPP audit Batch 4.
@@ -62,7 +63,7 @@ export default {
   validationPage: 'Validation',
 
   // Tier 4 — layout geometry (I-90 grid foundation; I-89 executable sample)
-  samplePath: resolve(mdlRoot, 'Arch/sample-data-tables.html'),
+  samplePath: resolve(mdlRoot, 'archive/Arch/sample-data-tables.html'),
   geometry: {
     tableSelector:  'table.ds-table',
     expectedRowH:   40,   // --ds-row-h

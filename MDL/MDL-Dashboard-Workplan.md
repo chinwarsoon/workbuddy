@@ -2,6 +2,12 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.47 | 2026-12-18 | CodeBuddy (AI) | **I-189 and I-190 resolved.** Added holiday hints and the complete record contract. Archived isolated legacy files. Added §11.55. See U090 and TL069. |
+| 1.46 | 2026-12-18 | CodeBuddy (AI) | **I-188 resolved.** Bound pop-over dismissal at render start and removed the unused progress-chart wrapper. Added §11.54. See U089 and TL068. |
+| 1.45 | 2026-12-18 | CodeBuddy (AI) | **I-187 resolved.** Added `W-ENDROW` for blank or invalid List End Row, made KPI tooltips and the at-risk window follow Code-sheet durations, and rebuilt the HTML. Added §11.53. See U088 and TL067. |
+| 1.44 | 2026-12-17 | CodeBuddy (AI) | **§11.42 stale audit status aligned.** Set the project audit verdict to PASS. Removed the stale open-finding and pending-batch statements. Aligned D-01 and H results with the final audit report. See U083. |
+| 1.43 | 2026-12-17 | CodeBuddy (AI) | **I-185 aligned.** Corrected `knowledge.json` rev 1.0.18. Four `record` fields became `details`, the unsupported aligned count was removed, and revision 1.0.5 gained an author. The focused validator reports 0 errors. Added §11.52. See U081 and TL064. |
+| 1.42 | 2026-12-17 | CodeBuddy (AI) | **I-184 complete.** Added the `W-REVIEWDAYS` warning for invalid Code-sheet review durations and kept the 20 / 14 day fallbacks. Rebuilt HTML at 460,167 bytes, SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`. Pipeline 129 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Three full harness runs pass 480 / 0 / 2 advisory / 42. Added §11.51. See U080 and TL063. |
 | 1.41 | 2026-12-13 | Codex | Linked the new release and engineering plans to the MDL register review. |
 | 1.40 | 2026-12-12 | Codex | I-182. MDL adopts common 1.6.2 and Welcome 1.5.2. Harness I185 fixes theme-control contrast. |
 | 1.39 | 2026-12-11 | Codex | PPP audit Batch 4. MDL retains common 1.5.5 and Welcome 1.4.6. The layout adapter checks the retained version. |
@@ -43,11 +49,11 @@
 | 1.0 | 2026-09-29 | chinwarsoon | Initial proposal. Mirrors the PPP dashboard architecture. |
 
 > **Project**: TWRP C3B2 — Master Document List (MDL) Interactive Dashboard
-> **Workplan version**: 1.18
+> **Workplan version**: 1.47
 > **Dashboard version**: 1.9
-> **Date**: 2026-09-29 (initial), last revised 2026-12-04
+> **Date**: 2026-09-29 (initial), last revised 2026-12-18
 > **Status**: Maintenance — delivered
-> **Current state**: The dashboard is implemented and maintained. The latest shared adoption is welcome 1.5.2 with common manifest 1.6.2. The latest closed issue is I-176. The open issues are I-119, I-120 and I-172. See `log/issue_log.md` and `log/test_log.md`.
+> **Current state**: The dashboard is implemented and maintained. The latest shared adoption is welcome 1.5.2 with common manifest 1.6.2. I-184, I-187, I-188, I-189 and I-190 are resolved and I-185 is aligned. No issue is open. See `log/issue_log.md` and `log/test_log.md`.
 > **Prior revision history (newest first)**: 2026-11-28 — **I-167 validated — crosshair contract complete for spec rev 1.116: arrow keys, pinned-cell tint, strong 14% / 22%, token resolver and harness checks. Rebuilt at 436,311 bytes. Shell 127 / 0; harness 366 / 2 baseline; no crosshair failure. Dashboard version stays 1.9.** Prior — **I-166 closed — six-theme chrome tokens, welcome theme picker, and themed S-curve header and export.** Prior — **Welcome 1.3.1 holds the painted done step for 3000 ms after the 10-second hold, then opens the dashboard.** Prior — **Welcome Help is `What file do I need?` and opens welcome-specific help. Dashboard Help is unchanged.** Prior — **Welcome 1.3.0: 10-second hold and `Rev 1.9 · © 2026 UESH` footer.** Prior — **§11.36 DONE — welcome 1.2.0 two-column card adopted (I-165 RESOLVED).** Common 70 / 0; shell 125 / 0; render 190 / 13; harness 281 / 2 (baseline); Tier 7 43–53 and 51 pass. Prior — **§11.36 re-scoped to welcome 1.2.0, two-column card (I-165, IN PROGRESS).** Prior — **§11.36 welcome layout 1.1.0 (I-165, IN PROGRESS).** Opener handler, config and test edits written; rebuild and test run pending. Prior — 2026-11-26 — **§11.35 is now the full MDL welcome implementation plan; the shared plan moved to `common/workplan/Welcome-Page-Workplan.md` (I-164, OPEN).** Not started. Prior — 2026-11-26 — **Welcome page to spec §3.7 rev 1.107 planned (I-164, OPEN).** See §11.35. Prior — 2026-11-25 — **Validation Rules resize alignment and header-label minima fixed (I-163).** See §11.34. Column minima are content-aware, fit grows to fill the display area, persisted widths are honoured, and the rules empty state uses one cell per visible column. Shell suite 125 passed / 0 failed; full render 184 / 197; layout harness 241 passed / 2 failed / 2 advisory / 24 skipped. Prior — **Harness ground truth and L3 table discovery fixed (I-162).** See §11.33. Added `--ds-zebra` with five theme values, applied it to every table body and pinned even cells, removed the overdue row fill and aligned matrix export colors. Shell suite 125 passed / 0 failed; full render 183 / 196; layout harness 226 passed / 12 failed / 2 advisory / 20 skipped. Prior — **Validation page redesigned as two panels (I-160).** See §11.31. The page follows the SUB design and spec assertion 36: `Validation Rules` and `Validation Issues` are top-level, numbered and full width, with one chip row each, card tool rows, rule CSV / Columns, 200-row issue pagination and a unique `data-validation-count` hook. Shell suite 119 passed / 0 failed; full render 182 / 195; layout harness 225 passed / 12 failed / 2 advisory / 20 skipped. Prior — **Overdue List layout aligned with the UI spec (I-151 … I-159).** See §11.30. The tool row now follows the card and left/right split rules. Pagination, hidden empty CSV, document columns, alignment, token gaps and help text are fixed. Shell suite 117 passed / 0 failed; layout harness 219 passed / 10 failed / 2 advisory / 22 skipped with the baseline failure set. Prior — **Chart column centers match attached-table column centers per spec rev 1.106 (I-150).** See §11.29. `curveDraw()` and PNG / Copy export now use the real plot width, so the SVG scale is 1 and every chart column center is within 2 px of its table header. Harness board-contract center check passes; shell suite 111 passed / 0 failed. Prior — **ONE table-header design for every table type per spec rev 1.105 (I-149).** See §11.28. Chart-attached tables now use the independent-table `--navy` header with white text in both render and PNG/Copy export. Harness board-contract header check passes; shell suite 110 passed / 0 failed. Prior — **Attached-table CSV and Y-axis caption typography per spec rev 1.104 (I-148).** See §11.27. The curve tool row now has `⤓ CSV` before PNG with a full-window, BOM-prefixed download; "Documents" is centred near the axis, reads bottom-to-top, and caption and ticks are bold in `--text2`. Shell suite 110 passed / 0 failed. Prior — **Attached-table gap, board fit and themed header fill per spec rev 1.103 (I-147).** See §11.26. A 10 px named gap separates plot and table, the board no longer scrolls, wide month headers rotate to an 88 px vertical band and the header fill follows `--surface2`. Harness board-contract tier added (6 new checks); shell suite 106 passed / 0 failed. Prior — **General two-row chart head per spec rev 1.102 (I-146).** See §11.25. The tool row sits above the full-width time bar row, right-aligned with 10 px / 2 px gaps; the date range text follows the chips and the project-start caption is gone. Spec rule is general for all dashboards, not a deviation. Shell suite 101 passed / 0 failed. Prior — **Time-bar fill aligned with the thumbs (I-145).** See §11.24. The fill was nested inside the 4 px track element; it is now a zone sibling and live-browser measurement confirms sub-pixel alignment with both thumbs. Shell suite 95 passed / 0 failed. Prior — **Time bar aligned with the Sub reference design per spec rev 1.101.** See §11.23. The segmented control uses the shared tokens, the full B2.1 state set and the navy active fill; the time bar uses the pinned Sub geometry, window tick semantics, January year labels, thumb-compensated positioning and the current-`to` preset anchor. `MDL-Dashboard.html` rebuilt at 300,479 B; shell suite 94 passed / 0 failed. Prior — **I-137 … I-143 fixed: Issue Progress S-curve aligned with spec rev 1.100.** See §11.22. The panel uses a reserved reference-label band, named legend insets, gutter Y ticks, one unit caption, the table thead X axis, the full time-bar contract, the shared binder, tokenised area fills and chart tap-to-show. `MDL-Dashboard.html` rebuilt at 298,581 B; shell suite 84 passed / 0 failed. Prior — **design review logged.** Shared spec rev 1.100 is in force in both byte-identical copies. The seven findings were mapped in §11.22.**I-135 fixed: collapsed sidebar keeps the content usable.** See §11.20. `body.sidebar-collapsed .shell-main` now uses `grid-template-columns:minmax(0,1fr)`. The harness Tier 2 sidebar check clicks the toggle and verifies the sidebar hides, content width, panel widths, and toggle label. Bundled at 275,103 B; shell suite 60/60 passed; Tier 2: 52 passed / 0 failed; Tier 6: 27 passed / 0 failed. Prior — **I-134 fixed: matrix table has its own rounded border.** See §11.19. The tool row now sits before the table card. `.matrixcard` has `1px solid var(--border)` and `border-radius:10px`. Panel border stays. Bundled at 275,105 B; shell suite 59/59 passed; Tier 4 border and corner checks pass. Prior — **I-133 corrected: panel border kept, matrix card border removed.** See §11.18. Spec rev 1.99 stays universal. MDL keeps `--tool-pad` and `--tool-gap`, uses 12 px / 10 px token gaps, pads the matrix tool row, and keeps the panel edge as the only visible border. Bundled at 275,082 B; shell suite 59/59 passed; browser probe confirms panel `1px solid`, matrix card `0px none`; Tier 6: 27/0. Prior — **I-132 fixed: matrix tool row aligned to §4.** See §11.17. The tool row now sits inside the table card. Month is in the left filter group. Actions are in the right group. `MDL-Dashboard.html` rebuilt; shell suite 54/54 passed; Tier 6: 27/0. Prior — **I-131 fixed: fixed tooltip label column.** See §11.16. Both tooltip grids now use a 76 px label column. `MDL-Dashboard.html` rebuilt; shell suite 50/50 passed; Tier 6: 27 passed / 0 failed. Prior — **I-130 fixed: general hover-window value alignment added.** See §11.15. Both spec copies updated to rev 1.98. MDL tooltip rows now use a fixed label column. Text aligns left and numbers align right. `MDL-Dashboard.html` rebuilt; shell suite 50/50 passed. Prior — **I-129 fixed: KPI hover windows added.** See §11.14. All 16 KPI hosts bind one shared `.chart-tip`. `MDL-Dashboard.html` rebuilt; shell suite 47/47 passed. Full harness before the Tier 6 selector fix: 160 passed / 10 failed / 2 advisory / 24 skipped; Tier 6 was skipped because it waited for `.page-link`. The harness selector is now generic. Harness revisions 1.35 and 1.36 added load progress and removed the body state marker from Tier 6 page discovery. Standalone Tier 6 now completes: 27 passed / 0 failed / 0 advisory / 0 skipped. Prior — **I-128 fixed: footer metadata moved into the status bar.** See §11.13. Status bar now shows `MDL Dashboard v0.1 · Updated 20 Nov 2026 · © UESH 2026` on the right. The page footer is removed. `MDL-Dashboard.html` rebuilt; shell suite 41/41 passed; full harness: 159 passed / 11 failed / 2 advisory / 24 skipped. Prior — **I-127 fixed: bottom status bar aligned with the UI spec.** See §11.12. Named fields at that step: left `File: <workbook name>` plus optional render-issue count; right `MDL Dashboard v1.0`. I-128 superseded the version and right-side metadata. `MDL-Dashboard.html` rebuilt; shell suite 40/40 passed; full harness: 159 passed / 11 failed / 2 advisory / 24 skipped. Prior — **I-126 fixed: crosshair colours aligned with spec rev 1.97.** See §11.11. `MDL-Dashboard.html` rebuilt; shell suite 37/37 passed; full harness: 158 passed / 12 failed / 2 advisory / 24 skipped. The 12 failures included the old status-bar total check. Prior — **I-124 and I-125 fixed: matrix fit, table border, and shared crosshair.** See §11.10. `MDL-Dashboard.html` rebuilt; shell suite 33/33 passed; full harness: 158 passed / 12 failed / 2 advisory / 24 skipped. The 12 failures are the pre-existing shell, KPI, filter, status, and I-95 sample-check failures. Prior — **I-123 fixed: matrix panel full width and no inner scrollbars.** See §11.9. `MDL-Dashboard.html` rebuilt; shell suite 31/31 passed; Tier 2: 53 passed / 0 failed. Prior — **I-122 fixed: content body vertical scrolling.** See §11.8. Spec §3.1 requires a scrollable content area; §3.5 keeps notices outside the scrolling body. MDL source rebuilt; shell suite 23/23 passed; harness added 25 page-scroll checks, all passed. Three Tier 2 geometry checks failed during I-122 verification. U003 fixed them. Final shell suite: 28 passed / 0 failed. Tier 2: 53 passed / 0 failed. Prior — **Rev 1.96 shell increment implemented.** See §11.7. Owner approved the spec left nav, removal of Print / Save PDF, the XLSX Export control, and the MDL Breakdown hold. `src/render.mjs` rebuilt; `MDL-Dashboard.html` rebuilt; `test/test_shell.mjs` added and passes 20/20; pipeline and grid results unchanged; logs created in `MDL/log/`. Prior (2026-10-22) — **Shared spec generalised (v1.2 → v1.3): the MDL-specific content moved here.** `Dashboard-UI-Design-Spec.md` is now project-neutral; it gained §0 **Definitions**, §8 **Conformance & Testing** (two-layer check model, 14 required assertions, enforcement posture, conformance record, definition of done) and §9 **Adopting this spec**. Everything belonging to MDL alone now lives in **§11 Shared-Spec Conformance Record**: the two-row menu-bar instantiation (§11.2), the Search popover layout + hard Tier 4f posture (§11.3), MDL's dashboard-specific choices (§11.1), its migration state (§11.4) and its regression history (§11.5). Citations corrected: the B-family of selection controls lives in spec **§7.1**, not §7.10. Prior (2026-10-20) — I-115 **aligned**: the shared floating-panel ordering contract (master → note → divider → item list → footer; master scoped to the non-pinned set and tri-state) is now normative in `Dashboard-UI-Design-Spec.md` §7.1 (B. Selection controls) and recorded here as §4.0.1 item 7 + acceptance. **Citation correction:** references to "§7.10" in this document and in `issue_log.md` are dangling — no §7.10 exists; the B-family (B1/B3/B5/B6/B7) lives in §7.1. PPP was deliberately NOT updated. I-114 **implemented (RESOLVED)**: (a) the Overdue Type dropdown now reads its labels from the **`Code!AN:AO`** block (workbook source of truth, in-code list kept only as a fallback) and shows the canonical §4A.6 wording; (b) the **column chooser got its own class** (`.cc-wrap` / `.cc-btn` / `.cc-panel`) per shared spec §7.1 **B7** — no count badge, no active-filter emphasis — so the `.tf-btn` filter look now belongs exclusively to the global Discipline/Stage chips; (c) the Validation / Issues panel gained the **panel-local rule-code filter** (spec §7.1 **B6** + §7.2.7 pt 6) — a single-select inside the panel, resolved in **S5**, affecting only that panel's tables (`N of M issues`; severity chips, note and Rule Reference still describe the whole run; CSV exports the same filtered rows). `test_render.mjs` += 12 assertions; rebuilt `MDL-Dashboard.html`; full run **159/165** (the 6 failures are the pre-existing top-bar chip/Stage tests). Prior (2026-10-20) — Filter vocabulary + panel-local filters **logged (I-114)**: shared spec §7.10's selection-control table now separates **multi-select** (B1 filter trigger + B3 chips) from **single-select** (B5 native select), and adds **B6 panel-local filter** plus **B7 column-visibility control**; shared spec §7.2.7 gains point 6 (a panel-local filter resolves in S5 and MUST NOT touch KPIs, charts, the matrix or any other panel). Workplan §4A.6 records the Overdue Type flavours as workbook source of truth in **`Code!AN:AO`** (the in-code list stays only as a fallback), and §4.0.1 gains the chooser-chrome rule plus the Validation / Issues **rule-code filter** specification (control inside the panel, local to it, S5-only, tables only). No dashboard code changed yet. Prior (2026-10-19) — Overdue List filter de-duplication **implemented (I-113)**, then the three panel-owned per-column filters were also removed (user direction 2026-10-19): the Overdue panel now keeps only the **Overdue Type dropdown** as its sole in-panel filter — no bundled popover and no per-column buttons (Delay / Source Tab / Planned date all removed). On 2026-10-20 the in-panel column filters were also removed from the **Validation Issues** and **Document Detail** panels, and the entire filter machinery (`attachColFilters`, `cfColRow`, `applyFilters`, `facetCounts`, `highlightText`, `debounce`, `restoreFlt`) deleted (only `cfToggle`/`cfBindDoc` remain, reused by the column chooser). `test_render.mjs` updated and now passes 147/153 (the 6 failures are pre-existing top-bar Stage-chip tests). Prior (2026-10-19): Filter de-duplication requirement documented (MDL-specific): per shared spec §7.2.7 (no duplicate filter dimensions), the Overdue List panel's bundled 'Filters' popover is to be removed — its UESH Discipline duplicates the global Discipline chip and Overdue Type is duplicated by the panel's own dropdown; keep the Overdue Type dropdown + per-column Delay/Source Tab/Planned-date filters. Document Detail popover to drop UESH Discipline + Stage (global duplicates). Validation panel clean. Added workplan §4.0.1. Prior (2026-10-19): Overdue List blank "Overdue Type" / "Delay (days)" columns fixed (I-112): the I-111
 > port onto the L3 grid kit dropped the header label `h` from the grid column objects, so `colVal`/`textQ` no longer
 > matched the two label-special-cased columns and both rendered blank (the S4 Derive values were always correct;
@@ -273,7 +279,12 @@ All discipline document lists share the **identical A–Y header layout** (§3.2
 - **Valid-record vs inactive (two tiers):**
   - *Removed entirely*: rows with blank / missing `Document No.` (col M). These never enter the consolidated table.
   - *Kept but `isActive = false`*: rows that have a Document No. but whose `Stage` (col B) ∈ {Deleted, Void, Superseded} — retained for traceability but excluded from all counts (§3.7).
-- **Consolidated record shape:** `{ sourceTab, rownum, fields{A..Y}, discipline(colC), stage(colB), isActive(§3.7), issued(U), approval(Y) }`.
+- **Consolidated record shape:** `{ sourceTab, rownum, fields{A..Y}, fieldErrors[], fieldCacheEmpty[], discipline(colC), stage(colB, default ''), isActive(§3.7), issued(U), approval(Y), docNo }`.
+  - `sourceTab` is the source worksheet name.
+  - `rownum` is the 1-based Excel row number in that worksheet.
+  - `fieldErrors` lists fields whose cell held a spreadsheet formula error.
+  - `fieldCacheEmpty` lists formula fields whose cached value was empty.
+  - `stage` and `discipline` default to an empty string when blank. `docNo` is the validated Document No. (col M).
 - The 12 "no list yet" disciplines (§3.4) contribute **zero rows** and are **not** drawn as ghost/zero bars. Instead, a user-facing **info message** is rendered beneath the discipline-related charts (e.g. "Documents by Discipline") listing which UESH disciplines have no document list yet — so structure is communicated without empty bars.
 
 ### 3.9 Business-logic & referential-integrity layer (runs on the consolidated table)
@@ -842,7 +853,7 @@ Grouped: **A. Domain/format** (single-field) · **B. Cross-field consistency** �
 - **5 layers (target):** `01 Tokens → 02 Primitives → 03 Data → 04 Logic → 05 View`. Logic may only call downward.
 - **Parser:** `parseXlsx()` (ZIP→XML→sharedStrings→sheets) + `parseCSV()`; reads Code contract (col map + lookups) before any discipline sheet, and also reads the `BQ` sheet once for the V-24 referential check. Baseline for future-date checks is the **current system date** (Q6).
 - **Model:** `buildModel()` **first consolidates all discovered discipline tabs into ONE document table** (§3.8) — union of A–Y rows tagged with `sourceTab` + `discipline(colC)` + `isActive` — then derives every summary, chart series and validation issue from that single table.
-- **Schedule & Review Engine:** derives submission, resubmission and client-review clocks from the consolidated model using configurable working-day rules and the project working calendar; produces SLA status and action-required fields.
+- **Schedule & Review Engine:** derives submission, resubmission and client-review clocks from the consolidated model using the Code-sheet review durations. Working days count Monday to Friday only; public holidays are not excluded at this time. The Help dialog and the affected KPI tooltips state this limitation. Project-calendar support is out of scope at this time (I-189).
 - **Render:** single `STATE` object + `render(STATE)` (DOM write-only).
 - **Tokens & layout:** colour/typography tokens and the overall single-page layout are **reused from the PPP dashboard** (`PPP/arch/PPP_Dashboard.html`, §13.4) as the first choice — MDL mirrors PPP's welcome/file-load → KPIs → charts → validation → detail flow, with the left-nav panel **deferred** (reviewer 1). The UI Design Spec §15 palette is a future option. Charts inherit PPP's bar⇄pie toggle, `CHART.pie.topN` cap, `.ds-*` primitives, IIFE wrap, and a11y/print/reduced-motion blocks (reviewer 5f/5g).
 - **Test harness:** `MDL/test/test_pipeline.mjs` (Node), runs the shipped script against the real workbook end-to-end; mirrors PPP's green-run approach. Assertions include that `model.lookups` equals the Code-sheet block values (proving **no hard-coded lists**) and that every validation message/severity is sourced from Code!AI:AL.
@@ -1022,7 +1033,7 @@ Kept here, not in the spec, so the standard stays project-neutral.
 Owner instruction: follow the spec for the left nav panel design. Do not add the Breakdown menu item
 to MDL. Drop the Print / Save PDF menu button because the spec does not require it. Keep the spec
 Export control and use the `.xlsx` workbook contract. The approved review sample is
-`MDL/Arch/MDL-Shell-Sample.html`.
+`MDL/archive/Arch/MDL-Shell-Sample.html`.
 
 | Decision | Effect on MDL |
 |---|---|
@@ -1789,11 +1800,11 @@ whichever theme was active. Ten new render assertions prove the generated markup
 
 ### 11.42 — Project audit — complete (2026-12-04)
 
-**Status: COMPLETE — Phase H complete; fix approval pending.** The audit workplan is
-`workplan/MDL-Project-Audit-Workplan.md` revision 0.14. Phase A produced one audit-process finding.
+**Status: COMPLETE — PASS.** The audit workplan is
+`workplan/MDL-Project-Audit-Workplan.md` revision 0.27. Phase A produced one audit-process finding.
 Phase B produced no new finding. Phase C produced two audit-process findings. Phase D produced three
 findings. Phase E produced four findings. Phase F produced two product findings. Phase G produced
-seven documentation findings. Phase H classified 19 findings and set the verdict to FAIL.
+seven documentation findings. Phase H classified 19 findings. The final verdict is PASS.
 The plan covered build reproducibility, all project and common suites, all MDL harness tiers,
 all 56 UI-spec assertions, states, themes, data variants, exports and cross-source records.
 
@@ -1840,7 +1851,7 @@ All 20 failures have one class and a linked earlier run. No new product defect i
 
 | ID | Finding | Status |
 |---|---|---|
-| D-01 | The delivered HTML lacks `data-shell="statusbar"`, `data-shell="filter-area"` and `data-shell="body"`. Tier 1 fails two stable shell-zone assertions. | `OPEN` — product markup gap |
+| D-01 | The delivered HTML lacked `data-shell="statusbar"`, `data-shell="filter-area"` and `data-shell="body"`. Tier 1 failed two stable shell-zone assertions. | `CLOSED` — I-177 and harness I007 are ALIGNED |
 | D-02 | `harness-layout/checks/mdl.mjs` has `hover.boards: []`. Tier 6 does not cover chart hover. | `ALIGNED` — harness I008 re-audit passed 2026-12-08 |
 | D-03 | Tier 8 fails 79 checks when run alone because the workbook is not loaded. The same checks pass in the full harness sequence. | `ALIGNED` — harness I009 re-audit passed 2026-12-08 |
 
@@ -1888,7 +1899,7 @@ Version, reference and status checks pass. The 18-step record-placement procedur
 `workplan/reports/MDL-Audit-2026-12-04/08-final-audit-report.md` and
 `workplan/reports/MDL-Audit-2026-12-04/traceability.csv`.
 
-The audit verdict is PASS WITH ADVISORY. D-01 was closed by re-audit on 2026-12-06. No Critical or High finding remains open. Ten Medium, seven Low and one Advisory remain open. Batches 2 to 5 still need approval.
+The audit verdict is PASS. All findings are CLOSED or ALIGNED. All five fix batches are complete. No finding remains open.
 
 **Exit.** The audit is complete only when every applicable assertion has evidence and every failure and
 skip has a verified cause.
@@ -2070,6 +2081,98 @@ No product file or `harness-layout` file is in scope.
 
 **Rollback.** Reverse the record edits, regenerate both audit logs, and delete the I-183 re-audit.
 No product file or generated HTML is in scope.
+
+### 11.51 — I-184 review-duration warning (2026-12-17)
+
+**Status: DONE.** Owner approved the coded warning and the 20 / 14 day fallbacks. This section is the work item for I-184.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.51.1 | I-184 | DONE | — | Logged the issue and created the approved fix workplan. |
+| T11.51.2 | I-184 | DONE | TL063 | Scanned raw Code rows and added `W-REVIEWDAYS` for blank, zero, negative and non-numeric durations. |
+| T11.51.3 | I-184 | DONE | TL063 | Added pipeline cases for valid, invalid, mixed and real-workbook values. |
+| T11.51.4 | I-184 | DONE | TL063 | Rebuilt the HTML and ran all suites and harness tiers. No new failure. |
+| T11.51.5 | I-184 | DONE | U080, TL063 | Aligned the issue, update, test, knowledge and workplan records and wrote the re-audit. |
+
+**Evidence.** Rebuilt HTML is 460,167 bytes, SHA-256
+`7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`.
+Pipeline 129 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150),
+tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout
+runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0. See TL063 and the I-184
+re-audit.
+
+**Rollback.** Restore `src/pipeline.mjs` rev 1.0 and `test/test_pipeline.mjs` rev 1.4,
+rebuild, and set I-184 back to OPEN. Remove U080, TL063, this section, the knowledge
+entry and the re-audit.
+
+### 11.52 — I-185 knowledge schema alignment (2026-12-17)
+
+**Status: DONE.** Owner approved the fix on 2026-12-17. This section is the work item for I-185.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.52.1 | I-185 | DONE | TL062 | Confirmed the six schema errors on the planning baseline. |
+| T11.52.2 | I-185 | DONE | TL064 | Replaced four unsupported `record` fields with `details` in `knowledge.json`. |
+| T11.52.3 | I-185 | DONE | TL064 | Removed the unsupported aligned count and added the missing author to revision 1.0.5. |
+| T11.52.4 | I-185 | DONE | U081, TL064 | Validated the file, checked issue pointers and aligned all records. |
+
+**Evidence.** `schema-audit.mjs` reports 6 errors before the fix and 0 errors after the fix.
+JSON parsing passes. Known-issue pointers resolve to source logs. `knowledge.json` is rev 1.0.18.
+The aligned count stays in `MDL/log/issue_log.md` §3. No product file changed. See TL064 and the I-185 re-audit.
+
+**Rollback.** Restore `knowledge.json` rev 1.0.17 and remove U081, TL064, this section,
+the software-plan revision and the re-audit. No rebuild is needed.
+
+### 11.53 — I-187 Code-sheet days and row-limit warning (2026-12-18)
+
+**Status: DONE.** Owner approved the fix on 2026-12-18. This section is the work item for I-187.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.53.1 | I-187 | DONE | TL066 | Captured the owner ruling and created the fix workplan. |
+| T11.53.2 | I-187 | DONE | TL067 | Added `W-ENDROW` for a blank or invalid List End Row. Kept 4000 as the fallback. |
+| T11.53.3 | I-187 | DONE | TL067 | Built KPI tooltip text from the two Code-sheet durations. |
+| T11.53.4 | I-187 | DONE | TL067 | Used the client-review duration for the at-risk window. |
+| T11.53.5 | I-187 | DONE | TL067 | Rebuilt the HTML and ran all suites and harness tiers. |
+
+**Evidence.** Rebuilt HTML is 461,693 bytes, SHA-256
+`CBD47D40EBE5608C416BD09FFF44B4A36EE4CE1BD30EC051318BB0573151CBC1`.
+Pipeline 138 / 0, render 258 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150),
+tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout
+runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0. See TL067 and the I-187 fix workplan.
+
+**Rollback.** Restore `src/pipeline.mjs` rev 1.1, `src/render.mjs` rev 1.15, the tests and the
+prior HTML. Rebuild from the old source. Set I-187 back to OPEN. Remove U088, TL067 and this
+section.
+
+### 11.54 — I-188 pop-over dismissal (2026-12-18)
+
+**Status: DONE.** Owner directed an immediate fix. No separate fix workplan was requested. This section is the work item for I-188.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.54.1 | I-188 | DONE | TL068 | Started the dismissal binder during dashboard render. |
+| T11.54.2 | I-188 | DONE | TL068 | Added checks for button open, click-away close and Escape close. |
+| T11.54.3 | I-188 | DONE | TL068 | Removed the unused progress-chart wrapper. Kept the window helper for MDL-SE-29. |
+
+**Evidence.** `src/render.mjs` rev 1.17. Rebuilt HTML is 461,852 bytes, SHA-256 `63D085CA1CDA2F2C1DE1222F20A8D8A43015BBAC77F2046589AD49C3BD006675`. Render 261 / 0. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42; Tier 1 passes 20 / 0. See TL068.
+
+**Rollback.** Restore `src/render.mjs` rev 1.16 and the prior test file. Rebuild from the old source. Set I-188 back to OPEN. Remove U089, TL068 and this section.
+
+### 11.55 — I-189 and I-190 contract alignment and archive cleanup (2026-12-18)
+
+**Status: DONE.** Owner directed immediate fixes. Public holidays stay out of scope. Help and the affected KPI tooltips show the limitation. Isolated files move to `MDL/archive/`.
+
+| Task | Issue | Status | Tests | Work |
+|---|---|---|---|---|
+| T11.55.1 | I-189 | DONE | TL069 | Added the working-day holiday note to Help and the overdue KPI tooltips. |
+| T11.55.2 | I-189 | DONE | — | Added error metadata, 1-based row and stage-default rules to the record contract. Replaced the calendar promise with the current limit. |
+| T11.55.3 | I-190 | DONE | TL069 | Moved `_chk.mjs`, `Arch` samples and the I119/I120/I172 baseline HTML to `MDL/archive/`. |
+| T11.55.4 | I-190 | DONE | TL069 | Removed unused `--warn` and `--bad` tokens. Pointed the geometry sample path at the archive. |
+
+**Evidence.** `src/render.mjs` rev 1.18, `test/test_render.mjs` rev 1.13 and `harness-layout/checks/mdl.mjs` rev 1.15. Rebuilt HTML is 462,506 bytes, SHA-256 `86F150796CFCFF650E787910E34C308156397AF51B35C8798C9B0C1EFE5F9BD0`. Render 268 / 0. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42; Tier 1 passes 20 / 0. See TL069.
+
+**Rollback.** Restore `src/render.mjs` rev 1.17, the prior tests and the prior harness config. Move the archived files back to their original paths. Restore the old contract text. Rebuild from the old source. Set I-189 and I-190 back to OPEN. Remove U090, TL069 and this section.
 
 ### Shared welcome version pin
 

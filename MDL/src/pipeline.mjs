@@ -1,3 +1,4 @@
+// Revision 1.2 | 2026-12-18 | CodeBuddy (AI) | I-187 — add W-ENDROW warning for blank or invalid Code-sheet List End Row. Defaults stay at 20, 14 and 4000.
 // pipeline.mjs — builds the consolidated document model from a parsed workbook.
 // Pure logic (no DOM). Consumed by render (browser) and test_pipeline (Node).
 
@@ -28,12 +29,14 @@ function parseProjectStart(cell){
   if(!isNaN(d.getTime())) return d.toISOString().slice(0, 10);
   return null;
 }
-// Tolerant parse of the "List End Row" cell (Code!B8): numeric; default 4000.
-function parseListEndRow(cell){
-  if(cell == null || cell === '') return 4000;
+// Tolerant parse of the "List End Row" cell: numeric; default 4000.
+// I-187: expose the parser result so buildModel can warn when the fallback is used.
+function readListEndRow(cell){
+  if(cell == null || cell === '') return null;
   const n = typeof cell === 'number' ? cell : parseInt(String(cell).replace(/[^\d]/g, ''), 10);
-  return (isFinite(n) && n > 0) ? n : 4000;
+  return (isFinite(n) && n > 0) ? n : null;
 }
+function parseListEndRow(cell){ return readListEndRow(cell) || 4000; }
 
 function normalizeBool(v){
   if(v === true || v === 'YES' || v === 'TRUE') return 'YES';
@@ -269,7 +272,21 @@ const todayISO = options.today
   const codeMeta = cs.meta; const metaTypes = cs.metaTypes;
   // --- project start date / List End Row / titles — read from metadata by label ---
   const projectStartDate = parseProjectStart(codeMeta['Project Start Date']);
-  const listEndRow = parseListEndRow(codeMeta['List End Row']);
+  // I-187: read the raw Code row because parseCodeSheet drops blank values.
+  let listEndRowCell = null, listEndRowRow = 0;
+  for(let r = 2; r < codeSheet.rows.length; r++){
+    const row = codeSheet.rows[r]; if(!row) continue;
+    if(String(row.A == null ? '' : row.A).trim() === 'List End Row'){ listEndRowCell = row.B; listEndRowRow = r; break; }
+  }
+  const listEndRow = parseListEndRow(listEndRowCell);
+  if(readListEndRow(listEndRowCell) === null){
+    const raw = listEndRowCell == null ? '' : String(listEndRowCell).trim();
+    const where = listEndRowRow ? `Code!B${listEndRowRow}` : 'the Code sheet';
+    warnings.push({
+      level: 'warn', code: 'W-ENDROW', tab: 'Code',
+      message: `List End Row at ${where} is ${raw === '' ? 'blank' : 'invalid'}. The dashboard uses ${listEndRow} rows. Document Control must correct the Code sheet value.`
+    });
+  }
   const projectTitle = (codeMeta['Project Title'] != null && codeMeta['Project Title'] !== '') ? String(codeMeta['Project Title']) : null;
   const dashboardTitle = (codeMeta['Dashboard Title'] != null && codeMeta['Dashboard Title'] !== '') ? String(codeMeta['Dashboard Title']) : null;
 
@@ -288,10 +305,35 @@ const todayISO = options.today
   const typeOf = f => columnMap[f] ? columnMap[f].type : null;
 
   // --- review durations: read from metadata by label (regex), not fixed rows 9–11 ---
+  // I-184: parseCodeSheet drops blank values (line 177), so a cleared duration cell
+  // never reached the old codeMeta loop and fell back silently. Read the raw Code
+  // rows instead. Accept a positive whole number. Warn once per invalid clock and
+  // keep the documented fallback. Valid values are unchanged.
   const reviewRules = { firstClientReview: 20, resubmissionDuration: 14 };
-  for(const [k, v] of Object.entries(codeMeta)){
-    if(/first client review/i.test(k)) reviewRules.firstClientReview = parseInt(v, 10) || reviewRules.firstClientReview;
-    else if(/resubmission/i.test(k)) reviewRules.resubmissionDuration = parseInt(v, 10) || reviewRules.resubmissionDuration;
+  const REVIEW_RULES = [
+    { key: 'firstClientReview',   label: 'First Client Review',   pattern: /first client review/i },
+    { key: 'resubmissionDuration', label: 'Resubmission Duration', pattern: /resubmission/i },
+  ];
+  const reviewSeen = new Set();
+  for(let r = 2; r < codeSheet.rows.length; r++){
+    const row = codeSheet.rows[r]; if(!row) continue;
+    const label = row.A == null ? '' : String(row.A).trim();
+    if(!label) continue;
+    const rule = REVIEW_RULES.find(x => x.pattern.test(label));
+    if(!rule) continue;
+    const raw = row.B;
+    const text = raw == null ? '' : String(raw).trim();
+    const n = parseInt(text, 10);
+    // Keep the old acceptance rule for valid values: any text whose leading integer
+    // is positive. Warn only where the old code fell back silently or used a bad value.
+    const valid = text !== '' && Number.isFinite(n) && n > 0;
+    if(valid){ reviewRules[rule.key] = n; continue; }
+    if(reviewSeen.has(rule.key)) continue;
+    reviewSeen.add(rule.key);
+    warnings.push({
+      level: 'warn', code: 'W-REVIEWDAYS', tab: 'Code',
+      message: `Review duration "${rule.label}" at Code!B${r} is ${text === '' ? 'blank' : 'invalid'}. The dashboard uses ${reviewRules[rule.key]} working days for this clock. Document Control must correct the Code sheet value.`
+    });
   }
 
   // --- lookup blocks: discover each by its row-1 header (no fixed column letters) ---

@@ -1,3 +1,6 @@
+// Revision 1.18 | 2026-12-18 | CodeBuddy (AI) | I-189/I-190 — add public-holiday hints in Help and KPI tooltips; remove unused legacy tokens.
+// Revision 1.17 | 2026-12-18 | CodeBuddy (AI) | I-188 — bind pop-over dismissal at dashboard start and remove the unused progress-chart wrapper.
+// Revision 1.16 | 2026-12-18 | CodeBuddy (AI) | I-187 — KPI tooltips and the at-risk window follow the Code-sheet review durations.
 // Revision 1.15 | 2026-12-07 | CodeBuddy (AI) | I-178 — clamp SVG rectangle widths to valid non-negative values. A narrow mobile plot now uses the fallback width instead of a negative plot width.
 // Revision 1.14 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120/I-172 — cache-empty status is shown as unavailable; Pending Review reads SUR; approval is a separate dimension; exportTheme() drives S-curve, matrix and canvas colors.
 // Revision 1.13 | 2026-12-01 | AWS Quick (AI) | I-173 - the welcome load() phases (Reading/Checking/Building) could
@@ -105,20 +108,23 @@ const KPI_TIP_META = {
   'Not Submitted': ['Active documents with no first issue date.', 'Actual 1st Issue Date (U)', 'Count active documents with blank U and no approval category.'],
   'Record Error': ['Active documents with inconsistent submission or approval data.', 'U, Y, approval classifier', 'Count active documents in the Record Error category.'],
   'Overdue – 1st Sub': ['First submission past its due date.', 'Forecast (T), Planned (S), Actual (U)', 'Count active documents with due ≤ today and blank U. T falls back to S.'],
-  'Overdue – Resub': ['Resubmission past the allowed working days.', 'Y, Latest Approval Date (X), U', 'Count REJ/RTR documents more than 14 working days after X.'],
-  'Overdue – Client': ['Client review return past the allowed working days.', 'Submission Status (W), U', 'Count SUR documents more than 20 working days after U.'],
+  'Overdue – Resub': ['Resubmission past the allowed working days.', 'Y, Latest Approval Date (X), U', 'Count REJ/RTR documents more than {resub} working days after X.', 'Working days count Monday to Friday. Public holidays are not excluded at this time.'],
+  'Overdue – Client': ['Client review return past the allowed working days.', 'Submission Status (W), U', 'Count SUR documents more than {client} working days after U.', 'Working days count Monday to Friday. Public holidays are not excluded at this time.'],
   'As-Built Required (YES)': ['Documents that require as-built submission.', 'As-Built (P)', 'Count active documents where P equals YES.'],
   'Vendor Data (YES)': ['Documents to be produced by the vendor.', 'Vendor Data (R)', 'Count active documents where R equals YES.'],
   'Data Completeness': ['Data-quality health of the active register.', 'Validation issues V-17…V-27', 'Percentage of active documents with no issue in the completeness group.'],
   'Active Disciplines': ['Distinct UESH disciplines in the active register.', 'UESH Discipline (C)', 'Count distinct non-blank C values among active documents.'],
 };
-function kpiTipHtml(label, asof, token){
-  const m = KPI_TIP_META[label] || ['KPI detail.', '—', 'No definition is recorded.'];
+function kpiTipHtml(label, asof, token, rules){
+  const rr = rules || {};
+  const fill = s => String(s).replace('{resub}', rr.resubmissionDuration == null ? 14 : rr.resubmissionDuration).replace('{client}', rr.firstClientReview == null ? 20 : rr.firstClientReview);
+  const m = (KPI_TIP_META[label] || ['KPI detail.', '—', 'No definition is recorded.']).map(fill);
   const t = token || 'var(--blue)';
   return '<b><span class="kpi-tip-swatch" style="--tip-swatch:' + t + '"></span>' + esc(label) + '</b>'
     + '<div class="chart-tip-row"><span class="k">Purpose</span><span>' + esc(m[0]) + '</span></div>'
     + '<div class="chart-tip-row"><span class="k">Source</span><span>' + esc(m[1]) + '</span></div>'
     + '<div class="chart-tip-row"><span class="k">Calculation</span><span>' + esc(m[2]) + '</span></div>'
+    + (m[3] ? '<div class="chart-tip-row"><span class="k">Note</span><span>' + esc(m[3]) + '</span></div>' : '')
     + '<div class="chart-tip-foot"><span>Active scope</span><span>' + esc(asof || 'current selection') + '</span></div>';
 }
 const kpiSwatch = c => ({ok:'var(--green)',amb:'var(--amber)',warn:'var(--red)',muted:'var(--slate)',err:'var(--error-fg)'})[c] || 'var(--blue)';
@@ -130,10 +136,10 @@ const CSS = `
  * from the inlined common/tokens/tokens.css, placed immediately before this block by build.mjs's
  * inlineCommon({modules:['tokens','welcome']}) call (common C-08 / AGENTS.md §18.4 rev 2026-11-28).
  * This :root only holds the tokens MDL does not share with other dashboards (layout metrics,
- * segmented-control sizing, crosshair accents, and two still-unused legacy tokens --warn/--bad
- * kept for compatibility). --crosshair-* and --header-crosshair-accent now reference var(--accent)/
- * var(--soft) instead of a frozen light-blue literal, so the crosshair correctly follows theme. */
-:root{--slate:#64748B;--card:#FFFFFF;--accent2:#2E7D32;--warn:#F9A825;--bad:#C62828;--radius:10px;--font-scale:1;--fs-display:22px;--fs-title:17px;--fs-title-sub:12px;--fs-help-heading:15px;--fs-section-heading:13px;--fs-card-title:13px;--fs-body:13px;--fs-control:12px;--fs-caption:10px;--fs-chip:11px;--fs-chip-count:13px;--fs-tick:11px;--fs-meta:11px;--warn-border:#F0D38A;--warn-fg-strong:#9a6b00;--accent-soft-border:#BFD8F2;--accent-ink:#1E88E5;--grid:#EDF1F5;--sidebar-w:160px;--nav-bg-hover:rgba(255,255,255,.10);--panel-gap:14px;--btn-h:32px;--seg-h:32px;--crosshair-ring:var(--accent);--header-crosshair-accent:var(--accent);--tool-pad:12px;--tool-gap:10px;--c1-plot-table-gap:10px;--seg-pad-y:6px;--seg-pad-x:10px;--seg-fw:600;--seg-lh:1.2;--seg-active-bg:var(--btn-bg);--seg-active-fg:var(--on-fill);--seg-hover-bg:var(--surface2);--seg-hover-fg:var(--accent);--seg-pressed-bg:var(--surface3);--seg-focus:var(--blue);--seg-focus-on-active:var(--on-fill);--seg-disabled-opacity:.5}
+ * segmented-control sizing and crosshair accents). --crosshair-* and --header-crosshair-accent
+ * now reference var(--accent)/var(--soft) instead of a frozen light-blue literal, so the
+ * crosshair correctly follows theme. */
+:root{--slate:#64748B;--card:#FFFFFF;--accent2:#2E7D32;--radius:10px;--font-scale:1;--fs-display:22px;--fs-title:17px;--fs-title-sub:12px;--fs-help-heading:15px;--fs-section-heading:13px;--fs-card-title:13px;--fs-body:13px;--fs-control:12px;--fs-caption:10px;--fs-chip:11px;--fs-chip-count:13px;--fs-tick:11px;--fs-meta:11px;--warn-border:#F0D38A;--warn-fg-strong:#9a6b00;--accent-soft-border:#BFD8F2;--accent-ink:#1E88E5;--grid:#EDF1F5;--sidebar-w:160px;--nav-bg-hover:rgba(255,255,255,.10);--panel-gap:14px;--btn-h:32px;--seg-h:32px;--crosshair-ring:var(--accent);--header-crosshair-accent:var(--accent);--tool-pad:12px;--tool-gap:10px;--c1-plot-table-gap:10px;--seg-pad-y:6px;--seg-pad-x:10px;--seg-fw:600;--seg-lh:1.2;--seg-active-bg:var(--btn-bg);--seg-active-fg:var(--on-fill);--seg-hover-bg:var(--surface2);--seg-hover-fg:var(--accent);--seg-pressed-bg:var(--surface3);--seg-focus:var(--blue);--seg-focus-on-active:var(--on-fill);--seg-disabled-opacity:.5}
 body[data-font-scale="small"]{--font-scale:.9}
 body[data-font-scale="large"]{--font-scale:1.15}
 *{box-sizing:border-box}
@@ -849,7 +855,6 @@ function curveChart(p, from, to, forExport, plotW){
   const svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Issue Progress chart, ${mode} scale">${defs}${g}</svg>`;
   return {svg,W,H,pw,PH,T,gw,mode,dual,ticks,points,legendRows,yticks:ticks.vals.map(v=>({v,y:Y(v)})),refBand:CURVE_REF_BAND_H};
 }
-function combinedProgressSVG(p, from, to){ return curveChart(p,from,to,false,0).svg; }
 function svgToBlob(svgEl, cb){
   const xml = new XMLSerializer().serializeToString(svgEl);
   const url = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
@@ -1020,7 +1025,7 @@ export function deriveView(model, state){
   // APP/AWC/REJ/NAP, Submitted – Pending Review, Submitted – Status Unavailable, Not Submitted, Record
   // Error — instead of a single "Not Available" bucket.
   const appStatus = toArr(gc(r=>approvalCategory(r), active));
-  const atRisk=active.filter(r=>{const t=r.fields['Forecast 1st Issue Date']||r.fields['Planned 1st Issue Date'];return t&&(r.fields['Actual 1st Issue Date']||'')===''&&isoStrToDate(t)>dT&&wdBetween(dT,isoStrToDate(t))<=14;});
+  const atRisk=active.filter(r=>{const t=r.fields['Forecast 1st Issue Date']||r.fields['Planned 1st Issue Date'];return t&&(r.fields['Actual 1st Issue Date']||'')===''&&isoStrToDate(t)>dT&&wdBetween(dT,isoStrToDate(t))<=model.contract.reviewRules.firstClientReview;});
   const onTrack=active.filter(r=>{const k=r.sourceTab+'!'+r.rownum;return !ov.has(k)&&!atRisk.includes(r);});
   const dqDisc={}; issues.forEach(i=>{if(i.discipline)dqDisc[i.discipline]=(dqDisc[i.discipline]||0)+1;});
   const charts={
@@ -1329,7 +1334,7 @@ function openSettings(){ const m=ensureSettingsModal(); applyShellPrefs(); m.hid
 function openDashboardHelp(){
   const m=ensureHelpModal();
   m.querySelector('#helpTitle').textContent='MDL Dashboard — shell and navigation';
-  m.querySelector('#helpBody').innerHTML='<p>Use the left sidebar to open Overview, Progress, Overdue, Validation and Documents. Settings holds Theme, Layout and Font size. The top menu Search and discipline / stage filters apply to every panel.</p><p class="note">Export downloads one XLSX workbook with one worksheet per rendered table. Breakdown is not enabled for MDL.</p>';
+  m.querySelector('#helpBody').innerHTML='<p>Use the left sidebar to open Overview, Progress, Overdue, Validation and Documents. Settings holds Theme, Layout and Font size. The top menu Search and discipline / stage filters apply to every panel.</p><p class="note">Export downloads one XLSX workbook with one worksheet per rendered table. Breakdown is not enabled for MDL.</p><p class="note">Working-day counts use Monday to Friday only. Public holidays are not excluded at this time.</p>';
   m.hidden=false;
 }
 const CRC32_TABLE = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c>>>0; } return t; })();
@@ -1507,6 +1512,7 @@ function renderDashboard(root, model){
   root.innerHTML = `<style>${CSS}</style>`;
   bindTableCrosshair();
   bindKpiHover();
+  cfBindDoc(); // I-188 — bind click-away and Escape dismissal for filter and column popovers.
   const header = document.createElement('header'); header.className='app';
   const titleText = model.meta.projectTitle || (model.meta.workbookName ? model.meta.workbookName.replace(/\.(xlsx|xlsm)$/i,'') : 'Dashboard');
   const filterBtn = d => `<div class="tf-wrap"><button id="tfBtn_${d.key}" class="tf-btn" title="Applies to all panels — filters the whole dashboard" aria-expanded="false" aria-haspopup="true" aria-controls="tfPanel_${d.key}">${esc(d.label)}<span class="tf-cnt" id="tfCnt_${d.key}"></span></button><div class="tf-panel" id="tfPanel_${d.key}" role="group" aria-label="Filter every panel by ${esc(d.label.toLowerCase())}" hidden></div></div>`;
@@ -1729,6 +1735,7 @@ const HELP = {
 <li><strong>Data Completeness</strong> — the share of active documents that pass the completeness data-quality checks (rules V-17 to V-27 in the Code sheet Error Code block); see Panel 6.</li>
 </ul>
 <div class="def"><strong>Active document</strong> — a document whose <em>Stage</em> (col B) is not Deleted, Void, or Superseded. Those three stages are always excluded from counting, so they are not offered in the top-bar <b>Stage</b> filter.</div>
+<div class="def"><strong>Working days</strong> — Monday to Friday only. Public holidays are not excluded at this time.</div>
 `},
   filterPanel:{title:'Search & Filters',body:`
 <h4>Filters (top bar)</h4>
@@ -1774,7 +1781,7 @@ const HELP = {
 <li>Switch <strong>Bar / Pie</strong>; if a category has more than 12 values the chart stays a bar.</li>
 <li><strong>⤓ PNG / ⧉ Copy</strong> export the chart shown.</li>
 </ul>
-<div class="def"><strong>At risk</strong> — a document not yet issued whose forecast or planned date is still ahead but no more than 14 working days away.</div>
+<div class="def"><strong>At risk</strong> — a document not yet issued whose forecast or planned date is still ahead but no more than the client-review window (from the Code sheet) in working days away. Working days count Monday to Friday; public holidays are not excluded at this time.</div>
 `},
   curvePanel:{title:'Issue Progress (S-Curve & Monthly)',body:`
 <h4>What it shows</h4>
@@ -1807,7 +1814,7 @@ const HELP = {
 <p>1st-submission = calendar days from today back to the forecast/planned date; Resubmission = working days since latest approval date minus the resubmission window; Client-review = working days since actual first issue date minus the first client review window.</p>
 <h4>How it is grouped</h4>
 <p>Rows are sorted by <em>Delay (days)</em> descending. The <strong>Overdue Type</strong> dropdown filters to one type. The top-bar <strong>Discipline</strong> / <strong>Stage</strong> filters narrow the whole list. Lists over 200 rows use Previous and Next. <strong>⤓ CSV</strong> downloads all filtered rows, not only the current page, with the same columns.</p>
-<div class="def"><strong>Working days</strong> — Monday to Friday; Saturday and Sunday are not counted.</div>
+<div class="def"><strong>Working days</strong> — Monday to Friday; Saturday and Sunday are not counted. Public holidays are not excluded at this time.</div>
 `},
   validationRulesPanel:{title:'Validation Rules — Panel 6',body:`
 <h4>What it shows</h4>
@@ -1864,6 +1871,7 @@ function openHelp(id){
 }
 function renderKPIs(panel, k, model){
   const asof = (model && model.meta && model.meta.today) || '';
+  const reviewRules = (model && model.contract && model.contract.reviewRules) || { firstClientReview: 20, resubmissionDuration: 14 };
   const cards = [
     {id:'totalPlanned',l:'Total Planned',v:k.totalPlanned,c:''},{id:'submitted',l:'Submitted',v:k.submitted,c:'ok'},
     {id:'approvedAPP',l:'Approved (APP)',v:k.approvedAPP,c:'ok'},{id:'approvedAWC',l:'Approved w/ Comments',v:k.approvedAWC,c:'amb'},
@@ -1875,7 +1883,7 @@ function renderKPIs(panel, k, model){
   const sub = [
     {id:'asBuiltYes',l:'As-Built Required (YES)',v:k.asBuiltYes},{id:'vendorYes',l:'Vendor Data (YES)',v:k.vendorYes},
     {id:'completeness',l:'Data Completeness',v:(k.completeness==null?'N/A':k.completeness+'%')},{id:'activeDisciplines',l:'Active Disciplines',v:k.activeDisciplines+' / '+(k.disciplineTotal||0)}];
-  const card = (base,item) => `<div class="${base} kpi-card ${item.c||''}" data-kpi="${item.id}" data-tip="${esc(kpiTipHtml(item.l,asof,kpiSwatch(item.c)))}" tabindex="0" aria-describedby="kpiTip"><div class="v">${item.v}</div><div class="l">${esc(item.l)}</div></div>`;
+  const card = (base,item) => `<div class="${base} kpi-card ${item.c||''}" data-kpi="${item.id}" data-tip="${esc(kpiTipHtml(item.l,asof,kpiSwatch(item.c),reviewRules))}" tabindex="0" aria-describedby="kpiTip"><div class="v">${item.v}</div><div class="l">${esc(item.l)}</div></div>`;
   panel.innerHTML = `<div class="panel-head"><h2>KPI Overview</h2><div class="head-actions"><button class="collapse icon-btn" title="Collapse panel" aria-label="Collapse panel">−</button></div></div>
     <div class="panel-body"><div class="kpis">${cards.map(c=>card('kpi',c)).join('')}</div>
     <div class="subkpis">${sub.map(s=>card('subkpi',s)).join('')}</div>

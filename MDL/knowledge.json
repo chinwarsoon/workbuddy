@@ -1,7 +1,7 @@
 {
   "$schema": "https://github.com/chinwarsoon/workbuddy/schemas/knowledge_base_schema/1.0.0",
   "$id": "https://github.com/chinwarsoon/workbuddy/MDL/knowledge/1.0.0",
-  "version": "1.0.16",
+  "version": "1.0.24",
   "title": "TWRP C3B2 Master Document List Dashboard — Knowledge Base",
   "description": "Machine-readable blueprint of the MDL dashboard: a standalone offline HTML file that reads the Master Document List workbook through the Code sheet contract and renders the register, validation and Issue Progress views.",
   "project_metadata": {
@@ -12,10 +12,10 @@
     "description": "Single-file, offline dashboard generated from ES modules in src/ and shared source in common/.",
     "purpose": "Show the active document register, submission and approval status, overdue work, validation findings and Issue Progress from one Master Document List workbook.",
     "status": "Maintenance",
-    "last_updated": "2026-12-13"
+    "last_updated": "2026-12-17"
   },
   "architecture_overview": {
-    "status": "Modular pipeline with a configuration-driven welcome page. build.mjs inlines xlsx-reader.mjs, pipeline.mjs, render.mjs, CommonWelcome 1.5.2 and tokens 1.4.1 into MDL-Dashboard.html. The delivered HTML has no literal common/ text. Typography follows spec rev 1.120: shared --font-ui, 13 role-size tokens, fixed ticks, and a mandatory MDL font-scale control. Text contrast follows spec rev 1.121: chrome text uses --chrome-fg, banners and toasts use matched semantic pairs, filled controls use --btn-bg with --on-fill, and SVG text resolves theme tokens. The universal .btn base uses --btn-h and --font-ui, so Open now matches the shared welcome geometry. The welcome renders from config/ui_help.json in auto mode, checks the Code sheet before the full read, and reports three load phases. Each phase now holds for phaseMinMs after it paints, so a fast workbook cannot skip Reading, Checking or Building. Issues I-119, I-120, I-164, I-169, I-170, I-171, I-172, I-173, I-174, I-175 and I-176 are resolved; harness Tier 7, checks 51, 55 and 56 pass for MDL. The delivered common manifest is 1.5.5.",
+    "status": "Modular pipeline with a configuration-driven welcome page. build.mjs inlines xlsx-reader.mjs, pipeline.mjs, render.mjs, CommonWelcome 1.5.2 and tokens 1.4.1 into MDL-Dashboard.html. The delivered HTML has no literal common/ text. Typography follows spec rev 1.120: shared --font-ui, 13 role-size tokens, fixed ticks, and a mandatory MDL font-scale control. Text contrast follows spec rev 1.121: chrome text uses --chrome-fg, banners and toasts use matched semantic pairs, filled controls use --btn-bg with --on-fill, and SVG text resolves theme tokens. The universal .btn base uses --btn-h and --font-ui, so Open now matches the shared welcome geometry. The welcome renders from config/ui_help.json in auto mode, checks the Code sheet before the full read, and reports three load phases. Each phase now holds for phaseMinMs after it paints, so a fast workbook cannot skip Reading, Checking or Building. Issues I-119, I-120, I-164, I-169, I-170, I-171, I-172, I-173, I-174, I-175, I-176 and I-184 are resolved; harness Tier 7, checks 51, 55 and 56 pass for MDL. I-184 adds W-REVIEWDAYS for invalid Code-sheet review durations and keeps the 20 / 14 working-day fallbacks. The rebuilt HTML is 460,167 bytes with SHA-256 7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0 and common-version meta 1.6.2.",
     "modules": [
       {
         "name": "Dashboard page",
@@ -97,6 +97,7 @@
       "Code sheet — the contract sheet inside the workbook.",
       "Dashboard Title — the Code-sheet value that identifies the workbook type.",
       "W-FORMULA — one fatal warning for each column with spreadsheet formula errors.",
+      "W-REVIEWDAYS — one warning for each blank or invalid Code-sheet review duration.",
       "auto mode — one required file; load starts after the Code-sheet check."
     ]
   },
@@ -185,6 +186,7 @@
   "data_quality_checks": [
     "V-01 … V-28 validation rules from the Code sheet",
     "One fatal W-FORMULA warning per column with spreadsheet formula errors",
+    "One W-REVIEWDAYS warning for each blank or invalid Code-sheet review duration; valid durations stay unchanged",
     "One W-FORMULACACHE warning for Submission Status formula cells with an empty cache",
     "Blank and formula-error tokens normalized to undefined; formula-cache gaps remain unknown",
     "Submission Status (SUR) and Latest Approval Status are independent dimensions",
@@ -201,46 +203,117 @@
   },
   "known_issues": [
     {
+      "id": "I-190",
+      "title": "Stale legacy artifacts remain in the repository",
+      "status": "RESOLVED",
+      "details": "_chk.mjs, the old Arch samples and the I119/I120/I172 baseline HTML now sit under MDL/archive/. The unused --warn and --bad tokens were removed. The window helper stays for MDL-SE-29. See MDL/log/issue_log.md#I-190, U090, TL069 and workplan/reports/MDL-SE-A-2026-12-18.md."
+    },
+    {
+      "id": "I-189",
+      "title": "Register contract omits error metadata and row rules",
+      "status": "RESOLVED",
+      "details": "Public holidays are out of scope at this time. The record contract now lists error metadata, 1-based rows and stage defaults. Help and the affected KPI tooltips state that working days exclude weekends only and not public holidays. See MDL/log/issue_log.md#I-189, U090, TL069 and workplan/reports/MDL-SE-A-2026-12-18.md."
+    },
+    {
+      "id": "I-188",
+      "title": "Filter chooser dismissal path is not bound",
+      "status": "RESOLVED",
+      "details": "The dismissal binder now starts during dashboard render. Click-away and Escape close filter and column popovers. The unused progress-chart wrapper is removed. The window helper stays for MDL-SE-29. See MDL/log/issue_log.md#I-188, U089, TL068 and workplan/reports/MDL-SE-A-2026-12-18.md."
+    },
+    {
+      "id": "I-187",
+      "title": "Duration text and end-row fallback are stale or silent",
+      "status": "RESOLVED",
+      "details": "KPI tooltips and the at-risk window now follow the Code-sheet review durations. A blank or invalid List End Row emits W-ENDROW and keeps the 4000 fallback. See MDL/log/issue_log.md#I-187, U088, TL067 and workplan/reports/MDL-SE-A-2026-12-18.md."
+    },
+    {
       "id": "I-185",
       "title": "Knowledge file fails the shared schema",
-      "status": "OPEN",
-      "details": "TL062 recorded six schema errors on the planning baseline. See MDL/log/issue_log.md, I-185."
+      "status": "ALIGNED",
+      "details": "TL062 recorded six schema errors. TL064 verifies all six are corrected. The aligned count is in MDL/log/issue_log.md §3. See MDL/log/issue_log.md#I-185, U081 and TL064."
     },
     {
       "id": "I-184",
       "title": "Missing review durations silently select fixed values",
-      "status": "OPEN",
-      "details": "The model uses 20 and 14 days when the review durations are blank. See MDL/log/issue_log.md, I-184."
+      "status": "RESOLVED",
+      "details": "Blank or invalid durations now emit W-REVIEWDAYS and keep the 20 / 14 working-day fallbacks. See MDL/log/issue_log.md#I-184, U080 and TL063."
     },
     {
       "id": "I-119",
       "title": "Formula cells are read from the cache only",
       "status": "RESOLVED",
-      "record": "MDL/log/issue_log.md#I-119"
+      "details": "Resolved. See MDL/log/issue_log.md#I-119."
     },
     {
       "id": "I-120",
       "title": "Submission Status and Approval Status are independent dimensions",
       "status": "RESOLVED",
-      "record": "MDL/log/issue_log.md#I-120"
+      "details": "Resolved. See MDL/log/issue_log.md#I-120."
     },
     {
       "id": "I-172",
       "title": "PNG/PDF export generators bypass the theme system",
       "status": "RESOLVED",
-      "record": "MDL/log/issue_log.md#I-172"
+      "details": "Resolved. See MDL/log/issue_log.md#I-172."
     },
     {
       "id": "C-03",
       "title": "Drop-area role and duplicate tab stop",
       "status": "RESOLVED",
-      "record": "common/log/issue_log.md#C-03"
+      "details": "Resolved. See common/log/issue_log.md#C-03."
     }
   ],
-  "total_issues_resolved": 170,
-  "total_issues_aligned": 8,
+  "total_issues_resolved": 175,
   "total_issues_deferred": 0,
   "revisionHistory": [
+    {
+      "revision": "1.0.24",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-189 and I-190 resolved — holiday hints in Help and KPI tooltips, full record contract, archived legacy files and removed unused tokens. HTML SHA-256 86F150796CFCFF650E787910E34C308156397AF51B35C8798C9B0C1EFE5F9BD0. See U090 and TL069."
+    },
+    {
+      "revision": "1.0.23",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-188 resolved — popovers close on click-away and Escape, and the unused progress-chart wrapper is removed. HTML SHA-256 63D085CA1CDA2F2C1DE1222F20A8D8A43015BBAC77F2046589AD49C3BD006675. See U089 and TL068."
+    },
+    {
+      "revision": "1.0.22",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-187 resolved — KPI tooltips and the at-risk window follow Code-sheet durations; blank or invalid List End Row emits W-ENDROW with the 4000 fallback. HTML SHA-256 CBD47D40EBE5608C416BD09FFF44B4A36EE4CE1BD30EC051318BB0573151CBC1. See U088 and TL067."
+    },
+    {
+      "revision": "1.0.21",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-187 approved for fix. Status is IN_PROGRESS. Owner ruled that days follow the Code sheet, at-risk uses the client-review value, and a blank or invalid List End Row emits a warning. See MDL/workplan/MDL-I187-Fix-Workplan.md."
+    },
+    {
+      "revision": "1.0.20",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-188, I-189 and I-190 raised for SE-A findings F-SE-A-01, F-SE-A-03 and F-SE-A-04. Added known-issue pointers and linked them to the Phase SE-A report. See TL066."
+    },
+    {
+      "revision": "1.0.19",
+      "date": "2026-12-18",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-187 raised for SE-A finding F-SE-A-02. Added the known-issue pointer for stale duration text and the silent List End Row fallback. See TL066 and the Phase SE-A report."
+    },
+    {
+      "revision": "1.0.18",
+      "date": "2026-12-17",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-185 aligned — replaced four unsupported record fields with details, removed the unsupported aligned count and added the missing author on revision 1.0.5. TL064 validates the file against the shared schema with zero errors. See U081 and the I-185 re-audit."
+    },
+    {
+      "revision": "1.0.17",
+      "date": "2026-12-17",
+      "author": "CodeBuddy (AI)",
+      "summary": "I-184 resolved — W-REVIEWDAYS warns for blank or invalid Code-sheet review durations while 20 / 14 working-day fallbacks stay unchanged. Rebuilt HTML is 460,167 bytes with SHA-256 7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0. See U080, TL063 and the I-184 re-audit."
+    },
     {
       "revision": "1.0.16",
       "date": "2026-12-13",
@@ -310,6 +383,7 @@
     {
       "revision": "1.0.5",
       "date": "2026-11-28",
+      "author": "CodeBuddy (AI)",
       "summary": "I-166 / common C-08 — theme rework: applyShellPrefs() in boot() (T1); theme keys renamed navy/sepia -> sky/ocean/presentation; local CSS reduced to MDL-only tokens, shared theme set now from inlined common/tokens/tokens.css (T2-T4); COLORS/PALETTE kept as fallback, CHART()/CHART_SERIES() resolve colors live (T5). CommonWelcome -> 1.4.0 (themePicker). Not yet tested this session."
     },
     {

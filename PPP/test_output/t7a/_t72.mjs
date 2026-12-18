@@ -1,0 +1,12 @@
+﻿import fs from 'node:fs';
+import { parseXlsx } from 'file:///C:/Users/qinghua.song/DSAI/workbuddy/PPP/src/xlsx-reader.mjs';
+const b=fs.readFileSync('C:/Users/qinghua.song/DSAI/workbuddy/PPP/TWRP C3B2 - Procurement Package Plan.xlsx');
+const ab=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);
+const wb=await parseXlsx(ab);
+const bm=wb.Benchmark||[];
+console.log('BENCHMARK_ROWS='+bm.length);
+console.log('BENCHMARK_FIRST='+JSON.stringify(bm.slice(0,15)));
+const p=wb.PPP||[]; const h=(p[0]||[]).map(x=>String(x??'')); const idx=h.findIndex(x=>/item categor/i.test(x));
+const cats=[...new Set(p.slice(1).map(r=>String(r[idx]??'').trim()).filter(Boolean))];
+console.log('PPP_ITEM_CATEGORY_COUNT='+cats.length);
+console.log('PPP_ITEM_CATEGORIES='+JSON.stringify(cats));

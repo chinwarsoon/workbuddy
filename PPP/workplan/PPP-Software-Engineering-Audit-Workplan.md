@@ -2,9 +2,12 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.3 | 2026-12-14 | CodeBuddy (AI) | Corrected the working directory for `test_build.mjs` and synchronized the report and record revisions. |
+| 1.2 | 2026-12-14 | CodeBuddy (AI) | Renamed findings to R-01–R-14, linked issue records I-191–I-204, and added record and test links to T7.1–T7.8. |
+| 1.1 | 2026-12-14 | CodeBuddy (AI) | Recorded Phase 7A results, SGT times, candidate findings, and the linked architecture report. Updated T7.1–T7.8 statuses. |
 | 1.0 | 2026-12-13 | Codex | Defined 32 tasks, decision owners and evidence for the Procurement Package Plan dashboard. |
 
-**Document ID** PPP-WP-SE-001 · **Status** Planned, awaiting execution approval · **Decision owner** PPP project owner
+**Document ID** PPP-WP-SE-001 · **Status** Phase 7A complete with candidate findings. Phases 7B–7E planned · **Decision owner** PPP project owner
 
 The owner requested this plan on 13 December 2026. The planning review began at 20:23 SGT. Approval to implement a correction belongs in its issue record. Record actual start and finish times in SGT for each phase and task when work begins.
 
@@ -27,11 +30,11 @@ The [T6.14 decision](reports/PPP-T6.14-Release-Decision.md) put delivery 1.59.15
 
 ## Phases
 
-All phases are planned. The phase order sets the timeline. Each report must identify the changes that could cause the tested defect to recur.
+Phase 7A is complete with candidate findings. Phases 7B–7E are planned. The phase order sets the timeline. Each report must identify the changes that could cause the tested defect to recur.
 
 | Phase | Tasks | Scope | Lead | Start condition | Deliverable | Risk and control |
 |---|---|---|---|---|---|---|
-| 7A | T7.1–T7.8 | Architecture | Development | After candidate capture | Call graph, interfaces and inventory | Check runtime, build, test and external callers before classifying code as dead. |
+| 7A | T7.1–T7.8 | Architecture | Development | Candidate captured on 2026-12-14. Complete | [Call graph, interfaces and inventory](reports/PPP-T7A-Architecture.md) | Checked runtime, build, tests and external callers before classifying code as dead. See TL168. |
 | 7B | T7.9–T7.16 | Data integrity | Procurement and Project Controls | After tracing inputs | Rule matrix and source-row comparisons | Use independent calculations to expose shared mistakes. |
 | 7C | T7.17–T7.24 | Runtime | QA and Development | After representative data is ready | Failure, recovery, timing and memory traces | Use a fixed workstation and separate warm from cold runs. |
 | 7D | T7.25–T7.31 | Delivery | QA and maintainers | After runtime checks | Coverage matrix, reproducible build and records review | Reject stale reports and explain missing checks. |
@@ -45,14 +48,14 @@ Priority sets the audit order within a phase. The issue owner assesses defect se
 
 | ID | Audit | Priority | Status | Check and acceptance evidence | Local issue or history | Tests to date |
 |---|---|---|---|---|---|---|
-| T7.1 | Dead code | High | Planned | Trace svgGrouped, svgLine, leadItems, toggleTheme and showError through boot, inline handlers, tests and HTML. | — | — |
-| T7.2 | Hardcoding | Critical | Planned | Inventory Started and PO thresholds, stage keys and the 12 static benchmark categories. Compare with 112 workbook items and document the owner of each source. | I-15, I-16 (legacy) | — |
-| T7.3 | Duplicate logic | High | Planned | Compare status normalization, Look-Ahead day arithmetic and overdue selection across KPIs, rows and exports. | — | — |
-| T7.4 | Module interfaces | Critical | Planned | Trace parseXlsx → buildModel → validate → deriveView → CSV and XLSX. Check model and vctx shape, raw fields and source rows. | — | — |
-| T7.5 | Dependencies | High | Planned | Map reader imports from pipeline, renderer imports and boot globals. Import each module without a DOM and inspect build order. | — | — |
-| T7.6 | Complexity | High | Planned | Map branches in validate, deriveView and boot. Isolate calculations from DOM updates and rank untested branches. | — | — |
-| T7.7 | Coding practice | Medium | Planned | Check package fields, null semantics, severity handling, date units and function documentation against the developer workplan. | — | — |
-| T7.8 | Legacy paths | Medium | Planned | Review CSV import remnants, old theme handlers, hidden controls and fallback project labels against supported inputs. | — | — |
+| T7.1 | Dead code | High | Complete | Trace svgGrouped, svgLine, leadItems, toggleTheme and showError through boot, inline handlers, tests and HTML. Definitions found. No active callers found. | [R-01](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-191](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.2 | Hardcoding | Critical | Finding identified | Inventory Started and PO thresholds, stage keys and the 12 static benchmark categories. Compare with 112 workbook items and document the owner of each source. Owners remain open. | [R-02–R-04](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-192–I-194](../log/issue_log.md#recent-issue-records) · [I-15, I-16 (legacy)](../log/issue_log.md) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.3 | Duplicate logic | High | Finding identified | Compare status normalization, Look-Ahead day arithmetic and overdue selection across KPIs, rows and exports. Repeated rules recorded. | [R-05, R-06](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-195, I-196](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.4 | Module interfaces | Critical | Complete | Trace parseXlsx → buildModel → validate → deriveView → CSV and XLSX. Check model and vctx shape, raw fields and source rows. Shapes recorded. | [R-07](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-197](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.5 | Dependencies | High | Complete | Map reader imports from pipeline, renderer imports and boot globals. Import each module without a DOM and inspect build order. All three imports passed. | [R-08](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-198](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.6 | Complexity | High | Finding identified | Map branches in validate, deriveView and boot. Isolate calculations from DOM updates and rank untested branches. Source map recorded. Execution ranking deferred to T7.16–T7.17. | [R-09](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-199](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.7 | Coding practice | Medium | Finding identified | Check package fields, null semantics, severity handling, date units and function documentation against the developer workplan. Risks recorded. | [R-10, R-11](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-200, I-201](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
+| T7.8 | Legacy paths | Medium | Finding identified | Review CSV import remnants, old theme handlers, hidden controls and fallback project labels against supported inputs. Legacy paths recorded. | [R-12–R-14](reports/PPP-T7A-Architecture.md#candidate-findings) · [I-202–I-204](../log/issue_log.md#recent-issue-records) · [U430](../log/update_log.md) · [U431](../log/update_log.md) | [TL168](../log/test_log.md) |
 | T7.9 | Workbook reader | Critical | Finding identified | Reorder relationship attributes, sheet attributes and XML prefixes. Check styled blanks, inline text, formula strings and missing sheets. Both I-190 inputs must yield the same four sheets and 129 packages. | I-190 | TL166 |
 | T7.10 | Dates and calendars | Critical | Planned | Test invalid ISO and text dates, leap years, month ends, serial bounds and time zones. Verify PO Issued and all five horizons against known package IDs. | I-172, I-183 | — |
 | T7.11 | Configuration | Critical | Planned | Remove, duplicate and rename Code mappings, types and lookup blocks. Check error codes, affected fields and fallback boundaries. | — | — |
@@ -105,7 +108,7 @@ node PPP/build.mjs
 node PPP/test/test_units.mjs
 node PPP/test/test_pipeline.mjs
 node PPP/test/test_edges.mjs
-node PPP/test/test_build.mjs
+(cd PPP && node test/test_build.mjs)
 node PPP/test/test_panels.mjs
 node common/test/tokens.test.mjs
 node common/test/welcome.test.mjs
@@ -114,9 +117,28 @@ node harness-layout/harness.mjs --dashboard ppp
 node harness-layout/harness.mjs --dashboard ppp --tier 1
 ```
 
+Run `test_build.mjs` with `PPP` as the working directory. The test resolves `Procurement-Dashboard.html` and the workbook from that directory with `path.resolve`. The other listed commands run from the repository root.
+
 Repeat full layout three times in total and run tiers 2–8 individually using the last command. Record commands, exit codes, browser errors, failures, advisories, skips and manual checks separately. Match skipped checks to [UI requirements](../../Dashboard-UI-Design-Spec.md) and capture direct evidence where applicable. Reuse a run across plans only if candidate, inputs, environment and scope match.
 
 Keep fixtures in `test_output/` or temporary storage, permanent tests in `test/` and phase reports in `workplan/reports/` under `PPP/`. For any approved shared change, rebuild and verify every affected dashboard or document its retained version. Record each result in the [test log](../log/test_log.md), revisions in the [update log](../log/update_log.md) and defects in the [issue log](../log/issue_log.md). Update [knowledge](../knowledge.json) and validate it against the [schema](../../config/schemas/knowledge_base_schema.json). Include candidate hashes, expected and actual values, reproducible steps, owner, task and retest IDs in each report. Check folders, test placement and output retention at phase close.
+
+### Phase 7A result
+
+**Complete with candidate findings.** The phase ran on 2026-12-14 from 12:12:12 to 12:17:50 SGT. See the [Phase 7A architecture report](reports/PPP-T7A-Architecture.md) and TL168.
+
+| Task | Result | Acceptance evidence |
+|---|---|---|
+| T7.1 | Complete | Ten definition lines in source and generated HTML. Zero active call sites. External active consumers checked. |
+| T7.2 | Finding identified | Literal thresholds and stage keys inventoried. Workbook has 112 benchmark rows and 16 item categories. Owners remain open. |
+| T7.3 | Finding identified | Repeated status, date, and overdue rules recorded with file references. |
+| T7.4 | Complete | Reader, model, validation, view, and export interfaces recorded. |
+| T7.5 | Complete | All three modules imported into Node with exit code 0. Build order and globals recorded. |
+| T7.6 | Finding identified | Branch groups mapped. Execution ranking deferred to Phase 7C. |
+| T7.7 | Finding identified | Package, null, severity, date, and documentation risks recorded. |
+| T7.8 | Finding identified | CSV, theme, hidden-control, and fallback paths recorded. |
+
+The candidate HTML and workbook match the planning hashes. No product code, HTML, test, harness, shared module, or configuration changed. Fourteen findings R-01–R-14 are recorded in [report rev 1.2](reports/PPP-T7A-Architecture.md) with file, function, input, expected result, observation, disposition, and a canonical issue link. Issues I-191–I-204 are in the [issue log](../log/issue_log.md#recent-issue-records). Records are U430 and U431. The test record is TL168.
 
 ## Decision
 

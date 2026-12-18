@@ -1,0 +1,39 @@
+﻿TASK=T7.8 Legacy paths
+START=2026-12-14 12:16:16 +08:00
+CSV_IMPORT_REMNANT
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\xlsx-reader.mjs:110: export function parseCSV(text){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:346: const projectTitle = metadataTitle || filename.replace(/\.xlsx?$/i,'').replace(/\.csv$/i,'');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1727: if(file.name.toLowerCase().endsWith('.csv')){
+OLD_THEME
+render.mjs:1766: function applyTheme(t){ const d=document.documentElement; const v=THEMES.indexOf(t)>=0?t:'light'; if(v==='light'){ d.removeAttribute('data-theme'); } else { d.setAttribute('data-theme',v); } const b=document.getElementById('themeBtn'); if(b) b.textContent = (v==='light') ? '🌙' : '☀'; }
+render.mjs:1767: function toggleTheme(){ const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'dark' : 'light'; const next = cur==='dark' ? 'light' : 'dark'; try{ localStorage.setItem('ppp-theme', next); }catch(e){} applyTheme(next); }
+HIDDEN_CONTROLS
+render.mjs:70: if(w){ w.hidden=false; w.innerHTML='<b>Load failed.</b> '+esc(msg)+' &nbsp;·&nbsp; press F12 → Console for the full trace.'; }
+render.mjs:175: if(badge){ badge.textContent=String(sel); badge.hidden=allChk; }
+render.mjs:423: bar.hidden=false;
+render.mjs:460: const werr=document.getElementById('welcomeErr'); if(werr) werr.hidden=true;
+render.mjs:536: +'<thead><tr>'+th+'<th class="ds-gut" aria-hidden="true"></th></tr></thead></table></div>'
+render.mjs:604: const exp=document.getElementById('vExport'); if(exp) exp.hidden=!shown.length;
+render.mjs:616: sb.classList.toggle('hidden', !!STATE.ui.warnHidden);
+render.mjs:1535: const csv=document.getElementById('lookExport'); if(csv) csv.hidden=!list.length;
+render.mjs:1580: const csv=document.getElementById('ovlExport'); if(csv) csv.hidden=!rows.length;
+render.mjs:1900: const m=document.createElement('div'); m.className='help-modal'; m.hidden=true;
+render.mjs:1902: m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; });
+render.mjs:1903: m.querySelector('.close').onclick=()=>{ m.hidden=true; };
+render.mjs:1904: document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) m.hidden=true; });
+render.mjs:1916: m.hidden=false;
+render.mjs:2017: const m=document.createElement('div'); m.className='help-modal'; m.hidden=true;
+render.mjs:2030: m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; });
+render.mjs:2031: m.querySelector('.close').onclick=()=>{ m.hidden=true; };
+render.mjs:2194: if(settingsBtn) settingsBtn.onclick=()=>{ const m=ensureSettingsModal(); syncThemeOpts(); m.hidden=false; };
+render.mjs:2256: STATE.ui.warnHidden=!STATE.ui.warnHidden;
+render.mjs:2257: const b=document.getElementById('errBanner'); if(b) b.classList.toggle('hidden',!!STATE.ui.warnHidden);
+render.mjs:2272: STATE.ui.warnHidden=false;
+FALLBACK_LABELS
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:322: pkg.id = pkg.packageNo || pkg.title || ('row '+pkg._row);
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:338: with a fallback to the legacy "AsOf Date" label for older files). The
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:341: const pStartVal = codeMeta['Project Start Date'] || codeMeta['AsOf Date'];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:346: const projectTitle = metadataTitle || filename.replace(/\.xlsx?$/i,'').replace(/\.csv$/i,'');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:403: const psType = mt['Project Start Date'] || mt['AsOf Date'];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2003: const slug=slugify(metadataTitle)||slugify(code)||'project';
+FINISH=2026-12-14 12:16:16 +08:00

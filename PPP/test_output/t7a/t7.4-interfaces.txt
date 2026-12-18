@@ -1,0 +1,52 @@
+﻿TASK=T7.4 Module interfaces
+START=2026-12-14 12:16:16 +08:00
+EXPORTED_INTERFACES
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\xlsx-reader.mjs:87: export async function parseXlsx(buf){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\xlsx-reader.mjs:110: export function parseCSV(text){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:21: export const CODE_SHEET_KEYS = {
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:37: export const DATE_FIELDS = Object.keys(CODE_SHEET_KEYS).filter(f => /Date$/.test(CODE_SHEET_KEYS[f]));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:38: export const REV_CODE_KEYS = Object.fromEntries(Object.entries(CODE_SHEET_KEYS).map(([f,l])=>[String(l).trim().toLowerCase(), f]));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:41: export const LOOKUP_HEADERS = {
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:62: export function colRefToIndex(ref){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:70: export function parseCodeSheet(codeGrid){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:83: export function buildFieldToCol(meta){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:94: export const TYPE_ALIASES={date:'Date',datetime:'Date',d:'Date',number:'Number',numeric:'Number',num:'Number',int:'Number',integer:'Number',n:'Number',text:'Text',string:'Text',str:'Text',t:'Text',s:'Text'};
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:117: export function findLookupColumns(codeGrid){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:165: export function toDate(v){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:199: export const EXCEL_ERROR_TOKENS = ['#NULL!','#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#GETTING_DATA','#SPILL!','#CALC!'];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:203: export function isExcelError(v){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:209: export function isAbsent(v){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:213: export function fmt(d){ if(!(d instanceof Date)) return '—'; return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:214: export function monthShort(d){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+String(d.getFullYear()).slice(2); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:215: export function sameMonth(d,m){ return d.getFullYear()===m.getFullYear()&&d.getMonth()===m.getMonth(); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:219: export const STAGES=[['mr','MR','MR Issue'],['po','PO','PO Issue'],['vd','VD','VD Approval'],['fat','FAT','FAT'],['ros','ROS','ROS']];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:222: export function todayMidnight(){ const t=new Date(); t.setHours(0,0,0,0); return t; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:225: export function stageDue(p,k){ return p[k+'Forecast']||p[k+'Plan']; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:229: export function stageIsOverdue(p,k,today){ const plan=p[k+'Plan']; return !!(plan && !p[k+'Actual'] && plan<today); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:231: export function parseWorkbook(result){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:241: export function buildModel(result, filename){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:372: export function validate(pkgs, ctx){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:85: export const STATE = {
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:184: export function deriveView(model, state){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:374: export function render(){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:436: export function buildDashboard(result, filename){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:472: export function renderCodeMap(model){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:575: export function renderValidation(view, model){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:648: export function CHART(key){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:673: export function svgHBar(items, opts={}){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:711: export function topN(items,n){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:720: export function svgPie(items, opts={}){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1661: export function benchCsvRows(){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1969: export function lookCsvRows(look){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1975: export function overdueCsvRows(ov){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1980: export function validationCsvRows(report){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1985: export function ruleCsvRows(refs, data){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1991: export function rowsToCsv(rows){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2009: export function csvName(purpose){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2276: export function boot(){
+MODEL_SHAPE
+pipeline.mjs:354: model = { project, packages, lookups, lookupMeta, statusCanon, errorTable, formulaErrors, warnings, codeInfo }
+pipeline.mjs:361: vctx = { lookups, projStart, headerRow, lastRow, pppGrid, titleCol, hasTypes, typeCount, skipped, dateFields, metaTypes, lookupMeta, codeMeta, errorTable, errorCodeCol, errorDescCol, errorSeverity, errorGroup, errorSeverityCol, errorGroupCol, errorKind, errorTrigger, errorKindCol, errorTriggerCol, hrRaw, lrRaw, headerRowDefault, lastRowDefault, formulaErrors }
+pipeline.mjs:389: issue = { sev, code, pkg, field, value, msg, desc, group, kind, trigger, sourceRows? }
+render.mjs:360: view = { active, catList, status, kpis, issues, panels:{interactive,po,look,overdue} }
+FINISH=2026-12-14 12:16:16 +08:00

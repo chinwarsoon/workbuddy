@@ -13,21 +13,23 @@ The audit is complete only when every applicable specification clause has eviden
 | Field | Value |
 |---|---|
 | Document ID | WP-MDL-AUDIT-001 |
-| Revision | 0.24 |
-| Date | 2026-12-09 |
+| Revision | 0.27 |
+| Date | 2026-12-17 |
 | Author | CodeBuddy (AI) |
-| Status | COMPLETE — Phase H complete. Batch 3, shared harness fix, evidence batch and record governance complete; F-02, C-01, C-02, D-02, D-03, E-02, E-03, E-04 and G-01 to G-07 aligned. |
+| Status | COMPLETE — Phase H complete. All findings are CLOSED or ALIGNED. All five fix batches are complete. No finding is open. |
 | Object | MDL dashboard delivery and project records |
-| Related main phase | Phase 11.42 — audit complete (PASS WITH ADVISORY); see main workplan §11.42 |
+| Related main phase | Phase 11.42 — audit complete (PASS); see main workplan §11.42 |
 | Task ID scheme | `T11.42.<sequence>` |
-| Spec authority | `Dashboard-UI-Design-Spec.md` revision 1.125 (audit baseline 1.124) |
+| Spec authority | `Dashboard-UI-Design-Spec.md` revision 1.126 (audit baseline 1.124) |
 | Report folder | `MDL/workplan/reports/MDL-Audit-2026-12-04/` |
-| Issue records | I-177, I-178, I-179 and I-180 are closed. Other findings remain proposed. |
+| Issue records | I-177, I-178, I-179, I-180, I-182 and I-183 are ALIGNED. No fix batch remains open. |
 
 ### Version history
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 0.27 | 2026-12-17 | CodeBuddy (AI) | Corrected the final spec authority from rev 1.125 to rev 1.126. This matches the E-01 re-audit and the final audit report. No audit result changed. |
+| 0.26 | 2026-12-17 | CodeBuddy (AI) | Stale record alignment. Set document control to rev 0.26 and PASS. Mark Phase G COMPLETE and H-02 CLOSED. Align issue records with the final traceability table. No audit result changed. |
 | 0.25 | 2026-12-09 | CodeBuddy (AI) | E-01 aligned. Root spec rev 1.126 and the layout-only extract at 1.126 list six themes and use six themes in all active clauses. Common `C-16`, `U029` and WP-THEME-001 W7 record the shared change. Final audit verdict is now `PASS`. No product file changed. See `workplan/reports/MDL-E01-2026-12-09/re-audit.md`. |
 | 0.24 | 2026-12-09 | CodeBuddy (AI) | I-183 aligned. G-01 to G-07 corrected across issue log, workplans, `AGENTS.md`, knowledge and audit records. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections. Knowledge 1.0.14 uses record pointers and MDL-scoped totals. See `workplan/reports/MDL-I183-2026-12-09/re-audit.md`. |
 | 0.23 | 2026-12-08 | CodeBuddy (AI) | Mapping correction only. G-01 to G-07 move from I-182 to I-183 in the fix-batch table, traceability, findings report and final report. No finding status changed. |
@@ -669,7 +671,7 @@ Steps 11 and 13 show legacy-format exceptions. They stay in this status table. T
 
 ### Phase G result
 
-Phase G is IN_PROGRESS — open again for the record-placement check. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md`.
+Phase G is COMPLETE. The record-placement check closed. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/07-documentation-audit.md` and I-183 re-audit.
 
 | ID | Finding | Status |
 |---|---|---|
@@ -681,7 +683,7 @@ Phase G is IN_PROGRESS — open again for the record-placement check. Evidence: 
 | G-06 | Three fix workplans keep `OPEN` states for issues that are closed in the issue log. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
 | G-07 | Knowledge totals show one deferred issue. The issue log shows zero deferred issues and one aligned issue. | `ALIGNED` — I-183 re-audit passed 2026-12-09 |
 
-Version, reference and status checks pass. Record-placement checks found G-04 to G-07. Phase H can classify these documentation findings.
+Version, reference and status checks pass. Record-placement checks found G-04 to G-07. I-183 aligned all seven findings on 2026-12-09. Phase H classified them.
 
 ### Phase H — Findings and audit report
 
@@ -740,8 +742,8 @@ Phase H is COMPLETE. Evidence: `MDL/workplan/reports/MDL-Audit-2026-12-04/08-fin
 
 | ID | Finding | Status |
 |---|---|---|
-| H-01 | D-01 re-audit passed. Final verdict is PASS WITH ADVISORY. | `CLOSED` — MDL I-177 and harness I007 are ALIGNED |
-| H-02 | Five fix batches are proposed. No issue record was created. | `OPEN` — approval required |
+| H-01 | D-01 re-audit passed. Final verdict is PASS. | `CLOSED` — MDL I-177 and harness I007 are ALIGNED |
+| H-02 | Five fix batches were approved and completed. Each batch has an issue record, evidence and a re-audit. | `CLOSED` — no batch remains open |
 
 ### Finding-to-issue links
 

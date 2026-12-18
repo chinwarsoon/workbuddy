@@ -2,9 +2,12 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.3 | 2026-12-18 | CodeBuddy (AI) | Held by owner decision. I-186 is DEFERRED. PDF conflicts and the 2026 calendar basis are recorded in Phase 1 report §12. |
+| 1.2 | 2026-12-17 | CodeBuddy (AI) | Phase 1 evidence capture complete. Phase 1 is blocked by missing owner evidence under I-186. |
+| 1.1 | 2026-12-17 | CodeBuddy (AI) | Corrected the earlier audit verdict to PASS after stale record alignment. |
 | 1.0 | 2026-12-13 | Codex | Defined 14 tasks, decision owners and evidence for the Master Document List dashboard. |
 
-**Document ID** MDL-WP-EPC-001 · **Status** Planned, awaiting execution approval · **Decision owner** MDL project owner
+**Document ID** MDL-WP-EPC-001 · **Status** HELD — I-186 DEFERRED BY OWNER. Phase 1 is PARTIAL. Phases 2 and 3 are Planned. · **Decision owner** MDL project owner
 
 The owner requested this plan on 13 December 2026. The planning review began at 20:23 SGT. Approval to implement a correction belongs in its issue record. Record actual start and finish times in SGT for each phase and task when work begins.
 
@@ -14,7 +17,7 @@ The owner requested this plan on 13 December 2026. The planning review began at 
 
 Determine whether Document Control can use the Master Document List to issue a weekly progress report and identify the next overdue action. Reconcile active scope, issue dates, submission status, approval and working days against the accepted register and transmittals.
 
-The [completed audit](MDL-Project-Audit-Workplan.md) and its PASS WITH ADVISORY apply to the earlier candidate. TL060 records 480 layout passes and 42 skips after common 1.6.2 adoption. Retest the earlier shell failure from TL058 and the remaining manual coverage. The [reader](../src/xlsx-reader.mjs) retains formula-cache metadata. The [pipeline](../src/pipeline.mjs) maps Code entries to discipline rows. The [renderer](../src/render.mjs) computes the filtered KPIs, matrix and overdue lists.
+The [completed audit](MDL-Project-Audit-Workplan.md) and its PASS verdict apply to the earlier candidate. TL060 records 480 layout passes and 42 skips after common 1.6.2 adoption. Retest the earlier shell failure from TL058 and the remaining manual coverage. The [reader](../src/xlsx-reader.mjs) retains formula-cache metadata. The [pipeline](../src/pipeline.mjs) maps Code entries to discipline rows. The [renderer](../src/render.mjs) computes the filtered KPIs, matrix and overdue lists.
 
 ## Baseline
 
@@ -30,7 +33,7 @@ Both project folders contain identical copies of each workbook. The MDL applicat
 
 ## Phases
 
-All phases are planned. Complete the evidence listed for each milestone and log open dependencies before the next decision.
+Phase 1 is PARTIAL. The owner deferred I-186 and held this workplan on 2026-12-18. Phases 2 and 3 are planned. Complete the evidence listed for each milestone and log open dependencies before the next decision.
 
 | Phase | Tasks | Scope | Lead | Start condition | Deliverable | Risk and control |
 |---|---|---|---|---|---|---|
@@ -38,17 +41,17 @@ All phases are planned. Complete the evidence listed for each milestone and log 
 | 2 | 06–11 | Operational assurance | QA and Project Controls | After sample selection | Browser cases, reconciliation, timed runs and export comparisons | Filters can conceal omissions. Compare source keys before and after every filter. |
 | 3 | 12–14 | Release | QA and project owner | After phase 2. Run 12–13 with engineering checks and use the engineering result for 14. | Clean builds, handover and dated verdict | A rebuilt file can differ. Repeat affected checks against the exact handover hash. |
 
-Write one report per phase as `MDL-EPC-Phase-<number>.md`. Use [developer guidance](../MDL-Dashboard-Workplan.md) for business definitions. Record the actual results, signed exceptions and links to test evidence in the task table.
+Write one report per phase as `MDL-EPC-Phase-<number>.md`. Use [developer guidance](../MDL-Dashboard-Workplan.md) for business definitions. Record the actual results, signed exceptions and links to test evidence in the task table. Phase 1 evidence is in `reports/MDL-EPC-Phase-1.md`. It is PARTIAL under I-186.
 
 ## Task table
 
 | ID | Audit | Status | Acceptance evidence | Issue or prior evidence | Tests |
 |---|---|---|---|---|---|
-| MDL-EPC-01 | Active register | Planned | Recount by discipline, sheet and row. Include a blank Stage with a document number. Check Deleted, Void and Superseded under default and explicit filters. Explain every difference from the signed register. | — | — |
-| MDL-EPC-02 | First issue and revision | User confirmation required | Compare first actual issue, forecast, plan and current revision with dated transmittals. For a reissue retain the original first issue. Record mismatched, withdrawn, missing and duplicate numbers by source row. | — | — |
-| MDL-EPC-03 | Status and approval | User confirmation required | Test SUR independently of APP, AWC, REJ and NAP. Verify an approval without valid issuance evidence, a formula error and a missing cache against I-119 and I-120. Record the reason for each overlap or Record Error. | I-119, I-120 | — |
-| MDL-EPC-04 | Overdue clocks | User confirmation required | Independently count first issue, REJ or RTR resubmission and client review. Compare forecast precedence, allowed days and one day beyond. Check weekends and the approved calendar. Obtain a ruling on missing durations under I-184. | I-184 | — |
-| MDL-EPC-05 | Decision walkthrough | User confirmation required | Have the controller identify the latest issued revision, a discipline lead identify the next overdue action, and Project Controls explain the issue curve and a vendor-data dependency. Check issue purpose and required date against project records. | — | — |
+| MDL-EPC-01 | Active register | PARTIAL — blocked | Recount by discipline, sheet and row. Include a blank Stage with a document number. Check Deleted, Void and Superseded under default and explicit filters. Explain every difference from the signed register. | I-186 | TL065 |
+| MDL-EPC-02 | First issue and revision | PARTIAL — blocked | Compare first actual issue, forecast, plan and current revision with dated transmittals. For a reissue retain the original first issue. Record mismatched, withdrawn, missing and duplicate numbers by source row. | I-186 | TL065 |
+| MDL-EPC-03 | Status and approval | PARTIAL — blocked | Test SUR independently of APP, AWC, REJ and NAP. Verify an approval without valid issuance evidence, a formula error and a missing cache against I-119 and I-120. Record the reason for each overlap or Record Error. | I-119, I-120, I-186 | TL065 |
+| MDL-EPC-04 | Overdue clocks | PARTIAL — blocked | Independently count first issue, REJ or RTR resubmission and client review. Compare forecast precedence, allowed days and one day beyond. Check weekends and the approved calendar. Obtain a ruling on missing durations under I-184. | I-184, I-186 | TL065 |
+| MDL-EPC-05 | Decision walkthrough | BLOCKED | Have the controller identify the latest issued revision, a discipline lead identify the next overdue action, and Project Controls explain the issue curve and a vendor-data dependency. Check issue purpose and required date against project records. | I-186 | — |
 | MDL-EPC-06 | UI and access | Planned | Exercise the discipline matrix, grid, pinned headers and issue curve by keyboard and pointer in all six themes. At 880/881 and 1559/1560 px check KPI widths, labels and focus. Revisit I-176 through I-182. | TL060 | — |
 | MDL-EPC-07 | Meeting exports | Planned | Filter a discipline, sort, hide columns and page past row 200. Reopen CSV and XLSX. Verify full filtered IDs, column order, totals and matrix values. Compare chart image and print with the selected period. | I-181 | — |
 | MDL-EPC-08 | Recovery | Planned | Try a wrong title, missing Code mapping, empty formula cache and corrupt file. Load a second project then restore the first. Verify visible diagnostics, updated title and clean filters. | — | — |

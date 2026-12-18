@@ -2,6 +2,13 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.67 | 2026-12-18 | CodeBuddy (AI) | **TL069 — I-189 and I-190 verification.** Rebuilt HTML is 462,506 bytes, SHA-256 `86F150796CFCFF650E787910E34C308156397AF51B35C8798C9B0C1EFE5F9BD0`. Render 268 / 0 with holiday-hint and archive checks. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42; Tier 1 passes 20 / 0. The first layout pass dropped to 445 until the MDL harness sample path was updated to the archive. The re-run matched the prior baseline. See `MDL-Dashboard-Workplan.md` §11.55. |
+| 1.66 | 2026-12-18 | CodeBuddy (AI) | **TL068 — I-188 fix verification.** Rebuilt HTML is 461,852 bytes, SHA-256 `63D085CA1CDA2F2C1DE1222F20A8D8A43015BBAC77F2046589AD49C3BD006675`. Render 261 / 0 with three new checks: chooser opens on button click, closes on click-away and closes on Escape. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42; Tier 1 passes 20 / 0. No new failure. See `workplan/MDL-Software-Engineering-Audit-Workplan.md` MDL-SE-01 and main workplan §11.54. |
+| 1.65 | 2026-12-18 | CodeBuddy (AI) | **TL067 — I-187 fix verification.** Rebuilt HTML is 461,693 bytes, SHA-256 `CBD47D40EBE5608C416BD09FFF44B4A36EE4CE1BD30EC051318BB0573151CBC1`. Pipeline 138 / 0 with W-ENDROW blank and invalid cases. Render 258 / 0 with Code-sheet tooltip and 20-day at-risk cases. Grid 45 / 0. Shell 136 / 1 (pre-existing I-150 chart viewBox). Tokens 179 / 0. Welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42; Tier 1 passes 20 / 0. No new failure. See `workplan/MDL-I187-Fix-Workplan.md` and main workplan §11.53. |
+| 1.64 | 2026-12-18 | CodeBuddy (AI) | **TL066 — Phase SE-A trace evidence.** Node `v20.18.0`, Git HEAD `bb8f5a2`, HTML SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`, both workbook hashes match TL065. Read-only trace of MDL-SE-01 to MDL-SE-08. `cfBindDoc`, `combinedProgressSVG` and `makeWindow` are dead in production; the generated HTML holds their definitions. `W-REVIEWDAYS` is live, but tooltips keep `14/20`, `atRisk` keeps `14` and blank List End Row silently becomes `4000`. Contract omits `fieldErrors`, `fieldCacheEmpty`, row base and stage default. Stale artifacts remain. Four findings are recorded in `reports/MDL-SE-A-2026-12-18.md`. No test suite ran; test files were inspected as evidence. No product file changed. |
+| 1.63 | 2026-12-17 | CodeBuddy (AI) | **TL065 — EPC Phase 1 evidence capture.** Frozen Git HEAD `bb8f5a2`, HTML SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0` and both workbook hashes. The read-only probe `test_output/epc-phase-1-probe.mjs` ran once at the 2026-12-17 cutoff. It reported 5,127 document rows, 5,127 pipeline-active rows, 5,058 default-view rows, one blank Stage row with a document number, zero Deleted/Void/Superseded rows, 242 issued rows, 511 overdue first-issue rows and zero overdue resubmission or client-review rows. Status cells have 5,123 error cells in each of three columns and 139 empty caches in Submission Status. Phase 1 is PARTIAL and blocked by I-186. See `workplan/reports/MDL-EPC-Phase-1.md`. |
+| 1.62 | 2026-12-17 | CodeBuddy (AI) | **TL064 added for I-185.** Focused Draft-07 validation of `MDL/knowledge.json` changed from 6 errors to 0. Four `record` fields, one unsupported aligned count and one missing author were corrected. JSON parsing passes. Known-issue pointers resolve to source logs. No product file changed. See `workplan/reports/MDL-I185-2026-12-17/re-audit.md`. |
+| 1.61 | 2026-12-17 | CodeBuddy (AI) | **TL063 added for I-184.** Rebuilt HTML at 460,167 file bytes, SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`. Pipeline 129 / 0 with 18 new I-184 cases. Grid 45 / 0. Shell 136 / 1 (pre-existing I-150). Render 253 / 0. Tokens 179 / 0. Welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs 480 / 0 / 2 advisory / 42; Tier 1 20 / 0. No new failure. See `workplan/reports/MDL-I184-2026-12-16/re-audit.md`. |
 | 1.60 | 2026-12-13 | Codex | **TL062** — Both plans passed task, hash and link checks. Draft 7 validation of the MDL knowledge file from Git 0609c11 returned six errors. Four issue entries used record, revision 1.0.5 had no author and the aligned count field was outside the schema. See I-185 and MDL-SE-31. |
 | 1.59 | 2026-12-13 | Codex | **TL061** — Planning probes in Node 20.20.2. MDL-SE-11, I-184. In-memory Code values 31/32 replaced 20/14. Blank values silently restored 20/14. Only W-FORMULA and W-FORMULACACHE appeared. At the 2026-12-13 cutoff MDL and Sub matched 5,127 active sheet and row keys. Of 242 MDL issued rows, 215 had Sub submission coverage and 27 were MDL-only. All 215 Sub rows matched. The 351 log records included 289 unique-plan matches, 46 orphans and 16 ambiguous links. Of the 27 MDL-only rows, 26 had ambiguous links and one had no matching log number. Document Control review pending. |
 | 1.58 | 2026-12-12 | Codex | **TL060 — PPP I-182 / I185.** MDL rebuilt with common 1.6.2 and Welcome 1.5.2. After the theme-control fix, the full layout harness passed 480 with 0 failures and 42 skips. |
@@ -63,6 +70,47 @@
 | 1.2 | 2026-11-20 | CodeBuddy | **TL005** added for U003 shell geometry and warning bar verification. TL004 note corrected. |
 | 1.1 | 2026-11-20 | CodeBuddy | **TL004** added for I-122 vertical-scroll verification. |
 | 1.0 | 2026-11-20 | CodeBuddy | Initial canonical test log. Records TL001–TL003 for the rev 1.96 shell increment. |
+
+## TL065 — EPC Phase 1 evidence capture
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-17 17:41 SGT |
+| Command | `node MDL/test_output/epc-phase-1-probe.mjs` from the repository root |
+| Exit code | 0 |
+| Candidate | Git HEAD `bb8f5a2dd221cd5d1b1712c06d423dadbdcff7d9`, dirty tree. HTML 460,167 bytes, SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`. Master Document List SHA-256 `25a142d49dd23877ab18d3635abeb07f713b8b5a61ef2a9dbc7b9ee6106d1ffb`. Submittal Log SHA-256 `934c08530bd1c58374bb8da59087ed2b395a2fa0786c49e258dc18083b62ef76`. |
+| Environment | Windows, Node v20.18.0, npm 10.8.2. No browser dependencies installed. |
+| Counts | 5,127 document rows. 5,127 pipeline-active rows. 5,058 rows in the default view. 69 blank-discipline rows. One blank Stage row with Document No. `131236-WSW46-FM-IM-0005` at `BIM!9`. Zero Deleted, Void or Superseded rows. |
+| Dates | Planned 4,065. Forecast 3,959. Actual 242. Project start 2026-03-15. List End Row 4,000. |
+| Status | Not Submitted 4,885. Status Unavailable 241. AWC 1. Under Review 0. Formula errors 5,123 in each of Submission Status, Latest Approval Date and Latest Approval Status. Empty caches 139 in Submission Status. |
+| Overdue | At cutoff 2026-12-17: first 511, resubmission 0, client review 0. Review durations 20 and 14 working days. |
+| Finding | Workbook evidence captured. Phase 1 is PARTIAL and blocked by I-186. No signed register, transmittals, decision rules, walkthrough or approved calendar exists in the repository. No product file changed. |
+
+## TL064 — I-185 knowledge schema verification
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-17 |
+| Commands | `node MDL/workplan/reports/MDL-I185-2026-12-17/schema-audit.mjs`; `node -e "JSON.parse(require('fs').readFileSync('MDL/knowledge.json','utf8'))"` |
+| Environment | Windows, Node v20.18.0. Python `jsonschema` is not installed, so the focused Draft-07 validator is used. |
+| Baseline | The validator reported six errors: `known_issues[2]`, `[3]`, `[4]` and `[5]` matched no `oneOf` branch; `total_issues_aligned` was an additional property; `revisionHistory[12].author` was required. |
+| Result | After the fix, the validator reports 0 errors and exits 0. JSON parsing passes. Each known-issue pointer resolves to a source log entry. |
+| Changes checked | Four unsupported `record` fields became `details`. The unsupported aligned count was removed. Revision 1.0.5 gained author `CodeBuddy (AI)`. I-185 is `ALIGNED`. |
+| Finding | `MDL/knowledge.json` rev 1.0.18 conforms to the supported schema checks. The aligned count stays in `MDL/log/issue_log.md` §3. No product file changed. |
+
+## TL063 — I-184 review-duration warning verification
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-17 |
+| Commands | `node MDL/build.mjs`; `node MDL/test/test_pipeline.mjs`; `node MDL/test/test_grid.mjs`; `node MDL/test/test_shell.mjs`; `node MDL/test/test_render.mjs`; `node common/test/tokens.test.mjs`; `node common/test/welcome.test.mjs`; `node harness-pipeline/harness.mjs --subproject mdl`; `node harness-layout/harness.mjs --dashboard mdl` three times; `node harness-layout/harness.mjs --dashboard mdl --tier 1` |
+| Environment | Windows, Node v20.18.0, npm 10.8.2. All commands ran from the repository root. |
+| Build | The build exited 0. The build message reports 459,103 string units. The file on disk is **460,167 bytes**. SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`. The common-version meta remains 1.6.2. |
+| Suites | Pipeline **129 / 0**, grid **45 / 0**, shell **136 / 1**, render **253 / 0**, tokens **179 / 0**, welcome **81 / 0**. All exit codes are 0 except shell, exit 1. |
+| Harness | Pipeline harness **18 pass, 0 fail, 2 manual**. Three full layout runs each pass **480 / 0 / 2 advisory / 42**. Tier 1 alone passes **20 / 0 / 0 / 0**. |
+| Failure baseline | The single shell failure is `I-150 chart viewBox uses the real plot width`. The two advisory items and 42 skips match the recorded baseline. No new failure came from I-184. |
+| I-184 checks | Valid 31 / 32 stay in force with no warning. Blank, zero, negative and non-numeric cells keep 20 / 14 and emit two `W-REVIEWDAYS` warnings. A mixed case keeps 25 for the valid clock and emits one warning. The warning is `warn` level, uses tab `Code`, names the label and `Code!B4`, and states the 14-day fallback. The real workbook emits no review-duration warning. |
+| Finding | I-184 is code-complete and verified. The approved warning and fallbacks are delivered in the rebuilt HTML. |
 
 ## TL051 — Shared welcome 1.4.6 adoption and documentation alignment
 

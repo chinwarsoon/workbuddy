@@ -1,0 +1,76 @@
+﻿TASK=T7.7 Coding practice
+START=2026-12-14 12:16:16 +08:00
+PACKAGE_DECLARATION
+pipeline.mjs:298: const pkg={ _raw:{}, _row:r+1 };
+pipeline.mjs:322: pkg.id = pkg.packageNo || pkg.title || ('row '+pkg._row);
+pipeline.mjs:361: const vctx = { lookups, projStart:projStartDate, headerRow, lastRow, pppGrid:ppp, titleCol:fieldToCol.title,
+pipeline.mjs:527: const sourceRows=p._row==null?undefined:[p._row];
+pipeline.mjs:535: const sourceRows=matches.map(pkg=>pkg._row).filter(row=>row!=null);
+NULL_SEMANTICS
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:38: export const REV_CODE_KEYS = Object.fromEntries(Object.entries(CODE_SHEET_KEYS).map(([f,l])=>[String(l).trim().toLowerCase(), f]));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:75: if(key==null || String(key).trim()==='') continue;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:76: if(val==null || String(val).trim()==='') continue;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:77: meta[String(key).trim()] = val;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:79: if(t) metaTypes[String(key).trim()] = t;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:96: if(v==null) return '';
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:97: const k=String(v).trim().toLowerCase();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:107: const a=row[0]; if(a==null||a==='') continue;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:110: const field=REV_CODE_KEYS[String(a).trim().toLowerCase()];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:119: const N=h=>String(h==null?'':h).replace(/\s+/g,' ').trim().toLowerCase();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:129: if(c==null) return [];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:134: if(v==null||String(v).trim()===''){ blankRun++; if(blankRun>=3) break; continue; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:135: blankRun=0; out.push(String(v).trim());
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:144: if(codeCol==null) return {};
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:149: if(c==null||String(c).trim()===''){ blankRun++; if(blankRun>=3) break; continue; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:151: const d=(descCol==null||!row||row[descCol]==null)?'':String(row[descCol]).trim();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:152: map[String(c).trim()]=d;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:166: if(v==null||v==='') return null;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:209: export function isAbsent(v){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:210: return v==null || (typeof v==='string' && (v.trim()==='' || isExcelError(v)));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:297: if(isAbsent(title)){ skipped++; continue; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:306: if(isAbsent(raw)){ pkg[field]=undefined; continue; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:345: const metadataTitle = String(codeMeta['Project Title'] ?? '').trim();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:350: descs.forEach((d,i)=>{ const dd=String(d).trim(); m[dd.toLowerCase()]=dd; if(codes[i]!=null) m[String(codes[i]).trim().toLowerCase()]=dd; });
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:351: return v=>{ const s=String(v==null?'':v).trim(); return m[s.toLowerCase()]||s; };
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:383: const ruleText=code=>{ const t=errTable[String(code)]; return t==null?'':String(t).trim(); };
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:384: const normSev=s=>{ const w=String(s==null?'':s).trim().toLowerCase(); return (w==='error'||w==='warning'||w==='info')?w:null; };
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:385: const normKind=k=>{ const w=String(k==null?'':k).trim().toLowerCase(); return (w==='system'||w==='data')?w:null; };
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:388: const k=normKind(errKind[String(code)])||((pkg==null||pkg==='—')?'system':'data'); // worksheet Kind is the single source of truth (I-66)
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:389: issues.push({sev:s,code,pkg:pkg||'—',field:field||'—',value:value==null?'':String(value),msg,desc:ruleText(code),group:String(errGroup[String(code)]||'').trim(),kind:k,trigger:String(errTrigger[String(code)]||'').trim(),...(sourceRows&&{sourceRows})});
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:393: const norm=s=>String(s==null?'':s).trim().toLowerCase();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:397: if(ctx.headerRowDefault) add('error','V-15','—','Code!Header Row', ctx.hrRaw==null?'':ctx.hrRaw, 'Header Row missing or not numeric — used default (row 1 as header).');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:398: if(ctx.lastRowDefault) add('error','V-15','—','Code!List End Row', ctx.lrRaw==null?'':ctx.lrRaw, 'List End Row missing or not numeric — used default (last data row).');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:448: if(rawE==null || String(rawE).trim()==='') add('warning','V-24',id,'Design Engineer','','Engineer unassigned — package has no Design Engineer');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:466: if(raw==null||raw==='') return;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:467: if(p[f]==null){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:492: if(p.poActual instanceof Date && !isNaN(p.poActual) && String(p.poNo||'').trim()==='')
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:506: if(p.criticality==null||p.criticality==='') critBlank++;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:507: if(p.leadTime==null) ltMissing++;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:521: if(rawE!=null&&String(rawE).trim()!==''){
+SEVERITY
+pipeline.mjs:379: const errSev=(ctx&&ctx.errorSeverity)||{};
+pipeline.mjs:384: const normSev=s=>{ const w=String(s==null?'':s).trim().toLowerCase(); return (w==='error'||w==='warning'||w==='info')?w:null; };
+pipeline.mjs:387: const s=normSev(errSev[String(code)])||sev;   // worksheet Severity is the single source of truth (I-11/I-65)
+pipeline.mjs:589: issues.forEach(i=>counts[i.sev]++);
+DATE_UNITS
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:167: // (1) Excel serial number — epoch 1899-12-30. The canonical conversion is (serial - 25569):
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:168: //     the 25569 constant already absorbs Excel's 1900 leap-year bug, so NO extra -1 is
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:172: if(v>40000&&v<70000){ const d=new Date((v-25569)*86400000); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:180: if(/^\d{5}(\.\d+)?$/.test(t)){ const n=parseFloat(t); if(n>40000&&n<70000){ const d=new Date((n-25569)*86400000); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); } return null; }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:335: ovlAll.push({p,k,lab,due,days:Math.round((today-due)/86400000)});
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:837: return !!(due && (due-today)>=0 && (due-today)<=30*86400000);
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1541: const DAY=86400000;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1971: const from=look.from, DAY=86400000;
+JSDOC
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\xlsx-reader.mjs:11: /** Decode one layer of XML escaping, preserving literal entity names. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\xlsx-reader.mjs:19: /** Join the plain text or rich text runs in a spreadsheet text container. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:158: /** Build a local date from written calendar components, or return null on rollover. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:55: /** Report a layout failure without replacing the current dashboard view. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:852: /** Resolve row-linked issues within the current package set and older issues by display ID. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1995: /** Return all data issues matching the optional rule selection before pagination. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1999: /** Format a download name from Code sheet metadata and the browser's local date (§4). */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2008: /** Return a CSV name for the given table purpose. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2087: /** Select the five table panels and their complete rows from the current view. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2121: /** Download a full Look-ahead CSV from the current filtered view. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2129: /** Download all validation issues for the current rule selection. */
+FINISH=2026-12-14 12:16:16 +08:00

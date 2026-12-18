@@ -1,0 +1,116 @@
+﻿TASK=T7.6 Branch map
+START=2026-12-14 12:16:16 +08:00
+VALIDATE_RULE_CODES
+pipeline.mjs:431: { code:'V-07', sev:'error', run(p,id,ctx,add){
+pipeline.mjs:436: { code:'V-06', sev:'warning', run(p,id,ctx,add){
+pipeline.mjs:441: { code:'V-17', sev:'info', run(p,id,ctx,add){
+pipeline.mjs:446: { code:'V-24', sev:'warning', run(p,id,ctx,add){
+pipeline.mjs:450: { code:'V-05', sev:'error', run(p,id,ctx,add){
+pipeline.mjs:457: { code:'V-04', sev:'error', run(p,id,ctx,add){
+pipeline.mjs:463: { code:'V-02', sev:'error', run(p,id,ctx,add){
+pipeline.mjs:473: { code:'V-08', sev:'warning', run(p,id,ctx,add){
+pipeline.mjs:479: { code:'V-09', sev:'warning', run(p,id,ctx,add){
+pipeline.mjs:482: { code:'V-10', sev:'warning', run(p,id,ctx,add){
+pipeline.mjs:485: { code:'V-26', sev:'warning', run(p,id,ctx,add){
+DERIVE_BRANCHES
+render.mjs:91: searchField:'all',                // which column the search applies to (B5 picker)
+render.mjs:114: const allChk=!STATE.filter.cats || STATE.filter.cats.size===cats.length;
+render.mjs:115: const sel=allChk?cats.length:(STATE.filter.cats?STATE.filter.cats.size:0);
+render.mjs:121: const chk=allChk||STATE.filter.cats.has(k);
+render.mjs:142: STATE.filter.cats=null;
+render.mjs:152: STATE.filter.cats = t.checked ? null : new Set();
+render.mjs:156: if(checked.length===all.length){ STATE.filter.cats=null; document.getElementById('tfAll').checked=true; }
+render.mjs:157: else { STATE.filter.cats=new Set(checked); document.getElementById('tfAll').checked=false; }
+render.mjs:165: const allChk=!STATE.filter.cats||STATE.filter.cats.size===cats.length;
+render.mjs:166: const sel=allChk?cats.length:(STATE.filter.cats?STATE.filter.cats.size:0);
+render.mjs:190: const cats = state.filter.cats;
+render.mjs:195: const searchField=(state.searchField&&SEARCH_FIELDS[state.searchField])?state.searchField:'all';
+render.mjs:197: const hay = searchField==='all'
+render.mjs:199: : String(SEARCH_FIELDS[searchField](p)==null?'':SEARCH_FIELDS[searchField](p)).toLowerCase();
+render.mjs:215: const status = { total, shown, started, withStatus, pct, filt, today, search:q, searchField };
+render.mjs:224: const startedPct=stTotal?Math.round((stTotal-notStart)/stTotal*100):0;
+render.mjs:227: const poIssued=active.filter(p=>p.poActual!=null&&p.poActual!=='').length;
+render.mjs:233: {v:startedPct+'%',l:'Started (≠ Not Start)',c:startedPct>=60?'ok':startedPct>=40?'amb':'warn',n:stTotal-notStart,den:stTotal,pct:startedPct,def:'At least one procurement stage is started; packages with a blank status are excluded from the share.'},
+render.mjs:234: {v:poIssued,l:'PO Issued',c:T&&poIssued/T>=0.5?'ok':'warn',n:poIssued,den:T,pct:pctOf(poIssued),def:'A PO Actual date exists, which is the only evidence that a PO is issued.'},
+render.mjs:272: if(domDates.length){
+render.mjs:319: const lookEnd=new Date(today.getFullYear(), today.getMonth()+h+1, 0);
+render.mjs:321: lookEnd.setDate(Math.min(today.getDate(), lookEnd.getDate()));
+render.mjs:323: const lookList=active.filter(p=>isDate(p.poPlan)&&p.poPlan>=today&&p.poPlan<=lookEnd&&!isDate(p.poActual))
+render.mjs:325: const look={list:lookList, end:lookEnd, from:today, h};
+render.mjs:330: const ovlAll=[];
+render.mjs:335: ovlAll.push({p,k,lab,due,days:Math.round((today-due)/86400000)});
+render.mjs:339: ovlAll.sort((a,b)=>a.due-b.due);
+render.mjs:340: const ovlCounts={}; OVL_STAGES.forEach(([k])=>ovlCounts[k]=0); ovlAll.forEach(r=>ovlCounts[r.k]++);
+render.mjs:347: const overdue={ all:ovlAll, counts:ovlCounts, sel:ovlSel, rows:ovlAll.filter(r=>r.k===ovlSel), today };
+render.mjs:350: const sys=iss.filter(i=>i.kind==='system');
+render.mjs:352: const data=iss.filter(i=>i.kind==='data');
+render.mjs:354: data.forEach(i=>{ if(counts[i.sev]!=null) counts[i.sev]++; });
+render.mjs:402: const cats=STATE.filter.cats;
+render.mjs:404: if(v.status.search){ const lab={all:'All columns',title:'Title',packageNo:'Package no.',discipline:'Discipline',itemCategory:'Item category',status:'Status'}[v.status.searchField]||'All columns'; chips.push('<span class="fchip">Search ('+esc(lab)+'): '+esc(v.status.search)+'</span>'); }
+render.mjs:441: STATE.filter.cats=null;
+render.mjs:729: const data=topN(items.filter(i=>i.value>0),CHART("pie").topN);
+render.mjs:2061: const name=utf8Bytes(f.name), data=utf8Bytes(f.data), crc=crc32(data);
+render.mjs:2220: try{ const v=localStorage.getItem('ppp-search-field'); if(v) STATE.searchField=v; }catch(e){}
+render.mjs:2223: if(![...opts].some(o=>o.value===STATE.searchField)) STATE.searchField='all';
+render.mjs:2224: searchCol.value=STATE.searchField;
+render.mjs:2225: } else if(!searchCol.options){ STATE.searchField=STATE.searchField||'all'; }
+render.mjs:2227: STATE.searchField=searchCol.value;
+render.mjs:2228: try{ localStorage.setItem('ppp-search-field',STATE.searchField); }catch(e){}
+BOOT_HANDLERS
+render.mjs:139: document.getElementById('tfPanel').addEventListener('click', e=>{
+render.mjs:148: document.getElementById('tfPanel').addEventListener('change', e=>{
+render.mjs:572: sc.addEventListener('scroll',()=>{ const port=sp.querySelector('.vheadwrap'); if(port) port.scrollLeft=sc.scrollLeft; },{passive:true});
+render.mjs:912: sel.addEventListener('change',()=>{ const card=sel.getAttribute('data-card'); STATE.chartView[card]=sel.value; render(); });
+render.mjs:1067: document.addEventListener('pointermove',e=>{
+render.mjs:1072: document.addEventListener('pointerdown',e=>{
+render.mjs:1077: document.addEventListener('keydown',e=>{
+render.mjs:1099: document.addEventListener('focusin',e=>{
+render.mjs:1104: document.addEventListener('focusout',e=>{ if(!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-col-id]')) clearCrosshair(); });
+render.mjs:1105: document.addEventListener('pointerleave',clearCrosshair,true);
+render.mjs:1106: window.addEventListener('blur',clearCrosshair);
+render.mjs:1107: window.addEventListener('beforeprint',clearCrosshair);
+render.mjs:1108: document.addEventListener('visibilitychange',()=>{ if(document.hidden) clearCrosshair(); });
+render.mjs:1138: document.addEventListener('pointermove',hover,{passive:true});
+render.mjs:1139: document.addEventListener('pointerover',hover,{passive:true});
+render.mjs:1140: document.addEventListener('pointerout',e=>{
+render.mjs:1145: document.addEventListener('pointerdown',e=>{
+render.mjs:1150: document.addEventListener('focusin',e=>{
+render.mjs:1173: document.addEventListener('keydown',e=>{ if(e.key==='Escape') cancelFocusRefresh(); });
+render.mjs:1174: document.addEventListener('focusout',()=>{ cancelFocusRefresh(); hideTip(); document.querySelectorAll('.chart-snap').forEach(l=>{ l.style.display='none'; }); document.querySelectorAll('.sc-hover-band').forEach(l=>{ l.style.display='none'; }); });
+render.mjs:1176: window.addEventListener('scroll',()=>{ hideTip(); document.querySelectorAll('.chart-snap,.sc-hover-band').forEach(l=>{ l.style.display='none'; }); },true);
+render.mjs:1478: btn.addEventListener('click',()=>{ STATE.prefs.poBars=!STATE.prefs.poBars; sync(); drawPPSCurve(); });
+render.mjs:1902: m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; });
+render.mjs:1904: document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) m.hidden=true; });
+render.mjs:2030: m.addEventListener('click',e=>{ if(e.target===m) m.hidden=true; });
+render.mjs:2161: rz.addEventListener('mousedown',e=>{ drag=true; startX=e.clientX; startW=sb.getBoundingClientRect().width; e.preventDefault(); });
+render.mjs:2162: window.addEventListener('mousemove',e=>{
+render.mjs:2167: window.addEventListener('mouseup',()=>{
+render.mjs:2202: if(loadBtn) loadBtn.onclick=()=>{ if(typeof window.__pppReopenWelcome==='function') window.__pppReopenWelcome(); };
+render.mjs:2226: searchCol.addEventListener('change',()=>{
+render.mjs:2245: searchInput.addEventListener('input',()=>{
+render.mjs:2249: searchInput.addEventListener('keydown',e=>{
+render.mjs:2261: document.addEventListener('click',e=>{
+render.mjs:2276: export function boot(){
+render.mjs:2278: document.getElementById('tfBtn').addEventListener('click',e=>{
+render.mjs:2284: document.addEventListener('click',e=>{
+render.mjs:2290: document.addEventListener('keydown',e=>{
+render.mjs:2298: document.getElementById('ovlList').addEventListener('click', e=>{
+render.mjs:2303: document.getElementById('ovlList').addEventListener('keydown', e=>{
+render.mjs:2308: document.getElementById('dash').addEventListener('click',e=>{
+render.mjs:2358: const lookExp=document.getElementById('lookExport'); if(lookExp) lookExp.addEventListener('click', exportLookCsv);
+render.mjs:2359: const vExp=document.getElementById('vExport'); if(vExp) vExp.addEventListener('click', exportValidationCsv);
+render.mjs:2360: const vrefExp=document.getElementById('vrefExport'); if(vrefExp) vrefExp.addEventListener('click', exportRuleCsv);
+render.mjs:2361: const ovlExp=document.getElementById('ovlExport'); if(ovlExp) ovlExp.addEventListener('click', exportOverdueCsv);
+render.mjs:2362: const benchExp=document.getElementById('benchExport'); if(benchExp) benchExp.addEventListener('click', exportBenchCsv);
+render.mjs:2365: if(vCols) vCols.addEventListener('click', ()=>{
+render.mjs:2373: if(vrefCols) vrefCols.addEventListener('click', ()=>{
+render.mjs:2381: if(vCode) vCode.addEventListener('change', ()=>{
+render.mjs:2388: vPager.addEventListener('click', e=>{
+render.mjs:2397: vPager.addEventListener('change', e=>{
+render.mjs:2435: if(wf){ wf.addEventListener('input',onFrom); wf.addEventListener('change',()=>{ if(STATE.view&&STATE.view.panels.po) drawPPSCurve(); }); }
+render.mjs:2436: if(wt){ wt.addEventListener('input',onTo); wt.addEventListener('change',()=>{ if(STATE.view&&STATE.view.panels.po) drawPPSCurve(); }); }
+render.mjs:2438: win.addEventListener('click',e=>{
+render.mjs:2471: if (typeof window !== 'undefined') window._loadFile = f => welcome.accept([f]);
+render.mjs:2474: if (typeof window !== 'undefined') window.__pppReopenWelcome = () => {
+render.mjs:2477: if (typeof window !== 'undefined') window._loadFile = f => welcome.accept([f]);
+FINISH=2026-12-14 12:16:16 +08:00

@@ -6,11 +6,17 @@ changes behind each revision.
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.3 | 2026-12-14 | CodeBuddy (AI) | Added U432 for the Phase 7A scope and verification-command clarifications. |
+| 1.2 | 2026-12-14 | CodeBuddy (AI) | Corrected U430 to R-01–R-14 and added U431 for issue and record links. |
 | 1.1 | 2026-12-13 | Codex | Added U422–U428 for Batch 7 planning. |
 | 1.0 | 2026-12-13 | Codex | Indexed the T6.14 decision and verification records. |
 
 | Entry | Date | Author | Summary |
 |---|---|---|---|
+| U432 | 2026-12-14 | CodeBuddy (AI) | Clarified Phase 7A records. [Report rev 1.2](../workplan/reports/PPP-T7A-Architecture.md) now states that the initial review created no issues and that the approved closeout created I-191–I-204. [Workplan rev 1.3](../workplan/PPP-Software-Engineering-Audit-Workplan.md#verification) now runs `(cd PPP && node test/test_build.mjs)` and explains that the test resolves the HTML and workbook from `PPP`. Cross-references and knowledge rev 1.95 synchronized. No product code, HTML, workbook, test, harness, shared module, configuration, or issue status changed. Phase 7B remains pending. |
+| U431 | 2026-12-14 | CodeBuddy (AI) | Linked Phase 7A records. Renamed findings A-01–A-14 to R-01–R-14 in [report rev 1.1](../workplan/reports/PPP-T7A-Architecture.md#candidate-findings). Added canonical issues I-191–I-204 to [issue log rev 2.72](issue_log.md#recent-issue-records). Linked each task row in [workplan rev 1.2](../workplan/PPP-Software-Engineering-Audit-Workplan.md#task-table) to its finding, issue, U430, U431, and TL168. Updated TL168 in test log rev 1.2. Corrected U430. Added knowledge rev 1.94. No product code, HTML, test, harness, shared module, or configuration changed. Issue status totals are now 9 OPEN, 2 DEFERRED_STUDY, 7 DEFERRED_REVIEW, and 124 total. |
+| U430 | 2026-12-14 | CodeBuddy (AI) | Phase 7A complete with candidate findings. Created [PPP-T7A-Architecture.md rev 1.0](../workplan/reports/PPP-T7A-Architecture.md) and evidence under `PPP/test_output/t7a/`. Updated [PPP-WP-SE-001 rev 1.1](../workplan/PPP-Software-Engineering-Audit-Workplan.md): T7.1, T7.4, and T7.5 complete; T7.2, T7.3, T7.6, T7.7, and T7.8 have findings. Candidate at Git `bb8f5a2dd221cd5d1b1712c06d423dadbdcff7d9`. Ten dead-code definition lines and zero active callers. Interfaces, branches, hardcoding, duplicate logic, coding practice, and legacy paths are recorded as R-01–R-14. No product code, HTML, test, harness, shared module, or configuration changed. Knowledge revision 1.93.0 added. Instance version unchanged. Canonical issue records were added in U431. See TL168. |
+| U429 | 2026-12-14 | CodeBuddy (AI) | Added TL168 to the PPP test log for Phase 7A architecture evidence. T7.1–T7.8. |
 | U428 | 2026-12-13 | Codex | Indexed the audit planning revisions in update log revision 1.1. T7.9, I-190. |
 | U427 | 2026-12-13 | Codex | Updated knowledge revision 1.92.0 with I-190 and the engineering plan. T7.9, I-190. |
 | U426 | 2026-12-13 | Codex | Recorded TL166 and TL167 in test log revision 1.1. T7.9, I-190. |

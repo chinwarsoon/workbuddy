@@ -1,3 +1,5 @@
+// Revision 1.6 | 2026-12-18 | CodeBuddy (AI) | I-187 — W-ENDROW warning cases for blank and invalid List End Row values.
+// Revision 1.5 | 2026-12-16 | CodeBuddy (AI) | I-184 — W-REVIEWDAYS warning cases for blank, zero, negative and non-numeric review durations.
 // Revision 1.4 | 2026-12-04 | CodeBuddy (AI) | I-119/I-120 — formula-cache warning and independent submission/approval classifiers.
 // test_pipeline.mjs — Node test harness for the MDL dashboard pipeline.
 // Runs the shipped pipeline against the REAL workbook and asserts:
@@ -351,6 +353,90 @@ console.log('16) I-87: scurveAxisMode guardrail (shared default, engage >10, rev
   ok('r = 8 while separate -> retained (hysteresis)', M(800, 100, 'dual') === 'dual');
   ok('r = 4 while separate -> reverts to shared', M(400, 100, 'dual') === 'single');
   ok('maxCum = 0 -> shared', M(0, 100) === 'single');
+}
+
+console.log('17) I-184: W-REVIEWDAYS warning for invalid review durations');
+{
+  // Minimal Code sheet with the two duration labels in column A and the value in column B.
+  const mkDurationModel = (clientCell, resubCell) => {
+    const rows = new Array(10); rows[0] = undefined;
+    rows[1] = { E:'UESH Discipline', F:'Stage Code' };
+    rows[2] = { E:'Process', F:'NA' };
+    rows[3] = { A:'First Client Review (days)', B:clientCell, C:'Number' };
+    rows[4] = { A:'Resubmission Duration (days)', B:resubCell, C:'Number' };
+    rows[5] = { A:'Project Start Date', B:'2026-01-01' };
+    rows[6] = { A:'List End Row', B:'4000' };
+    const codeSheet = { rows, maxRow: 6 };
+    const procRows = [undefined, {}, { A:'DOC-1', B:'NA', C:'Process' }];
+    const procSheet = { rows: procRows, maxRow: 2 };
+    return buildModel({ sheets: { Code: codeSheet, Process: procSheet } }, { workbookName: 'durations.xlsx', today: '2026-10-12' });
+  };
+  const warningsOf = m => m.warnings.filter(w => w.code === 'W-REVIEWDAYS');
+
+  const valid = mkDurationModel('31', '32');
+  ok('valid positive integers are used', valid.contract.reviewRules.firstClientReview === 31 && valid.contract.reviewRules.resubmissionDuration === 32, JSON.stringify(valid.contract.reviewRules));
+  ok('valid values emit no W-REVIEWDAYS', warningsOf(valid).length === 0, 'got ' + warningsOf(valid).length);
+
+  const blank = mkDurationModel('', '');
+  ok('blank values keep the 20/14 defaults', blank.contract.reviewRules.firstClientReview === 20 && blank.contract.reviewRules.resubmissionDuration === 14, JSON.stringify(blank.contract.reviewRules));
+  ok('blank values emit two W-REVIEWDAYS warnings', warningsOf(blank).length === 2, 'got ' + warningsOf(blank).length);
+
+  const zero = mkDurationModel('0', '0');
+  ok('zero values keep the defaults', zero.contract.reviewRules.firstClientReview === 20 && zero.contract.reviewRules.resubmissionDuration === 14, JSON.stringify(zero.contract.reviewRules));
+  ok('zero values emit two warnings', warningsOf(zero).length === 2, 'got ' + warningsOf(zero).length);
+
+  const negative = mkDurationModel('-5', '-2');
+  ok('negative values keep the defaults', negative.contract.reviewRules.firstClientReview === 20 && negative.contract.reviewRules.resubmissionDuration === 14, JSON.stringify(negative.contract.reviewRules));
+  ok('negative values emit two warnings', warningsOf(negative).length === 2, 'got ' + warningsOf(negative).length);
+
+  const text = mkDurationModel('abc', 'n/a');
+  ok('non-numeric values keep the defaults', text.contract.reviewRules.firstClientReview === 20 && text.contract.reviewRules.resubmissionDuration === 14, JSON.stringify(text.contract.reviewRules));
+  ok('non-numeric values emit two warnings', warningsOf(text).length === 2, 'got ' + warningsOf(text).length);
+
+  const mixed = mkDurationModel('25', '');
+  ok('mixed valid/blank keeps the valid clock', mixed.contract.reviewRules.firstClientReview === 25 && mixed.contract.reviewRules.resubmissionDuration === 14, JSON.stringify(mixed.contract.reviewRules));
+  ok('mixed case emits one warning', warningsOf(mixed).length === 1, 'got ' + warningsOf(mixed).length);
+
+  const shaped = warningsOf(mixed)[0];
+  ok('warning is warn level', !!shaped && shaped.level === 'warn', shaped ? shaped.level : 'none');
+  ok('warning uses Code tab', !!shaped && shaped.tab === 'Code', shaped ? shaped.tab : 'none');
+  ok('warning names the resubmission label', !!shaped && /Resubmission Duration/.test(shaped.message), shaped ? shaped.message : 'none');
+  ok('warning names the source cell', !!shaped && /Code!B4/.test(shaped.message), shaped ? shaped.message : 'none');
+  ok('warning states the fallback', !!shaped && /14 working days/.test(shaped.message), shaped ? shaped.message : 'none');
+
+  ok('real workbook has no review-duration warning', model.warnings.filter(w => w.code === 'W-REVIEWDAYS').length === 0);
+}
+
+console.log('18) I-187: W-ENDROW warning for blank or invalid List End Row');
+{
+  const mkEndRowModel = cell => {
+    const rows = new Array(10); rows[0] = undefined;
+    rows[1] = { E:'UESH Discipline', F:'Stage Code' };
+    rows[2] = { E:'Process', F:'NA' };
+    rows[3] = { A:'First Client Review (days)', B:'20', C:'Number' };
+    rows[4] = { A:'Resubmission Duration (days)', B:'14', C:'Number' };
+    rows[6] = { A:'List End Row', B:cell, C:'Number' };
+    const codeSheet = { rows, maxRow: 6 };
+    const procRows = [undefined, {}, { A:'DOC-1', B:'NA', C:'Process' }];
+    const procSheet = { rows: procRows, maxRow: 2 };
+    return buildModel({ sheets: { Code: codeSheet, Process: procSheet } }, { workbookName: 'endrow.xlsx', today: '2026-10-12' });
+  };
+  const warningsOf = m => m.warnings.filter(w => w.code === 'W-ENDROW' && w.tab === 'Code');
+  const valid = mkEndRowModel('4000');
+  ok('valid List End Row is used', valid.meta.listEndRow === 4000, String(valid.meta.listEndRow));
+  ok('valid List End Row emits no warning', warningsOf(valid).length === 0, 'got ' + warningsOf(valid).length);
+
+  const blank = mkEndRowModel('');
+  ok('blank List End Row keeps the 4000 fallback', blank.meta.listEndRow === 4000, String(blank.meta.listEndRow));
+  ok('blank List End Row emits one warning', warningsOf(blank).length === 1, 'got ' + warningsOf(blank).length);
+  ok('blank warning names the source cell', /Code!B6/.test(warningsOf(blank)[0].message), warningsOf(blank)[0].message);
+
+  const invalid = mkEndRowModel('abc');
+  ok('invalid List End Row keeps the 4000 fallback', invalid.meta.listEndRow === 4000, String(invalid.meta.listEndRow));
+  ok('invalid List End Row emits one warning', warningsOf(invalid).length === 1, 'got ' + warningsOf(invalid).length);
+  ok('warning is warn level', warningsOf(invalid)[0].level === 'warn', warningsOf(invalid)[0].level);
+
+  ok('real workbook has no Code-tab end-row warning', model.warnings.filter(w => w.code === 'W-ENDROW' && w.tab === 'Code').length === 0);
 }
 
 console.log(`\nRESULT: ${pass} passed, ${fail} failed`);

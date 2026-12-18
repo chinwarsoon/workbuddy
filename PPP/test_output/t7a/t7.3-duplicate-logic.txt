@@ -1,0 +1,42 @@
+﻿TASK=T7.3 Duplicate logic
+START=2026-12-14 12:16:16 +08:00
+STATUS_NORMALIZATION
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:348: const statusCanon=(function(){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:355: packages, lookups, lookupMeta, statusCanon, errorTable, formulaErrors, warnings:[],
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:393: const norm=s=>String(s==null?'':s).trim().toLowerCase();
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:86: model:null,                       // {project, packages, lookups, lookupMeta, statusCanon, codeInfo}
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:219: const canon=model.statusCanon||(v=>String(v==null?'':v));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:220: const st=tallyBy(active,p=>canon(p.status));   // absent statuses are skipped
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:222: const delivered=active.filter(p=>{ const d=String(canon(p.status)).toLowerCase(); return d.includes('delivered')||d.includes('receive inspection'); }).length;
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:917: function statusItems(pkgs, model){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:920: const canon=model.statusCanon||(v=>String(v==null?'':v));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1544: +'<td class="num">'+Math.max(0,Math.round((p.poPlan-look.from)/DAY))+'</td><td>'+esc(p.status||'—')+'</td></tr>').join('');
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1595: + '<td class="num">'+r.days+' d</td><td>'+esc(r.p.status||'—')+'</td></tr>'
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1973: look.list.map(p=>[p.title,p.discipline||'',isoDay(p.poPlan),Math.max(0,Math.round((p.poPlan-from)/DAY)),p.status||'']));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1978: ov.rows.map(r=>[r.p.title,r.p.discipline||'',r.lab,isoDay(r.p[r.k+'Plan']),isoDay(r.p[r.k+'Forecast']),r.days,r.p.status||'']));
+LOOK_DAY_ARITHMETIC
+render.mjs:335: ovlAll.push({p,k,lab,due,days:Math.round((today-due)/86400000)});
+render.mjs:1541: const DAY=86400000;
+render.mjs:1544: +'<td class="num">'+Math.max(0,Math.round((p.poPlan-look.from)/DAY))+'</td><td>'+esc(p.status||'—')+'</td></tr>').join('');
+OVERDUE_SELECTION
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:6: stageIsOverdue moved here from render.mjs. validate() used them as implicit globals, so the
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\pipeline.mjs:229: export function stageIsOverdue(p,k,today){ const plan=p[k+'Plan']; return !!(plan && !p[k+'Actual'] && plan<today); }
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:44: import { buildModel, validate, fmt, LOOKUP_HEADERS, STAGES, todayMidnight, stageDue, stageIsOverdue } from './pipeline.mjs';
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:330: const ovlAll=[];
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:333: if(stageIsOverdue(p,k,today)){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:335: ovlAll.push({p,k,lab,due,days:Math.round((today-due)/86400000)});
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:339: ovlAll.sort((a,b)=>a.due-b.due);
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:340: const ovlCounts={}; OVL_STAGES.forEach(([k])=>ovlCounts[k]=0); ovlAll.forEach(r=>ovlCounts[r.k]++);
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:347: const overdue={ all:ovlAll, counts:ovlCounts, sel:ovlSel, rows:ovlAll.filter(r=>r.k===ovlSel), today };
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:793: Stage Overdue / Schedule Health, both built on the shared stageIsOverdue());
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:829: return STAGES.map(([k,,lab])=>({label:lab, value:pkgs.filter(p=>stageIsOverdue(p,k,today)).length, color:CHART('chart4')}));
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:832: if(STAGES.some(([k])=>stageIsOverdue(p,k,today))) return 'Overdue';
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:841: function scheduleHealthItems(pkgs, today){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1553: P2: todayMidnight / stageDue / stageIsOverdue and STAGES are imported from pipeline.mjs. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1560: see stageIsOverdue. The inline filter (buildOverdueFilter) lets the user surface
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1603: stageIsOverdue), and this package's own data-quality findings. */
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1610: const od=stageIsOverdue(p,k,today);
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:1975: export function overdueCsvRows(ov){
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2093: ['ovlPanel','Overdue by Stage',overdueCsvRows(view.panels.overdue)],
+C:\Users\qinghua.song\DSAI\workbuddy\PPP\src\render.mjs:2346: const rows=overdueCsvRows(ov);
+FINISH=2026-12-14 12:16:16 +08:00

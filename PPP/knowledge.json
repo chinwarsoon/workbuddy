@@ -974,6 +974,24 @@
   "total_issues_deferred": 1,
   "revision_history": [
     {
+      "version": "1.95.0",
+      "date": "2026-12-14",
+      "author": "CodeBuddy (AI)",
+      "summary": "Clarified Phase 7A records: initial review created no issue records and the approved closeout created I-191 to I-204. Workplan verification now runs test_build.mjs from PPP because it resolves the HTML and workbook from its working directory. Report rev 1.2, workplan rev 1.3, U432 synchronized. Instance version unchanged at 1.0.0."
+    },
+    {
+      "version": "1.94.0",
+      "date": "2026-12-14",
+      "author": "CodeBuddy (AI)",
+      "summary": "Phase 7A records linked: findings renamed to R-01 to R-14, canonical issues I-191 to I-204 logged, and task rows linked to findings, issues, U430, U431 and TL168. Report rev 1.1, workplan rev 1.2, test log rev 1.2 and update log rev 1.2 synchronized. Instance version unchanged at 1.0.0."
+    },
+    {
+      "version": "1.93.0",
+      "date": "2026-12-14",
+      "author": "CodeBuddy (AI)",
+      "summary": "Phase 7A architecture audit complete with candidate findings: T7.1, T7.4 and T7.5 complete; T7.2, T7.3, T7.6, T7.7 and T7.8 have findings. Ten dead-code definition lines and zero active callers. Interfaces, branches, hardcoding, duplication, coding practice and legacy paths recorded as R-01 to R-14. Report PPP-T7A-ARCH-001, workplan rev 1.1, TL168 and U430. Instance version unchanged at 1.0.0. Finding IDs corrected in revision 1.94."
+    },
+    {
       "version": "1.92.0",
       "date": "2026-12-13",
       "author": "Codex",

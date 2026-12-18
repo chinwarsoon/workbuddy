@@ -2,6 +2,16 @@
 
 | Revision | Date | Author | Summary |
 |---|---|---|---|
+| 1.72 | 2026-12-18 | CodeBuddy (AI) | **I-189 and I-190 resolved.** Help and the affected KPI tooltips state that working days exclude weekends only and not public holidays. The record contract now lists error metadata, 1-based rows and stage defaults. `_chk.mjs`, `Arch` samples and the I119/I120/I172 baseline HTML moved to `MDL/archive/`. Unused `--warn` and `--bad` tokens removed. Rebuilt HTML SHA-256 `86F150796CFCFF650E787910E34C308156397AF51B35C8798C9B0C1EFE5F9BD0`. Render 268 / 0. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0, pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0. Status `OPEN` 2 → 0 and `RESOLVED` 173 → 175. See U090 and TL069. |
+| 1.71 | 2026-12-18 | CodeBuddy (AI) | **I-188 resolved.** The column chooser now closes on click-away and Escape. The unused progress-chart wrapper is removed. Window helper stays for MDL-SE-29. Rebuilt HTML SHA-256 `63D085CA1CDA2F2C1DE1222F20A8D8A43015BBAC77F2046589AD49C3BD006675`. Render 261 / 0. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0, pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0. Status `OPEN` 3 → 2 and `RESOLVED` 172 → 173. See U089 and TL068. |
+| 1.70 | 2026-12-18 | CodeBuddy (AI) | **I-187 resolved.** KPI tooltips and the at-risk window follow Code-sheet durations. A blank or invalid List End Row emits `W-ENDROW` and keeps the 4000 fallback. Rebuilt HTML SHA-256 `CBD47D40EBE5608C416BD09FFF44B4A36EE4CE1BD30EC051318BB0573151CBC1`. Pipeline 138 / 0, render 258 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0, pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0. Status `IN_PROGRESS` 1 → 0 and `RESOLVED` 171 → 172. See U088 and TL067. |
+| 1.69 | 2026-12-18 | CodeBuddy (AI) | **I-187 approved for fix.** Owner ruled that days follow the Code sheet, the at-risk window uses the client-review value and the row-limit warning is included. Status `OPEN` 4 → 3 and `IN_PROGRESS` 0 → 1. See `workplan/MDL-I187-Fix-Workplan.md` rev 0.1. No product file changed yet. |
+| 1.68 | 2026-12-18 | CodeBuddy (AI) | **I-188, I-189 and I-190 raised.** SE-A findings F-SE-A-01, F-SE-A-03 and F-SE-A-04. Linked to MDL-SE-01, 07 and 08 and to the Phase SE-A report. Status `OPEN` 1 → 4 and total 182 → 185. No product file changed. See TL066 and the Phase SE-A report. |
+| 1.67 | 2026-12-18 | CodeBuddy (AI) | **I-187 raised.** SE-A finding F-SE-A-02. Review-duration text and risk threshold stay stale. Blank List End Row silently becomes 4000. Status `OPEN` 0 → 1 and total 181 → 182. No product file changed. See TL066 and the Phase SE-A report. |
+| 1.66 | 2026-12-18 | CodeBuddy (AI) | **I-186 deferred.** The owner has no further evidence now. Recorded the PDF conflicts for future action. Status `OPEN` 1 → 0 and `DEFERRED` 0 → 1. Total stays 181. |
+| 1.65 | 2026-12-17 | CodeBuddy (AI) | **I-186 raised.** EPC Phase 1 evidence capture is complete. Signed register, dated transmittals, status decisions, walkthrough and approved calendar are not in the repository. Tasks 01 to 04 are evidence-captured and blocked; task 05 is blocked. Status summary `OPEN` 0 → 1 and total 180 → 181. |
+| 1.64 | 2026-12-17 | CodeBuddy (AI) | **I-185 aligned.** The six schema errors from TL062 are corrected. Four `record` fields become `details`, the unsupported aligned count is removed, and revision 1.0.5 has an author. The focused validator reports 0 errors. See U081, TL064 and the I-185 re-audit. Status summary `OPEN` 1 → 0 and `ALIGNED` 8 → 9. Total stays 180. |
+| 1.63 | 2026-12-17 | CodeBuddy (AI) | **I-184 resolved.** The coded `W-REVIEWDAYS` warning and the 20 / 14 fallbacks are verified in the rebuilt HTML. Pipeline 129 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Three full layout runs pass 480 / 0 / 2 advisory / 42. See U080, TL063 and the I-184 re-audit. Status summary `OPEN` 2 → 1 and `RESOLVED` 170 → 171. Total stays 180. |
 | 1.62 | 2026-12-13 | Codex | Recorded I-184 for review durations and I-185 for knowledge schema alignment. |
 | 1.61 | 2026-12-09 | CodeBuddy (AI) | **I-183 aligned.** G-01 to G-07 are corrected. `record-audit.mjs`: 178 total, summary sum 178, 133 register rows, 59 detail sections, `matchesResolvedCount: true`, `missingEvidence: []`. Pipeline 111 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150). Three full harness runs pass 466 / 0 / 2 advisory / 41. See U071, TL059 and the I-183 re-audit. Status summary `APPROVED` 1 → 0 and `ALIGNED` 7 → 8. Total stays 178. |
 | 1.60 | 2026-12-09 | CodeBuddy (AI) | **I-183 logged — `APPROVED`.** Record-governance findings G-01 to G-07. Work item `§11.50` created. `Approved: 2026-12-09 by owner.` Status summary `APPROVED` 0 → 1 and total 177 → 178. No product file changed. |
@@ -66,11 +76,103 @@
 | 1.1 | 2026-11-20 | CodeBuddy | **I-122 raised and fixed.** Content body had no vertical scrollbar when panels exceeded one screen. Added harness coverage for every page. |
 | 1.0 | 2026-11-20 | CodeBuddy | Initial canonical issue log at `MDL/log/issue_log.md`. Records the shell increment decisions. The full historical register stays in `MDL/log/issue_log.md` and remains the active detailed ledger. |
 
+## I-190 — Stale legacy artifacts remain in the repository
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ — 2026-12-18 |
+| Raised | 2026-12-18 09:47 SGT during Phase SE-A |
+| Issue | I-190 in MDL |
+| Work item | [MDL-SE-08](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) |
+| Severity | 🟢 Low |
+
+**Description.** Root `_chk.mjs` duplicates grid harness code and is outside the verification command list. Compatibility tokens `--warn` and `--bad` are unused. Archive bundles and the I119/I120/I172 baseline HTML still contain dead symbols. These artifacts can be mistaken for live code.
+
+**Evidence.** Phase SE-A finding F-SE-A-04 in `workplan/reports/MDL-SE-A-2026-12-18.md`. Source references: `_chk.mjs:1-5,22,49,139,144,158`; `src/render.mjs:133-136`; `workplan/MDL-Software-Engineering-Audit-Workplan.md:106-117`. Tests: TL066.
+
+**Resolution.** Updates: U090. Tests: TL069. Work item: MDL-SE-08. `_chk.mjs`, the old `Arch` samples and the I119/I120/I172 baseline HTML now sit under `MDL/archive/`. The unused `--warn` and `--bad` tokens were removed from `src/render.mjs` rev 1.18. `harness-layout/checks/mdl.mjs` rev 1.15 points the geometry sample at the archive. The window helper remains for MDL-SE-29.
+
+---
+
+## I-189 — Register contract omits error metadata and row rules
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ — 2026-12-18 |
+| Raised | 2026-12-18 09:47 SGT during Phase SE-A |
+| Issue | I-189 in MDL |
+| Work item | [MDL-SE-07](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) |
+| Severity | 🟡 Medium |
+
+**Description.** The register contract omits `fieldErrors` and `fieldCacheEmpty`, does not state that `rownum` is 1-based or that `stage` defaults to an empty string, and promises a project working calendar that the code does not implement. `wdBetween` uses fixed Monday to Friday days.
+
+**Evidence.** Phase SE-A finding F-SE-A-03 in `workplan/reports/MDL-SE-A-2026-12-18.md`. Source references: `MDL-Dashboard-Workplan.md:279,848`; `src/pipeline.mjs:396-397,420-422`; `src/render.mjs:126`. Tests: TL066.
+
+**Resolution.** Updates: U090. Tests: TL069. Work item: MDL-SE-07. The owner ruled that public holidays are out of scope at this time. The record contract now lists `fieldErrors`, `fieldCacheEmpty`, 1-based `rownum`, `sourceTab`, `docNo`, and the `stage` / `discipline` empty-string default. The calendar promise now states Monday to Friday only, with public holidays not excluded at this time. Help and the affected KPI tooltips show the limitation.
+
+---
+
+## I-188 — Filter chooser dismissal path is not bound
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ — 2026-12-18 |
+| Raised | 2026-12-18 09:47 SGT during Phase SE-A |
+| Issue | I-188 in MDL |
+| Work item | [MDL-SE-01](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) |
+| Severity | 🟡 Medium |
+
+**Description.** `cfBindDoc` binds click-away and Escape handling for `CF_OPEN`, but no code calls it. `cfToggle` adds to `CF_OPEN`, so the chooser cannot close through those actions. `combinedProgressSVG` and `makeWindow` are also dead in production. `makeWindow` stays live only in test harnesses.
+
+**Evidence.** Phase SE-A finding F-SE-A-01 in `workplan/reports/MDL-SE-A-2026-12-18.md`. Source references: `src/render.mjs:2123-2143,2472,852,2152-2185`; `test/test_grid.mjs:23-24,49,285,290,304,308,311`; `MDL-Dashboard.html:4214,2941,4241-4245`. Tests: TL066.
+
+**Resolution.** Updates: U089. Tests: TL068. Work item: MDL-SE-01. `src/render.mjs` rev 1.17 calls the dismissal binder during dashboard render. Click-away and Escape now close filter and column popovers. The unused progress-chart wrapper is removed. The window helper stays for MDL-SE-29. Rebuilt HTML SHA-256 `63D085CA1CDA2F2C1DE1222F20A8D8A43015BBAC77F2046589AD49C3BD006675`. Render 261 / 0 with three I-188 checks. Pipeline 138 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0.
+
+---
+
+## I-187 — Duration text and end-row fallback are stale or silent
+
+| Field | Value |
+|---|---|
+| Status | RESOLVED ✅ — 2026-12-18 |
+| Raised | 2026-12-18 09:47 SGT during Phase SE-A |
+| Issue | I-187 in MDL |
+| Work item | [MDL-SE-02](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) |
+| Severity | 🟡 Medium |
+
+**Description.** The MDL model reads the two review durations from the Code sheet and emits `W-REVIEWDAYS` for bad values. Some user-facing text does not follow that configuration. KPI tooltips still say `14/20 working days`, and the at-risk test uses a literal `14`. A blank List End Row silently becomes `4000` with no diagnostic. These values affect KPI text, matrix bands and overdue exports.
+
+**Evidence.** Phase SE-A finding F-SE-A-02 in `workplan/reports/MDL-SE-A-2026-12-18.md`. Source references: `src/render.mjs:108-109,1023`; `src/pipeline.mjs:32-37,273`. Tests: TL066. The approved I-184 warning and the 20 / 14 fallbacks stay in force. No product file changed under this issue record.
+
+**Resolution.** Updates: U088. Tests: TL067. Work item: `MDL/MDL-Dashboard-Workplan.md` §11.53. Fix workplan: `workplan/MDL-I187-Fix-Workplan.md` rev 0.2. `src/pipeline.mjs` rev 1.2 emits one `W-ENDROW` warning when the Code-sheet List End Row is blank or invalid and keeps the 4000 fallback. `src/render.mjs` rev 1.16 builds KPI tooltip text from the Code-sheet durations and uses the client-review duration for the at-risk window. The 20 / 14 fallbacks stay in force. Rebuilt HTML SHA-256 `CBD47D40EBE5608C416BD09FFF44B4A36EE4CE1BD30EC051318BB0573151CBC1`. Pipeline 138 / 0, render 258 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0.
+
+---
+
+## I-186 — EPC Phase 1 owner evidence missing
+
+| Field | Value |
+|---|---|
+| Status | DEFERRED ⏸️ — 2026-12-18 |
+| Raised | 2026-12-17 17:41 SGT during EPC Phase 1 |
+| Issue | I-186 in MDL |
+| Work items | MDL-EPC-01 to MDL-EPC-05 in the release and EPC assurance workplan |
+| Severity | 🔴 High |
+
+**Description.** EPC Phase 1 needs a signed register sample, dated transmittal history, signed decisions for first issue and revision, status and approval rules, a decision walkthrough and an approved project calendar. None is in the repository. The workbook and model evidence were captured, but the signed comparisons and decisions cannot be made. Task 05 cannot start without the decision owners.
+
+**Evidence.** The frozen candidate, hashes and workbook counts are in `workplan/reports/MDL-EPC-Phase-1.md` and TL065. No signed register, transmittal decision, status decision, walkthrough record or approved calendar was found under `MDL/`, `docs/`, `EPC-Design-Management/`, `sub/`, `action-log/` or `config/`.
+
+**Next action.** Document Control and the owner must supply the missing records or signed decisions. Then complete tasks 01 to 05. No product defect is claimed.
+
+**Hold note (2026-12-18).** The owner has no further evidence now. I-186 is DEFERRED. The PDF conflicts and the 2026 calendar basis are recorded in `workplan/reports/MDL-EPC-Phase-1.md` §12. Resume I-186 to OPEN when the owner supplies the missing records, the signed decisions and the walkthrough minutes.
+
+---
+
 ## I-185 — Knowledge file fails the shared schema
 
 | Field | Value |
 |---|---|
-| Status | OPEN 🔴 |
+| Status | ALIGNED 🔗 — 2026-12-17 |
 | Raised | 2026-12-13 in planning validation TL062 |
 | Issue | I-185 in MDL |
 | Work item | [MDL-SE-31](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) |
@@ -78,13 +180,15 @@
 
 **Description.** At commit `0609c11` the shared schema rejects four historical issue references stored under `record`, an absent author on revision 1.0.5 and the additional field `total_issues_aligned`. Keep issue links and counts traceable when aligning these fields. Validate the entire file and the issue references after correction.
 
+**Resolution.** Updates: U081. Tests: TL064. Work plan: `MDL/MDL-Dashboard-Workplan.md` §11.52. Re-audit: `workplan/reports/MDL-I185-2026-12-17/re-audit.md`. `knowledge.json` rev 1.0.18 replaces four `record` fields with `details`, removes `total_issues_aligned` and adds the missing author to revision 1.0.5. The aligned count stays in this log at §3. The focused schema validator reports 0 errors. Issue references resolve to the source logs. No product file changed.
+
 ---
 
 ## I-184 — Missing review durations silently select fixed values
 
 | Field | Value |
 |---|---|
-| Status | OPEN 🔴 |
+| Status | RESOLVED ✅ — 2026-12-17 |
 | Raised | 2026-12-13 during release and engineering planning |
 | Issue | I-184 in MDL |
 | Work item | [MDL-SE-11](../workplan/MDL-Software-Engineering-Audit-Workplan.md#task-table) and [MDL-EPC-04](../workplan/MDL-Release-and-EPC-Assurance-Workplan.md#task-table) |
@@ -92,7 +196,9 @@
 
 **Description.** TL061 changed the two review durations to 31 and 32 days, then cleared both cells. The model used 20 and 14 days without warning about missing configuration. Those values determine client and resubmission overdue counts. Developer workplan §4A.2 assigns the values to configuration.
 
-**Next decision.** Document Control must confirm the rule for missing and invalid values. Verify the warning, calculated dates and overdue counts on both sides of each limit.
+**Approved action.** The owner approved a coded warning and kept the 20 / 14 day fallbacks. Do not change overdue calculations for valid values. See `workplan/MDL-I184-Fix-Workplan.md`.
+
+**Resolution.** Updates: U080. Tests: TL063. Work item: `MDL/MDL-Dashboard-Workplan.md` §11.51. Re-audit: `workplan/reports/MDL-I184-2026-12-16/re-audit.md`. `src/pipeline.mjs` rev 1.1 emits one `W-REVIEWDAYS` warning for each blank, zero, negative or non-numeric Code-sheet duration. Valid positive integers stay in force. Rebuilt HTML SHA-256 `7E4CFA3F6962449CDDAF7A8F274959BF54FC09288471C357558571C6FA0613B0`. Pipeline 129 / 0, render 253 / 0, grid 45 / 0, shell 136 / 1 (pre-existing I-150), tokens 179 / 0, welcome 81 / 0. Pipeline harness 18 / 0 / 2 manual. Three full layout runs pass 480 / 0 / 2 advisory / 42. Tier 1 passes 20 / 0.
 
 ---
 
@@ -1124,11 +1230,11 @@ assumptions and backlog live here too (§6) — they are **not** duplicated in t
 |---|---|
 | Log status | **ACTIVE** — the one and only issue log for MDL |
 | ID scheme | `I-nn` (project-scoped, MDL namespace; PPP uses its own `I-nn` sequence — always name the project in cross-references, e.g. "MDL I-71" / "PPP I-83") |
-| IDs used | I-01 … I-96, I-97 … I-185 plus I-62a |
-| Next free ID | **I-186** |
+| IDs used | I-01 … I-96, I-97 … I-190 plus I-62a |
+| Next free ID | **I-191** |
 | Retired source (read-only history) | `MDL-Dashboard-Workplan-v0.3.md` §12 @ git `ed1b6c9` — do not edit; it does not reset ID allocation |
 | Related sources | `MDL/MDL-Dashboard-Workplan.md` (spec & build) · `Dashboard-UI-Design-Spec.md` (UI standard) · `PPP/PPP-Dashboard-Workplan.md` (PPP issue set) |
-| Row count | 133 register rows plus 61 per-issue sections above |
+| Row count | 133 register rows plus 66 per-issue sections above |
 
 **How to read this log**
 
@@ -1191,17 +1297,17 @@ All ten codes are listed, zero counts included (§26.3).
 
 | Code | Count | IDs |
 |---|---|---|
-| `OPEN` 🔴 | 2 | I-184, I-185 |
+| `OPEN` 🔴 | 0 | — |
 | `IN_PROGRESS` 🟣 | 0 | — |
-| `DEFERRED` ⏸️ | 0 | — |
+| `DEFERRED` ⏸️ | 1 | I-186 |
 | `DEFERRED_STUDY` 🔍 | 0 | — |
 | `DEFERRED_REVIEW` ⏳ | 0 | — |
 | `WONT_IMPLEMENT` ⛔ | 0 | — |
 | `OPEN_PARTIAL` 🟠 | 0 | — |
 | `APPROVED` 🔵 | 0 | — |
-| `RESOLVED` ✅ | 170 | I-119 (formula-cache warning, 2026-12-04), I-120 (independent submission/approval dimensions, 2026-12-04), I-172 (theme-aware exports, 2026-12-04), I-121 (umbrella closed, 2026-12-04), I-116 (split header, 2026-10-21), I-176 (Documents pagination and tool row, 2026-12-04), I-175 (welcome `Open now` token base, 2026-12-02), I-174 (welcome phase hold after paint, 2026-12-01), I-173 (welcome load-phase minimum visibility, 2026-12-01), I-171 (remaining text/fill contrast, 2026-12-01), I-170 (surface text colours, 2026-11-30), I-169 (typography contract, 2026-11-30), I-168 (header text/fill root-cause fix, 2026-11-28), I-167 (crosshair contract, 2026-11-28), I-166 (theme rework, 2026-11-28), I-165 (welcome 1.2.0 two-column card, 2026-11-27), I-164 (welcome page adoption, 2026-11-26), I-163, I-162, I-161, I-160, I-159, I-158, I-157, I-156, I-155, I-154, I-153, I-152, I-151, I-150, I-149, I-148, I-147, I-146, I-145, I-144, I-143, I-142, I-141, I-140, I-139, I-138, I-137 (S-curve panel, 2026-11-23), I-136 (Issue Progress panel conformance, 2026-11-22), I-135 (sidebar toggle page layout, 2026-11-21), I-134 (matrix table outer border and corners, 2026-11-21), I-133 (universal tool gaps and single matrix border, 2026-11-21), I-132 (matrix tool row alignment, 2026-11-21), I-131 (fixed tooltip label column, 2026-11-21), I-130 (general hover-window value alignment, 2026-11-21), I-129 (KPI hover windows, 2026-11-21), I-128 (footer metadata moved into the status bar, 2026-11-21), I-127 (bottom status bar aligned with the UI spec, 2026-11-20), I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20), I-125 (shared table crosshair, 2026-11-20), I-124 (matrix fit and rounded container, 2026-11-20), I-123 (matrix full width and no inner scrollbars, 2026-11-20), I-122 (content body vertical scrolling, 2026-11-20), I-35 (left sidebar, owner-approved shell, 2026-11-20), I-117 (V-23 column scope, 2026-10-24), I-118 (V-19 calculated columns, 2026-10-24), I-71 (canonical text-action class — PPP migrated, 2026-10-21), I-94 (scope labelling, 2026-10-20), I-89, I-90, I-95, I-96 (closed 2026-10-17), I-101, I-102, I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19), I-114 (filter vocabulary + panel-local rule filter, 2026-10-20) and all other issues |
-| `ALIGNED` 🔗 | 8 | I-115, I-177 (static shell declarations, 2026-12-06), I-178 (negative SVG width, 2026-12-07), I-179 (KPI card width, 2026-12-08), I-180 (stale tests and manual evidence, 2026-12-08), I-181 (probe-exposed product defects, 2026-12-08), I-182 (E-02 / E-03 evidence, 2026-12-08), I-183 (record governance, 2026-12-09) |
-| **Total** | **180** | I-01 … I-96, I-97 … I-185 + I-62a |
+| `RESOLVED` ✅ | 175 | I-189 (holiday hints and contract, 2026-12-18), I-190 (legacy archive cleanup, 2026-12-18), I-188 (chooser dismissal, 2026-12-18), I-187 (duration text and row-limit warning, 2026-12-18), I-184 (review-duration warning, 2026-12-17), I-119 (formula-cache warning, 2026-12-04), I-120 (independent submission/approval dimensions, 2026-12-04), I-172 (theme-aware exports, 2026-12-04), I-121 (umbrella closed, 2026-12-04), I-116 (split header, 2026-10-21), I-176 (Documents pagination and tool row, 2026-12-04), I-175 (welcome `Open now` token base, 2026-12-02), I-174 (welcome phase hold after paint, 2026-12-01), I-173 (welcome load-phase minimum visibility, 2026-12-01), I-171 (remaining text/fill contrast, 2026-12-01), I-170 (surface text colours, 2026-11-30), I-169 (typography contract, 2026-11-30), I-168 (header text/fill root-cause fix, 2026-11-28), I-167 (crosshair contract, 2026-11-28), I-166 (theme rework, 2026-11-28), I-165 (welcome 1.2.0 two-column card, 2026-11-27), I-164 (welcome page adoption, 2026-11-26), I-163, I-162, I-161, I-160, I-159, I-158, I-157, I-156, I-155, I-154, I-153, I-152, I-151, I-150, I-149, I-148, I-147, I-146, I-145, I-144, I-143, I-142, I-141, I-140, I-139, I-138, I-137 (S-curve panel, 2026-11-23), I-136 (Issue Progress panel conformance, 2026-11-22), I-135 (sidebar toggle page layout, 2026-11-21), I-134 (matrix table outer border and corners, 2026-11-21), I-133 (universal tool gaps and single matrix border, 2026-11-21), I-132 (matrix tool row alignment, 2026-11-21), I-131 (fixed tooltip label column, 2026-11-21), I-130 (general hover-window value alignment, 2026-11-21), I-129 (KPI hover windows, 2026-11-21), I-128 (footer metadata moved into the status bar, 2026-11-21), I-127 (bottom status bar aligned with the UI spec, 2026-11-20), I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20), I-125 (shared table crosshair, 2026-11-20), I-124 (matrix fit and rounded container, 2026-11-20), I-123 (matrix full width and no inner scrollbars, 2026-11-20), I-122 (content body vertical scrolling, 2026-11-20), I-35 (left sidebar, owner-approved shell, 2026-11-20), I-117 (V-23 column scope, 2026-10-24), I-118 (V-19 calculated columns, 2026-10-24), I-71 (canonical text-action class — PPP migrated, 2026-10-21), I-94 (scope labelling, 2026-10-20), I-89, I-90, I-95, I-96 (closed 2026-10-17), I-101, I-102, I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19), I-114 (filter vocabulary + panel-local rule filter, 2026-10-20) and all other issues |
+| `ALIGNED` 🔗 | 9 | I-185 (knowledge schema alignment, 2026-12-17), I-115, I-177 (static shell declarations, 2026-12-06), I-178 (negative SVG width, 2026-12-07), I-179 (KPI card width, 2026-12-08), I-180 (stale tests and manual evidence, 2026-12-08), I-181 (probe-exposed product defects, 2026-12-08), I-182 (E-02 / E-03 evidence, 2026-12-08), I-183 (record governance, 2026-12-09) |
+| **Total** | **185** | I-01 … I-96, I-97 … I-190 + I-62a |
 
 One issue is `ALIGNED`: **I-115** (shared floating-panel ordering) — now closed and carrying a matching
 workplan entry (`MDL/MDL-Dashboard-Workplan.md` §4.0.1 item 7) plus a normative clause in the shared spec
@@ -1262,8 +1368,9 @@ verification 2026-10-18**, and **I-115 and I-94 were closed on verification 2026
 | 41 | **I-181** | 🟡 Medium | Product defects exposed by evidence probes | ALIGNED 🔗 — 2026-12-08 | spec §8.2 assertions 20 / 29 / 34 / 41 | Done — U069, TL057, harness 466 / 0 / 2 / 41. |
 | 42 | **I-182** | 🟡 Medium | E-02 and E-03 evidence coverage | ALIGNED 🔗 — 2026-12-08 | audit findings E-02 / E-03 | Done — U070, TL058, render 253 / 0, harness 466 / 0. |
 | 43 | **I-183** | 🟡 Medium | Record-governance findings G-01 to G-07 | ALIGNED 🔗 — 2026-12-09 | audit findings G-01 … G-07 | Done — U071, TL059, record-audit 178 / 178, harness 466 / 0. |
-| 44 | **I-184** | 🟡 Medium | Review duration defaults | OPEN 🔴 | Document Control | Confirm missing-value behavior and test the approved rule. |
-| 45 | **I-185** | 🟡 Medium | Knowledge schema alignment | OPEN 🔴 | Shared schema | Check issue references, historical authorship and count metadata. |
+| 44 | **I-184** | 🟡 Medium | Review duration defaults | RESOLVED ✅ — 2026-12-17 | Document Control | Done — U080, TL063, warning and fallbacks verified in the rebuilt HTML. |
+| 45 | **I-185** | 🟡 Medium | Knowledge schema alignment | ALIGNED 🔗 — 2026-12-17 | Shared schema | Done — U081, TL064, schema validator 0 errors. |
+| 46 | **I-186** | 🔴 High | EPC Phase 1 owner evidence missing | DEFERRED ⏸️ — 2026-12-18 | MDL project owner | Hold. No further evidence available now. Conflicts recorded in MDL-EPC-Phase-1 §12. |
 
 **Open:** I-119, I-120, I-121 · **Deferred:** I-35 · **Resolved:** all other 161, including **I-174 (welcome phase hold after paint, 2026-12-01)**, **I-173 (welcome load-phase minimum visibility, 2026-12-01)**, **I-171 (remaining text/fill contrast, 2026-12-01)**, **I-170 (surface text colours, 2026-11-30)**, **I-169 (typography contract, 2026-11-30)**, **I-164 (welcome page adoption, 2026-11-26)**, **I-163 (Validation Rules resize alignment, 2026-11-25)**, **I-162 (harness ground truth and L3 sweep, 2026-11-25)**, **I-161 (one zebra token, 2026-11-25)**, **I-160 (two-panel Validation redesign, 2026-11-25)**, **I-159 … I-151 (Overdue List conformance, 2026-11-25)**, **I-150 (chart column centers align with attached-table headers, 2026-11-25)**, **I-149 (one table-header design for every table type, 2026-11-24)**, **I-148 (attached-table CSV and Y-axis caption typography, 2026-11-24)**, **I-147 (attached-table gap, fit and themed header fill, 2026-11-24)**, **I-146 (general two-row chart head, 2026-11-24)**, **I-145 (time-bar fill aligned with the thumbs, 2026-11-23)**, **I-144 (MDL time bar aligned with the Sub reference, 2026-11-23)**, **I-143 … I-137 (Issue Progress S-curve panel, 2026-11-23)**, **I-136 (Issue Progress panel conformance, 2026-11-22)**, **I-135 (sidebar toggle page layout, 2026-11-21)**, **I-134 (matrix table outer border and corners, 2026-11-21)**, **I-133 (universal tool gaps and single matrix border, 2026-11-21)**, **I-132 (matrix tool row alignment, 2026-11-21)**, **I-131 (fixed tooltip label column, 2026-11-21)**, **I-130 (general hover-window value alignment, 2026-11-21)**, **I-129 (KPI hover windows, 2026-11-21)**, **I-128 (footer metadata moved into the status bar, 2026-11-21)**, **I-127 (bottom status bar aligned with the UI spec, 2026-11-20)**, **I-126 (crosshair colours aligned with spec rev 1.97, 2026-11-20)**, **I-125 (shared table crosshair, 2026-11-20)**, **I-124 (matrix fit and rounded container, 2026-11-20)**, **I-123 (matrix full width and no inner scrollbars, 2026-11-20)**, **I-122 (content body vertical scrolling, 2026-11-20)**, **I-117 and I-118 (V-23 and V-19 rule scope, 2026-10-24)**, **I-116 (split-header standardisation, closed 2026-10-21)**, I-89, I-90, I-95 and I-96 (closed 2026-10-17), I-101, I-102 + I-103, I-105, I-106, I-107, I-108, I-109 (closed 2026-10-18), I-110 (matrix sort removed 2026-10-19), I-111 (overdue column resize 2026-10-19), I-112 (overdue blank columns regression 2026-10-19), I-113 (overdue filter de-duplication 2026-10-19) and **I-114 (filter vocabulary + panel-local rule filter, 2026-10-20)**.
 
